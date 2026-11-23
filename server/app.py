@@ -36,6 +36,8 @@ SKILLS = ROOT / ".claude" / "skills"
 LIBRARY = ROOT / "library"
 SECRETS = ROOT / "secrets"
 FUNCTION_INDEX_DIR = ROOT / "web" / "src" / "function-data"
+TASK_POOL = ROOT / "tasks" / "requirements"
+TASK_STATUSES = ("未完成", "进行中", "已完成")
 FUNCTION_PULL_STATE = ROOT / "var" / "function-pulls.json"
 AI_CONVERSATIONS = ROOT / "super-agent" / "conversations"
 LAYOUT = (
@@ -3050,6 +3052,56 @@ def plan_delete(plan_id: str) -> dict:
         raise HTTPException(status_code=404, detail="没有这个计划")
     path.unlink()
     return {"ok": True}
+
+
+def task_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    """任务池的 Markdown 头部：--- 包起来的 key: value，正文照常渲染。"""
+    if not text.startswith("---"):
+        return {}, text
+    end = text.find("\n---", 3)
+    if end < 0:
+        return {}, text
+    values: dict[str, str] = {}
+    for line in text[3:end].splitlines():
+        if ":" not in line:
+            continue
+        key, raw = line.split(":", 1)
+        value = raw.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        values[key.strip()] = value
+    return values, text[end + 4:].lstrip()
+
+
+def task_pages() -> list[dict]:
+    if not TASK_POOL.is_dir():
+        return []
+    pages = []
+    for path in sorted(TASK_POOL.glob("*.md")):
+        values, body = task_frontmatter(path.read_text(encoding="utf-8"))
+        status = values.get("status") or TASK_STATUSES[0]
+        pages.append({
+            "id": path.stem,
+            "title": values.get("title") or path.stem,
+            "status": status if status in TASK_STATUSES else TASK_STATUSES[0],
+            "type": values.get("type", ""),
+            "library": values.get("library", ""),
+            "link": values.get("link", ""),
+            "recorded": values.get("recorded", ""),
+            "path": f"tasks/requirements/{path.name}",
+            "text": body,
+        })
+    return pages
+
+
+@app.get("/api/tasks")
+def tasks() -> dict:
+    pages = task_pages()
+    return {
+        "tasks": pages,
+        "statuses": list(TASK_STATUSES),
+        "counts": {status: sum(page["status"] == status for page in pages) for status in TASK_STATUSES},
+    }
 
 
 @app.get("/api/workbench")

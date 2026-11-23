@@ -11,6 +11,7 @@ import { emptyFunctionRoute, functionPath, readFunctionRoute } from './utils/fun
 const FunctionsView = defineAsyncComponent(() => import('./components/FunctionsView.vue'))
 const MemoryGraphView = defineAsyncComponent(() => import('./components/MemoryGraphView.vue'))
 const SuperAgentView = defineAsyncComponent(() => import('./components/SuperAgentView.vue'))
+const TasksView = defineAsyncComponent(() => import('./components/TasksView.vue'))
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -26,6 +27,7 @@ const modules = [
   { id: 'workbench', label: 'Workbench 工作台' },
   { id: 'layout', label: 'Architecture 架构' },
   { id: 'agent', label: 'super-agent' },
+  { id: 'tasks', label: 'Tasks 任务' },
   { id: 'skills', label: 'Skills 技能' },
   { id: 'env', label: 'Environment 环境' },
   { id: 'functions', label: 'Functions 功能' },
@@ -126,7 +128,7 @@ const factories = [
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
-const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'agent')
+const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'agent' || current.value === 'tasks')
 const grouped = computed(() => {
   if (!board.value) return []
   const all = [...board.value.test, ...board.value.prod]
@@ -384,6 +386,8 @@ onUnmounted(() => {
       </template>
 
       <SuperAgentView v-else-if="current === 'agent'" />
+
+      <TasksView v-else-if="current === 'tasks'" />
 
       <template v-else-if="current === 'skills'">
         <template v-if="skillDoc">

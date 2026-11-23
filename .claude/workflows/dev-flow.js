@@ -188,11 +188,10 @@ ${JSON.stringify(collected, null, 2)}
 做法：
 - 改文件用 Read/Edit/Write，多个文件可以一起改，但不要越出 tasks/${dispatch.mcp}/ 和技能允许的目录。
 - 不读 secrets/ 里的任何内容。
-- Python 一律用 .venv/Scripts/python.exe -I；系统 python 是别名桩，退出码 49。
-- 前端改动后主动跑构建验证。
-- 每个 gates 都要实际跑一遍，把命令和结果记下来；跑不过就修到过为止，修不动就如实报告。
+- 不要执行命令，也不要跑 gates；把每步要跑的命令（含前端构建）按顺序列出来，由主会话执行。
+- Python 命令一律写 .venv/Scripts/python.exe -I；系统 python 是别名桩，退出码 49。
 - ${SQL_GUARD}
-返回：改了哪些文件、每条 gate 的实际结果、还有什么没做完。`,
+返回：改了哪些文件、按顺序要跑的命令、还有什么没做完。`,
   { label: 'dev:implement', phase: '实施' },
 )
 
@@ -238,7 +237,8 @@ if (findings.length > 0) {
 评审意见：
 ${findings.map((f, i) => `--- 视角 ${i + 1} ---\n${f}`).join('\n\n')}
 
-只改被点到的文件，改完把每条意见标成「已修」或「不修，原因」。
+只改被点到的文件，不执行命令；需要重跑的检查列出来交主会话。
+改完把每条意见标成「已修」或「不修，原因」。
 ${SQL_GUARD}`,
     { label: 'dev:fix', phase: '评审' },
   )

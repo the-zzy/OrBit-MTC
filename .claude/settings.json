@@ -15,7 +15,17 @@
   "bashOutputMaxChars": 20000,
   "outputStyle": "Concise",
   "permissions": {
-    "deny": ["Read(./secrets/**)", "Read(**/secrets/**)"]
+    "deny": [
+      "Read(./secrets/**)",
+      "Read(**/secrets/**)",
+      "Bash(sqlcmd:*)",
+      "Bash(osql:*)",
+      "Bash(bcp:*)",
+      "Bash(Invoke-Sqlcmd:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)"
+    ]
   },
   "hooks": {
     "SessionStart": [
@@ -30,9 +40,31 @@
         ]
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_ps1_bom.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/Scripts/python.exe -I .claude/hooks/guard_secrets.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Edit",
         "hooks": [
           {
             "type": "command",

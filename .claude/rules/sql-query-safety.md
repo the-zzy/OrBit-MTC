@@ -13,3 +13,4 @@
 - 客户端超时 ≠ 服务端取消。超时后不要立即重试，先确认上一条已结束。
 - `OPENQUERY` 取数：远端每列唯一别名、先聚合再取明细、过滤写进远端 SQL、中文别名不进本地 `ORDER BY`/JOIN。
 - 正式库先 `SET SHOWPLAN_XML ON` 看估计计划，确认 Index Seek 再真跑；结构一致时先去测试库验证。
+- **结果瘦身**：MCP `query` 单次返回控制在 30 行内，只 SELECT 用得上的列；架构表（`sys.objects`/`sys.sql_modules`/`INFORMATION_SCHEMA.COLUMNS`）宽输出必须加 `TOP N` + `ORDER BY`；脚本输出重定向到文件再筛，详情见技能的"第七条"。
