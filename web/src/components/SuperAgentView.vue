@@ -9,7 +9,7 @@ const planState = usePlan()
 const { plan: currentPlan, busy: planBusy, error: planError } = planState
 
 const chat = useAgentChat({ onPlan: (next) => planState.adopt(next) })
-const { messages, sending, error, status, mode } = chat
+const { messages, sending, error, status, mode, source } = chat
 
 const conversations = ref([])
 const archived = ref([])
@@ -34,6 +34,10 @@ const modeTabs = computed(() => {
   const available = status.value.modes || []
   if (!available.length) return MODE_TABS
   return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
+})
+const serverOptions = computed(() => {
+  const list = status.value.servers || []
+  return status.value.admin === false ? list.filter((name) => !name.endsWith('-test')) : list
 })
 
 function setMode(id) {
@@ -239,6 +243,12 @@ onMounted(async () => {
           <span>{{ status.model || '模型未接入' }}<span v-if="status.servers?.length"> · {{ status.servers.length }} 套库</span></span>
         </div>
         <div class="head-right">
+          <label class="db-pick" title="这一轮只查选中的库；换库就换选择">
+            <select v-model="source">
+              <option value="">全部库</option>
+              <option v-for="name in serverOptions" :key="name" :value="name">{{ name }}</option>
+            </select>
+          </label>
           <div class="tabs" role="tablist">
             <button
               v-for="tab in modeTabs"
@@ -581,6 +591,17 @@ onMounted(async () => {
 .error { margin: 0; padding: 8px 16px; color: #8a3b32; font-size: 12.5px; }
 
 .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
+
+.db-pick select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid #d4c6b4;
+  border-radius: 2px;
+  background: #efe8db;
+  color: #4a4036;
+  font-size: 11.5px;
+  cursor: pointer;
+}
 
 .tabs {
   display: flex;

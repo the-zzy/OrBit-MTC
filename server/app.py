@@ -2688,6 +2688,7 @@ class AgentRunRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=12000)
     mode: Literal["readonly", "plan", "edit", "full"] = "readonly"
     session_id: str = Field(default="", alias="sessionId", max_length=64)
+    source: str = Field(default="", max_length=64)
     context: AIPageContext = Field(default_factory=AIPageContext)
 
 
@@ -2703,7 +2704,9 @@ def is_loopback(address: str) -> bool:
 
 @app.get("/api/agent/status")
 def agent_status() -> dict:
-    return agent_runner.describe()
+    info = agent_runner.describe()
+    info["admin"] = is_admin()
+    return info
 
 
 @app.post("/api/agent/run")
@@ -2716,6 +2719,19 @@ def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
         raise HTTPException(status_code=403, detail="工作台只允许只读模式")
     if not agent_runner.describe()["ready"]:
         raise HTTPException(status_code=400, detail="还没接入大模型")
+
+    servers = agent_runner.server_names()
+    allowed_sources = servers if is_admin() else [name for name in servers if not name.endswith("-test")]
+    if payload.source:
+        if payload.source not in servers:
+            raise HTTPException(status_code=400, detail="没有这套库")
+        if payload.source not in allowed_sources:
+            raise HTTPException(status_code=403, detail="非管理员只能用正式环境")
+        sources = [payload.source]
+    else:
+        sources = allowed_sources
+    if not sources:
+        raise HTTPException(status_code=403, detail="没有可用的库")
 
     page = payload.context
     parts: list[str] = []
@@ -2744,7 +2760,7 @@ def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
         model = ""
         failed = False
         try:
-            for event in agent_runner.stream(prompt, payload.mode, payload.session_id):
+            for event in agent_runner.stream(prompt, payload.mode, payload.session_id, sources):
                 timeline_append(timeline, event)
                 if event["type"] == "meta":
                     session = event.get("sessionId") or session

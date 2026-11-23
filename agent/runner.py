@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / "secrets" / "llm.env"
 MCP_FILE = ROOT / ".mcp.json"
+VAR = ROOT / "var"
 
 MODES = {
     "readonly": {
@@ -73,6 +74,34 @@ def _mcp_servers() -> list[str]:
     return sorted((data.get("mcpServers") or {}).keys())
 
 
+def server_names() -> list[str]:
+    return _mcp_servers()
+
+
+def _scoped_mcp_config(sources: list[str] | None) -> Path | None:
+    """只把本次要查的库写进临时配置；八套全开时沿用项目 .mcp.json。"""
+    if not sources:
+        return None
+    all_servers = _mcp_servers()
+    chosen = [name for name in all_servers if name in set(sources)]
+    if not chosen:
+        raise AgentError("没有可用的库")
+    if len(chosen) == len(all_servers):
+        return None
+    try:
+        data = json.loads(MCP_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise AgentError("读不到 .mcp.json") from error
+    servers = data.get("mcpServers") or {}
+    scoped = {name: servers[name] for name in chosen if name in servers}
+    if not scoped:
+        raise AgentError("没有可用的库")
+    VAR.mkdir(parents=True, exist_ok=True)
+    path = VAR / f"mcp-{'-'.join(scoped)}.json"
+    path.write_text(json.dumps({"mcpServers": scoped}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 def describe() -> dict:
     config = _load_config()
     ready = bool(config.get("LLM_BASE_URL") and config.get("LLM_API_KEY") and config.get("LLM_MODEL"))
@@ -85,12 +114,12 @@ def describe() -> dict:
     }
 
 
-def _allowed_tools(mode: str) -> list[str]:
+def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
     base = EDIT_TOOLS if mode == "edit" else READ_TOOLS
     tools = list(base)
-    for server in _mcp_servers():
+    for server in sources or _mcp_servers():
         tools.append(f"mcp__{server}__query")
-        if mode == "readonly":
+        if mode in ("readonly", "plan"):
             for extra in ("procedure", "list_tables", "describe_table"):
                 tools.append(f"mcp__{server}__{extra}")
     return tools
@@ -114,7 +143,7 @@ def _build_env() -> dict[str, str]:
     return env
 
 
-def _command(mode: str, session_id: str) -> list[str]:
+def _command(mode: str, session_id: str, sources: list[str] | None = None) -> list[str]:
     cli = _cli_path()
     if not cli:
         raise AgentError("找不到 claude 命令")
@@ -130,10 +159,13 @@ def _command(mode: str, session_id: str) -> list[str]:
         "--permission-mode",
         "default",
     ]
+    config_path = _scoped_mcp_config(sources)
+    if config_path is not None:
+        args += ["--mcp-config", str(config_path), "--strict-mcp-config"]
     if mode == "full":
         args += ["--dangerously-skip-permissions"]
     else:
-        args += ["--allowedTools", ",".join(_allowed_tools(mode))]
+        args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
         args += ["--disallowedTools", ",".join(DENY_ALWAYS + ["Bash", "Task"])]
     if session_id:
         args += ["--resume", session_id]
@@ -153,17 +185,28 @@ def _tool_result_text(block: dict) -> str:
     return "\n".join(parts)
 
 
-def stream(prompt: str, mode: str = "readonly", session_id: str = "") -> Iterator[dict]:
+def stream(
+    prompt: str,
+    mode: str = "readonly",
+    session_id: str = "",
+    sources: list[str] | None = None,
+) -> Iterator[dict]:
     """跑一个回合，逐条产出事件。"""
     if not prompt.strip():
         raise AgentError("请输入问题")
     if mode not in ALLOWED_MODES:
         raise AgentError("工作台只允许只读模式")
+    if sources is not None:
+        known = set(_mcp_servers())
+        unknown = [name for name in sources if name not in known]
+        if unknown:
+            raise AgentError(f"没有这套库：{unknown[0]}")
+        sources = [name for name in _mcp_servers() if name in set(sources)] or None
     if not _run_lock.acquire(blocking=False):
         raise AgentError("上一个回合还没结束，请稍等")
     process = None
     try:
-        command = _command(mode, session_id)
+        command = _command(mode, session_id, sources)
         env = _build_env()
         process = subprocess.Popen(
             command,

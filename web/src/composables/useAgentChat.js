@@ -87,6 +87,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   const conversationId = ref(newId())
   const sessionId = ref('')
   const mode = ref('readonly')
+  const source = ref('')
   const messages = ref([])
   const sending = ref(false)
   const error = ref('')
@@ -126,6 +127,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
           sessionId: sessionId.value,
           prompt,
           mode: mode.value,
+          source: source.value,
           context,
         }),
         signal: controller.value.signal,
@@ -200,6 +202,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     conversationId,
     sessionId,
     mode,
+    source,
     modes,
     modeNote,
     messages,

@@ -45,7 +45,7 @@ const TRIAGE = {
       description: '工厂、系统、测试还是正式、插件命令任一项定不下来时写在这里',
     },
   },
-  required: ['mcp', 'pluginType', 'surveyPath', 'surveyState', 'reason'],
+  required: ['mcp', 'plant', 'pluginCommand', 'pluginType', 'surveyPath', 'surveyState', 'reason'],
 }
 
 const PROCEDURE_NOTE = {
@@ -102,6 +102,13 @@ if (survey.pluginType === 'unknown' || surveyQuestions.length > 0) {
 
 log(`判型：${survey.mcp} / ${survey.pluginType} / 旧稿 ${survey.surveyState}`)
 
+if (survey.surveyState !== 'reuse' && !survey.surveySkill) {
+  return {
+    stopped: '判型没给出 surveySkill，无法确定读哪份梳理技能',
+    triage: survey,
+  }
+}
+
 const audience =
   '答复分档：管理员给结论 + 现场人工步骤 + 证据 + 验证 SQL；普通用户只给结论和现场人工步骤，不给写库、不给执行动作、不出现测试库。判断不了对方身份就问一句。'
 
@@ -147,7 +154,7 @@ const readRoles = await parallel(
 4. 什么情况被拒绝，提示长什么样。
 过程不存在或为空就回 role 加一句「本页没有这个过程」，不要编。
 ${SQL_GUARD}`,
-      { label: `ops:read:${role}`, phase: '梳理', schema: PROCEDURE_NOTE },
+      { label: `ops:read:${role}`, phase: '梳理', schema: PROCEDURE_NOTE, effort: 'low' },
     ),
   ),
 )

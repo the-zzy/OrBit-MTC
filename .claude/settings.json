@@ -8,5 +8,39 @@
     "guangyuan-mes-prod",
     "guangyuan-wms-prod",
     "shuma-mes-prod"
-  ]
+  ],
+  "env": {
+    "MAX_MCP_OUTPUT_TOKENS": "15000"
+  },
+  "bashOutputMaxChars": 20000,
+  "outputStyle": "Concise",
+  "permissions": {
+    "deny": ["Read(./secrets/**)", "Read(**/secrets/**)"]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-workbench.ps1",
+            "async": true,
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_ps1_bom.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }

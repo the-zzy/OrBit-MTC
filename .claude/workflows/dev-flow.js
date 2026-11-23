@@ -137,7 +137,7 @@ const rules = await parallel(
 
 原文里的检查脚本、返回码、字段条数这类可判定的数字要原样抄进 gates，不要概括。
 ${SQL_GUARD}`,
-      { label: `rules:${id}`, phase: '抽规则', schema: RULES },
+      { label: `rules:${id}`, phase: '抽规则', schema: RULES, effort: 'low' },
     ),
   ),
 )
@@ -219,7 +219,7 @@ const reviews = await parallel(
 ${SQL_GUARD}
 
 这次实施的自述：
-${implemented}
+${implemented || '(实施代理没有返回结果)'}
 
 输出问题清单，每条写：位置、问题、怎么改。没有问题就回「PASS」。`,
       { label: `review:${lens.key}`, phase: '评审' },
