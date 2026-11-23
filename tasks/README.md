@@ -51,3 +51,4 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 | PCN 送还首件开发 | PCN 送还首件开发 | 基板正式 + 通信正式 | 已解决 2026-10-19 | `tasks/jiban-mes-prod/dev/pcn-first-article-lock/`（通信侧 `tasks/tongxin-mes-prod/dev/pcn-first-article-lock/`） |
 | 总装温湿度接口发布（易维联） | 总装温湿度接口发布-接入易维联数据平台 | 总装正式 + 网关 8020/8030/8021 | 已落地并在跑 | `tasks/zongzhuang-mes-prod/dev/temp-humidity-1weilian-api/` |
 | SMT 料站表 vs 产品 BOM 对比 | SMT 料站表 vs 产品 BOM 对比 | 基板正式（+基板测试） | 已上线，待业务侧确认口径 | `tasks/jiban-mes-prod/dev/smt-station-bom-compare/` |
+| OQCF 目检补采与 T-CON 抽检 | OOCF 自检补采与 T-CON 抽检数据基础建设 | 基板正式 + 基板测试 | 已全量上线（11-05 收口） | `tasks/jiban-mes-prod/dev/oqcf-tcon-sample/` |
