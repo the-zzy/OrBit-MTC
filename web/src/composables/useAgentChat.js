@@ -30,7 +30,7 @@ function toolLabel(name) {
     .replace('__execute', ' · 执行')
 }
 
-function applyEvent(event, reply, session) {
+function applyEvent(event, reply, session, onPlan) {
   if (event.type === 'meta') {
     if (event.sessionId) session.value = event.sessionId
     reply.model = event.model || reply.model
@@ -71,6 +71,9 @@ function applyEvent(event, reply, session) {
       step.isError = !!event.isError
       step.running = false
     }
+  } else if (event.type === 'plan') {
+    reply.plan = event.plan || null
+    onPlan?.(event.plan || null)
   } else if (event.type === 'done') {
     if (event.sessionId) session.value = event.sessionId
     reply.meta = { turns: event.turns, durationMs: event.durationMs, costUsd: event.costUsd }
@@ -80,7 +83,7 @@ function applyEvent(event, reply, session) {
   }
 }
 
-export function useAgentChat({ getContext } = {}) {
+export function useAgentChat({ getContext, onPlan } = {}) {
   const conversationId = ref(newId())
   const sessionId = ref('')
   const mode = ref('readonly')
@@ -146,7 +149,7 @@ export function useAgentChat({ getContext } = {}) {
           const line = chunk.split('\n').find((item) => item.startsWith('data:'))
           if (line) {
             try {
-              applyEvent(JSON.parse(line.slice(5).trim()), reply, sessionId)
+              applyEvent(JSON.parse(line.slice(5).trim()), reply, sessionId, onPlan)
             } catch {
               /* 跳过坏行 */
             }

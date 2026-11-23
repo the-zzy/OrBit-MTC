@@ -11,6 +11,6 @@ __pycache__/
 secrets/*.env
 secrets/*.json
 super-agent/conversations/
+super-agent/plans/
 .claude/settings.local.json
-.claude/skills/
 sp/

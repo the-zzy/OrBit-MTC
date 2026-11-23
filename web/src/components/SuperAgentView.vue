@@ -1,19 +1,44 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import AgentMessage from './AgentMessage.vue'
+import PlanCard from './PlanCard.vue'
 import { useAgentChat } from '../composables/useAgentChat'
+import { usePlan } from '../composables/usePlan'
 
-const chat = useAgentChat()
-const { messages, sending, error, status } = chat
+const planState = usePlan()
+const { plan: currentPlan, busy: planBusy, error: planError } = planState
+
+const chat = useAgentChat({ onPlan: (next) => planState.adopt(next) })
+const { messages, sending, error, status, mode } = chat
 
 const conversations = ref([])
+const archived = ref([])
+const railView = ref('chat')
 const listError = ref('')
 const draft = ref('')
 const scroller = ref(null)
 const input = ref(null)
 
+const MODE_TABS = [
+  { id: 'readonly', label: '对话', note: '问一句答一句，只读不改任何东西' },
+  { id: 'plan', label: '计划', note: '收集任务、查清事实、出计划，你优化后定稿归档' },
+]
+
 const activeId = computed(() => chat.conversationId.value)
 const canChat = computed(() => chat.canChat.value)
+const isPlan = computed(() => mode.value === 'plan')
+const archivedView = computed(() => railView.value === 'tasks')
+const visibleList = computed(() => (archivedView.value ? archived.value : conversations.value))
+const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史对话'))
+const modeTabs = computed(() => {
+  const available = status.value.modes || []
+  if (!available.length) return MODE_TABS
+  return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
+})
+
+function setMode(id) {
+  mode.value = id
+}
 
 function stamp(value) {
   const date = new Date(value)
@@ -30,6 +55,7 @@ async function loadList() {
     if (!response.ok) throw new Error('读不到对话列表')
     const data = await response.json()
     conversations.value = data.conversations || []
+    archived.value = data.archived || []
     listError.value = ''
   } catch (err) {
     listError.value = err instanceof Error ? err.message : '读不到对话列表'
@@ -43,6 +69,7 @@ async function scrollToEnd() {
 
 function startNew() {
   chat.newConversation()
+  currentPlan.value = null
   draft.value = ''
   nextTick(() => input.value?.focus())
 }
@@ -50,6 +77,7 @@ function startNew() {
 async function open(id) {
   if (id === activeId.value) return
   await chat.openConversation(id)
+  await planState.load(id)
   await scrollToEnd()
 }
 
@@ -65,6 +93,32 @@ async function remove(id) {
   }
 }
 
+// 归档只是把这段对话收起来，文件还在，历史任务里能放回来。
+async function archive(id) {
+  try {
+    const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}/archive`, { method: 'POST' })
+    if (!response.ok) throw new Error('归档失败')
+    if (id === activeId.value) startNew()
+    await loadList()
+  } catch (err) {
+    listError.value = err instanceof Error ? err.message : '归档失败'
+  }
+}
+
+async function restore(id) {
+  try {
+    const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}/unarchive`, { method: 'POST' })
+    if (!response.ok) throw new Error('恢复失败')
+    await loadList()
+  } catch (err) {
+    listError.value = err instanceof Error ? err.message : '恢复失败'
+  }
+}
+
+function toggleRail() {
+  railView.value = archivedView.value ? 'chat' : 'tasks'
+}
+
 async function send() {
   const text = draft.value.trim()
   if (!text || sending.value) return
@@ -72,9 +126,36 @@ async function send() {
     await chat.loadStatus()
     if (!chat.canChat.value) return
   }
+  // 计划模式先立一张空计划，Agent 这一轮收集完直接往里填。
+  if (isPlan.value && !currentPlan.value) {
+    await planState.create(chat.conversationId.value, text.slice(0, 40))
+  }
   draft.value = ''
   await chat.send(text, scrollToEnd)
   await scrollToEnd()
+}
+
+async function createPlan() {
+  await planState.create(chat.conversationId.value, '')
+}
+
+async function savePlan(value) {
+  await planState.save(value)
+}
+
+async function submitPlan(value) {
+  await planState.save(value)
+  await planState.submit()
+}
+
+async function completePlan(value) {
+  await planState.save(value)
+  await planState.complete()
+}
+
+async function removePlan() {
+  if (!window.confirm('删掉这张计划？删了不能恢复。')) return
+  await planState.remove()
 }
 
 function stop() {
@@ -91,6 +172,12 @@ watch(() => chat.savedTick.value, () => {
   scrollToEnd()
 })
 
+// 切到计划模式时，把这段对话已有的计划捞出来。
+watch(isPlan, async (on) => {
+  if (!on || currentPlan.value) return
+  await planState.load(chat.conversationId.value)
+})
+
 onMounted(async () => {
   await chat.loadStatus()
   await loadList()
@@ -104,10 +191,10 @@ onMounted(async () => {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         新对话
       </button>
-      <p class="rail-title">历史对话</p>
+      <p class="rail-title">{{ railTitle }}</p>
       <div class="rail-list">
         <button
-          v-for="item in conversations"
+          v-for="item in visibleList"
           :key="item.id"
           type="button"
           class="entry"
@@ -115,12 +202,34 @@ onMounted(async () => {
           @click="open(item.id)"
         >
           <strong>{{ item.title }}</strong>
-          <span class="entry-meta">{{ stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
-          <span class="entry-remove" role="button" title="删除" aria-label="删除" @click.stop="remove(item.id)">×</span>
+          <span class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
+          <span class="entry-acts">
+            <span
+              v-if="!archivedView"
+              class="entry-act"
+              role="button"
+              title="归档这段对话"
+              @click.stop="archive(item.id)"
+            >归档</span>
+            <span
+              v-else
+              class="entry-act"
+              role="button"
+              title="放回历史对话"
+              @click.stop="restore(item.id)"
+            >恢复</span>
+            <span class="entry-remove" role="button" title="删除" aria-label="删除" @click.stop="remove(item.id)">×</span>
+          </span>
         </button>
-        <p v-if="!conversations.length" class="rail-empty">还没有历史对话，发第一句就会存下来。</p>
+        <p v-if="!visibleList.length" class="rail-empty">
+          {{ archivedView ? '还没有归档的对话。' : '还没有历史对话，发第一句就会存下来。' }}
+        </p>
       </div>
       <p v-if="listError" class="rail-error">{{ listError }}</p>
+      <button type="button" class="rail-foot" :class="{ on: archivedView }" @click="toggleRail">
+        <span>{{ archivedView ? '返回历史对话' : '历史任务' }}</span>
+        <span class="count">{{ archived.length }}</span>
+      </button>
     </aside>
 
     <div class="main">
@@ -130,6 +239,20 @@ onMounted(async () => {
           <span>{{ status.model || '模型未接入' }}<span v-if="status.servers?.length"> · {{ status.servers.length }} 套库</span></span>
         </div>
         <div class="head-right">
+          <div class="tabs" role="tablist">
+            <button
+              v-for="tab in modeTabs"
+              :key="tab.id"
+              type="button"
+              role="tab"
+              :aria-selected="mode === tab.id"
+              :class="{ on: mode === tab.id }"
+              :title="tab.note"
+              @click="setMode(tab.id)"
+            >
+              {{ tab.label }}
+            </button>
+          </div>
           <span class="lock" title="工作台只开放只读：能查库、读代码，不能改文件或执行命令">只读</span>
           <span class="live" :class="{ off: !canChat }">{{ canChat ? '可用' : '未接入' }}</span>
         </div>
@@ -137,13 +260,24 @@ onMounted(async () => {
 
       <div ref="scroller" class="feed" aria-live="polite">
         <div v-if="!messages.length" class="welcome">
-          <h3>要做什么？</h3>
-          <p>可以查八套库、读仓库，也能接着历史对话往下干。只读模式，不会改动任何东西。</p>
-          <div class="suggestions">
-            <button type="button" @click="ask('最近有哪些基板 MES 的功能？')">看看基板功能</button>
-            <button type="button" @click="ask('帮我梳理一下当前项目里 skills 有哪些')">盘点技能</button>
-            <button type="button" @click="ask('查一下基板测试库的 SysMetadata 前 5 条')">查一条数据</button>
-          </div>
+          <template v-if="isPlan">
+            <h3>要收集什么任务？</h3>
+            <p>说清需求，Agent 会查库查代码把事实摆出来，再拆成能落地的步骤。计划卡就在这段对话下面，你改完定稿就归档进 tasks/。</p>
+            <div class="suggestions">
+              <button type="button" @click="ask('总装某批号报检没推到 QMS，帮我查清原因并给出处理计划')">排查问题</button>
+              <button type="button" @click="ask('给基板加一个订单自动完成的功能，出实施计划')">新功能</button>
+              <button type="button" @click="ask('梳理 KDYN 装箱合盘校验现在怎么做，给出改造计划')">梳理现状</button>
+            </div>
+          </template>
+          <template v-else>
+            <h3>要做什么？</h3>
+            <p>可以查八套库、读仓库，也能接着历史对话往下干。只读模式，不会改动任何东西。</p>
+            <div class="suggestions">
+              <button type="button" @click="ask('最近有哪些基板 MES 的功能？')">看看基板功能</button>
+              <button type="button" @click="ask('帮我梳理一下当前项目里 skills 有哪些')">盘点技能</button>
+              <button type="button" @click="ask('查一下基板测试库的 SysMetadata 前 5 条')">查一条数据</button>
+            </div>
+          </template>
           <p v-if="!canChat" class="setup">模型还没接入，检查 secrets/llm.env。</p>
         </div>
 
@@ -155,6 +289,19 @@ onMounted(async () => {
           </div>
           <div v-else class="body user-body">{{ message.content }}</div>
         </article>
+
+        <PlanCard
+          v-if="isPlan"
+          :plan="currentPlan"
+          :busy="planBusy"
+          :error="planError"
+          @save="savePlan"
+          @submit="submitPlan"
+          @reopen="planState.reopen()"
+          @complete="completePlan"
+          @remove="removePlan"
+          @create="createPlan"
+        />
       </div>
 
       <p v-if="error" class="error" role="alert">{{ error }}</p>
@@ -164,7 +311,7 @@ onMounted(async () => {
           ref="input"
           v-model="draft"
           rows="3"
-          placeholder="问点什么，或者让我去查库…"
+          :placeholder="isPlan ? '说清要做什么，我来查事实、拆步骤…' : '问点什么，或者让我去查库…'"
           :disabled="sending"
           @keydown.enter.exact.prevent="send"
         ></textarea>
@@ -235,7 +382,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 26px 8px 9px;
+  padding: 8px 58px 8px 9px;
   border: 0;
   border-radius: 2px;
   background: transparent;
@@ -257,10 +404,29 @@ onMounted(async () => {
 
 .entry-meta { color: #8a7d6f; font-size: 11px; }
 
-.entry-remove {
+.entry-acts {
   position: absolute;
-  top: 7px;
+  top: 6px;
   right: 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.entry-act {
+  padding: 1px 5px;
+  border: 1px solid #d4c6b4;
+  border-radius: 3px;
+  background: #fdfaf3;
+  color: #6f6256;
+  font-size: 10.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.entry-act:hover { border-color: #a9b8a5; background: #e2ecdf; color: #3f6a48; }
+
+.entry-remove {
   display: grid;
   place-items: center;
   width: 16px;
@@ -277,6 +443,34 @@ onMounted(async () => {
 
 .rail-empty, .rail-error { margin: 6px 4px; color: #8a7d6f; font-size: 12px; line-height: 1.5; }
 .rail-error { color: #8a3b32; }
+
+.rail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border: 1px solid #d4c6b4;
+  border-radius: 2px;
+  background: #fdfaf3;
+  color: #3d342b;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.rail-foot:hover { border-color: #a9b8a5; background: #f1ece1; }
+.rail-foot.on { border-color: #3f5748; background: #496552; color: #fff; }
+
+.rail-foot .count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #efe8db;
+  color: #6f6256;
+  font-size: 11px;
+}
+
+.rail-foot.on .count { background: #3f5748; color: #fff; }
 
 .main {
   display: flex;
@@ -387,6 +581,30 @@ onMounted(async () => {
 .error { margin: 0; padding: 8px 16px; color: #8a3b32; font-size: 12.5px; }
 
 .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
+
+.tabs {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid #d4c6b4;
+  border-radius: 999px;
+  background: #efe8db;
+}
+
+.tabs button {
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6f6256;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabs button.on {
+  background: #496552;
+  color: #fff;
+}
 
 .lock {
   padding: 3px 9px;

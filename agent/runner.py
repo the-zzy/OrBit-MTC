@@ -23,10 +23,15 @@ MODES = {
         "label": "只读",
         "note": "能读仓库、查八套库，不改文件、不执行命令",
     },
+    "plan": {
+        "label": "计划",
+        "note": "收集任务、查清事实、出实施计划，不改文件、不执行命令",
+    },
 }
 
 # 工作台是给别人用的，只开放只读。要改文件或执行命令请用 VSCode / 终端。
-ALLOWED_MODES = ("readonly",)
+# plan 模式同样只读，只是让 Agent 按计划格式回话。
+ALLOWED_MODES = ("readonly", "plan")
 
 READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite"]
 EDIT_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit"]

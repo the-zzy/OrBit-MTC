@@ -92,7 +92,7 @@ class SkillReadTests(unittest.TestCase):
 
     def test_path_and_hyphenated_backticks_count_in_reading_order(self):
         known = {"dev-create-table", "dev-kanban-echart", "dev-api-interface"}
-        text = "技能 `dev-kanban-echart`。见 [dev-create-table](/.AGENTS/skills/dev-create-table/SKILL.md)。\n"
+        text = "技能 `dev-kanban-echart`。见 [dev-create-table](/.claude/skills/dev-create-table/SKILL.md)。\n"
         self.assertEqual(
             app.skill_reads(text, "dev-api-interface", known),
             ["dev-kanban-echart", "dev-create-table"],
@@ -108,7 +108,10 @@ class SkillReadTests(unittest.TestCase):
         self.assertIn("sql-query-safety", rows["ops"])
         self.assertEqual(rows["mes-db"], ["mes-meta-query", "sql-query-safety"])
         self.assertEqual(rows["sql-query-safety"], ["mes-db"])
-        self.assertEqual(rows["dev-api-interface"], ["dev-kanban-echart", "dev-create-table"])
+        self.assertEqual(
+            rows["dev-api-interface"],
+            ["dev-kanban-echart", "output-path-convention", "stored-procedure-rules", "dev-create-table"],
+        )
         self.assertEqual(rows["dev-create-table"], ["mes-db"])
         self.assertIn("ops-query-metadata-survey", rows["dev-label-mrt"])
         self.assertIn("dev-create-table", rows["dev-label-mrt"])

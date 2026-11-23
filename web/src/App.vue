@@ -36,7 +36,7 @@ const visibleModules = computed(() => modules.filter((item) => loginRole.value =
 
 function readRoute() {
   const path = decodeURIComponent(window.location.pathname)
-  const file = path.match(/^\/\.?AGENTS\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
+  const file = path.match(/^\/\.?claude\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
   const firstPlant = functionPlants[0].id
   if (file) return { menu: 'skills', skillId: file[1], plant: firstPlant }
   const parts = path.split('/').filter(Boolean)
@@ -212,8 +212,8 @@ function onSheetClick(event) {
   }
   if (url.origin !== window.location.origin) return
   const path = decodeURIComponent(url.pathname)
-  const file = path.match(/^\/\.?AGENTS\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
-  if (!file && !/^\/\.?AGENTS\//i.test(path)) return
+  const file = path.match(/^\/\.?claude\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
+  if (!file && !/^\/\.?claude\//i.test(path)) return
   event.preventDefault()
   if (!file) return
   if (current.value !== 'skills') current.value = 'skills'

@@ -28,10 +28,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from agent.llm import describe, guide, stream
+from agent import plan as agent_plan
 from agent import runner as agent_runner
 from server.memory_graph import router as memory_graph_router
 CATALOG = ROOT / "db" / "catalog"
-SKILLS = ROOT / ".AGENTS" / "skills"
+SKILLS = ROOT / ".claude" / "skills"
 LIBRARY = ROOT / "library"
 SECRETS = ROOT / "secrets"
 FUNCTION_INDEX_DIR = ROOT / "web" / "src" / "function-data"
@@ -42,11 +43,11 @@ LAYOUT = (
     ("server", "接口"),
     ("agent", "大模型"),
     ("db", "数据库目录"),
-    (".AGENTS/skills", "技能"),
+    (".claude/skills", "技能"),
     ("super-agent", "对用户说的话"),
     ("secrets", "凭据"),
     ("scripts", "启动"),
-    ("AGENT.md", "会话入口"),
+    ("CLAUDE.md", "会话入口"),
     ("README.md", "项目说明"),
 )
 
@@ -158,7 +159,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type"],
 )
 
@@ -344,7 +345,7 @@ def runtime_info() -> dict:
 
 
 _SKILL_REF = re.compile(
-    r"`([a-z0-9]+(?:-[a-z0-9]+)*)`|(?:/\.AGENTS|\.AGENTS)/skills/([a-z0-9]+(?:-[a-z0-9]+)*)/"
+    r"`([a-z0-9]+(?:-[a-z0-9]+)*)`|(?:/\.claude|\.claude)/skills/([a-z0-9]+(?:-[a-z0-9]+)*)/"
 )
 
 
@@ -409,7 +410,7 @@ def skill_page(skill_id: str) -> dict:
     return {
         "id": skill_id,
         "name": name or skill_id,
-        "path": f".AGENTS/skills/{skill_id}/SKILL.md",
+        "path": f".claude/skills/{skill_id}/SKILL.md",
         "text": text,
     }
 
@@ -2685,7 +2686,7 @@ def conversation_title(text: str) -> str:
 class AgentRunRequest(BaseModel):
     conversation_id: str = Field(alias="conversationId", pattern=r"^[A-Za-z0-9-]{8,64}$")
     prompt: str = Field(min_length=1, max_length=12000)
-    mode: Literal["readonly", "edit", "full"] = "readonly"
+    mode: Literal["readonly", "plan", "edit", "full"] = "readonly"
     session_id: str = Field(default="", alias="sessionId", max_length=64)
     context: AIPageContext = Field(default_factory=AIPageContext)
 
@@ -2731,6 +2732,8 @@ def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
             "【当前账号】不是管理员，只能查正式环境（资源名以 -prod 结尾）；"
             "不要连接或调用测试环境（-test）的库。"
         )
+    if payload.mode == "plan":
+        parts.append(agent_plan.AGENT_INSTRUCTIONS)
     parts.append(payload.prompt)
     prompt = "\n\n".join(parts)
 
@@ -2760,6 +2763,17 @@ def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
             failed = True
             event = {"type": "error", "message": str(error)}
             yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        if payload.mode == "plan":
+            # 计划模式下把这一轮收回来的东西落成一份计划，交给页面右边编辑。
+            spoken = "".join(step.get("text", "") for step in timeline if step.get("kind") == "text")
+            if spoken.strip():
+                try:
+                    plan = agent_plan.apply_agent_result(payload.conversation_id, agent_plan.extract_plan(spoken))
+                    event = {"type": "plan", "plan": plan}
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                except OSError as error:
+                    event = {"type": "error", "message": f"计划没存上：{error}"}
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
         if timeline:
             record = {
                 "timestamp": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -2783,9 +2797,40 @@ def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
     )
 
 
+def archive_index_path() -> Path:
+    return AI_CONVERSATIONS / "archive-index.json"
+
+
+def read_archive_index() -> dict:
+    """归档状态单独记一份，对话文件本身不动，随时能放回去。"""
+    path = archive_index_path()
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def write_archive_index(index: dict) -> None:
+    AI_CONVERSATIONS.mkdir(parents=True, exist_ok=True)
+    archive_index_path().write_text(
+        json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+
+
+def archive_stamp(value) -> str:
+    if isinstance(value, dict):
+        return str(value.get("archivedAt") or "")
+    return str(value or "")
+
+
 @app.get("/api/agent/conversations")
 def agent_conversations() -> dict:
-    items = []
+    index = read_archive_index()
+    active: list[dict] = []
+    archived: list[dict] = []
     if AI_CONVERSATIONS.is_dir():
         for path in AI_CONVERSATIONS.glob("*.jsonl"):
             if not CONVERSATION_ID.fullmatch(path.stem):
@@ -2795,17 +2840,21 @@ def agent_conversations() -> dict:
                 continue
             first = next((item for item in records if item.get("user")), {})
             last = records[-1]
-            items.append(
-                {
-                    "id": path.stem,
-                    "title": conversation_title(first.get("user", "")) or "未命名对话",
-                    "updatedAt": last.get("timestamp", ""),
-                    "turns": len(records),
-                    "mode": last.get("mode", ""),
-                }
-            )
-    items.sort(key=lambda item: item.get("updatedAt", ""), reverse=True)
-    return {"conversations": items[:200]}
+            item = {
+                "id": path.stem,
+                "title": conversation_title(first.get("user", "")) or "未命名对话",
+                "updatedAt": last.get("timestamp", ""),
+                "turns": len(records),
+                "mode": last.get("mode", ""),
+            }
+            if path.stem in index:
+                item["archivedAt"] = archive_stamp(index.get(path.stem))
+                archived.append(item)
+            else:
+                active.append(item)
+    active.sort(key=lambda item: item.get("updatedAt", ""), reverse=True)
+    archived.sort(key=lambda item: item.get("archivedAt", "") or item.get("updatedAt", ""), reverse=True)
+    return {"conversations": active[:200], "archived": archived[:200]}
 
 
 @app.get("/api/agent/conversations/{conversation_id}")
@@ -2849,11 +2898,141 @@ def agent_conversation_delete(conversation_id: str) -> dict:
     if not path.is_file():
         raise HTTPException(status_code=404, detail="没有这个对话")
     path.unlink()
+    index = read_archive_index()
+    if index.pop(conversation_id, None) is not None:
+        write_archive_index(index)
     return {"ok": True}
+
+
+@app.post("/api/agent/conversations/{conversation_id}/archive")
+def agent_conversation_archive(conversation_id: str) -> dict:
+    """把这段对话收进归档，历史对话里不再显示，但文件还在，能放回来。"""
+    if not CONVERSATION_ID.fullmatch(conversation_id):
+        raise HTTPException(status_code=404, detail="没有这个对话")
+    path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="没有这个对话")
+    index = read_archive_index()
+    index[conversation_id] = {"archivedAt": datetime.now().astimezone().isoformat(timespec="seconds")}
+    write_archive_index(index)
+    return {"ok": True, "archived": True}
+
+
+@app.post("/api/agent/conversations/{conversation_id}/unarchive")
+def agent_conversation_unarchive(conversation_id: str) -> dict:
+    """从归档里放回历史对话。"""
+    if not CONVERSATION_ID.fullmatch(conversation_id):
+        raise HTTPException(status_code=404, detail="没有这个对话")
+    index = read_archive_index()
+    if conversation_id not in index:
+        raise HTTPException(status_code=404, detail="这段对话没有归档")
+    index.pop(conversation_id, None)
+    write_archive_index(index)
+    return {"ok": True, "archived": False}
 
 
 @app.get("/api/health")
 def health() -> dict:
+    return {"ok": True}
+
+
+class PlanStepInput(BaseModel):
+    id: str = Field(default="", max_length=40)
+    title: str = Field(default="", max_length=300)
+    detail: str = Field(default="", max_length=4000)
+    done: bool = False
+
+
+class PlanTargetInput(BaseModel):
+    mcp: str = Field(default="", max_length=64)
+    category: str = Field(default="dev", max_length=32)
+    feature: str = Field(default="", max_length=120)
+
+
+class PlanCreateRequest(BaseModel):
+    conversation_id: str = Field(default="", alias="conversationId", max_length=64)
+    title: str = Field(default="", max_length=300)
+
+
+class PlanEditRequest(BaseModel):
+    title: str = Field(default="", max_length=300)
+    summary: str = Field(default="", max_length=8000)
+    target: PlanTargetInput = Field(default_factory=PlanTargetInput)
+    steps: list[PlanStepInput] = Field(default_factory=list, max_length=60)
+
+
+def plan_or_404(plan_id: str) -> dict:
+    plan = agent_plan.read_plan(plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail="没有这个计划")
+    return plan
+
+
+@app.get("/api/agent/plans")
+def plans(conversation_id: str = Query("", alias="conversationId")) -> dict:
+    return {"plans": agent_plan.list_plans(conversation_id)}
+
+
+@app.post("/api/agent/plans")
+def plan_create(payload: PlanCreateRequest) -> dict:
+    return agent_plan.new_plan(payload.conversation_id, payload.title)
+
+
+@app.get("/api/agent/plans/{plan_id}")
+def plan_read(plan_id: str) -> dict:
+    return plan_or_404(plan_id)
+
+
+@app.put("/api/agent/plans/{plan_id}")
+def plan_save(plan_id: str, payload: PlanEditRequest) -> dict:
+    plan = plan_or_404(plan_id)
+    if plan.get("status") == agent_plan.STATUS_ARCHIVED:
+        raise HTTPException(status_code=409, detail="已经归档的计划不能再改")
+    return agent_plan.apply_edits(
+        plan,
+        {
+            "title": payload.title,
+            "summary": payload.summary,
+            "target": payload.target.model_dump(),
+            "steps": [step.model_dump() for step in payload.steps],
+        },
+    )
+
+
+@app.post("/api/agent/plans/{plan_id}/submit")
+def plan_submit(plan_id: str) -> dict:
+    """收集完了，提交给用户看，等着他优化。"""
+    plan = plan_or_404(plan_id)
+    if plan.get("status") == agent_plan.STATUS_ARCHIVED:
+        raise HTTPException(status_code=409, detail="已经归档的计划不能再改")
+    return agent_plan.set_status(plan, agent_plan.STATUS_REVIEW, "提交给你看")
+
+
+@app.post("/api/agent/plans/{plan_id}/reopen")
+def plan_reopen(plan_id: str) -> dict:
+    """用户不满意，退回收集继续问。"""
+    plan = plan_or_404(plan_id)
+    if plan.get("status") == agent_plan.STATUS_ARCHIVED:
+        raise HTTPException(status_code=409, detail="已经归档的计划不能再改")
+    return agent_plan.set_status(plan, agent_plan.STATUS_COLLECTING, "退回收集")
+
+
+@app.post("/api/agent/plans/{plan_id}/complete")
+def plan_complete(plan_id: str) -> dict:
+    """定稿：写进 tasks/ 归档。"""
+    plan = plan_or_404(plan_id)
+    try:
+        return agent_plan.archive_plan(plan)
+    except agent_plan.PlanError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from None
+
+
+@app.delete("/api/agent/plans/{plan_id}")
+def plan_delete(plan_id: str) -> dict:
+    path = agent_plan.plan_path(plan_id)
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="没有这个计划")
+    path.unlink()
     return {"ok": True}
 
 

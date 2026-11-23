@@ -1,0 +1,185 @@
+---
+name: claude-code-config
+description: >-
+  管 Claude Code 和 OrBit 工作台自身的配置：CLAUDE.md 记忆文件、.claude/ 目录（settings、skills、agents、rules、hooks、output-styles）、
+  .mcp.json 的数据库连接、权限、statusLine、插件。用户要改工作台/助手/Agent 的行为、配置、权限、连接、记忆、技能、
+  钩子、MCP，或问「还有哪些可配置」时用。不管 MES 业务功能，那是 dev / ops 那一支。
+---
+
+# Claude Code 配置
+
+管的是**工具自己**，不是 MES 业务。改业务库、表、过程、看板走 `/dev`，排错走 `/ops`。
+
+这一支只做两件事：说清某个配置项**在哪、怎么生效、能不能提交**，再按用户要的改。
+
+## 先看现状
+
+改之前先跑一遍现状脚本，不要凭记忆猜当前配置：
+
+```powershell
+.venv\Scripts\python.exe -I .claude\skills\claude-code-config\scripts\inspect_config.py
+```
+
+它会打印：记忆文件在哪些路径、项目 `.claude/` 目录结构、`settings.json` / `settings.local.json` 的键、
+`.mcp.json` 的服务器清单与批准状态、每个技能的名字与 frontmatter 字段、哪些文件会被提交。
+
+## 位置对照
+
+### 记忆文件（合并加载，越具体越后加载）
+
+| 层级 | 路径 | 提交 |
+|---|---|---|
+| 托管策略 | `C:\Program Files\ClaudeCode\CLAUDE.md` | 不可改 |
+| 用户级 | `~/.claude/CLAUDE.md` | 不在仓库 |
+| 项目级 | `CLAUDE.md`、`.claude/CLAUDE.md` | ✅ 提交 |
+| 祖先目录 | 从 cwd 向上逐级 | 视来源 |
+| 子目录 | 任意子目录 `CLAUDE.md` | ✅ 提交（按需加载，不预载） |
+| 本地级 | `CLAUDE.local.md` | ❌ gitignore |
+| 路径规则 | `.claude/rules/*.md` | ✅ 提交（按路径自动生效，不用 import） |
+| Auto Memory | `~/.claude/projects/<项目>/memory/MEMORY.md` | 不在仓库 |
+
+机制：`@路径` 导入（相对路径按引用文件所在目录解析，最多 4 跳）、输入框 `#` 开头追加记忆、
+`claudeMdExcludes` 排除。`CLAUDE.local.md` 官方已引导改用 `~/.claude/<项目>-instructions.md`，
+本仓库个人内容不写它。
+
+### `.claude/` 目录
+
+| 路径 | 用途 | 提交 |
+|---|---|---|
+| `settings.json` | 团队共享设置 | ✅ |
+| `settings.local.json` | 个人本机设置 | ❌（已在 .gitignore） |
+| `skills/<名>/SKILL.md` | 技能 | ✅ |
+| `agents/<名>.md` | 子代理 | ✅ |
+| `rules/*.md` | 路径作用域规则 | ✅ |
+| `hooks/` | hook 脚本目录 | ✅ |
+| `output-styles/*.md` | 输出风格，由 `outputStyle` 引用 | ✅ |
+| `workflows/*.js` | 动态工作流脚本，见下节 | ✅ |
+| `routines/` | **不是技能/工作流目录**。只放 `.state/`；`/routines` 是云端计划任务别名，本地定时用 `.claude/scheduled_tasks.json` | — |
+| `commands/` | **旧机制，已被 skills 取代**，不要再建 | — |
+
+项目 MCP 在**仓库根** `.mcp.json`，不在 `.claude/` 里。
+
+## 本仓库固定事实
+
+- 八个库一个 MCP 一个：`jiban-mes-test` `jiban-mes-prod` `zongzhuang-mes-test` `zongzhuang-mes-prod`
+  `tongxin-mes-prod` `guangyuan-mes-prod` `guangyuan-wms-prod` `shuma-mes-prod`。
+  全部走 `db/mcp_server.py --source {名字}`，凭据在 `secrets/{名字}.env`。
+- 库名要改，两处同时改：`.mcp.json` 的 `mcpServers` 和 `settings.json` 的 `enabledMcpjsonServers`。名字对不上就少一个库。
+- `.venv/Scripts/python.exe` 是唯一解释器。系统 `python` 是 WindowsApps 别名桩，退出码 49、无输出。
+
+## 改配置的动作规则
+
+### MCP 开关落在哪里
+
+`enabledMcpjsonServers` / `enableAllProjectMcpServers` 写在**已提交的** `.claude/settings.json` 里，
+在**未信任目录**下不生效（`claude mcp list` 只认未提交文件里的开关）。
+
+- 要团队共享的默认值 → 写 `.claude/settings.json`
+- 要本机一定生效 → 同时写 `.claude/settings.local.json`（已 gitignore，安全）
+- 重置选择用 `claude mcp reset-project-choices`，不要手删目录
+
+三个开关是数组合并不是替换：`disabledMcpjsonServers` 拒绝 > `enabledMcpjsonServers` 批准 > `enableAllProjectMcpServers` 批量批准。
+
+### 权限
+
+`permissions.defaultMode` 可选：`plan` `default` `dontAsk` `acceptEdits` `auto` `bypassPermissions`。
+`deny` 优先于 `allow`。
+
+**不要把 `bypassPermissions` 写进已提交的 `settings.json`**。现在 `.claude/settings.local.json`
+里是 `bypassPermissions` + `allow: ["Bash"]`，那是个人本机的宽口径，用来跑脚本不被打断，不是团队默认。
+要收紧就改 `settings.local.json` 的 `permissions`，并加 hook 兜底。
+
+### hooks
+
+配置写在 `settings.json` 的 `hooks` 对象，脚本放 `.claude/hooks/`：
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Read|Grep",
+        "hooks": [ { "type": "command", "command": ".venv/Scripts/python.exe -I .claude/hooks/guard_secrets.py",
+                     "onFailure": "block", "timeout": 10 } ] }
+    ]
+  }
+}
+```
+
+事件名（常用的）：`PreToolUse` `PostToolUse` `PostToolUseFailure` `UserPromptSubmit` `SessionStart`
+`SessionEnd` `Stop` `SubagentStop` `PreCompact` `PermissionRequest` `InstructionsLoaded` `CwdChanged` `FileChanged`。
+
+- 退出码 `0` 放行，`2` 阻断（stderr 会回喂给 Claude 当原因），其他是非阻断错误
+- `type` 可选 `command` `prompt` `agent` `http`；`command` 可配 `args` `if` `shell` `timeout` `onFailure` `once` `async`
+- `onFailure` 取 `continue` 或 `block`
+
+### 技能 frontmatter
+
+现在只有 `name` + `description`。可用字段：
+
+| 字段 | 作用 |
+|---|---|
+| `name` | 技能名，同时是斜杠命令 `/名` |
+| `description` | 决定模型什么时候自动读它，写清触发场景 |
+| `allowed-tools` | **预批准**（调用期间免权限提示），不是限制；写成 `Read, Grep, Bash(git:*)` 这类逗号串 |
+| `disallowed-tools` | **真正的限制**：技能生效期间把工具从模型视野里移除 |
+| `model` | 指定执行模型 |
+| `effort` | 指定推理档位 |
+| `disable-model-invocation` | 模型不自动触发，只能用户手打 `/名`。**本仓库的 `/dev` `/ops` 没开**：工作台那边要靠模型按意图自动路由，关了就只剩手打 |
+| `user-invocable` | 设 `false` 时不出现在 `/` 列表，只能由模型触发 |
+| `when_to_use` | 补充自动触发场景，比 description 更长 |
+| `argument-hint` | `/名` 后面的参数提示 |
+| `paths` | 只在匹配的文件路径下生效 |
+
+改完技能描述后确认它进了模型的技能列表：`.claude/settings.json` 的 `skillOverrides` 按名字覆盖，取值 `on` / `name-only` / `user-invocable-only` / `off`，可以临时关掉或只留名字来验证。
+
+frontmatter 只认上表那几项。`version` `framework` `alwaysApply` `agent_created` `source` `license` 是旧 `.agents/` 格式的键，Claude Code 不读 —— `alwaysApply` 尤其别当成"总是生效"。写进技能里的规则要能一直成立，不写版本号、日期和更新记录。
+
+### 工作流（`.claude/workflows/*.js`）
+
+官方工作流是**一个 `.js` 文件**，不是带 frontmatter 的 markdown。结构：
+
+```js
+export const meta = {
+  name: 'dev-flow',                       // 必填，纯字面量，必须是文件第一条语句
+  description: '一句话，显示在权限框里',    // 必填
+  whenToUse: '什么时候用它',                // 可选
+  phases: [{ title: '阶段一', detail: '…' }], // 可选，要和正文 phase() 对得上
+}
+phase('阶段一')
+const r = await agent('交给子代理的提示词', { schema: {...} })
+return r
+```
+
+- 正文是普通 JS，可用 `agent()` `parallel()` `pipeline()` `phase()` `log()` `budget` `args`；**不能 import**，也没有文件系统权限，读写都交给子代理。
+- 保存后以 `/工作流名` 出现，也能被模型按 `description` 自动挑中，还能用 Workflow 工具按名调用。
+- **工作流和技能共用 `/` 命名空间**：同名的技能和工作流谁生效取决于加载顺序，属于不确定行为。所以本仓库的工作流统一加 `-flow` 后缀（`dev-flow`、`ops-flow`），避开 `dev`、`ops` 两个技能名。
+- 开关：`enableWorkflows` / `disableWorkflows` / `workflowSizeGuideline`（`small` <5、`medium` <10 默认、`large` <50）。本机默认开。
+- 子代理一律以 `acceptEdits` 跑：改文件不弹框，`Bash`、MCP 仍受 `permissions` 约束。
+
+### 记忆文件写法
+
+`CLAUDE.md` 只放**规矩和路由**：项目结构、硬性约束、技能索引表、交付物目录。
+具体流程不要复制进来，写进对应技能，让 CLAUDE.md 用 `@.claude/skills/mes-db/SKILL.md` 这种形式导入，或用一句话指路。
+细节多了模型会漏读，指路更可靠。
+
+## 改完怎么验证
+
+| 改了什么 | 怎么验 |
+|---|---|
+| `.mcp.json` / MCP 开关 | `claude mcp list`，八个库都在、`enabled` 生效 |
+| `settings.json` | JSON 语法过；新会话 `/status` 看生效项 |
+| 技能 | 新会话输入 `/名` 能调到；描述改了就看自动触发对不对 |
+| 工作流 | 新会话 `/ops-flow`、`/dev-flow` 能出现在 `/` 列表；`meta.name` 与文件名不必相同，但重名会被技能挤掉 |
+| hook | 触发一次，阻断时 Claude 能收到原因 |
+| 记忆文件 | 新会话问一个只有新规则能答的问题 |
+
+改完 `settings.json` 要重启会话才生效，别在同一会话里下结论。
+
+## 禁止
+
+- 读 `secrets/` 里的凭据进对话，不打印，不提交
+- 改 `~/.claude/` 下的用户级文件，除非用户明确说「改我个人的」
+- 把 `bypassPermissions`、`apiKeyHelper` 这类个人宽口径写进已提交的 `settings.json`
+- 新建 `.claude/commands/`，用 skill
+- 一个 MCP 里改库名或地址换库 —— 一个 MCP 只连一个库，换库换 MCP
+- 改 MCP 开关时只改 `.mcp.json` 忘了改 `settings.json` 的批准列表

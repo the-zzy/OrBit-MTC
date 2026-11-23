@@ -19,7 +19,7 @@
     四个 bson 用同一个时间戳（脚本内取一次），便于按批次核对。
 
     鉴权：优先环境变量 ESB_IDENTITY_TOKEN；未设置则用
-          .agents\config\esb-api-auth.local.json（userName/password）登录取 token。
+          secrets\esb-api-auth.local.json（userName/password）登录取 token。
           取号失败即报错退出，不写 REPLACE_* 占位。
 
 .EXAMPLE
@@ -41,12 +41,12 @@ $ErrorActionPreference = 'Stop'
 
 # ---------- 0. 依赖定位 ----------
 $RepoRoot = 'E:\work'
-$SkillRef = Join-Path $RepoRoot '.agents\skills\dev-api-interface\references'
+$SkillRef = Join-Path $RepoRoot '.claude\skills\dev-api-interface\references'
 if (-not (Test-Path $SkillRef)) {
     $SkillRef = Join-Path $RepoRoot '.workbuddy\skills\dev-api-interface\references'
 }
 if (-not (Test-Path $SkillRef)) {
-    Write-Error "找不到 dev-api-interface 技能 references 目录（试过 .agents / .workbuddy）"
+    Write-Error "找不到 dev-api-interface 技能 references 目录（试过 .claude / .workbuddy）"
     exit 1
 }
 
@@ -60,7 +60,7 @@ if ($SkipTlsVerify) { $env:ESB_SKIP_TLS_VERIFY = '1' }
 # 未显式给 token 时，用本地凭据登录（禁止把 token 写进任何产物文件）
 if ([string]::IsNullOrWhiteSpace($IdentityToken)) {
     if ([string]::IsNullOrWhiteSpace($AuthConfigPath)) {
-        $AuthConfigPath = Join-Path $RepoRoot '.agents\config\esb-api-auth.local.json'
+        $AuthConfigPath = Join-Path $RepoRoot 'secrets\esb-api-auth.local.json'
     }
     if (-not (Test-Path $AuthConfigPath)) {
         Write-Error "Set ESB_IDENTITY_TOKEN or provide credentials file: $AuthConfigPath"
