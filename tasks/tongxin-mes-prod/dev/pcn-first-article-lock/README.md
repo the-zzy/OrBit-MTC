@@ -5,6 +5,7 @@
 > 主体卡（基板正式侧）：`tasks/jiban-mes-prod/dev/pcn-first-article-lock/`
 > **衍生需求**：`tasks/requirements/req2-pcn-lock-aups-push.md`（PCN 锁定批号在总装上线扫描 AUPS 时群推送）—— **AUPS 就在本库**
 > 原卡：`e:/work/15-Tasks/_archive/2026-09-23-oqcf-oqa-pcn/TASK.md`
+> **口径（2026-11-23）**：任务业务上已完成。本卡以**库内实际存储过程与对象为准**，文档文字若与库内不一致，一律以库内为准。下方遗留项仅作历史记录，不再跟踪。
 
 ## 一句话
 
