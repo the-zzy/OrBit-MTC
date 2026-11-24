@@ -104,6 +104,19 @@ master 定：**用工单明细需求数量 > 0 的锡膏料号驱动**，**不�
 - 每单锡膏料号 1–2 个，上线瓶数 1–30 瓶（按料号汇总后 2–3 行，小网格放得下）。
 - 样例 `001011248792`：`60108000060` 需求 2.0280 / 上线 26 瓶 / 加锡 52 次；第二行 `60108XG0002` 需求 8.1120 / 上线 0 瓶 —— 正是客户要看的缺口。
 
+## 替代料使用情况（2026-11-23 加单）
+
+- 需求：工单内同一 BOM 位置存在两个替代料（样板 0230 `N314S35ML023` + 023A `K314S35ML023`，描述同规格、供应商/客供不同）要单独显示。
+- 判定口径：剥开头连续字母后的归一化键相同，且组内原始料号 ≥ 2；**不判断 `DeleteFlag`**（样板单 126 条组件行全为 `X`，仍要显示）。
+- 过程：`Txn_SMTStationBomCompare_Substitute`，5 列 `POSNR / MaterialCode / SubNeedQty / SubBomQty / SubIssuedQty`。
+- 网格：`SubstituteList`（参数序号 18，x1510 y156，470x435），标题「替代料使用情况」。
+- 方法：`GridSubstitute`（序号 12，入参 `MOName`，刷新 `SubstituteList`）、`GridSubstituteClear`（序号 13）。
+- 客户端脚本：对比按钮 `Scripter.RunMethod("GridSubstitute");`；清空按钮 `Scripter.RunMethod("GridSubstituteClear");`。
+- 验证：`1011271467` 返回 2 行 —— K 137 / 0.0382 / 0；N 3447 / 0.9618 / 3584。
+- 交付件：`Txn_SMTStationBomCompare_Substitute.sql`、`SubstituteList_page.sql`、`SubstituteList_nullfix.sql`、`SubstituteList_page.rollback.sql`（已执行到基板正式）。
+- NULL 列：首版插入时 `MESTxnObjectParameter` / `MESTxnObjectMethod` 有 24 列留 NULL，与同对象既有网格/方法不一致，已用 `SubstituteList_nullfix.sql` 补齐为 0 / `''`。`SysText.Text3`–`Text8` 为 NULL 属既有惯例（`SummaryPanel`、`POSNR` 同样如此），不改。
+- `ControlLine`（2026-11-24 补）：`SubstituteList` 网格的 `ControlLine` 首版未写，留了 NULL，而同对象其余 5 个网格都是 `10`（网格必填项）。已在新版 `SubstituteList_page.sql`（INSERT + UPDATE 分支）与 `SubstituteList_nullfix.sql` 里补 `ControlLine = 10`，NULL 检查清单也同步扩到参数 24 列 / 方法 16 列（对齐技能 `dev-static-txn` §5）。**已执行到基板正式**（2026-11-24，`SubstituteList.ControlLine` 现为 `10`，与同对象其余 5 个网格一致；参数/方法逐列检查全部 `ok`）。
+
 ## 历史遗留（不再跟踪）
 
 - ⛔ **拼板数主数据错误**：894 个组合中 **193（21.6%）** 的倍数众数偏离 `MakeupNumber`（实证 `513C5520S06` 填 6 实际 4、`515598008S05` 填 4 实际 2）⇒ 这些组合的数量差异是**假差异**，需业务侧修主数据后再评估真实规模。

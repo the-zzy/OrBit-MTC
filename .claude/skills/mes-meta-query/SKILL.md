@@ -50,6 +50,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 | `search` | 名称片段 | 插件、元对象、静态事务、移动事务、SysObject |
 | `menu` | 插件命令 | 应用 / 用户组 / 菜单组 |
 | `proc` | 过程名 | `sys.sql_modules.definition` |
+| `schema` | 表名 | 列、类型、可空、自增、索引（含键列/包含列）、行数、体积，一次拿全 |
 | `sql` | `-Sql "SELECT ..."` | 一条只读查询结果，最多 `-Limit` 行（默认 200） |
 
 常用例子：
@@ -70,7 +71,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 # 只记得中文名
 ... -Action search -Key 锡膏
 
-# 没有 MCP procedure 工具的库
+# 写 SELECT 前先一次拿全表结构：列 + 索引 + 行数 + 体积
+... -Action schema -Key MOLotOnRecord
+
+# 看过程定义：优先落到固定位置复用，不要每次回库
+.venv/Scripts/python.exe -I scripts/proc_local.py --source jiban-mes-prod --name AlreadyCancelSNQueryDoMethod
+# 只有该库没有 MCP procedure 工具、且不想落盘时，才用：
 ... -Action proc -Key AlreadyCancelSNQueryDoMethod
 ```
 

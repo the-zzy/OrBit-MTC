@@ -201,6 +201,7 @@ flowchart TD
 ```text
 dev       → mes-db sql-query-safety mes-meta-query dev-create-table ops-*-survey(4)
             dev-kanban-echart dev-api-interface dev-label-mrt dev-utils-toolkit dev-frontend-design
+            dev-static-txn
 ops       → mes-db sql-query-safety mes-meta-query ops-*-survey(4)
 mes-db    → mes-meta-query sql-query-safety
 sql-query-safety → mes-db
@@ -210,6 +211,8 @@ dev-create-table → mes-db
 dev-kanban-echart → mes-db
 dev-api-interface → dev-kanban-echart output-path-convention stored-procedure-rules dev-create-table
 dev-label-mrt     → mes-db ops-query-metadata-survey dev-create-table
+dev-static-txn    → mes-db sql-query-safety mes-meta-query ops-static-txn-survey
+                    dev-create-table stored-procedure-rules output-path-convention
 ```
 
 `mes-db` / `sql-query-safety` / `mes-meta-query` 互相引用成环，工作台把这三份归为「先读」层；入口的判据是点名达到 6 份以上，所以 `dev` 和 `ops` 落在「入口」列。

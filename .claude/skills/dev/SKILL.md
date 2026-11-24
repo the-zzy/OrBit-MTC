@@ -26,6 +26,7 @@ description: >-
 | 已有查询元怎么用（同上） | `.claude/skills/ops-query-metadata-survey/SKILL.md` |
 | 已有工位端事务怎么用（同上） | `.claude/skills/ops-static-txn-survey/SKILL.md` |
 | 已有 PDA 事务怎么用（同上） | `.claude/skills/ops-mobile-txn-survey/SKILL.md` |
+| 新建/改静态事务对象（PC 端事务页：加网格、加按钮、改文案、配套过程与脚本） | `.claude/skills/dev-static-txn/SKILL.md` |
 | 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
 | 看板、ECharts、`WebAPI_` | `.claude/skills/dev-kanban-echart/SKILL.md` |
 | 对外 API、网关 bson、ESB | `.claude/skills/dev-api-interface/SKILL.md` |
@@ -42,8 +43,8 @@ description: >-
 
 - 新建标准元、更新标准元
 - 新建查询元、按钮、弹窗
-- 新建 MES 事务、PDA 事务
-- 注册插件
+- 新建 PDA 事务（移动事务）—— 静态事务已迁，见 `dev-static-txn`
+- 注册标准元/查询元插件（静态事务的插件注册行已由 `dev-static-txn` 覆盖）
 
 ## 禁止
 

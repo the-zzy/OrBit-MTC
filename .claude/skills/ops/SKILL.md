@@ -21,6 +21,8 @@ description: >-
               └─ 没有 → 读对应梳理技能，第一次写出流程图 + 要点
 ```
 
+读过程按 `ops-proc-read` 技能：用 `scripts/proc_local.py` 取到 `var/procs/{MCP名}/`，命中就复用；先 Grep 定位行号再跳读，不整份读大过程，不批量拉全库。
+
 ### 1. 定库
 
 先读 `.claude/skills/mes-db/SKILL.md`，选定唯一一套库。任何 `SELECT` 前再读 `.claude/skills/sql-query-safety/SKILL.md`。

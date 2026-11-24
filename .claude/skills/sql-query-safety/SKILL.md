@@ -10,47 +10,32 @@ description: >-
 
 > **适用范围**：本技能是**我们用 AI 查库时的自我约束**，来自真实事故复盘。它不改变数据库权限，不替代 DBA 规范，也不对其他人员、其他工具或自动化任务生效。优先级低于数据库本身的权限与业务约定。
 
-## 第一条：先看表有多大
+## 第一条：一次拿全表结构，再写语句
 
-元数据查询，不扫数据，毫秒级。任何业务表语句执行前先跑：
+写任何业务表 SQL 之前，用一条命令把**列、索引、行数、体积**全部拿到，不要分四次查，也不要凭印象写列名（列名写错会白跑一轮）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
+  -Env jiban-mes-prod -Action schema -Key 表名
+```
+
+返回：
+
+| 字段 | 用途 |
+|---|---|
+| `columns` | 列名、类型、长度、可空、是否自增 —— 写 SELECT 前核对，防列名错 |
+| `indexes` | 索引名、键列、包含列、是否唯一 —— 判断过滤条件能不能走 seek |
+| `stats.rowEst` | 行数，直接对应第二条分级 |
+| `stats.totalMB` | 聚集索引/堆体积（下限），对应第二条分级 |
+
+一条 `schema` 就够判定 P0/P1/P2 和能不能 seek。**不要**再分别跑 `sys.partitions`、`INFORMATION_SCHEMA.COLUMNS`、`sys.indexes`。
+
+脚本不可用时的等价 SQL（只在没有 `query_meta.ps1` 的环境用）：
 
 ```sql
 SELECT SUM(p.rows) AS row_est
 FROM sys.partitions p
 WHERE p.object_id = OBJECT_ID('dbo.表名') AND p.index_id IN (0,1);
-```
-
-体积（只算聚集索引/堆，不含非聚集索引，是下限）：
-
-```sql
-SELECT SUM(a.total_pages)*8/1024 AS total_mb
-FROM sys.partitions p
-JOIN sys.allocation_units a
-     ON (a.type IN (1,3) AND a.container_id = p.hobt_id)
-     OR (a.type = 2 AND a.container_id = p.partition_id)
-WHERE p.object_id = OBJECT_ID('dbo.表名') AND p.index_id IN (0,1);
-```
-
-查列名（写 SELECT 前先确认字段存在，别凭习惯写）：
-
-```sql
-SELECT COLUMN_NAME, DATA_TYPE
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME = '表名'
-ORDER BY ORDINAL_POSITION;
-```
-
-索引与列类型（判断能不能 seek）：
-
-```sql
-SELECT i.name, i.type_desc,
-       STUFF((SELECT ',' + c.name
-              FROM sys.index_columns ic
-              JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
-              WHERE ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
-              ORDER BY ic.key_ordinal FOR XML PATH('')),1,1,'') AS key_cols
-FROM sys.indexes i
-WHERE i.object_id = OBJECT_ID('dbo.表名') AND i.type > 0;
 ```
 
 - 有快照的库先读 `references/`，没有快照再现场跑。
@@ -122,8 +107,9 @@ P0 共 13 张，**AI 禁止直查**：`DataChainAssembly`、`DataChain`、`DataC
 ## 速查
 
 ```text
-1. 表有多大？（sys.partitions / sys.allocation_units）
-2. 过滤列有索引吗？能 seek 吗？
+0. 先跑 -Action schema：列名、索引、行数、体积一次拿全（别分四次查，别猜列名）
+1. 表有多大？看 schema 的 rowEst / totalMB
+2. 过滤列有索引吗？看 schema 的 indexes，能 seek 吗？
 3. 级别？P0 停下向用户要授权、P1 加条件、P2 走常规。
 4. LIKE 有没有前导 %？TOP 有没有 ORDER BY？
 5. 正式库先看估计计划，再决定跑不跑。
