@@ -11,13 +11,37 @@
 
 | 步 | 内容 | 状态 |
 |---|---|---|
-| 1 | 3 张表 + 元对象登记 | ✅ 测试库已建并验收 |
-| 2 | 3 个新过程（扫描落库 / 点OK / 清单 / 门禁判定） | ✅ 测试库已跑通 |
-| 3 | 门禁接入 `PDA_SMTCheckMLotInput` / `Input2` | ✅ 测试库实测拦截生效（上料 + 换料两个入口都验过） |
-| 4 | 界面挂载（移动事务 + PDA/PDA系统参数两处） | ✅ 测试库已装；3 个按钮 + 只读统计 + 差异明细网格都验过 |
-| 5 | MES 报表 + 企业微信推送 | ✅ 报表三层已建并跑通（测试库）；推送已建，**群 Key 待客户**，开关默认关 |
+| 1 | 3 张表 + 元对象登记 | ✅ 测试库已建并验收，**正式库已装** |
+| 2 | 3 个新过程（扫描落库 / 点OK / 清单 / 门禁判定） | ✅ 测试库已跑通，**正式库已装** |
+| 3 | 门禁接入 `PDA_SMTCheckMLotInput` / `Input2` | ✅ 测试库实测拦截生效（上料 + 换料两个入口都验过）；**正式库未装**（按要求先不发管控） |
+| 4 | 界面挂载（移动事务 + PDA/PDA系统参数两处） | ✅ 测试库已装并验过；**正式库已装**（`MBO100000195`，PDA seq 25 / PC ValueEx 8，两处都末位） |
+| 5 | MES 报表 + 企业微信推送 | ✅ 报表三层已建并跑通（测试库）；推送已建，**群 Key 待客户**，开关默认关。**正式库未装** |
 | 5b | 报表菜单挂载 | ⬜ **待定用户组**（元对象已建，没挂 `SysMenu`，挂不上就看不见） |
-| 6 | 正式库部署 | ⬜ **待授权**（正式库目前零改动） |
+| 6 | 正式库部署 | 🟡 **已发布核对功能**（Table+Core+UI，2026-11-25）；门禁改造与报表待发 |
+
+## 正式库现状（jiban-mes-prod，2026-11-25）
+
+**已发布（核对功能）**：`deploy.ps1 -Env jiban-mes-prod -Feature UI -Verify` → 21/21 自检通过
+
+| 对象 | 正式库 ID |
+|---|---|
+| 移动事务 | `MBO100000195` / `SMTKittingAudit` / 「（新）SMT套料检查」 |
+| 3 个方法 | `MBOM000001QC` KittingScan、`MBOM000001QD` KittingOK、`MBOM000001QE` AbnormalList |
+| PDA 挂载 | `OrDroid_MobileObject` → `OD0100000005` seq `25`（末位） |
+| PC 挂载 | `SysParameter` `[MOBILETXN:上料缺漏查询PDA]` / `SMTKittingAudit` / ValueEx `8`（末位） |
+| 过程 | `PDA_SMTKittingAudit`、`PDA_SMTKittingAbnormalListDoMethod`、`PDA_SMTKittingGateCheck`、`PDA_SMTKittingShiftPushDoMethod` |
+| 表 | `SMTKittingRelease` / `SMTKittingReleaseItem` / `SMTKittingReleaseLog` |
+
+**未发布**：`Gate`（两个上料过程没改）、`Report`（报表）、`Push`（推送配置项）
+
+> 正式库 `SMTKittingGateEnabled=0`（手动关的）。门禁过程虽然装了，但上料过程没调它，所以完全不生效。
+> `SysParameter.insert.sql` 已改成**已存在就不改值**，以后重跑部署不会把开关顶回 1。
+
+**正式库待办**：
+- 品质权限码填 `SMTKittingGateAccessCode` + 移动事务/方法的 `AccessCode`
+- 企业微信群 Key → `SMTKittingPushWXKey` + `SMTKittingPushWorkCodes`，再把 `SMTKittingPushEnabled` 改 1
+- 报表挂哪个用户组
+- 上料管控（Gate）：等影子模式实现 + 权限码到位后再发
 
 ## 验收标准进度（2026-11-25 测试库实测）
 
@@ -29,10 +53,10 @@
 - 表：`SMTKittingRelease`（状态，前缀 SKRE）、`SMTKittingReleaseItem`（异常明细，SKIT）、`SMTKittingReleaseLog`（流水，自增不登记）
 - 过程：`PDA_SMTKittingAudit`（`@Command='SCAN'/'OK'`）、`PDA_SMTKittingAbnormalListDoMethod`、`PDA_SMTKittingGateCheck`
 - 改造：`PDA_SMTCheckMLotInput`（第 123 行后插门禁）、`PDA_SMTCheckMLotInput2`（第 119 行后），回滚件 `proc/*.rollback.sql`
-- 移动事务：`MBO10000018X` / `SMTKittingAudit` / 「（新）SMT套料检查」，3 方法 + 12 参数
+- 移动事务：`MBO10000018X` / `SMTKittingAudit` / 「（新）SMT套料检查」，3 方法 + 16 参数
 - PDA 挂载：`OrDroid_MobileObject` → `OD0100000005` seq `25`
 - PC 挂载：`SysParameter` `[MOBILETXN:上料缺漏查询PDA]` / `SMTKittingAudit` / ValueEx `8` / 「（新）SMT套料检查」
-- 配置：`SMTKittingGateEnabled=1`、`SMTKittingGateShadowMode=1`、`SMTKittingGateResetTimes=07:30,18:30`、`SMTKittingGateAccessCode`（空）
+- 配置：`SMTKittingGateEnabled=1`（**正式库是 0**）、`SMTKittingGateShadowMode=1`、`SMTKittingGateResetTimes=07:30,18:30`、`SMTKittingGateAccessCode`（空）
 - 报表过程：`PDA_SMTKittingLogQueryDoMethod`（核对流水）、`PDA_SMTKittingOpenNGQueryDoMethod`（未闭环NG）、`PDA_SMTKittingShiftSummaryQueryDoMethod`（按班汇总）
 - 推送过程：`PDA_SMTKittingShiftPushDoMethod`（企业微信群机器人，复用 `API_SendWXGroupMsg`）
 - 报表元对象：插件 `SKRP ` / `SysMetadata` `MTD1000002EY`（`SMTKittingAuditReport`）/ 3 个元字段组（核对流水 / 未闭环NG / 按班汇总）+ 12 个查询条件 + 4 个按钮（按班汇总组多一个「按班推送」）
@@ -88,8 +112,9 @@ powershell -File rollback.ps1 -Env jiban-mes-test -Feature Gate # 回滚门禁
 
 ## 待办
 
-- 客户给品质权限码 → 设移动事务 + 3 个方法的 `AccessCode`
-- 客户授权 → 正式库 `deploy.ps1 -Env jiban-mes-prod -All`（先 `-DryRun`）
+- 客户给品质权限码 → 设移动事务 + 3 个方法的 `AccessCode`（正式库已发布，权限码还没填）
+- 正式库发上料管控（Gate）：`deploy.ps1 -Env jiban-mes-prod -Feature Gate`（先 `-DryRun`）。**发之前必须先补影子模式**，否则一装就真拦
+- 正式库发报表 + 推送：`deploy.ps1 -Env jiban-mes-prod -Feature Report,Push`（报表元对象建了也要挂 `SysMenu` 才看得见）
 - 客户给企业微信群机器人 Key + 接收人工号 → 填 `SMTKittingPushWXKey` / `SMTKittingPushWorkCodes`，再把 `SMTKittingPushEnabled` 改 `1`
 - 定报表挂在哪个用户组/菜单组 → 补 `SysMenu` 挂载（`config/ReportMenu.insert.sql.tpl` 待写）
 - ⚠️ **影子模式没实现**：`SMTKittingGateShadowMode` 写进了库但**没有任何过程读它**，门禁现在是真拦。plan 的 P3 影子模式（原意先只记录不拦、跑 1~2 周）等于跳过了 —— 要不要补由用户定

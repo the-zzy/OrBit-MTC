@@ -20,8 +20,8 @@ BEGIN
     INSERT INTO dbo.SysParameter (ParameterId, ParameterName, ParameterDescription, ParameterValue, Protected, CreateDate)
     VALUES (@Id, 'SMTKittingGateEnabled', N'SMT套料放行门禁总开关（0=关闭 1=开启）', '1', 0, GETDATE());
 END
-ELSE
-    UPDATE dbo.SysParameter SET ParameterValue = '1', ModifyDate = GETDATE() WHERE ParameterName = 'SMTKittingGateEnabled';
+-- ⚠️ 已存在就**不改值**：总开关是运维手动控制的开关，
+--    每次部署都刷成 '1' 会把现场关掉的门禁顶回去（正式库就是靠这个保持关闭的）。
 GO
 
 DECLARE @Seq2 BIGINT = (SELECT COUNT(*) + 1 FROM dbo.SysParameter);
