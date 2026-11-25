@@ -60,7 +60,7 @@ function applyEvent(event, reply, session, onPlan) {
       result: '',
       isError: false,
       running: true,
-      open: ['Edit', 'MultiEdit', 'Write'].includes(event.name),
+      open: ['Edit', 'MultiEdit', 'Write', 'Bash'].includes(event.name) || String(event.name).endsWith('__query'),
     }
     reply.timeline.push(step)
     reply.tools.push(step)
@@ -114,7 +114,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     }
   }
 
-  async function send(text, onEvent, images = [], files = []) {
+  async function send(text, onEvent, images = [], files = [], model = '') {
     const prompt = String(text || '').trim()
     const shots = (images || []).filter((item) => item?.data)
     const docs = (files || []).filter((item) => item?.text)
@@ -142,6 +142,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
           images: shots.map((item) => ({ mediaType: item.mediaType, data: item.data })),
           files: docs.map((item) => ({ name: item.name, text: item.text })),
           mode: mode.value,
+          model,
           source: source.value,
           context,
         }),

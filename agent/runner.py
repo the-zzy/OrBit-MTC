@@ -102,12 +102,25 @@ def _scoped_mcp_config(sources: list[str] | None) -> Path | None:
     return path
 
 
+def model_names(config: dict[str, str] | None = None) -> list[str]:
+    """可选模型。LLM_MODELS 用逗号分开，默认模型始终排在第一个。"""
+    config = _load_config() if config is None else config
+    names: list[str] = []
+    for name in [config.get("LLM_MODEL", ""), *config.get("LLM_MODELS", "").split(",")]:
+        cleaned = name.strip()
+        if cleaned and cleaned not in names:
+            names.append(cleaned)
+    return names
+
+
 def describe() -> dict:
     config = _load_config()
     ready = bool(config.get("LLM_BASE_URL") and config.get("LLM_API_KEY") and config.get("LLM_MODEL"))
+    names = model_names(config) if ready else []
     return {
         "ready": ready and _cli_path() is not None,
-        "model": config.get("LLM_MODEL", "") if ready else "",
+        "model": names[0] if names else "",
+        "models": names,
         "cli": _cli_path() or "",
         "modes": [{"id": key, **value} for key, value in MODES.items() if key in ALLOWED_MODES],
         "servers": _mcp_servers(),
@@ -125,25 +138,26 @@ def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
     return tools
 
 
-def _build_env() -> dict[str, str]:
+def _build_env(model: str = "") -> dict[str, str]:
     config = _load_config()
-    base, key, model = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", ""), config.get("LLM_MODEL", "")
-    if not base or not key or not model:
+    base, key, default_model = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", ""), config.get("LLM_MODEL", "")
+    if not base or not key or not default_model:
         raise AgentError("还没接入大模型")
+    chosen = model if model in model_names(config) else default_model
     env = dict(os.environ)
     env.update(
         {
             "ANTHROPIC_BASE_URL": base,
             "ANTHROPIC_AUTH_TOKEN": key,
-            "ANTHROPIC_MODEL": model,
-            "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", model),
+            "ANTHROPIC_MODEL": chosen,
+            "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", chosen),
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         }
     )
     return env
 
 
-def _command(mode: str, session_id: str, sources: list[str] | None = None) -> list[str]:
+def _command(mode: str, session_id: str, sources: list[str] | None = None, model: str = "") -> list[str]:
     cli = _cli_path()
     if not cli:
         raise AgentError("找不到 claude 命令")
@@ -169,6 +183,8 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None) -> li
         args += ["--disallowedTools", ",".join(DENY_ALWAYS + ["Bash", "Task"])]
     if session_id:
         args += ["--resume", session_id]
+    if model:
+        args += ["--model", model]
     return args
 
 
@@ -190,6 +206,7 @@ def stream(
     mode: str = "readonly",
     session_id: str = "",
     sources: list[str] | None = None,
+    model: str = "",
 ) -> Iterator[dict]:
     """跑一个回合，逐条产出事件。"""
     if not prompt.strip():
@@ -206,8 +223,9 @@ def stream(
         raise AgentError("上一个回合还没结束，请稍等")
     process = None
     try:
-        command = _command(mode, session_id, sources)
-        env = _build_env()
+        chosen = model if model in model_names() else ""
+        command = _command(mode, session_id, sources, chosen)
+        env = _build_env(chosen)
         process = subprocess.Popen(
             command,
             cwd=str(ROOT),

@@ -128,7 +128,7 @@ const factories = [
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
-const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'agent' || current.value === 'tasks')
+const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'tasks')
 const grouped = computed(() => {
   if (!board.value) return []
   const all = [...board.value.test, ...board.value.prod]
@@ -320,6 +320,7 @@ onUnmounted(() => {
 
 <template>
   <LoginView v-if="auth !== 'in'" :checking="auth === 'checking'" @success="enter" />
+  <SuperAgentView v-else-if="current === 'agent'" @leave="openModule('workbench')" />
   <div v-else class="shell">
     <aside class="side">
       <p class="mark">OrBit</p>
@@ -378,8 +379,6 @@ onUnmounted(() => {
           </li>
         </ul>
       </template>
-
-      <SuperAgentView v-else-if="current === 'agent'" />
 
       <TasksView v-else-if="current === 'tasks'" />
 

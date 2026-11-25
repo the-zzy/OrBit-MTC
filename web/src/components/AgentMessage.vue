@@ -1,11 +1,11 @@
 <script setup>
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
   message: { type: Object, required: true },
-  // 计划模式里，普通用户只看问他们的话和思考，不看查库和工具过程。
+  // 计划模式里，普通用户不看查库；Read、Bash、Edit 仍然显示。思考默认收起，点开才看正文。
   quiet: { type: Boolean, default: false },
   // 任务卡的 JSON 由卡片展示，对话里不重复贴出来。
   hideJson: { type: Boolean, default: false },
@@ -14,28 +14,92 @@ const props = defineProps({
 marked.setOptions({ gfm: true, breaks: true })
 
 const root = ref(null)
-// 思考结束后默认收起。用户点开过的，记在这里，不跟着新的一轮被关掉。
-const pinned = ref({})
+const opened = ref({})
+const grown = ref({})
+const zoom = ref(null)
+const zoomClose = ref(null)
+let summaryTimer = 0
+const QUIET_NAMES = new Set(['Read', 'Bash', 'Edit', 'MultiEdit', 'Write'])
+const PREVIEW_LINES = 3
 
-function thoughtOpen(item, index) {
-  if (item.running) return true
-  return pinned.value[index] === true
+function thoughtOpen(index) {
+  return opened.value[index] === true
 }
 
-function toggleThought(item, index) {
-  if (item.running) return
-  pinned.value = { ...pinned.value, [index]: !pinned.value[index] }
+function toggleThought(index) {
+  opened.value = { ...opened.value, [index]: !opened.value[index] }
 }
+
+function grownOpen(key) {
+  return grown.value[key] === true
+}
+
+function toggleGrown(key) {
+  grown.value = { ...grown.value, [key]: !grown.value[key] }
+}
+
+function textLines(text) {
+  const value = String(text ?? '').replace(/\n$/, '')
+  if (!value) return []
+  return value.split('\n')
+}
+
+function clipText(text, open) {
+  const rows = textLines(text)
+  if (open || rows.length <= PREVIEW_LINES) return rows.join('\n')
+  return rows.slice(0, PREVIEW_LINES).join('\n')
+}
+
+function extraLines(text) {
+  return Math.max(0, textLines(text).length - PREVIEW_LINES)
+}
+
+function closeZoom() {
+  zoom.value = null
+}
+
+async function openZoom(item) {
+  if (!item) return
+  zoom.value = item
+  await nextTick()
+  zoomClose.value?.focus()
+}
+
+function onZoomKey(event) {
+  if (event.key === 'Escape') closeZoom()
+}
+
+function onSummaryClick(event, item) {
+  event.preventDefault()
+  const details = event.currentTarget.parentElement
+  window.clearTimeout(summaryTimer)
+  if (event.detail >= 2) {
+    openZoom(item)
+    return
+  }
+  summaryTimer = window.setTimeout(() => {
+    if (details) details.open = !details.open
+  }, 220)
+}
+
+watch(zoom, (item) => {
+  if (item) window.addEventListener('keydown', onZoomKey)
+  else window.removeEventListener('keydown', onZoomKey)
+})
+
+onBeforeUnmount(() => {
+  window.clearTimeout(summaryTimer)
+  window.removeEventListener('keydown', onZoomKey)
+})
 
 watch(
   () => (props.message.timeline || [])
-    .filter((item) => item.kind === 'thinking' && item.running)
-    .map((item) => item.text?.length || 0)
+    .map((item, index) => (item.kind === 'thinking' && thoughtOpen(index) ? item.text?.length || 0 : 0))
     .join(','),
   async (signature) => {
-    if (!signature) return
+    if (!signature || /^0(,0)*$/.test(signature)) return
     await nextTick()
-    root.value?.querySelectorAll('.thought.live .thought-text').forEach((node) => {
+    root.value?.querySelectorAll('.thought.open .thought-text').forEach((node) => {
       node.scrollTop = node.scrollHeight
     })
   },
@@ -72,11 +136,10 @@ function toolKind(item) {
   return 'other'
 }
 
-function signName(sign) {
-  if (sign === '+') return 'add'
-  if (sign === '-') return 'del'
-  if (sign === '…') return 'gap'
-  return 'ctx'
+function toolVisible(item) {
+  if (item.kind === 'text' || item.kind === 'thinking') return false
+  if (!props.quiet) return true
+  return QUIET_NAMES.has(String(item.rawName || ''))
 }
 
 function seconds(ms) {
@@ -132,6 +195,18 @@ function buildDiff(a, b) {
   return trimContext(rows)
 }
 
+function changeStat(item) {
+  const kind = toolKind(item)
+  if (kind !== 'edit' && kind !== 'write') return ''
+  const rows = kind === 'write' ? writeRows(item) : diffRows(item)
+  const added = rows.filter((row) => row.sign === '+').length
+  const removed = rows.filter((row) => row.sign === '-').length
+  const parts = []
+  if (added) parts.push(`增加 ${added} 行`)
+  if (removed) parts.push(`删除 ${removed} 行`)
+  return parts.join('，')
+}
+
 function trimContext(rows) {
   const keep = new Array(rows.length).fill(false)
   rows.forEach((row, index) => {
@@ -160,6 +235,61 @@ function writeRows(item) {
   return content.split('\n').map((text) => ({ sign: '+', text }))
 }
 
+function sideRows(item) {
+  const rows = toolKind(item) === 'write' ? writeRows(item) : diffRows(item)
+  const pairs = []
+  let index = 0
+  while (index < rows.length) {
+    const row = rows[index]
+    if (row.sign !== '-' && row.sign !== '+') {
+      pairs.push({ left: row, right: { ...row } })
+      index += 1
+      continue
+    }
+    const removed = []
+    const added = []
+    while (index < rows.length && (rows[index].sign === '-' || rows[index].sign === '+')) {
+      if (rows[index].sign === '-') removed.push(rows[index])
+      else added.push(rows[index])
+      index += 1
+    }
+    const count = Math.max(removed.length, added.length)
+    for (let line = 0; line < count; line += 1) {
+      pairs.push({
+        left: removed[line] || { sign: ' ', text: '', empty: true },
+        right: added[line] || { sign: ' ', text: '', empty: true },
+      })
+    }
+  }
+  return pairs
+}
+
+function shownSideRows(item, index) {
+  const rows = sideRows(item)
+  if (grownOpen(`${index}:diff`) || rows.length <= PREVIEW_LINES) return rows
+  return rows.slice(0, PREVIEW_LINES)
+}
+
+function querySql(item) {
+  const input = item.input || {}
+  return String(input.sql || input.query || input.statement || '')
+}
+
+function shownQueryRows(item, index) {
+  const data = parseQuery(item)
+  if (!data) return []
+  if (grownOpen(`${index}:out`) || data.rows.length <= PREVIEW_LINES) return data.rows
+  return data.rows.slice(0, PREVIEW_LINES)
+}
+
+function sideClass(cell) {
+  if (!cell || cell.empty) return 'pad'
+  if (cell.muted || cell.sign === '…') return 'gap'
+  if (cell.sign === '-') return 'del'
+  if (cell.sign === '+') return 'add'
+  return 'ctx'
+}
+
 function parseQuery(item) {
   try {
     const data = JSON.parse(item.result || '')
@@ -182,17 +312,8 @@ const meta = computed(() => props.message.meta)
 <template>
   <div ref="root" class="transcript">
     <template v-for="(item, index) in message.timeline" :key="index">
-      <div
-        v-if="item.kind === 'thinking'"
-        class="thought"
-        :class="{ live: item.running, open: thoughtOpen(item, index) }"
-      >
-        <button
-          type="button"
-          class="thought-bar"
-          :aria-expanded="thoughtOpen(item, index)"
-          @click="toggleThought(item, index)"
-        >
+      <div v-if="item.kind === 'thinking'" class="thought" :class="{ live: item.running, open: thoughtOpen(index) }">
+        <button type="button" class="thought-bar" :aria-expanded="thoughtOpen(index)" @click="toggleThought(index)">
           <span class="chev" aria-hidden="true"></span>
           <span class="dot thought-dot" aria-hidden="true"></span>
           <span v-if="item.running">正在思考…</span>
@@ -200,15 +321,15 @@ const meta = computed(() => props.message.meta)
         </button>
         <div class="thought-body">
           <div class="thought-clip">
-            <p class="thought-text">{{ item.text }}<span v-if="item.running" class="caret" aria-hidden="true"></span></p>
+            <p class="thought-text">{{ item.text || (item.running ? '' : '没有留下思考内容。') }}<span v-if="item.running && thoughtOpen(index)" class="caret" aria-hidden="true"></span></p>
           </div>
         </div>
       </div>
 
       <div v-else-if="item.kind === 'text' && spokenText(item.text)" class="markdown" v-html="markdown(item.text)"></div>
 
-      <details v-else-if="!quiet && item.kind !== 'text'" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open">
-        <summary>
+      <details v-else-if="toolVisible(item)" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open ?? (toolKind(item) === 'edit' || toolKind(item) === 'write' || toolKind(item) === 'bash' || toolKind(item) === 'query')">
+        <summary @click="onSummaryClick($event, item)">
           <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path v-if="toolKind(item) === 'bash'" d="M5 7l4 5-4 5M12 17h7" />
             <path v-else-if="toolKind(item) === 'edit' || toolKind(item) === 'write'" d="M5 3h10l4 4v14H5zM14 3v5h5M8 14l2 2 5-5" />
@@ -217,65 +338,156 @@ const meta = computed(() => props.message.meta)
           </svg>
           <strong class="tool-title">{{ item.name }}</strong>
           <span class="tool-summary">{{ item.summary }}</span>
+          <span v-if="changeStat(item)" class="tool-state">{{ changeStat(item) }}</span>
           <span v-if="item.running" class="tool-state">运行中…</span>
           <span v-else-if="item.isError" class="tool-state bad">失败</span>
         </summary>
 
-        <div v-if="toolKind(item) === 'bash'" class="tool-body">
-          <div class="bash-line"><span class="prompt">$</span><code>{{ (item.input || {}).command }}</code></div>
-          <pre v-if="item.result">{{ item.result }}</pre>
-          <p v-else-if="item.running" class="hint">正在执行…</p>
-        </div>
-
-        <div v-else-if="toolKind(item) === 'edit'" class="tool-body diff">
-          <div
-            v-for="(row, line) in diffRows(item)"
-            :key="line"
-            class="diff-line"
-            :class="['row-' + signName(row.sign), { muted: row.muted }]"
-          >
-            <span class="sign">{{ row.sign }}</span><span class="code">{{ row.text || ' ' }}</span>
+        <div v-if="toolKind(item) === 'bash'" class="tool-body io" @dblclick="openZoom(item)">
+          <div class="io-part">
+            <div class="io-label">IN</div>
+            <pre class="bash-in">{{ clipText((item.input || {}).command, grownOpen(index + ':in')) }}</pre>
+            <button v-if="extraLines((item.input || {}).command)" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
+              {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines((item.input || {}).command)} 行` }}
+            </button>
           </div>
-          <p v-if="!diffRows(item).length" class="hint">没有可显示的改动。</p>
-        </div>
-
-        <div v-else-if="toolKind(item) === 'write'" class="tool-body diff">
-          <div v-for="(row, line) in writeRows(item)" :key="line" class="diff-line row-add">
-            <span class="sign">+</span><span class="code">{{ row.text || ' ' }}</span>
+          <div class="io-part">
+            <div class="io-label">OUT</div>
+            <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
+            <p v-else-if="item.running" class="hint">正在执行…</p>
+            <p v-else class="hint">没有输出。</p>
+            <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+              {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
+            </button>
           </div>
         </div>
 
-        <div v-else-if="toolKind(item) === 'query'" class="tool-body">
-          <pre class="sql">{{ (item.input || {}).sql }}</pre>
-          <template v-if="parseQuery(item)">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th v-for="column in parseQuery(item).columns" :key="column">{{ column }}</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(row, r) in parseQuery(item).rows.slice(0, 50)" :key="r">
-                    <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="hint">
-              共 {{ parseQuery(item).rows.length }} 行<span v-if="parseQuery(item).rows.length > 50">，只显示前 50 行</span>
-              <span v-if="parseQuery(item).source"> · {{ parseQuery(item).source }}</span>
-            </p>
-          </template>
-          <pre v-else-if="item.result">{{ item.result }}</pre>
-          <p v-else-if="item.running" class="hint">正在查询…</p>
+        <div v-else-if="toolKind(item) === 'edit' || toolKind(item) === 'write'" class="tool-body split" :class="{ tall: grownOpen(index + ':diff') }" @dblclick="openZoom(item)">
+          <div class="split-head">
+            <span>原来</span>
+            <span>改后</span>
+          </div>
+          <div v-for="(pair, line) in shownSideRows(item, index)" :key="line" class="split-row">
+            <div class="split-cell" :class="sideClass(pair.left)">{{ pair.left.text || ' ' }}</div>
+            <div class="split-cell" :class="sideClass(pair.right)">{{ pair.right.text || ' ' }}</div>
+          </div>
+          <p v-if="!sideRows(item).length" class="hint">没有可显示的改动。</p>
+          <button v-if="sideRows(item).length > PREVIEW_LINES" type="button" class="more" @click.stop="toggleGrown(index + ':diff')" @dblclick.stop>
+            {{ grownOpen(index + ':diff') ? '收起' : `还有 ${sideRows(item).length - PREVIEW_LINES} 行` }}
+          </button>
         </div>
 
-        <div v-else class="tool-body">
-          <pre v-if="item.result">{{ item.result }}</pre>
+        <div v-else-if="toolKind(item) === 'query'" class="tool-body io" @dblclick="openZoom(item)">
+          <div class="io-part">
+            <div class="io-label">IN</div>
+            <pre class="sql">{{ clipText(querySql(item), grownOpen(index + ':in')) || '（没有 SQL）' }}</pre>
+            <button v-if="extraLines(querySql(item))" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
+              {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines(querySql(item))} 行` }}
+            </button>
+          </div>
+          <div class="io-part">
+            <div class="io-label">OUT</div>
+            <template v-if="parseQuery(item)">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th v-for="column in parseQuery(item).columns" :key="column">{{ column }}</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(row, r) in shownQueryRows(item, index)" :key="r">
+                      <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint">共 {{ parseQuery(item).rows.length }} 行<span v-if="parseQuery(item).source"> · {{ parseQuery(item).source }}</span></p>
+              <button v-if="parseQuery(item).rows.length > PREVIEW_LINES" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+                {{ grownOpen(index + ':out') ? '收起' : `还有 ${parseQuery(item).rows.length - PREVIEW_LINES} 行` }}
+              </button>
+            </template>
+            <template v-else>
+              <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
+              <p v-else-if="item.running" class="hint">正在查询…</p>
+              <p v-else class="hint">没有输出。</p>
+              <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+                {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
+              </button>
+            </template>
+          </div>
+        </div>
+
+        <div v-else class="tool-body" @dblclick="openZoom(item)">
+          <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
           <p v-else-if="item.running" class="hint">运行中…</p>
           <p v-else class="hint">没有输出。</p>
+          <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+            {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
+          </button>
         </div>
       </details>
     </template>
+
+    <Teleport to="body">
+      <div v-if="zoom" class="zoom-back" @mousedown.self="closeZoom">
+        <div class="zoom-panel" role="dialog" aria-modal="true" :aria-label="zoom.name || '全部内容'">
+          <div class="zoom-bar">
+            <strong>{{ zoom.name }}</strong>
+            <span>{{ zoom.summary }}</span>
+            <button ref="zoomClose" type="button" class="zoom-close" @click="closeZoom">关闭</button>
+          </div>
+          <div class="zoom-body">
+            <div v-if="toolKind(zoom) === 'bash'" class="tool-body io flat">
+              <div class="io-part">
+                <div class="io-label">IN</div>
+                <pre class="bash-in">{{ (zoom.input || {}).command }}</pre>
+              </div>
+              <div class="io-part">
+                <div class="io-label">OUT</div>
+                <pre v-if="zoom.result">{{ zoom.result }}</pre>
+                <p v-else class="hint">没有输出。</p>
+              </div>
+            </div>
+            <div v-else-if="toolKind(zoom) === 'edit' || toolKind(zoom) === 'write'" class="tool-body split flat">
+              <div class="split-head">
+                <span>原来</span>
+                <span>改后</span>
+              </div>
+              <div v-for="(pair, line) in sideRows(zoom)" :key="line" class="split-row">
+                <div class="split-cell" :class="sideClass(pair.left)">{{ pair.left.text || ' ' }}</div>
+                <div class="split-cell" :class="sideClass(pair.right)">{{ pair.right.text || ' ' }}</div>
+              </div>
+            </div>
+            <div v-else-if="toolKind(zoom) === 'query'" class="tool-body io flat">
+              <div class="io-part">
+                <div class="io-label">IN</div>
+                <pre class="sql">{{ querySql(zoom) || '（没有 SQL）' }}</pre>
+              </div>
+              <div class="io-part">
+                <div class="io-label">OUT</div>
+                <div v-if="parseQuery(zoom)" class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th v-for="column in parseQuery(zoom).columns" :key="column">{{ column }}</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(row, r) in parseQuery(zoom).rows" :key="r">
+                        <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <pre v-else-if="zoom.result">{{ zoom.result }}</pre>
+                <p v-else class="hint">没有输出。</p>
+              </div>
+            </div>
+            <div v-else class="tool-body flat">
+              <pre v-if="zoom.result">{{ zoom.result }}</pre>
+              <p v-else class="hint">没有输出。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
 
     <p v-if="message.error" class="tool-error">{{ message.error }}</p>
     <p v-if="meta && !quiet" class="tool-meta">
@@ -289,27 +501,15 @@ const meta = computed(() => props.message.meta)
 .transcript { display: flex; flex-direction: column; gap: 8px; }
 .transcript :deep(.markdown) { font-size: 13.5px; line-height: 1.65; }
 
-.thought {
-  border-left: 2px solid #cfc4b2;
-  padding: 2px 0 2px 10px;
-}
+.thought { border-left: 2px solid #cfc4b2; padding: 2px 0 2px 10px; }
 .thought.live { border-left-color: #7d9a84; }
 .thought-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #8a7f71;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  padding: 0; border: 0; background: none; color: #8a7f71;
+  font: inherit; font-size: 12px; cursor: pointer;
 }
-.thought.live .thought-bar { cursor: default; }
 .chev {
-  width: 0;
-  height: 0;
+  width: 0; height: 0;
   border-top: 3.5px solid transparent;
   border-bottom: 3.5px solid transparent;
   border-left: 5px solid #b3a795;
@@ -321,49 +521,24 @@ const meta = computed(() => props.message.meta)
   background: #496552;
   animation: thought-pulse 1.1s ease-in-out infinite;
 }
-.thought-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.22s ease;
-}
+.thought-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
 .thought.open .thought-body { grid-template-rows: 1fr; }
 .thought-clip { min-height: 0; overflow: hidden; }
 .thought-text {
-  margin: 6px 0 2px;
-  max-height: 140px;
-  overflow: auto;
-  color: #8a7f71;
-  font-size: 12.5px;
-  line-height: 1.65;
-  font-style: italic;
-  white-space: pre-wrap;
-}
-.thought.live .thought-text {
-  padding: 6px 8px;
-  background: #e7eee6;
-  border-radius: 3px;
+  margin: 6px 0 2px; max-height: 140px; overflow: auto;
+  color: #8a7f71; font-size: 12.5px; line-height: 1.65; font-style: italic; white-space: pre-wrap;
 }
 .caret {
-  display: inline-block;
-  width: 6px;
-  height: 0.95em;
-  margin-left: 2px;
-  background: #7d9a84;
-  vertical-align: text-bottom;
-  animation: thought-blink 1s steps(1) infinite;
+  display: inline-block; width: 6px; height: 0.95em; margin-left: 2px;
+  background: #7d9a84; vertical-align: text-bottom; animation: thought-blink 1s steps(1) infinite;
 }
 @keyframes thought-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.7); }
 }
-@keyframes thought-blink {
-  50% { opacity: 0; }
-}
+@keyframes thought-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .thought.live .thought-dot,
-  .caret,
-  .chev,
-  .thought-body { animation: none; transition: none; }
+  .thought.live .thought-dot, .caret, .chev, .thought-body { animation: none; transition: none; }
 }
 
 .tool {
@@ -383,36 +558,59 @@ const meta = computed(() => props.message.meta)
 }
 .tool-state { flex: none; color: #8a7f71; font-size: 11px; }
 .tool-state.bad { color: #a3423a; }
-.tool-body { border-top: 1px solid #ded4c4; }
+.tool-body { border-top: 1px solid #ded4c4; cursor: zoom-in; }
+.tool-body.flat { cursor: auto; border-top: 0; }
 
 .tool-body pre {
   margin: 0; padding: 9px 11px; max-height: 260px; overflow: auto;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
   white-space: pre-wrap; word-break: break-word; color: #3f3a33;
 }
-.tool-body pre.sql { background: #f4efe5; border-bottom: 1px solid #e6ded0; }
+.tool-body pre.sql { background: #f4efe5; }
 
-.bash-line {
-  display: flex; gap: 8px; padding: 8px 11px;
-  font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
-  background: #2f3330; color: #e8e4da;
+.io-part + .io-part { border-top: 1px solid #e0d6c6; }
+.io-label {
+  padding: 6px 11px 0;
+  color: #6d6458;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
-.bash-line .prompt { color: #8fb59a; }
-.bash-line code { white-space: pre-wrap; word-break: break-word; }
+.bash-in {
+  background: #2f3330;
+  color: #e8e4da;
+}
+.more {
+  display: block;
+  width: 100%;
+  padding: 4px 11px 6px;
+  border: 0;
+  background: transparent;
+  color: #6d6458;
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.more:hover { color: #3f5748; }
 
-.diff { max-height: 320px; overflow: auto; padding: 4px 0; }
-.diff-line {
-  display: flex; gap: 8px; padding: 1px 10px;
+.split.tall { max-height: 360px; overflow: auto; }
+.split-head, .split-row { display: grid; grid-template-columns: 1fr 1fr; }
+.split-head {
+  position: sticky; top: 0; z-index: 1;
+  background: #efe8db; color: #5c5347; font-size: 11px; font-weight: 650;
+}
+.split-head span { padding: 4px 8px; }
+.split-head span + span, .split-cell + .split-cell { border-left: 1px solid #e0d6c6; }
+.split-cell {
+  padding: 1px 8px; min-width: 0;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word;
+  white-space: pre-wrap; word-break: break-word; color: #3f3a33;
 }
-.diff-line .sign { flex: none; width: 10px; color: #8a7f71; user-select: none; }
-.diff-line .code { min-width: 0; }
-.diff-line.row-add { background: #e7f2e5; color: #2f5d34; }
-.diff-line.row-del { background: #f8e7e4; color: #8a3b32; }
-.diff-line.row-gap { color: #a49a8c; }
-.diff-line.muted { background: transparent; color: #a49a8c; font-style: italic; }
-.diff-line.muted .sign { color: transparent; }
+.split-cell.del { background: #f6d4ce; color: #8d2f28; text-decoration: line-through; }
+.split-cell.add { background: #d5efd2; color: #1d6a32; }
+.split-cell.gap { color: #a49a8c; font-style: italic; }
+.split-cell.pad { background: #f7f3eb; }
 
 .table-wrap { max-height: 280px; overflow: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
@@ -424,4 +622,60 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
 .tool-meta { margin: 2px 0 0; color: #8a7f71; font-size: 11px; }
 .tool-error { margin: 0; color: #a33; font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.zoom-back {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  background: rgba(47, 42, 36, 0.46);
+}
+.zoom-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-height: min(86vh, 900px);
+  overflow: hidden;
+  background: #f8f4ea;
+  border: 1px solid #ded4c4;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(47, 42, 36, 0.28);
+}
+.zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f1ebe0;
+  border-bottom: 1px solid #ded4c4;
+}
+.zoom-bar strong { flex: none; color: #3f5748; font-size: 13px; }
+.zoom-bar span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #8a7f71;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zoom-close {
+  flex: none;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #5c5347;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.zoom-close:hover { color: #3f5748; }
+.zoom-body { min-height: 0; overflow: auto; }
+.zoom-body .tool-body pre,
+.zoom-body .table-wrap,
+.zoom-body .split.tall { max-height: none; }
 </style>

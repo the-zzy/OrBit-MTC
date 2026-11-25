@@ -2688,10 +2688,12 @@ def tool_summary(event: dict) -> str:
 
 def timeline_append(timeline: list[dict], event: dict) -> None:
     kind = event.get("type")
-    if kind == "thinking_delta":
+    if kind == "thinking_start":
+        timeline.append({"kind": "thinking", "text": "", "ms": 0})
+    elif kind == "thinking_delta":
         text = event.get("text", "")
         if timeline and timeline[-1].get("kind") == "thinking":
-            timeline[-1]["text"] += text
+            timeline[-1]["text"] = timeline[-1].get("text", "") + text
         else:
             timeline.append({"kind": "thinking", "text": text, "ms": 0})
     elif kind == "thinking_done":
@@ -2827,6 +2829,7 @@ class AgentRunRequest(BaseModel):
     mode: Literal["readonly", "plan", "edit", "full"] = "readonly"
     session_id: str = Field(default="", alias="sessionId", max_length=64)
     source: str = Field(default="", max_length=64)
+    model: str = Field(default="", max_length=120)
     context: AIPageContext = Field(default_factory=AIPageContext)
 
 
@@ -2965,6 +2968,9 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
         decode_chat_markdown(item.name, item.text)
     if not agent_runner.describe()["ready"]:
         raise HTTPException(status_code=400, detail="还没接入大模型")
+    chosen_model = payload.model.strip()
+    if chosen_model and chosen_model not in agent_runner.model_names():
+        raise HTTPException(status_code=400, detail="没有这个模型")
     saved_images = save_chat_images(payload.conversation_id, payload.images)
     saved_files = save_chat_markdown(payload.conversation_id, payload.files)
     sources = [payload.source]
@@ -3018,7 +3024,7 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
         model = ""
         failed = False
         try:
-            for event in agent_runner.stream(prompt, payload.mode, payload.session_id, sources):
+            for event in agent_runner.stream(prompt, payload.mode, payload.session_id, sources, chosen_model):
                 timeline_append(timeline, event)
                 if event["type"] == "meta":
                     session = event.get("sessionId") or session

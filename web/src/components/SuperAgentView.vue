@@ -6,6 +6,7 @@ import { useAgentChat } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
 import { takeAttachments } from '../utils/chatFiles'
 
+const emit = defineEmits(['leave'])
 const planState = usePlan()
 const { plan: currentPlan, busy: planBusy, error: planError } = planState
 
@@ -212,7 +213,140 @@ function removeAttachment(index) {
   attachments.value.splice(index, 1)
 }
 
+const pickedModel = ref('')
+const modelOpen = ref(false)
+const slashIndex = ref(0)
+const slashFolded = ref(false)
+const models = computed(() => {
+  const list = status.value.models || []
+  if (list.length) return list
+  return status.value.model ? [status.value.model] : []
+})
+const slashQuery = computed(() => {
+  if (!draft.value.startsWith('/') || draft.value.includes('\n')) return null
+  return draft.value.slice(1).trim().toLowerCase()
+})
+const slashOpen = computed(() => slashQuery.value !== null && !slashFolded.value)
+const slashItems = computed(() => {
+  const items = [
+    { id: 'new', group: '对话', label: '新对话', note: '另起一段，不接上文', run: startNew },
+    { id: 'library', group: '对话', label: '换库', note: '重新选这一轮要查的库', run: () => { source.value = '' } },
+  ]
+  if (messages.value.length && activeId.value) {
+    items.push({ id: 'archive', group: '对话', label: '归档', note: '把这段对话收进历史任务', run: () => archive(activeId.value) })
+    items.push({ id: 'export', group: '对话', label: '导出', note: '把这段对话存成 Markdown', run: exportChat })
+  }
+  for (const tab of modeTabs.value) {
+    items.push({ id: `mode-${tab.id}`, group: '模式', label: tab.label, note: tab.note, run: () => setMode(tab.id) })
+  }
+  for (const name of models.value) {
+    items.push({
+      id: `model-${name}`,
+      group: '模型',
+      label: name,
+      note: name === pickedModel.value ? '当前模型' : '换成这个模型',
+      run: () => pickModel(name),
+    })
+  }
+  const query = slashQuery.value
+  if (!query) return items
+  return items.filter((item) => `${item.group} ${item.label} ${item.note}`.toLowerCase().includes(query))
+})
+
+watch(models, (list) => {
+  if (!list.includes(pickedModel.value)) pickedModel.value = list[0] || ''
+})
+
+watch(slashQuery, (value) => {
+  slashIndex.value = 0
+  if (value !== null) modelOpen.value = false
+})
+
+watch(draft, () => {
+  slashFolded.value = false
+})
+
+function onComposerFocus() {
+  if (draft.value.startsWith('/') && !draft.value.includes('\n')) slashFolded.value = false
+}
+
+function onPagePointer(event) {
+  const target = event.target
+  if (target instanceof Element && target.closest('.composer')) return
+  slashFolded.value = true
+  modelOpen.value = false
+}
+
+function pickModel(name) {
+  pickedModel.value = name
+  modelOpen.value = false
+}
+
+function openCommands() {
+  modelOpen.value = false
+  slashFolded.value = false
+  if (!draft.value.startsWith('/')) draft.value = `/${draft.value}`
+  nextTick(() => input.value?.focus())
+}
+
+function exportChat() {
+  const lines = messages.value.map((message) => {
+    if (message.role === 'user') return `## 你\n\n${message.content || ''}`
+    const text = (message.timeline || []).filter((item) => item.kind === 'text').map((item) => item.text).join('')
+    return `## AI\n\n${text}`
+  })
+  const blob = new Blob([lines.join('\n\n')], { type: 'text/markdown;charset=utf-8' })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = 'super-agent.md'
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+
+function runSlash(item) {
+  draft.value = ''
+  slashIndex.value = 0
+  modelOpen.value = false
+  item.run()
+}
+
+function onComposerKey(event) {
+  if (slashOpen.value) {
+    const items = slashItems.value
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      slashIndex.value = items.length ? (slashIndex.value + 1) % items.length : 0
+      return
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      slashIndex.value = items.length ? (slashIndex.value - 1 + items.length) % items.length : 0
+      return
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      draft.value = ''
+      return
+    }
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      const item = items[slashIndex.value]
+      if (item) runSlash(item)
+      return
+    }
+  }
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault()
+    send()
+  }
+}
+
 async function send() {
+  if (slashOpen.value) {
+    const item = slashItems.value[slashIndex.value]
+    if (item) runSlash(item)
+    return
+  }
   const text = draft.value.trim()
   const pending = attachments.value.slice()
   const shots = pending.filter((item) => item.kind !== 'markdown')
@@ -232,7 +366,7 @@ async function send() {
   }
   draft.value = ''
   attachments.value = []
-  await chat.send(text, scrollToEnd, shots, docs)
+  await chat.send(text, scrollToEnd, shots, docs, pickedModel.value)
   await scrollToEnd()
 }
 
@@ -302,9 +436,11 @@ watch(planOpen, (on) => {
 onUnmounted(() => {
   window.removeEventListener('resize', placePlan)
   window.removeEventListener('keydown', onPlanKey)
+  window.removeEventListener('pointerdown', onPagePointer)
 })
 
 onMounted(async () => {
+  window.addEventListener('pointerdown', onPagePointer)
   await chat.loadStatus()
   await loadList()
 })
@@ -361,6 +497,7 @@ onMounted(async () => {
     <div class="main">
       <header class="head">
         <div class="head-info">
+          <button type="button" class="bench" @click="emit('leave')">工作台</button>
           <strong>super-agent</strong>
           <span>{{ status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : '请先选库' }}</span>
           <button v-if="pickedLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
@@ -504,6 +641,27 @@ onMounted(async () => {
       </div>
 
       <div class="composer">
+        <div v-if="slashOpen" class="slash" role="listbox" aria-label="命令">
+          <template v-for="(item, index) in slashItems" :key="item.id">
+            <p v-if="index === 0 || item.group !== slashItems[index - 1].group" class="slash-group">{{ item.group }}</p>
+            <button type="button" :class="{ on: index === slashIndex }" @mousedown.prevent="runSlash(item)">
+              <strong>{{ item.label }}</strong>
+              <span>{{ item.note }}</span>
+            </button>
+          </template>
+          <p v-if="!slashItems.length" class="slash-empty">没有这条命令</p>
+        </div>
+        <div v-if="modelOpen" class="model-menu">
+          <button
+            v-for="name in models"
+            :key="name"
+            type="button"
+            :class="{ on: name === pickedModel }"
+            @click="pickModel(name)"
+          >
+            {{ name }}
+          </button>
+        </div>
         <div v-if="attachments.length" class="pending-shots">
           <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'markdown' }">
             <img v-if="item.kind !== 'markdown'" :src="item.preview" alt="" />
@@ -512,15 +670,22 @@ onMounted(async () => {
           </span>
         </div>
         <div class="composer-row">
+          <button type="button" class="slash-btn" title="命令" aria-label="命令" @click="openCommands">/</button>
           <textarea
             ref="input"
             v-model="draft"
             rows="3"
-            :placeholder="!pickedLibrary ? '先在中间选一个库' : isPlan && isRegular ? '把问题发过来，也可以贴图片或 Markdown…' : isPlan ? '说清要做什么，也可以贴图片或 Markdown…' : '问点什么，或者贴一张图、一个 Markdown…'"
+            :placeholder="!pickedLibrary ? '先在中间选一个库' : '问点什么，输入 / 打开命令'"
             :disabled="sending || !source"
             @paste="onPaste"
-            @keydown.enter.exact.prevent="send"
+            @focus="onComposerFocus"
+            @keydown="onComposerKey"
           ></textarea>
+          <div class="model-pick">
+            <button type="button" class="model-btn" :disabled="!models.length || sending" @click="modelOpen = !modelOpen">
+              {{ pickedModel || '模型' }}
+            </button>
+          </div>
           <button type="button" class="attach" :disabled="sending || !source" aria-label="添加图片或 Markdown" title="添加图片或 Markdown" @click="fileInput?.click()">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.4" /><path d="m8 16 2.5-2.5 2 2L16 12l4 4" /></svg>
           </button>
@@ -533,18 +698,20 @@ onMounted(async () => {
           </button>
         </div>
       </div>
-      <p class="foot">Enter 发送 · 对话保存在 super-agent/conversations · 继续聊会自动接上上下文</p>
+      <p class="foot">/ 打开命令 · 右边可换模型 · Enter 发送</p>
     </div>
   </section>
 </template>
 
 <style scoped>
 .agent-page {
-  flex: 1;
+  height: 100vh;
   min-height: 0;
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
+  padding: 12px;
+  background: #e7e0d2;
 }
 
 .rail {
@@ -707,6 +874,18 @@ onMounted(async () => {
 }
 
 .head-info { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.bench {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6f6256;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bench:hover { color: #3d342b; }
 .head-info strong { font-size: 15px; font-weight: 650; }
 .head-info span { overflow: hidden; color: #6f6256; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -992,6 +1171,7 @@ onMounted(async () => {
 }
 
 .composer {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1001,6 +1181,67 @@ onMounted(async () => {
   border-radius: 10px;
   background: #fdfaf3;
 }
+
+.slash, .model-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  max-height: 280px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid #d4c6b4;
+  border-radius: 10px;
+  background: #fdfaf3;
+  box-shadow: 0 10px 28px rgba(61, 52, 43, 0.12);
+}
+.model-menu { left: auto; min-width: 220px; }
+.slash-group {
+  margin: 6px 8px 2px;
+  color: #8a7d6f;
+  font-size: 11px;
+}
+.slash button, .model-menu button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #3d342b;
+  text-align: left;
+  cursor: pointer;
+}
+.slash button.on, .slash button:hover, .model-menu button.on, .model-menu button:hover { background: #efe8db; }
+.slash button strong { font-size: 13px; font-weight: 650; }
+.slash button span, .slash-empty { color: #8a7d6f; font-size: 12px; }
+.slash-empty { margin: 6px 8px; }
+
+.slash-btn, .model-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 34px;
+  border: 1px solid #d4c6b4;
+  border-radius: 8px;
+  background: #fff;
+  color: #3d342b;
+  cursor: pointer;
+}
+.slash-btn { width: 34px; font-weight: 650; }
+.model-btn {
+  max-width: 180px;
+  padding: 0 10px;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-btn:disabled, .slash-btn:disabled { color: #b3a795; cursor: default; }
 
 .composer-row { display: flex; align-items: flex-end; gap: 8px; }
 
@@ -1094,7 +1335,7 @@ onMounted(async () => {
 .foot { margin: 8px 16px 12px; color: #8a7d6f; font-size: 11px; }
 
 @media (max-width: 900px) {
-  .agent-page { flex: none; grid-template-columns: 1fr; }
+  .agent-page { height: 100vh; grid-template-columns: 1fr; }
   .rail { max-height: 200px; }
   .chip-title { display: none; }
 }
