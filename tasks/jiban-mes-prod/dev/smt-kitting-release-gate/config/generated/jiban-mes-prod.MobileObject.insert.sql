@@ -21,7 +21,7 @@ DECLARE @ParamId CHAR(12) = '';
 SELECT TOP 1 @MboId = MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName = 'SMTKittingAudit';
 IF ISNULL(@MboId, '') = ''
 BEGIN
-    SET @MboId = 'MBO100000195';
+    SET @MboId = 'MBO100000196';
     INSERT INTO dbo.MobileObject
         (MobileObjectId, MobileObjectName, MobileObjectDesc, IsActivity, ColumnCount, FieldWidth, FieldSpace, MsgCount, AccessCode, CreateDate)
     VALUES
@@ -36,15 +36,18 @@ ELSE
 -- 方法：01 核对 / 02 点OK / 03 异常清单
 -- ⚠️ IsHidden 必须是 0，否则页面上不出按钮，输入完四个字段就没法往下走。
 --    已存在的行也要 UPDATE 一次，否则重跑补不上。
+-- ⚠️ TxnParameter 只列**页面上真实存在**的参数。
+--    之前把 MOId/ProductId/MachineModel/SMTMountId 这些隐藏参数也列进去了，
+--    客户端会把上一次扫描的值带过来，工单/机台一换就串号。
 SELECT TOP 1 @MethodScan = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingScan';
 IF ISNULL(@MethodScan, '') = ''
 BEGIN
-    SET @MethodScan = 'MBOM000001QC';
+    SET @MethodScan = 'MBOM000001QF';
     INSERT INTO dbo.MobileObjectMethod
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodScan, @MboId, 'KittingScan', '01', 'PDA_SMTKittingAudit',
-         N'MOName,MOId,ProductId,ProductName,Side,MachineNumber,MachineModel,Operator,SMTMountId,SMTMountName,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList',
+         N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList',
          0, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
@@ -52,42 +55,42 @@ ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
            RefreshGridParameter = 'KittingList',
-           TxnParameter = N'MOName,MOId,ProductId,ProductName,Side,MachineNumber,MachineModel,Operator,SMTMountId,SMTMountName,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList'
     WHERE  MobileObjectMethodId = @MethodScan;
 
 SELECT TOP 1 @MethodOk = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingOK';
 IF ISNULL(@MethodOk, '') = ''
 BEGIN
-    SET @MethodOk = 'MBOM000001QD';
+    SET @MethodOk = 'MBOM000001QG';
     INSERT INTO dbo.MobileObjectMethod
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodOk, @MboId, 'KittingOK', '02', 'PDA_SMTKittingAudit',
-         N'MOName,MOId,ProductId,ProductName,Side,MachineNumber,MachineModel,Operator,SMTMountId,SMTMountName,AbnormalCount,KittingList',
+         N'MOName,Side,MachineNumber,Operator,AbnormalCount,KittingList',
          0, 0, '', '0', GETDATE());
 END;
 ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
-           TxnParameter = N'MOName,MOId,ProductId,ProductName,Side,MachineNumber,MachineModel,Operator,SMTMountId,SMTMountName,AbnormalCount,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,KittingList'
     WHERE  MobileObjectMethodId = @MethodOk;
 
 SELECT TOP 1 @MethodList = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'AbnormalList';
 IF ISNULL(@MethodList, '') = ''
 BEGIN
-    SET @MethodList = 'MBOM000001QE';
+    SET @MethodList = 'MBOM000001QH';
     INSERT INTO dbo.MobileObjectMethod
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodList, @MboId, 'AbnormalList', '03', 'PDA_SMTKittingAbnormalListDoMethod',
-         N'MOId,MachineNumber,Side',
+         N'MOName,MachineNumber,Side',
          0, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
            RefreshGridParameter = 'KittingList',
-           TxnParameter = N'MOId,MachineNumber,Side'
+           TxnParameter = N'MOName,MachineNumber,Side'
     WHERE  MobileObjectMethodId = @MethodList;
 
 -- 按钮中文名：按钮文字取 SysText.Text2（TextModule = 方法名）
@@ -100,7 +103,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9JP', N'[Public Text]', 'KittingScan', '', 'KittingScan', @StxLabel, GETDATE());
+    VALUES ('STX10000D9K0', N'[Public Text]', 'KittingScan', '', 'KittingScan', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -110,7 +113,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9JQ', N'[Public Text]', 'KittingOK', '', 'KittingOK', @StxLabel, GETDATE());
+    VALUES ('STX10000D9K1', N'[Public Text]', 'KittingOK', '', 'KittingOK', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -120,7 +123,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9JR', N'[Public Text]', 'AbnormalList', '', 'AbnormalList', @StxLabel, GETDATE());
+    VALUES ('STX10000D9K2', N'[Public Text]', 'AbnormalList', '', 'AbnormalList', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -131,7 +134,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9JS', N'[Public Text]', 'BOMProductName', '', 'BOMProductName', @StxLabel, GETDATE());
+    VALUES ('STX10000D9K3', N'[Public Text]', 'BOMProductName', '', 'BOMProductName', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -141,19 +144,19 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9JT', N'[Public Text]', 'LotProductName', '', 'LotProductName', @StxLabel, GETDATE());
+    VALUES ('STX10000D9K4', N'[Public Text]', 'LotProductName', '', 'LotProductName', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
 -- 只读统计字段的中文名（核对完页面上要能直接看到结论，不用自己数网格）
 DECLARE @TDef TABLE (Seq INT NOT NULL, Module NVARCHAR(100) NOT NULL, Label NVARCHAR(400) NOT NULL, NewId CHAR(12) NOT NULL);
 INSERT INTO @TDef (Seq, Module, Label, NewId) VALUES
-    (1, 'SlotTotal',     N'站位总数', 'STX10000D9JU' ),
-    (2, 'SlotOK',        N'正常数',   'STX10000D9JV' ),
-    (3, 'AbnormalCount', N'异常数',   'STX10000D9JW' ),
-    (4, 'SlotDataIssue', N'数据问题', 'STX10000D9JX' ),
-    (5, 'KittingResult', N'结论',     'STX10000D9JY'),
-    (6, 'KittingList',   N'差异明细', 'STX10000D9JZ');
+    (1, 'SlotTotal',     N'站位总数', 'STX10000D9K5' ),
+    (2, 'SlotOK',        N'正常数',   'STX10000D9K6' ),
+    (3, 'AbnormalCount', N'异常数',   'STX10000D9K7' ),
+    (4, 'SlotDataIssue', N'数据问题', 'STX10000D9K8' ),
+    (5, 'KittingResult', N'结论',     'STX10000D9K9'),
+    (6, 'KittingList',   N'差异明细', 'STX10000D9KA');
 
 DECLARE @TModule NVARCHAR(100);
 DECLARE @TLabel  NVARCHAR(400);
@@ -178,7 +181,12 @@ END
 
 -- 参数（按新过程实际入参，不照抄旧对象 22 个）
 -- 一行两列：4 个输入框 + 5 个只读结果字段（需求 plan.md §3.2 表头：站位数/正常数/异常数/结论
---            + 验收 #21 的「数据问题」数量），其余隐藏。
+--            + 验收 #21 的「数据问题」数量）。
+--
+-- ⚠️ **不放隐藏参数**（MOId/ProductId/ProductName/MachineModel/SMTMountId/SMTMountName）：
+--    客户端的隐藏参数会保留上一次扫描的值。工单号/机台号一换，
+--    残留的 MOId 会把料站表定位到别人的表上（实测串到另一张 143 站位的表，
+--    结果全是"未扫描"）。这些值一律由服务端按工单号 + 机台号自己重算。
 -- 已存在的行也要改顺序和可见性（重跑才能补上）
 DECLARE @Pid CHAR(12);
 DECLARE @PName NVARCHAR(100);
@@ -221,13 +229,7 @@ INSERT INTO @PDef (Seq, Name, Typ, Hidden, Sel, VList, Must, Grid, Ctrl, RO) VAL
     ( 7, 'AbnormalCount', 'I', 0, 0, '',                      0, 0, NULL, 1),
     ( 8, 'SlotDataIssue', 'I', 0, 0, '',                      0, 0, NULL, 1),
     ( 9, 'KittingResult', 'C', 0, 0, '',                      0, 0, NULL, 1),
-    (10, 'KittingList',    'C', 0, 0, '',                      0, 1, 10  , 0),
-    (11, 'MOId',          'C', 1, 0, '',                      0, 0, NULL, 0),
-    (12, 'ProductId',     'C', 1, 0, '',                      0, 0, NULL, 0),
-    (13, 'ProductName',   'C', 1, 0, '',                      0, 0, NULL, 0),
-    (14, 'MachineModel',  'C', 1, 0, '',                      0, 0, NULL, 0),
-    (15, 'SMTMountId',    'C', 1, 0, '',                      0, 0, NULL, 0),
-    (16, 'SMTMountName',  'C', 1, 0, '',                      0, 0, NULL, 0);
+    (10, 'KittingList',   'C', 0, 0, '',                      0, 1, 10  , 0);
 
 WHILE EXISTS (SELECT 1 FROM @PDef)
 BEGIN
@@ -278,10 +280,19 @@ END;
 DELETE FROM dbo.MobileObjectParameter
 WHERE  MobileObjectId = @MboId AND MobileObjectParameterName = 'SLotNOList';
 
+-- ⚠️ 删掉隐藏参数：客户端的隐藏参数会保留上一次扫描的值。
+--    工单号/机台号一换，残留的 MOId 会把料站表定位到别人的表上
+--    （实测串到另一张 143 站位的表，结果全是"未扫描"）。
+--    这些值一律由服务端按工单号 + 机台号自己重算。
+DELETE FROM dbo.MobileObjectParameter
+WHERE  MobileObjectId = @MboId
+AND    MobileObjectParameterName IN ('MOId', 'ProductId', 'ProductName',
+                                    'MachineModel', 'SMTMountId', 'SMTMountName');
+
 -- 挂到 SMT 上料组（SMTP）末位
 IF NOT EXISTS (SELECT 1 FROM dbo.OrDroid_MobileObject WHERE MobileObjectId = @MboId)
 BEGIN
-    SET @MountId = 'OMO10000007F';
+    SET @MountId = 'OMO10000007G';
     INSERT INTO dbo.OrDroid_MobileObject (OrDroid_MobileObjectId, OrDroidPluginId, MobileObjectId, MobileObjectSequence)
     VALUES (@MountId, 'OD0100000005', @MboId, '25');
 END;
@@ -296,7 +307,7 @@ IF NOT EXISTS (SELECT 1 FROM dbo.SysParameter
                WHERE ParameterName = '[MOBILETXN:上料缺漏查询PDA]'
                AND   ParameterValue = 'SMTKittingAudit')
 BEGIN
-    SET @ParamId = 'SPR100000406';
+    SET @ParamId = 'SPR100000407';
     INSERT INTO dbo.SysParameter
         (ParameterId, ParameterName, ParameterValue, ParameterValueEx, ParameterDescription, Protected, CreateDate, ModifyDate)
     VALUES

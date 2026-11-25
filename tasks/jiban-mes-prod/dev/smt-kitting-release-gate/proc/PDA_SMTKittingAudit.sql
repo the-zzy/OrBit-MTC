@@ -62,6 +62,11 @@ BEGIN
         SET @MachineNumber = UPPER(LTRIM(RTRIM(@MachineNumber)));
         SET @Side = UPPER(LTRIM(RTRIM(@Side)));
 
+        -- ⚠️ 机台号写法归一化（现场两种写法混用，Workcenter_Machine 里是下划线）
+        --    界面/扫码可能给 "S08 01"（空格），库里是 "S08_01"（下划线）
+        --    不统一就一条都对不上，会误判成"全部未扫描"
+        SET @MachineNumber = REPLACE(REPLACE(@MachineNumber, ' ', '_'), '-', '_');
+
         ------------------------------------------------------------
         -- 0. 按钮 → 命令
         --    客户端按「方法名」调用（@I_Sender = MobileObjectMethodName），
@@ -104,9 +109,15 @@ BEGIN
 
         ------------------------------------------------------------
         -- 1. 工单 → 工单ID、产品
+        --    ⚠️ 只认界面填的**工单号**：客户端可能带着上一次的 MOId/ProductId 残留，
+        --    跟着走就会拿别人的工单去查料站表（实测会串到另一张 143 站位的贴片表）。
+        --    填了工单号就以工单号为准重查，客户端传的一律丢弃。
         ------------------------------------------------------------
-        IF ISNULL(@MOId, '') = ''
+        IF ISNULL(@MOName, '') <> ''
         BEGIN
+            SET @MOId = '';       -- 丢掉客户端残留
+            SET @ProductId = '';
+
             SELECT TOP 1
                     @MOId = MO.MOId,
                     @ProductId = MO.ProductId
@@ -119,10 +130,10 @@ BEGIN
                 SET @I_ReturnMessage = N'ServerMessage:工单 [' + @MOName + N'] 无效，请检查!';
                 RETURN -1;
             END;
-        END;
-
-        IF ISNULL(@ProductId, '') = ''
+        END
+        ELSE IF ISNULL(@MOId, '') <> ''
         BEGIN
+            -- 只给了工单ID（没有工单号）→ 按 ID 反查产品
             SELECT TOP 1
                     @ProductId = MO.ProductId
             FROM    dbo.MO WITH ( NOLOCK )
@@ -249,11 +260,14 @@ BEGIN
             AND     ShiftDate = @ShiftDate
             AND     ClosureStatus = 1;
 
-            SELECT  @MOName AS MOName,
-                    @MachineNumber AS MachineNumber,
-                    @Side AS Side,
-                    2 AS ReleaseStatus,
-                    N'已放行' AS Result;
+            SELECT  @MOName             AS MOName,
+                    @Side               AS Side,
+                    @MachineNumber      AS MachineNumber,
+                    0                   AS SlotTotal,
+                    0                   AS SlotOK,
+                    0                   AS AbnormalCount,
+                    0                   AS SlotDataIssue,
+                    N'已放行'            AS KittingResult;
 
             SET @I_ReturnMessage = N'ServerMessage:已点 OK，该机台全部放行。';
             RETURN 0;
@@ -261,20 +275,23 @@ BEGIN
 
         ------------------------------------------------------------
         -- 2. 机台 → 工作中心、机型（机台号在 SMTMount 上是空的，机型只能从 Workcenter_Machine 取）
+        --    ⚠️ 一律按机台号重查，不信客户端传的 @MachineModel/@WorkcenterId：
+        --    那是上一次扫描的残留，会把料站表定位到别的机型的表上。
         ------------------------------------------------------------
-        IF ISNULL(@MachineModel, '') = '' OR ISNULL(@WorkcenterId, '') = ''
-        BEGIN
-            SELECT TOP 1
-                    @WorkcenterId = WM.WorkcenterId,
-                    @MachineModel = WM.MachineModel
-            FROM    dbo.Workcenter_Machine WM WITH ( NOLOCK )
-            WHERE   WM.MachineNumber = @MachineNumber;
+        SET @MachineModel = '';
+        SET @WorkcenterId = '';
 
-            SELECT TOP 1
-                    @WorkcenterName = W.WorkcenterName
-            FROM    dbo.Workcenter W WITH ( NOLOCK )
-            WHERE   W.WorkcenterId = @WorkcenterId;
-        END;
+        SELECT TOP 1
+                @WorkcenterId = WM.WorkcenterId,
+                @MachineModel = WM.MachineModel
+        FROM    dbo.Workcenter_Machine WM WITH ( NOLOCK )
+        WHERE   WM.MachineNumber = @MachineNumber
+        AND     ISNULL(WM.IsCancel, 0) = 0;
+
+        SELECT TOP 1
+                @WorkcenterName = W.WorkcenterName
+        FROM    dbo.Workcenter W WITH ( NOLOCK )
+        WHERE   W.WorkcenterId = @WorkcenterId;
 
         IF ISNULL(@MachineModel, '') = ''
         BEGIN
@@ -596,27 +613,18 @@ BEGIN
 
         ------------------------------------------------------------
         -- 9. 结果集 2：界面字段（表头）
+        --    只回页面上的字段。多余的列客户端没控件接，会被静默丢掉。
+        --    ⚠️ 机台号回传**归一化后**的值（"S08 01" → "S08_01"），
+        --       这样页面显示的跟库里一致，下次扫别的机台也不会串。
         ------------------------------------------------------------
         SELECT  @MOName             AS MOName,
-                @MOId               AS MOId,
-                @ProductName        AS ProductName,
                 @Side               AS Side,
                 @MachineNumber      AS MachineNumber,
-                @MachineModel       AS MachineModel,
-                @WorkcenterName     AS WorkcenterName,
-                @SMTMountId         AS SMTMountId,
-                @SMTMountName       AS SMTMountName,
-                @ReleaseId          AS SMTKittingReleaseId,
-                CASE WHEN @AbnormalCount > 0 THEN 1 ELSE 0 END AS ReleaseStatus,
                 @SlotTotal          AS SlotTotal,
                 @SlotOK             AS SlotOK,
-                @SlotMiss           AS SlotMiss,
-                @SlotMismatch       AS SlotMismatch,
-                @SlotReplace        AS SlotReplace,
-                @SlotDataIssue      AS SlotDataIssue,
                 @AbnormalCount      AS AbnormalCount,
-                CASE WHEN @AbnormalCount > 0 THEN N'不通过' ELSE N'通过' END AS KittingResult,
-                DATEDIFF(SECOND, @BeginTime, GETDATE()) AS DurationSec;
+                @SlotDataIssue      AS SlotDataIssue,
+                CASE WHEN @AbnormalCount > 0 THEN N'不通过' ELSE N'通过' END AS KittingResult;
 
         SET @I_ReturnMessage = CASE WHEN @AbnormalCount > 0
                                     THEN N'ServerMessage:比对完成，异常 ' + CAST(@AbnormalCount AS NVARCHAR(10)) + N' 处，未通过。'

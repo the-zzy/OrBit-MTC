@@ -23,7 +23,7 @@ ALTER PROCEDURE [dbo].[PDA_SMTKittingAbnormalListDoMethod]
     @I_PKid CHAR(12) = '' ,
     @I_ParentPKId CHAR(12) = '' ,
     @I_Parameter NVARCHAR(100) = '' ,
-    @MOId          CHAR(12) = '',
+    @MOName       NVARCHAR(50) = '',
     @MachineNumber NVARCHAR(50) = '',
     @Side          NVARCHAR(10) = ''
 AS
@@ -39,12 +39,24 @@ BEGIN
 
         SET @MachineNumber = UPPER(LTRIM(RTRIM(@MachineNumber)));
         SET @Side = UPPER(LTRIM(RTRIM(@Side)));
+        -- 机台号写法归一化（现场有 "S08 01" 空格写法，库里是 "S08_01" 下划线）
+        SET @MachineNumber = REPLACE(REPLACE(@MachineNumber, ' ', '_'), '-', '_');
 
-        DECLARE @MOName NVARCHAR(50) = '';
+        -- ⚠️ 按界面填的工单号解析 MOId，不信客户端传的 MOId（会残留上一次扫描的）
+        DECLARE @MOId CHAR(12) = '';
 
-        SELECT TOP 1 @MOName = MO.MOName
+        SELECT TOP 1
+                @MOId = MO.MOId
         FROM    dbo.MO WITH ( NOLOCK )
-        WHERE   MO.MOId = @MOId;
+        WHERE   MO.MOName = @MOName
+        OR      MO.MOName = '00' + @MOName;
+
+        IF ISNULL(@MOId, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:工单 [' + ISNULL(@MOName, '') + N'] 无效，请检查!';
+            SET @I_ExceptionFieldName = 'MOName';
+            RETURN -1;
+        END;
 
         SELECT  @MachineNumber                     AS MachineNumber,
                 I.SLotNO                           AS SLotNO,

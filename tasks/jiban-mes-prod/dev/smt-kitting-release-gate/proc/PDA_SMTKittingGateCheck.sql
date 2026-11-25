@@ -33,6 +33,8 @@ BEGIN
         SET @MachineNumber = UPPER(LTRIM(RTRIM(@MachineNumber)));
         SET @Side = UPPER(LTRIM(RTRIM(@Side)));
         SET @SLotNO = UPPER(LTRIM(RTRIM(@SLotNO)));
+        -- 机台号写法归一化（现场有 "S08 01" 空格写法，库里是 "S08_01" 下划线）
+        SET @MachineNumber = REPLACE(REPLACE(@MachineNumber, ' ', '_'), '-', '_');
 
         -- 门禁总开关：关闭即完全回到现状
         IF ISNULL(( SELECT TOP 1 P.ParameterValue
@@ -55,8 +57,10 @@ BEGIN
             SET @ResetTime = DATEADD(DAY, -1, @T1830);
 
         -- 工单兜底：界面只给工单号时，自己查工单ID
-        IF ISNULL(@MOId, '') = '' AND ISNULL(@MOName, '') <> ''
+        -- ⚠️ 填了工单号就以工单号为准重查（客户端可能带着上一次的 MOId 残留）
+        IF ISNULL(@MOName, '') <> ''
         BEGIN
+            SET @MOId = '';
             SELECT TOP 1 @MOId = MO.MOId
             FROM    dbo.MO WITH ( NOLOCK )
             WHERE   MO.MOName = @MOName OR MO.MOName = '00' + @MOName;
