@@ -2,8 +2,13 @@
 -- Author:		<OrBit Benson>
 -- Create date: <2015-10-29>
 -- Description:	SMT换料对料 _PDA
--- Remark:
+-- Remark:		改造前的原始定义（回滚用）
+--              CREATE PROCEDURE 必须在独立批次，所以先 DROP 掉已存在的版本
 -- =============================================
+IF OBJECT_ID(N'dbo.PDA_SMTCheckMLotInput2', N'P') IS NOT NULL
+    DROP PROCEDURE dbo.PDA_SMTCheckMLotInput2;
+GO
+
 CREATE PROCEDURE [dbo].[PDA_SMTCheckMLotInput2]
     @I_Sender NVARCHAR(200) = '' ,                --客户端执行按钮
     @I_ReturnMessage NVARCHAR(MAX) = '' OUTPUT ,  --返回的信息,支持多语言

@@ -38,14 +38,18 @@
 - 报表元对象：插件 `SKRP ` / `SysMetadata` `MTD1000002EY`（`SMTKittingAuditReport`）/ 3 个元字段组（核对流水 / 未闭环NG / 按班汇总）+ 12 个查询条件 + 4 个按钮（按班汇总组多一个「按班推送」）
 - 推送配置：`SMTKittingPushEnabled=0`（关）、`SMTKittingPushWXKey`（空）、`SMTKittingPushWorkCodes`（空）
 
-## 部署
+## 部署（按功能分）
 
 ```powershell
-powershell -File deploy.ps1 -Env jiban-mes-test -WithGate -WithReport   # 装测试库（含报表+推送）
-powershell -File deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport -DryRun  # 正式库演练
+powershell -File deploy.ps1 -Env jiban-mes-test -All -Verify   # 装测试库 + 自检
+powershell -File deploy.ps1 -Env jiban-mes-prod -All -DryRun   # 正式库演练
+powershell -File deploy.ps1 -Env jiban-mes-test -List          # 看功能清单
+powershell -File rollback.ps1 -Env jiban-mes-test -Feature Gate # 回滚门禁
 ```
 
-`deploy.ps1` 顺序：3 份 MTable → SysObject 登记 → SysParameter → 推送过程 → 3 个新过程 → 2 个上料过程改造（`-WithGate`）→ 3 个报表取数过程 + 推送配置 + 报表元对象（`-WithReport`）→ 界面配置（ID 由 `config/gen_config.py` 按目标库实时算，见 `config/generated/`）。
+功能分组（依赖自动补装）：`Table`（表+登记）→ `Core`（配置+5 个过程）→ `Gate`（改造 2 个上料过程）/ `UI`（界面挂载）/ `Report`（报表）/ `Push`（推送配置）。
+执行顺序：`Table` → `Core` → `Gate`/`UI`/`Report`/`Push`。界面与报表的 ID 由 `config/gen_config.py` 按目标库实时算（见 `config/generated/`）。
+`-Verify` 跑 `config/verify.py` 逐项自检（31 项）。
 
 ## 测试数据
 
@@ -85,7 +89,7 @@ powershell -File deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport -DryRun  #
 ## 待办
 
 - 客户给品质权限码 → 设移动事务 + 3 个方法的 `AccessCode`
-- 客户授权 → 正式库 `deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport`（先 `-DryRun`）
+- 客户授权 → 正式库 `deploy.ps1 -Env jiban-mes-prod -All`（先 `-DryRun`）
 - 客户给企业微信群机器人 Key + 接收人工号 → 填 `SMTKittingPushWXKey` / `SMTKittingPushWorkCodes`，再把 `SMTKittingPushEnabled` 改 `1`
 - 定报表挂在哪个用户组/菜单组 → 补 `SysMenu` 挂载（`config/ReportMenu.insert.sql.tpl` 待写）
 - ⚠️ **影子模式没实现**：`SMTKittingGateShadowMode` 写进了库但**没有任何过程读它**，门禁现在是真拦。plan 的 P3 影子模式（原意先只记录不拦、跑 1~2 周）等于跳过了 —— 要不要补由用户定

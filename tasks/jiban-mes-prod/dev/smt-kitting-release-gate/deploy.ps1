@@ -1,11 +1,48 @@
-﻿param(
+﻿<#
+.SYNOPSIS
+    SMT 套料检查放行门禁 —— 一键部署（按功能分）
+
+.DESCRIPTION
+    按功能分组部署到指定库。每个功能可单独装，也可一次全装（-All）。
+    功能之间有依赖：装上层功能会自动补装下层依赖。
+
+    功能分组：
+      Table   3 张业务表 + 元对象登记
+      Core    5 个新过程 + 门禁配置项（含推送过程，核对过程会调它）
+      Gate    改造 2 个上料过程（插入门禁块）—— 改的是在线过程，最敏感
+      UI      移动事务对象 + PDA/PC 两处挂载（ID 按目标库实时生成）
+      Report  3 个报表取数过程 + 查询元对象（3 个页签）
+      Push    推送配置项（群机器人 Key 等）
+
+.EXAMPLE
+    # 测试库全装 + 装完自检
+    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -All -Verify
+
+.EXAMPLE
+    # 正式库演练，不落库
+    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All -DryRun
+
+.EXAMPLE
+    # 只装界面挂载（自动补装 Core 和 Table）
+    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -Feature UI
+
+.EXAMPLE
+    # 列出各功能包含哪些步骤，不执行
+    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -List
+#>
+param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('jiban-mes-test', 'jiban-mes-prod')]
     [string]$Env,
 
-    [switch]$WithGate,
+    [ValidateSet('Table', 'Core', 'Gate', 'UI', 'Report', 'Push', 'All')]
+    [string[]]$Feature = @(),
 
-    [switch]$WithReport,
+    [switch]$All,
+
+    [switch]$Verify,
+
+    [switch]$List,
 
     [switch]$DryRun
 )
@@ -15,71 +52,156 @@ $ErrorActionPreference = 'Stop'
 $base = $PSScriptRoot
 $repo = Split-Path (Split-Path (Split-Path (Split-Path $base -Parent) -Parent) -Parent) -Parent
 $runner = Join-Path $repo 'scripts/proc_sql.ps1'
+$python = Join-Path $repo '.venv/Scripts/python.exe'
 
 if (-not (Test-Path $runner)) { throw "runner not found: $runner" }
 
-$steps = @(
-    @{ Name = 'ddl/SMTKittingRelease_MTable.sql';       File = 'ddl/SMTKittingRelease_MTable.sql' },
-    @{ Name = 'ddl/SMTKittingReleaseItem_MTable.sql';   File = 'ddl/SMTKittingReleaseItem_MTable.sql' },
-    @{ Name = 'ddl/SMTKittingReleaseLog_MTable.sql';    File = 'ddl/SMTKittingReleaseLog_MTable.sql' },
-    @{ Name = 'config/SysObject_Register.sql';          File = 'config/SysObject_Register.sql' },
-    @{ Name = 'config/SysParameter.insert.sql';         File = 'config/SysParameter.insert.sql' },
-    @{ Name = 'proc/PDA_SMTKittingShiftPushDoMethod.sql'; File = 'proc/PDA_SMTKittingShiftPushDoMethod.sql' },
-    @{ Name = 'proc/PDA_SMTKittingAudit.sql';           File = 'proc/PDA_SMTKittingAudit.sql' },
-    @{ Name = 'proc/PDA_SMTKittingAbnormalListDoMethod.sql'; File = 'proc/PDA_SMTKittingAbnormalListDoMethod.sql' },
-    @{ Name = 'proc/PDA_SMTKittingGateCheck.sql';       File = 'proc/PDA_SMTKittingGateCheck.sql' }
-)
-
-if ($WithGate) {
-    $steps += @(
-        @{ Name = 'proc/patched/PDA_SMTCheckMLotInput.sql';  File = 'proc/patched/PDA_SMTCheckMLotInput.sql' },
-        @{ Name = 'proc/patched/PDA_SMTCheckMLotInput2.sql'; File = 'proc/patched/PDA_SMTCheckMLotInput2.sql' }
-    )
+# ------------------------------------------------------------------
+# 功能定义：每个功能一组步骤 + 依赖的功能
+# 步骤用 'literal:<路径>' 或 'generated:<tpl>:<输出名>' 表示
+# ------------------------------------------------------------------
+$features = [ordered]@{
+    Table = @{
+        DependsOn = @()
+        Steps = @(
+            'literal:ddl/SMTKittingRelease_MTable.sql',
+            'literal:ddl/SMTKittingReleaseItem_MTable.sql',
+            'literal:ddl/SMTKittingReleaseLog_MTable.sql',
+            'literal:config/SysObject_Register.sql'
+        )
+    }
+    Core = @{
+        DependsOn = @('Table')
+        Steps = @(
+            'literal:config/SysParameter.insert.sql',
+            'literal:proc/PDA_SMTKittingAudit.sql',
+            'literal:proc/PDA_SMTKittingAbnormalListDoMethod.sql',
+            'literal:proc/PDA_SMTKittingGateCheck.sql',
+            'literal:proc/PDA_SMTKittingShiftPushDoMethod.sql'
+        )
+    }
+    Gate = @{
+        DependsOn = @('Core')
+        Steps = @(
+            'literal:proc/patched/PDA_SMTCheckMLotInput.sql',
+            'literal:proc/patched/PDA_SMTCheckMLotInput2.sql'
+        )
+    }
+    UI = @{
+        DependsOn = @('Core')
+        Steps = @(
+            'generated:config/MobileObject.insert.sql.tpl:config/generated/$Env.MobileObject.insert.sql'
+        )
+    }
+    Report = @{
+        DependsOn = @('Table')
+        Steps = @(
+            'literal:proc/PDA_SMTKittingLogQueryDoMethod.sql',
+            'literal:proc/PDA_SMTKittingOpenNGQueryDoMethod.sql',
+            'literal:proc/PDA_SMTKittingShiftSummaryQueryDoMethod.sql',
+            'generated:config/ReportMetadata.insert.sql.tpl:config/generated/$Env.ReportMetadata.insert.sql'
+        )
+    }
+    Push = @{
+        DependsOn = @('Core')
+        Steps = @(
+            'literal:config/SysParameter.Push.insert.sql'
+        )
+    }
 }
 
-if ($WithReport) {
-    $steps += @(
-        @{ Name = 'proc/PDA_SMTKittingLogQueryDoMethod.sql';         File = 'proc/PDA_SMTKittingLogQueryDoMethod.sql' },
-        @{ Name = 'proc/PDA_SMTKittingOpenNGQueryDoMethod.sql';       File = 'proc/PDA_SMTKittingOpenNGQueryDoMethod.sql' },
-        @{ Name = 'proc/PDA_SMTKittingShiftSummaryQueryDoMethod.sql'; File = 'proc/PDA_SMTKittingShiftSummaryQueryDoMethod.sql' },
-        @{ Name = 'config/SysParameter.Push.insert.sql';              File = 'config/SysParameter.Push.insert.sql' }
-    )
+# ------------------------------------------------------------------
+# -List：只列，不执行
+# ------------------------------------------------------------------
+if ($List) {
+    Write-Host "=== 功能清单（Env=$Env）"
+    foreach ($key in $features.Keys) {
+        $f = $features[$key]
+        $dep = if ($f.DependsOn.Count) { $f.DependsOn -join ',' } else { '-' }
+        Write-Host ""
+        Write-Host "[$key]  依赖: $dep"
+        foreach ($s in $f.Steps) {
+            $shown = if ($s.StartsWith('generated:')) { ($s -split ':')[2] } else { ($s -split ':', 2)[1] }
+            Write-Host ("    - " + ($shown -replace '\$Env', $Env))
+        }
+    }
+    Write-Host ""
+    Write-Host "执行顺序（依赖在前）: Table -> Core -> Gate/UI/Report/Push"
+    exit 0
 }
 
-Write-Host "=== deploy SMT kitting release gate -> $Env (gate=$($WithGate.IsPresent), report=$($WithReport.IsPresent), dryRun=$($DryRun.IsPresent))"
-
-# 界面配置：ID 必须按目标库实时计算（两个库的计数器不同，硬编码会撞号）
-$gen = Join-Path $base 'config/gen_config.py'
-$python = Join-Path $repo '.venv/Scripts/python.exe'
-
-if (-not (Test-Path $gen)) { throw "generator not found: $gen" }
-
-# 1) 移动事务挂载
-Write-Host '--- generate interface config ids'
-$tpl = Join-Path $base 'config/MobileObject.insert.sql.tpl'
-$genOut = Join-Path $base "config/generated/$Env.MobileObject.insert.sql"
-& $python -I $gen $Env $tpl $genOut
-if ($LASTEXITCODE -ne 0) { throw 'generate interface config failed' }
-$steps += @{ Name = "config/generated/$Env.MobileObject.insert.sql"; File = "config/generated/$Env.MobileObject.insert.sql" }
-
-# 2) 报表元对象（查询元对象 + 三个页签 + 按钮）
-if ($WithReport) {
-    Write-Host '--- generate report metadata ids'
-    $tpl2 = Join-Path $base 'config/ReportMetadata.insert.sql.tpl'
-    $genOut2 = Join-Path $base "config/generated/$Env.ReportMetadata.insert.sql"
-    & $python -I $gen $Env $tpl2 $genOut2
-    if ($LASTEXITCODE -ne 0) { throw 'generate report metadata failed' }
-    $steps += @{ Name = "config/generated/$Env.ReportMetadata.insert.sql"; File = "config/generated/$Env.ReportMetadata.insert.sql" }
+# ------------------------------------------------------------------
+# 选定功能 + 依赖闭包
+# ------------------------------------------------------------------
+if ($All) {
+    $selected = @($features.Keys)
+}
+elseif ($Feature.Count -gt 0) {
+    $selected = @($Feature)
+}
+else {
+    throw '指定 -Feature <Table|Core|Gate|UI|Report|Push|All> 或 -All'
 }
 
+# 展开依赖
+$resolved = New-Object System.Collections.Generic.List[string]
+function Add-Feature([string]$name) {
+    if ($resolved.Contains($name)) { return }
+    foreach ($d in $features[$name].DependsOn) { Add-Feature $d }
+    $resolved.Add($name)
+}
+foreach ($s in $selected) { Add-Feature $s }
+
+# ------------------------------------------------------------------
+# 按依赖顺序展开成实际步骤
+# ------------------------------------------------------------------
+$steps = New-Object System.Collections.Generic.List[object]
+foreach ($name in $resolved) {
+    foreach ($s in $features[$name].Steps) {
+        $isGen = $s.StartsWith('generated:')
+        $file = if ($isGen) { ($s -split ':')[2] -replace '\$Env', $Env } else { ($s -split ':', 2)[1] }
+        $steps.Add(@{ Feature = $name; File = $file; Generated = $isGen; Spec = $s })
+    }
+}
+
+Write-Host "=== deploy SMT kitting release gate -> $Env"
+Write-Host "    功能: $($resolved -join ' -> ')"
+Write-Host "    步骤数: $($steps.Count)    dryRun: $($DryRun.IsPresent)"
+
+# ------------------------------------------------------------------
+# 先把所有 generated 步骤算出来（ID 必须按目标库实时算，两库计数器不同）
+# ------------------------------------------------------------------
+foreach ($step in $steps) {
+    if (-not $step.Generated) { continue }
+    $parts = $step.Spec -split ':'
+    $tpl = Join-Path $base $parts[1]
+    $out = Join-Path $base ($parts[2] -replace '\$Env', $Env)
+    Write-Host "--- generate [$($step.Feature)] $($parts[1])"
+    & $python -I (Join-Path $base 'config/gen_config.py') $Env $tpl $out
+    if ($LASTEXITCODE -ne 0) { throw "generate failed: $($parts[1])" }
+}
+
+# ------------------------------------------------------------------
+# 逐步执行
+# ------------------------------------------------------------------
 foreach ($step in $steps) {
     $path = Join-Path $base $step.File
     if (-not (Test-Path $path)) { throw "missing file: $path" }
-    Write-Host "--- $($step.Name)"
-    $args = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $runner, '-Env', $Env, '-Action', 'put', '-File', $path)
-    if ($DryRun) { $args += '-DryRun' }
-    & powershell @args
-    if ($LASTEXITCODE -ne 0) { throw "step failed: $($step.Name)" }
+    Write-Host "--- [$($step.Feature)] $($step.File)"
+    $runnerArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $runner,
+                    '-Env', $Env, '-Action', 'put', '-File', $path)
+    if ($DryRun) { $runnerArgs += '-DryRun' }
+    & powershell @runnerArgs
+    if ($LASTEXITCODE -ne 0) { throw "step failed: $($step.File)" }
+}
+
+# ------------------------------------------------------------------
+# -Verify：装完自检
+# ------------------------------------------------------------------
+if ($Verify) {
+    Write-Host "--- verify"
+    & $python -I (Join-Path $base 'config/verify.py') $Env ($resolved -join ',')
+    if ($LASTEXITCODE -ne 0) { throw 'verify failed' }
 }
 
 Write-Host "=== done"

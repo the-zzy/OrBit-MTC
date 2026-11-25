@@ -16,22 +16,50 @@
 | 4 | 移动对象与 ABNOR 界面配置 | ✅ 两处挂载都已在测试库装好 |
 | 5 | MES 报表 + 企业微信推送 | ✅ 报表三层 + 推送过程已装测试库（推送开关默认关，等群 Key） |
 
-## 一键部署
+## 一键部署（按功能分）
 
 ```powershell
-# 测试库（含门禁改造 + 报表 + 推送）
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -WithGate -WithReport
+# 看每个功能包含哪些步骤，不执行
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -List
 
-# 只装新对象，不动现有上料过程
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test
+# 全装 + 装完自检
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -All -Verify
 
-# 先演练不落库
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport -DryRun
+# 只装某个功能（依赖会自动补装）
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -Feature UI
+
+# 正式库演练，不落库
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All -DryRun
 ```
 
-执行顺序：3 份 MTable → `SysObject` 登记 → `SysParameter` 配置 → 3 个新过程 → （可选）2 个上料过程门禁改造。全部走 `scripts/proc_sql.ps1`，单步失败即中断。
+### 功能分组
 
-回滚：`proc/PDA_SMTCheckMLotInput.rollback.sql`、`proc/PDA_SMTCheckMLotInput2.rollback.sql` 是改造前的原始定义。
+| 功能 | 内容 | 依赖 |
+|---|---|---|
+| `Table` | 3 张业务表 + `SysObject` 元对象登记 | — |
+| `Core` | 门禁配置项 + 5 个新过程（核对/OK/清单/门禁/推送） | `Table` |
+| `Gate` | **改造 2 个上料过程**（插入门禁块）—— 改的是在线过程，最敏感 | `Core` |
+| `UI` | 移动事务对象 + PDA/PC 两处挂载（ID 按目标库实时生成） | `Core` |
+| `Report` | 3 个报表取数过程 + 查询元对象（3 个页签） | `Table` |
+| `Push` | 推送配置项（群机器人 Key 等） | `Core` |
+
+`Core` 里的推送过程跟核对过程是绑的（核对结束会调它推上一班），所以归在 `Core` 而不是 `Push`。
+
+`-Verify` 装完跑 `config/verify.py`，逐项检查表/过程/参数/挂载/按钮文案是否真的装上，输出 PASS/FAIL。
+
+### 回滚
+
+```powershell
+# 把两个上料过程还原成改造前（门禁失效，其它对象仍在）
+powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-test -Feature Gate
+
+# 演练
+powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-prod -Feature Gate -DryRun
+```
+
+回滚件是 `proc/PDA_SMTCheckMLotInput.rollback.sql`、`proc/PDA_SMTCheckMLotInput2.rollback.sql`（改造前的原始定义，已加 DROP 头，可重复执行）。
+
+> 不回滚门禁时的应急手段：把 `SysParameter` 的 `SMTKittingGateEnabled` 改成 `0`，门禁立即完全放行，不用动过程。
 
 ---
 
@@ -156,7 +184,7 @@ EXEC dbo.PDA_SMTKittingAbnormalListDoMethod
 
 约束：门禁块只读、不取号、不写库、不加事务；门禁自身出错必须放行（fail-open）；改前备份成 `*.rollback.sql`，改完 `put --dry-run` → `put` → 查 `OBJECT_DEFINITION` 确认。
 
-**正式库执行**：`powershell -File deploy.ps1 -Env jiban-mes-prod -WithGate -DryRun` 先演练，确认无误后去掉 `-DryRun` 正式执行。
+**正式库执行**：`powershell -File deploy.ps1 -Env jiban-mes-prod -Feature Gate -DryRun` 先演练，确认无误后去掉 `-DryRun` 正式执行。
 
 ### 第 4 步：移动对象与 ABNOR 界面 ✅ 测试库已完成
 

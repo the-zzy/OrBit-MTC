@@ -30,14 +30,35 @@
 ```powershell
 cd tasks/jiban-mes-prod/dev/smt-kitting-release-gate
 
-# 演练，不落库
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -WithGate -WithReport -DryRun
+# 看功能清单（各功能包含哪些步骤）
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -List
 
-# 正式装
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -WithGate -WithReport
+# 演练，不落库
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -All -DryRun
+
+# 正式装 + 装完自检
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -All -Verify
 ```
 
 **期望**：每步输出 `committed`，最后 `=== done`；`config/generated/jiban-mes-test.*.sql` 两份都生成成功（ID 按测试库实时算）。
+`-Verify` 输出 `=== 31/31 通过`。
+
+**只装单个功能**（依赖会自动补装）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -Feature UI -Verify
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -Feature Gate
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -Feature Report
+```
+
+**回滚门禁**（把两个上料过程还原成改造前）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-test -Feature Gate -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-test -Feature Gate
+```
+
+> 不回滚时的应急开关：把 `SysParameter` 的 `SMTKittingGateEnabled` 改成 `0`，门禁立即完全放行，不用动过程。
 
 **装完核对**（应该都有行）：
 
@@ -318,8 +339,8 @@ EXEC dbo.PDA_SMTKittingShiftPushDoMethod;    -- 不传日期 = 自动推"刚刚�
 演练 → 正式：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport -DryRun
-powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -WithGate -WithReport
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All
 ```
 
 **正式库上线后建议按 plan 的灰度走**：P2 移动对象只挂 1~2 条线 → P3 影子模式跑 1~2 周 → P4 才开真拦截。
