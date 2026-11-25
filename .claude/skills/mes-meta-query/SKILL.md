@@ -93,6 +93,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 ## 固定表结构
 
+### 最常写错的列名
+
+下面这些是真实踩过的，写之前先对照：
+
+| 想写 | 实际 |
+|---|---|
+| `MobileObjectDescription` | `MobileObjectDesc` |
+| `DoMethodProcedureName` / `Sequence` | `SQLDoTxn` / `MethodSequence` |
+| `MetadataFieldGroupName` | `FieldGroupName` |
+| `ParameterName` / `FieldCaption`（想查查询元条件） | `SysMetadataQuery.FieldName` |
+| `IsActive` | `IsActivity` |
+| `OrderDroidId` | `OrDroid_MobileObjectId` |
+| `MethodId`（插件下） | 插件没有方法列，方法在 `MobileObjectMethod` |
+| `IsCancel` | `SysPlugIn`、`MobileObject`、`MESTxnObject` 都没有这列 |
+| `MOQtyCompleted` | `MO` 表没有这列 |
+
 ### 插件
 
 | 表 | 关键列 |

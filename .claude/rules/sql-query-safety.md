@@ -3,6 +3,9 @@
 执行任何 MES/WMS 库 SELECT（MCP `query`）前，以下每条都成立。判定流程、规模查询 SQL、库快照见 `.claude/skills/sql-query-safety/SKILL.md`，以技能为准。
 
 - 先查规模再写语句：跑 `scripts/query_meta.ps1 -Action schema` 一次拿全列、索引、行数、体积（等价于 `sys.partitions` + `sys.allocation_units`）。行数或体积任一触发即按高级别处理。
+- **列名不许猜**。架构表列名照 `.claude/skills/mes-meta-query/SKILL.md` 的「固定表结构」，或跑 `-Action schema`；拿不准就取一次 `sys.columns` 再写。猜一次就是一轮报错。
+- **MCP `query` 只吃一条 SELECT**（以 `SELECT` 或 `WITH` 开头）。`DECLARE`、多语句、`EXEC` 会被直接拒绝，报「只允许 SELECT」/「一次只能执行一条查询」。要变量就把值内联，要分步就拆成几条查询；CTE 前面不能再有别的语句。
+- **聚合里别套子查询**：`SUM(CASE WHEN ... EXISTS(...))` 会报 130。先在派生表里把 `EXISTS` 算成 0/1 列，外层再 `SUM`。
 - **P0 禁止直查**：≥ 1 亿行或 ≥ 20 GB，以及这 13 张表：`DataChainAssembly`、`DataChain`、`DataChainMove`、`Lot`、`TestResultItem`、`WriteDataTest`、`TestResultSub`、`MOItemLot`、`material_poolHistory`、`LotFirstMove`、`Interface_CallAPIServiceLog`、`T_Download_Log`、`xml_Test`。遇到需求先停下，向用户索取主键/唯一索引等值条件并取得**逐条**授权；没有授权不执行，也不换写法绕过。
 - **P1**（≥ 1000 万行或 ≥ 5 GB）：必须有可走索引的过滤条件；禁止全表、禁止前导通配符。
 - **P2**（≥ 100 万行或 ≥ 1 GB）：禁止 `%...%`；`TOP` 必须带 `ORDER BY`。

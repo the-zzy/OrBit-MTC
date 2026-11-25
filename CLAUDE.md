@@ -58,7 +58,7 @@ Python 一律用 `.venv/Scripts/python.exe`，MCP 和脚本同源。系统 `pyth
 - **大结果不进上下文**。脚本输出重定向到文件再筛；MCP 查询只取需要的列和行数，超过 30 行先聚合/计数或收窄过滤再取明细。
 - **找文件用 Glob 或定向路径**，不要 `ls` 整个目录（`library/jiban/` 这种有几百个插件目录）。
 - **过程用到再取，取到固定位置复用**。`scripts/proc_local.py` 落到 `var/procs/{MCP名}/`，命中就 `cached`；不批量拉全库，不整份读大过程，先 grep 定位再跳读（见 `ops-proc-read` 技能）。
-- **写 SELECT 前先跑 `query_meta.ps1 -Action schema`**，一次拿全列名、索引、行数、体积，别分四次查、别猜列名。
+- **改同一文件多处时，锚点取短且唯一的一行**。长块只要前面被改过一次就必然 `String to replace not found`，白跑一轮。
 - **一次说清，别先长后短**。用户说"看不懂/说人话"时直接给简版，不要先写详细版再补一段白话版 —— 两份都留在上下文里，纯浪费 token。
 
 ## super-agent
