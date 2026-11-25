@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import seeleAvatar from './assets/seele-avatar.png'
 import AgentMessage from './components/AgentMessage.vue'
 import { useAgentChat } from './composables/useAgentChat'
+import { takeAttachments } from './utils/chatFiles'
 
 const props = defineProps({
   getContext: { type: Function, required: true },
@@ -14,14 +15,17 @@ localStorage.removeItem('orbit.aiSettings')
 const open = ref(false)
 const expanded = ref(false)
 const draft = ref('')
+const attachments = ref([])
+const fileInput = ref(null)
 const context = ref({ title: '', url: '', text: '', selection: '' })
 const conversation = ref(null)
 const input = ref(null)
 
 const chat = useAgentChat({ getContext: () => context.value })
-const { messages, sending, error } = chat
+const { messages, sending, error, source, status } = chat
 const canChat = computed(() => chat.canChat.value || props.serverConfigured)
 const contextTitle = computed(() => context.value.title || '当前页面')
+const libraries = computed(() => status.value.libraries || [])
 
 function refreshContext() {
   context.value = props.getContext()
@@ -40,16 +44,44 @@ async function scrollToEnd() {
   if (conversation.value) conversation.value.scrollTop = conversation.value.scrollHeight
 }
 
+async function addFiles(files) {
+  const added = await takeAttachments(files, attachments.value, (message) => { error.value = message })
+  if (added.length) {
+    attachments.value = attachments.value.concat(added)
+    error.value = ''
+  }
+}
+
+function onPaste(event) {
+  const files = [...(event.clipboardData?.files || [])]
+  const usable = files.some((file) => String(file.type || '').startsWith('image/') || String(file.name || '').toLowerCase().endsWith('.md'))
+  if (!usable) return
+  event.preventDefault()
+  addFiles(files)
+}
+
+function removeAttachment(index) {
+  attachments.value.splice(index, 1)
+}
+
 async function send() {
   const text = draft.value.trim()
-  if (!text || sending.value) return
+  const pending = attachments.value.slice()
+  const shots = pending.filter((item) => item.kind !== 'markdown')
+  const docs = pending.filter((item) => item.kind === 'markdown')
+  if ((!text && !pending.length) || sending.value) return
+  if (!source.value) {
+    error.value = '先选一个库：基板、总装、光元WMS 或 光元MES。'
+    return
+  }
   if (!canChat.value) {
     error.value = 'AI 助手尚未配置，请联系管理员。'
     return
   }
   refreshContext()
   draft.value = ''
-  await chat.send(text, scrollToEnd)
+  attachments.value = []
+  await chat.send(text, scrollToEnd, shots, docs)
   await scrollToEnd()
 }
 
@@ -65,6 +97,7 @@ function ask(text) {
 function clearChat() {
   chat.newConversation()
   draft.value = ''
+  attachments.value = []
   input.value?.focus()
 }
 
@@ -146,7 +179,15 @@ watch(() => props.getContext(), (value) => {
               <AgentMessage :message="message" />
               <div v-if="sending && index === messages.length - 1 && !message.timeline.length" class="thinking">正在阅读页面并思考…</div>
             </div>
-            <div v-else class="message-body">{{ message.content }}</div>
+            <div v-else class="message-body">
+              <div v-if="message.images?.length" class="shots">
+                <img v-for="(shot, shotIndex) in message.images" :key="shotIndex" :src="shot.url || shot.preview" alt="附件图片" />
+              </div>
+              <div v-if="message.files?.length" class="docs">
+                <span v-for="(file, fileIndex) in message.files" :key="fileIndex">{{ file.name }}</span>
+              </div>
+              <div v-if="message.content">{{ message.content }}</div>
+            </div>
           </article>
           <div v-if="sending && messages[messages.length - 1]?.role === 'user'" class="message assistant">
             <span class="message-role">AI</span>
@@ -155,21 +196,42 @@ watch(() => props.getContext(), (value) => {
         </div>
 
         <p v-if="error" class="ai-error chat-error" role="alert">{{ error }}</p>
+        <label class="ai-db" :class="{ pending: !source }">
+          <span>库</span>
+          <select v-model="source" aria-label="选择数据库">
+            <option value="">选一个库</option>
+            <option v-for="item in libraries" :key="item.id" :value="item.id">{{ item.label }}</option>
+          </select>
+        </label>
         <div class="ai-input">
-          <textarea
-            ref="input"
-            v-model="draft"
-            rows="2"
-            placeholder="问问当前页面，或让我去查库…"
-            :disabled="sending"
-            @keydown.enter.exact.prevent="send"
-          ></textarea>
-          <button v-if="sending" type="button" class="send-button stop" aria-label="停止" title="停止" @click="stop">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
-          </button>
-          <button v-else type="button" class="send-button" :disabled="!draft.trim()" aria-label="发送" title="发送" @click="send">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
-          </button>
+          <div v-if="attachments.length" class="pending-shots">
+            <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'markdown' }">
+              <img v-if="item.kind !== 'markdown'" :src="item.preview" alt="" />
+              <span v-else class="file-name">{{ item.name }}</span>
+              <button type="button" :aria-label="item.kind === 'markdown' ? '移除文件' : '移除图片'" title="移除" @click="removeAttachment(index)">×</button>
+            </span>
+          </div>
+          <div class="ai-input-row">
+            <textarea
+              ref="input"
+              v-model="draft"
+              rows="2"
+              :placeholder="source ? '问问当前页面，也可以贴图片或 Markdown…' : '先选一个库'"
+              :disabled="sending || !source"
+              @paste="onPaste"
+              @keydown.enter.exact.prevent="send"
+            ></textarea>
+            <button type="button" class="attach" :disabled="sending || !source" aria-label="添加图片或 Markdown" title="添加图片或 Markdown" @click="fileInput?.click()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.4" /><path d="m8 16 2.5-2.5 2 2L16 12l4 4" /></svg>
+            </button>
+            <input ref="fileInput" class="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,.md,text/markdown" multiple @change="addFiles($event.target.files); $event.target.value = ''" />
+            <button v-if="sending" type="button" class="send-button stop" aria-label="停止" title="停止" @click="stop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+            </button>
+            <button v-else type="button" class="send-button" :disabled="(!draft.trim() && !attachments.length) || !source" aria-label="发送" title="发送" @click="send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
+            </button>
+          </div>
         </div>
         <p class="ai-disclaimer">只读模式 · 记录保存在 super-agent/conversations · Enter 发送</p>
       </div>
@@ -564,10 +626,38 @@ watch(() => props.getContext(), (value) => {
 .markdown :deep(th),
 .markdown :deep(td) { padding: 4px 7px; border: 1px solid var(--ai-line); }
 
+.ai-db {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin: 0 14px 8px;
+  color: var(--ai-muted);
+  font-size: 12px;
+}
+
+.ai-db select {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ai-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ai-ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.ai-db.pending select {
+  border-color: #8a4a42;
+  background: #f8efe8;
+  color: #8a3b32;
+}
+
 .ai-input {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
   flex: none;
   margin: 0 14px;
   padding: 7px 7px 7px 11px;
@@ -575,6 +665,65 @@ watch(() => props.getContext(), (value) => {
   border-radius: 12px;
   background: white;
 }
+
+.ai-input-row { display: flex; align-items: flex-end; gap: 8px; }
+
+.pending-shots { display: flex; flex-wrap: wrap; gap: 6px; }
+.shot { position: relative; display: block; }
+.shot img { display: block; width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.shot.markdown {
+  display: flex;
+  align-items: center;
+  max-width: 160px;
+  height: 28px;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--ai-line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+.shot.markdown .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs { display: flex; flex-wrap: wrap; gap: 6px; }
+.docs span {
+  padding: 2px 8px;
+  border: 1px solid var(--ai-line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+.shot button {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ai-ink);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.attach {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--ai-line);
+  border-radius: 9px;
+  background: #f4efe6;
+  color: var(--ai-ink);
+  cursor: pointer;
+}
+.attach:disabled { color: #b3a795; cursor: default; }
+.attach svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.file { display: none; }
+.shots { display: flex; flex-wrap: wrap; gap: 6px; }
+.shots + div { margin-top: 6px; }
+.shots img { max-width: 180px; max-height: 140px; border-radius: 8px; object-fit: cover; background: #fff; }
 
 .ai-input:focus-within {
   border-color: var(--ai-accent);

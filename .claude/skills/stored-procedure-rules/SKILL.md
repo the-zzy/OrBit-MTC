@@ -344,4 +344,82 @@ GO
 
 ---
 
-> **重要提示**：违反本规则可能导致存储过程运行失败、性能低下或覆盖正在使用的代码。 
+## 8. 本库 T-SQL 陷阱（写完必查）
+
+下面每一条都在 jiban / guangyuan 等 MES 库上**实际踩过**，不是理论推演。写完过程逐条对照。
+
+### 8.1 `SELECT TOP 1 @var = ...` 查不到行时，变量**不会**被置空
+
+```sql
+-- ❌ 查不到时 @Id 还留着上一轮的值
+SELECT TOP 1 @Id = Id FROM T WHERE Key = @Key;
+IF ISNULL(@Id,'') = '' BEGIN INSERT ... END ELSE BEGIN UPDATE ... WHERE Id = @Id; END
+
+-- ✅ 先清空再查
+SET @Id = '';
+SELECT TOP 1 @Id = Id FROM T WHERE Key = @Key;
+```
+
+**后果**：循环里最常见 —— 上一轮查到 `SKRE0000000G`，这一轮查不到却仍拿它去 `UPDATE`，**改到了别的记录上**，而且不报错。
+
+自检口诀：**"查一次再决定插还是改"的写法，前面必须 `SET @var = ''`。**
+
+### 8.2 `SUM()` 聚合空集返回 `NULL`，`COUNT()` 返回 `0`
+
+```sql
+-- ❌ 空集时 @Total 是 NULL
+SELECT @Total = SUM(CASE WHEN Flag = 1 THEN 1 ELSE 0 END) FROM T WHERE ...;
+
+-- ✅
+SELECT @Total = ISNULL(SUM(CASE WHEN Flag = 1 THEN 1 ELSE 0 END), 0) FROM T WHERE ...;
+```
+
+**连锁后果**：拼字符串时**任何一段为 NULL，整个结果就是 NULL**（`NULL + 'x'` = NULL）。表现为"查出来有行，但内容列全空"。
+
+```sql
+SET @Msg = N'【标题】' + @Name + N' 共 ' + CAST(@Total AS NVARCHAR(10)) + N' 条';
+-- @Total 为 NULL 时 @Msg 整条为 NULL，不是"少了数字"
+```
+
+自检：**所有参与 `+` 拼接的变量，要么 `ISNULL` 保护，要么 `COALESCE`。**
+
+### 8.3 游标声明：变量名**不能带 `@`**
+
+```sql
+-- ❌ 本库报 Incorrect syntax near the keyword 'FOR'
+DECLARE @Cur CURSOR LOCAL FAST_FORWARD FOR SELECT ...;
+
+-- ✅
+DECLARE Cur CURSOR LOCAL FAST_FORWARD FOR SELECT ...;
+```
+
+（`DECLARE c CURSOR ...` 是可以的；报错只发生在带 `@` 时。别为了"规范"给游标加 @。）
+
+**能用集合操作就别用游标**；真要遍历，用临时表 + `WHILE` 循环（本库更稳，且不受变量名限制）。
+
+### 8.4 别拿保留字当别名
+
+`AS Proc` 直接报 `Incorrect syntax near the keyword 'Proc'`。常见保留字：`Proc`、`Procedure`、`Transaction`、`Parameter`、`Value`、`Key`、`Order`、`Group`、`Table`、`Column`、`Row`、`Text`、`Date`、`Time`、`User`、`Session`、`Level`、`Check`、`Identity`、`Rule`。
+
+自检：**别名用 `XxxName` / `XxxDesc` / `ProcName` 这种带后缀的写法**，别用裸词。
+
+### 8.5 变量声明位置
+
+- 变量是**批级作用域**：`BEGIN ... END` 块里 `DECLARE` 的变量，块外照样能用（不会自动释放，也不会报错）。
+- `WHILE` 循环体里的 `DECLARE` **只执行一次**，变量值跨轮保留 —— 正好是 8.1 出事的原因。
+- `DECLARE @x INT = 0` 的**初始化只在第一次流经时执行**，不会每轮重置。想每轮重置就在循环体里显式 `SET`。
+
+### 8.6 自检清单（交付前对照）
+
+```text
+□ 变量"查一次再决定插还是改"的地方，前面都 SET @var = ''
+□ 所有 SUM() 都套了 ISNULL(..., 0)
+□ 拼字符串前，每个变量都不会是 NULL
+□ 没有 DECLARE @xxx CURSOR
+□ 别名没有裸保留字（Proc / Value / Key / Order ...）
+□ 没有显式事务，TRY/CATCH 齐全，返回值 0 / -1 规范
+```
+
+---
+
+> **重要提示**：违反本规则可能导致存储过程运行失败、性能低下或覆盖正在使用的代码。

@@ -94,6 +94,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   const status = ref({ ready: false, model: '', modes: [] })
   const controller = ref(null)
   const savedTick = ref(0)
+  let openSerial = 0
 
   const modes = computed(() => (status.value.modes?.length ? status.value.modes : MODE_FALLBACK))
   const modeNote = computed(() => modes.value.find((item) => item.id === mode.value)?.note || '')
@@ -102,17 +103,29 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   async function loadStatus() {
     try {
       const response = await fetch('/api/agent/status')
-      if (response.ok) status.value = await response.json()
+      if (response.ok) {
+        status.value = await response.json()
+        const ids = (status.value.modes || []).map((item) => item.id)
+        if (status.value.admin === false && ids.includes('plan')) mode.value = 'plan'
+        else if (ids.length && !ids.includes(mode.value)) mode.value = ids[0]
+      }
     } catch {
       /* 保留默认值 */
     }
   }
 
-  async function send(text, onEvent) {
+  async function send(text, onEvent, images = [], files = []) {
     const prompt = String(text || '').trim()
-    if (!prompt || sending.value) return
+    const shots = (images || []).filter((item) => item?.data)
+    const docs = (files || []).filter((item) => item?.text)
+    if ((!prompt && !shots.length && !docs.length) || sending.value) return
     const context = typeof getContext === 'function' ? getContext() : {}
-    messages.value.push({ role: 'user', content: prompt })
+    messages.value.push({
+      role: 'user',
+      content: prompt,
+      images: shots.map((item) => ({ preview: item.preview, mediaType: item.mediaType })),
+      files: docs.map((item) => ({ name: item.name })),
+    })
     const reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: '' })
     messages.value.push(reply)
     sending.value = true
@@ -126,6 +139,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
           conversationId: conversationId.value,
           sessionId: sessionId.value,
           prompt,
+          images: shots.map((item) => ({ mediaType: item.mediaType, data: item.data })),
+          files: docs.map((item) => ({ name: item.name, text: item.text })),
           mode: mode.value,
           source: source.value,
           context,
@@ -184,17 +199,22 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   }
 
   async function openConversation(id) {
+    const token = ++openSerial
     controller.value?.abort()
     error.value = ''
     try {
       const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}`)
       if (!response.ok) throw new Error('读不到这段对话')
       const data = await response.json()
+      if (token !== openSerial) return null
       messages.value = data.messages || []
       sessionId.value = data.sessionId || ''
       conversationId.value = id
+      return { source: data.source || '', mode: data.mode || '' }
     } catch (err) {
+      if (token !== openSerial) return null
       error.value = err instanceof Error ? err.message : '读不到这段对话'
+      return null
     }
   }
 

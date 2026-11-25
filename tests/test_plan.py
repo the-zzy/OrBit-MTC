@@ -14,19 +14,35 @@ class PlanParseTests(unittest.TestCase):
     def test_json_fence_becomes_the_plan(self):
         text = (
             "先查了库，结论如下。\n```json\n"
-            '{"title":"报检没推送","summary":"查了 QMS MESID","target":{"mcp":"jiban","category":"ops","feature":"qms-push"},"steps":[{"title":"查 QMS","detail":"按 MESID 查"}]}\n'
+            '{"title":"报检没推送","functions":"报检","procedures":"Txn_QmsPush","userWords":"没推过去","coreRequest":"要推到 QMS","reasonable":"是","defaultSolution":"补推","impactScope":"这一张单","accepted":"否","handoff":true,"target":{"mcp":"jiban","category":"ops","feature":"qms-push"}}\n'
             "```"
         )
         parsed = agent_plan.extract_plan(text)
         self.assertEqual(parsed["title"], "报检没推送")
+        self.assertEqual(parsed["functions"], "报检")
+        self.assertEqual(parsed["procedures"], "Txn_QmsPush")
+        self.assertEqual(parsed["userWords"], "没推过去")
+        self.assertEqual(parsed["coreRequest"], "要推到 QMS")
+        self.assertEqual(parsed["reasonable"], "是")
+        self.assertEqual(parsed["defaultSolution"], "补推")
+        self.assertEqual(parsed["impactScope"], "这一张单")
+        self.assertEqual(parsed["accepted"], "否")
+        self.assertTrue(parsed["handoff"])
         self.assertEqual(parsed["target"]["mcp"], "jiban-mes-prod")
         self.assertEqual(parsed["target"]["feature"], "qms-push")
-        self.assertEqual(parsed["steps"][0]["title"], "查 QMS")
 
-    def test_text_without_json_falls_back_to_summary(self):
+    def test_user_requirement_asks_in_plain_language(self):
+        text = agent_plan.user_requirement_instructions("jiban-mes-prod", "基板")
+        self.assertIn("正文只写问题", text)
+        self.assertIn("不要问对方数据库", text)
+        self.assertIn("页面不会展示这段", text)
+        self.assertIn("handoff 必须是 false", text)
+        self.assertIn("jiban-mes-prod", text)
+
+    def test_text_without_json_falls_back_to_user_words(self):
         parsed = agent_plan.extract_plan("只有一段说明。")
-        self.assertEqual(parsed["summary"], "只有一段说明。")
-        self.assertEqual(parsed["steps"], [])
+        self.assertEqual(parsed["userWords"], "只有一段说明。")
+        self.assertFalse(parsed["handoff"])
 
     def test_short_library_name_is_expanded(self):
         self.assertEqual(agent_plan.normalize_target({"mcp": "guangyuan-wms"})["mcp"], "guangyuan-wms-prod")
@@ -61,10 +77,19 @@ class PlanLifecycleTests(unittest.TestCase):
             item.stop()
         self.folder.cleanup()
 
+    def test_open_questions_keep_the_plan_collecting(self):
+        plan = agent_plan.apply_agent_result(
+            "chat-003",
+            agent_plan.extract_plan('```json\n{"title":"还要问","handoff":false,"coreRequest":"功能名还没有"}\n```'),
+        )
+        self.assertEqual(plan["status"], agent_plan.STATUS_COLLECTING)
+        self.assertEqual(plan["coreRequest"], "功能名还没有")
+        self.assertFalse(plan["handoff"])
+
     def test_agent_result_creates_a_plan_and_pushes_it_to_review(self):
         plan = agent_plan.apply_agent_result(
             "chat-001",
-            agent_plan.extract_plan('```json\n{"title":"收集","steps":[{"title":"查"}]}\n```'),
+            agent_plan.extract_plan('```json\n{"title":"收集","handoff":true,"coreRequest":"要改提示"}\n```'),
         )
         self.assertEqual(plan["status"], agent_plan.STATUS_REVIEW)
         self.assertEqual(plan["conversationId"], "chat-001")
@@ -77,7 +102,7 @@ class PlanLifecycleTests(unittest.TestCase):
 
         second = agent_plan.apply_agent_result("chat-002", agent_plan.extract_plan('```json\n{"title":"第二版"}\n```'))
         self.assertNotEqual(second["id"], first["id"])
-        self.assertEqual(second["status"], agent_plan.STATUS_REVIEW)
+        self.assertEqual(second["status"], agent_plan.STATUS_COLLECTING)
         self.assertEqual(agent_plan.read_plan(first["id"])["status"], agent_plan.STATUS_ARCHIVED)
 
     def test_archive_writes_the_task_document_and_the_readme_row(self):
@@ -86,9 +111,16 @@ class PlanLifecycleTests(unittest.TestCase):
             plan,
             {
                 "title": "报检推送排查",
-                "summary": "查 QMS MESID 找漏推原因",
+                "functions": "报检",
+                "procedures": "Txn_QmsPush",
+                "userWords": "没推过去",
+                "coreRequest": "要推到 QMS",
+                "reasonable": "是",
+                "defaultSolution": "补推这一张",
+                "impactScope": "这一张单",
+                "accepted": "否",
+                "handoff": True,
                 "target": {"mcp": "jiban-mes-prod", "category": "ops", "feature": "qms-movedate-push"},
-                "steps": [{"title": "查 MESID", "detail": "按批号查", "done": True}],
             },
         )
         archived = agent_plan.archive_plan(plan)
@@ -97,7 +129,10 @@ class PlanLifecycleTests(unittest.TestCase):
         self.assertTrue(document.is_file())
         text = document.read_text(encoding="utf-8")
         self.assertIn("# 报检推送排查", text)
-        self.assertIn("- [x] 查 MESID", text)
+        self.assertIn("## 涉及的功能", text)
+        self.assertIn("Txn_QmsPush", text)
+        self.assertIn("## 是否转接管理员", text)
+        self.assertIn("是", text)
         self.assertEqual(archived["archivePath"], "tasks/jiban-mes-prod/ops/qms-movedate-push/plan.md")
 
         readme = (self.tasks / "README.md").read_text(encoding="utf-8")
@@ -144,13 +179,21 @@ class PlanApiTests(unittest.TestCase):
             f"/api/agent/plans/{plan_id}",
             json={
                 "title": "改一改",
-                "summary": "说明",
+                "functions": "报检",
+                "procedures": "Txn_QmsPush",
+                "userWords": "没推过去",
+                "coreRequest": "要推到 QMS",
+                "reasonable": "是",
+                "defaultSolution": "补推",
+                "impactScope": "这一张单",
+                "accepted": "否",
+                "handoff": False,
                 "target": {"mcp": "jiban-mes-prod", "category": "dev", "feature": "demo-task"},
-                "steps": [{"id": "s1", "title": "第一步", "detail": "做什么", "done": False}],
             },
         )
         self.assertEqual(saved.status_code, 200)
-        self.assertEqual(saved.json()["steps"][0]["title"], "第一步")
+        self.assertEqual(saved.json()["coreRequest"], "要推到 QMS")
+        self.assertEqual(saved.json()["procedures"], "Txn_QmsPush")
 
         submitted = self.client.post(f"/api/agent/plans/{plan_id}/submit")
         self.assertEqual(submitted.json()["status"], "review")
@@ -170,15 +213,13 @@ class PlanApiTests(unittest.TestCase):
             f"/api/agent/plans/{plan_id}",
             json={
                 "title": "x",
-                "summary": "",
                 "target": {"mcp": "jiban-mes-prod", "category": "dev", "feature": "demo-task"},
-                "steps": [],
             },
         )
         self.client.post(f"/api/agent/plans/{plan_id}/complete")
         again = self.client.put(
             f"/api/agent/plans/{plan_id}",
-            json={"title": "y", "summary": "", "target": {}, "steps": []},
+            json={"title": "y", "target": {}},
         )
         self.assertEqual(again.status_code, 409)
 

@@ -34,7 +34,7 @@ const modules = [
   { id: 'logic', label: '功能逻辑' },
 ]
 const moduleIds = new Set(modules.map((item) => item.id))
-const visibleModules = computed(() => modules.filter((item) => loginRole.value === 'admin' || item.id !== 'agent'))
+const visibleModules = computed(() => modules)
 
 function readRoute() {
   const path = decodeURIComponent(window.location.pathname)
@@ -270,14 +270,9 @@ async function loadBoard() {
   }
 }
 
-function applyRole() {
-  if (loginRole.value !== 'admin' && current.value === 'agent') current.value = 'env'
-}
-
 async function enter(identity) {
   loginUser.value = identity?.user || ''
   loginRole.value = identity?.role || 'user'
-  applyRole()
   auth.value = 'in'
   if (openSkillId.value) openSkill({ id: openSkillId.value })
   else remember()
@@ -308,7 +303,6 @@ onMounted(async () => {
     }
     loginUser.value = data.user || ''
     loginRole.value = data.role || 'user'
-    applyRole()
     auth.value = 'in'
   } catch {
     auth.value = 'out'

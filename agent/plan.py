@@ -48,23 +48,84 @@ for _name in MCP_NAMES:
     MCP_ALIASES.setdefault(_short, _name)
     MCP_ALIASES.setdefault(_short.split("-")[0], _name)
 
-AGENT_INSTRUCTIONS = """【计划模式】
-这一回合只做收集和方案设计，不要改动任何东西，也不要执行写操作。
+CARD_JSON = """{
+  "title": "一句话总结",
+  "functions": "涉及的功能，写插件命令或界面名",
+  "procedures": "涉及的存储过程名，没有就写无",
+  "userWords": "用户描述的原话，尽量照录",
+  "coreRequest": "用户核心诉求",
+  "reasonable": "是 或 否 或 未确认",
+  "defaultSolution": "默认解决方案",
+  "impactScope": "默认解决方案影响的范围",
+  "accepted": "是 或 否 或 未确认",
+  "handoff": false,
+  "target": {"mcp": "jiban-mes-prod", "category": "ops", "feature": "english-feature-name"}
+}"""
 
-先把事实查清楚（读仓库、查库），再给出能落地的实施计划。
+AGENT_INSTRUCTIONS = """【计划模式】
+这一回合只做收集和写任务卡，不要改动任何东西，也不要执行写操作。
+
+先把事实查清楚（读仓库、查库），再写成一张任务卡。
 最后用一个 ```json 代码块收尾，代码块里不要再夹别的说明。格式：
 
-{
-  "title": "任务标题",
-  "summary": "这次要做什么、动到哪几套库和表、怎么验收",
-  "target": {"mcp": "jiban-mes-prod", "category": "dev", "feature": "english-feature-name"},
-  "steps": [
-    {"title": "步骤标题", "detail": "这一步查什么、改哪里、产出什么"}
-  ]
-}
+""" + CARD_JSON + """
 
 mcp 只能从这些里面选：""" + "、".join(MCP_NAMES) + """。
-category 只能是 """ + "、".join(CATEGORIES) + """。feature 用小写英文和连字符。"""
+category 只能是 """ + "、".join(CATEGORIES) + """。feature 用小写英文和连字符。
+还有没问清的点就继续问，handoff 必须是 false。问清了、要交给管理员处理时，handoff 写 true。"""
+
+# 普通用户计划模式只能提交需求，库就这四套正式环境。
+USER_PLAN_LIBRARIES = (
+    {"id": "jiban-mes-prod", "label": "基板"},
+    {"id": "zongzhuang-mes-prod", "label": "总装"},
+    {"id": "guangyuan-wms-prod", "label": "光元WMS"},
+    {"id": "guangyuan-mes-prod", "label": "光元MES"},
+)
+
+
+def user_requirement_instructions(source: str, label: str) -> str:
+    """普通用户提交需求：问清需求和难点，再写成任务卡交给管理员。"""
+    return f"""【提交需求】
+对方是现场用户，在提交需求，不是来做开发。只判断现有功能能不能做。
+不新建表、元对象、看板、API、标签，不给改过程、写库或执行的步骤。
+
+库已经选定，只能查这一套正式库：{label}（{source}）。不要换库，不要碰测试库，也不要查另外三套。
+
+查库、读文件只在后台做，用来把需求问完整、把难点讲清楚。不要把排查过程写给对方。
+
+回复正文只写给对方看的话，用现场能懂的说法。正文里不要出现这些：
+你正在查什么、读了哪个文件、文件路径、表名、过程名、插件内部名、SQL、代码、任务卡字段名。
+也不要问对方数据库、表或过程叫什么，这些你自己查。
+
+要问的是需求本身，用来把任务卡补全：是哪个界面、要做到哪一步、和现在的做法差在哪、会影响谁、现有做法对方能不能接受。
+难点用对方听得懂的话讲：现有这个界面做不到的事、做下去会碰到谁、需要对方拍板的点。不要把难点写成技术方案。
+
+按这个顺序做，步骤本身不要写进回复：
+1. 没有功能名或界面名，先问是哪个界面。不要猜。
+2. 对照现有功能，看这个需求现在能不能做到。
+3. 需求还没说清，或者做下去会卡住：正文只写问题。每个问题说明卡在哪里、需要对方定什么。一次把还缺的问完。
+4. 还有难点就不要给方案，也不要说已经交给管理员。任务卡先填已经知道的项，reasonable、accepted 写未确认，defaultSolution 留空，handoff 必须是 false。
+5. 没有难点了，才在正文里讲一个默认做法、会影响谁，并问接不接受。
+6. 对方接受，accepted 写 是，handoff 写 false。
+7. 对方不接受，或现有功能做不到、必须管理员处理，handoff 写 true。正文用口语重述核心诉求、难点和默认做法。
+
+全文最后单独放一个 ```json 代码块。页面不会展示这段，只用来写任务卡。代码块前后不要再解释。格式：
+
+{{
+  "title": "一句话总结",
+  "functions": "涉及的功能",
+  "procedures": "涉及的存储过程，没有就写无",
+  "userWords": "用户描述的原话",
+  "coreRequest": "用户核心诉求",
+  "reasonable": "是 或 否 或 未确认",
+  "defaultSolution": "默认解决方案",
+  "impactScope": "默认解决方案影响的范围",
+  "accepted": "是 或 否 或 未确认",
+  "handoff": false,
+  "target": {{"mcp": "{source}", "category": "ops", "feature": "english-feature-name"}}
+}}
+
+feature 用小写英文和连字符。还有难点，或对方还没表态时，handoff 必须是 false。"""
 
 
 class PlanError(RuntimeError):
@@ -118,20 +179,22 @@ def list_plans(conversation_id: str = "") -> list[dict]:
             continue
         if conversation_id and str(data.get("conversationId") or "") != conversation_id:
             continue
+        card = card_from(data)
+        card["handoff"] = bool(data.get("handoff"))
         items.append(
             {
                 "id": data.get("id", path.stem),
                 "title": data.get("title", ""),
-                "summary": data.get("summary", ""),
                 "status": data.get("status", STATUS_COLLECTING),
                 "statusLabel": STATUS_LABELS.get(str(data.get("status") or ""), "收集中"),
                 "target": data.get("target") or {},
-                "steps": data.get("steps") or [],
                 "conversationId": data.get("conversationId", ""),
+                "account": data.get("account", ""),
                 "archivePath": data.get("archivePath", ""),
                 "history": data.get("history") or [],
                 "createdAt": data.get("createdAt", ""),
                 "updatedAt": data.get("updatedAt", ""),
+                **card,
             }
         )
     items.sort(key=lambda item: str(item.get("updatedAt") or ""), reverse=True)
@@ -184,8 +247,55 @@ def normalize_steps(raw) -> list[dict]:
     return steps[:60]
 
 
+def blank_card() -> dict:
+    return {
+        "functions": "",
+        "procedures": "",
+        "userWords": "",
+        "coreRequest": "",
+        "reasonable": "",
+        "defaultSolution": "",
+        "impactScope": "",
+        "accepted": "",
+        "handoff": False,
+    }
+
+
+def normalize_choice(value: str) -> str:
+    text = str(value or "").strip()
+    lowered = text.lower()
+    if text in ("是", "合理", "接受") or lowered in ("yes", "true"):
+        return "是"
+    if text in ("否", "不合理", "不接受") or lowered in ("no", "false"):
+        return "否"
+    if text in ("未确认", "未知", "还没问"):
+        return "未确认"
+    return ""
+
+
+def normalize_handoff(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    return normalize_choice(value) == "是"
+
+
+def card_from(data: dict) -> dict:
+    card = blank_card()
+    card["functions"] = str(data.get("functions") or "").strip()[:4000]
+    card["procedures"] = str(data.get("procedures") or "").strip()[:4000]
+    card["userWords"] = str(data.get("userWords") or data.get("user_words") or "").strip()[:8000]
+    card["coreRequest"] = str(data.get("coreRequest") or data.get("core_request") or "").strip()[:4000]
+    card["reasonable"] = normalize_choice(data.get("reasonable"))
+    card["defaultSolution"] = str(data.get("defaultSolution") or data.get("default_solution") or "").strip()[:8000]
+    card["impactScope"] = str(data.get("impactScope") or data.get("impact_scope") or "").strip()[:4000]
+    card["accepted"] = normalize_choice(data.get("accepted"))
+    if "handoff" in data or "ready" in data:
+        card["handoff"] = normalize_handoff(data.get("handoff", data.get("ready")))
+    return card
+
+
 def extract_plan(text: str) -> dict:
-    """从 Agent 输出里抠出结构化计划。找不到 JSON 就把整段文字当说明。"""
+    """从 Agent 输出里抠出任务卡。找不到 JSON 就把整段文字当用户原话。"""
     blocks = re.findall(r"```json\s*(.*?)```", text or "", re.S)
     for block in reversed(blocks):
         try:
@@ -194,17 +304,19 @@ def extract_plan(text: str) -> dict:
             continue
         if not isinstance(data, dict):
             continue
-        return {
+        parsed = {
             "title": str(data.get("title") or "").strip()[:300],
-            "summary": str(data.get("summary") or "").strip()[:8000],
             "target": normalize_target(data.get("target")),
-            "steps": normalize_steps(data.get("steps")),
+            **card_from(data),
         }
+        if "handoff" in data or "ready" in data:
+            parsed["handoffSet"] = True
+        return parsed
     return {
         "title": "",
-        "summary": (text or "").strip()[:8000],
         "target": normalize_target({}),
-        "steps": [],
+        **blank_card(),
+        "userWords": (text or "").strip()[:8000],
     }
 
 
@@ -212,85 +324,101 @@ def new_plan(conversation_id: str = "", title: str = "") -> dict:
     plan = {
         "id": f"plan-{secrets.token_hex(6)}",
         "title": title.strip()[:300],
-        "summary": "",
         "status": STATUS_COLLECTING,
         "target": normalize_target({}),
-        "steps": [],
         "conversationId": conversation_id,
         "archivePath": "",
         "createdAt": now(),
         "updatedAt": now(),
         "history": [{"at": now(), "to": STATUS_COLLECTING, "note": "开始收集"}],
+        **blank_card(),
     }
     return write_plan(plan)
 
 
+def fill_card(plan: dict, extracted: dict) -> None:
+    for key, value in card_from(extracted).items():
+        if key == "handoff":
+            if extracted.get("handoffSet"):
+                plan["handoff"] = value
+            continue
+        if value:
+            plan[key] = value
+
+
 def apply_agent_result(conversation_id: str, extracted: dict) -> dict:
-    """Agent 跑完一轮，把计划补上并推进到「待优化」。"""
+    """Agent 跑完一轮，把任务卡补上。handoff 为真才转接管理员。"""
     plan = latest_plan(conversation_id)
     if plan is None or plan.get("status") == STATUS_ARCHIVED:
         plan = new_plan(conversation_id, extracted.get("title", ""))
 
     if extracted.get("title"):
         plan["title"] = extracted["title"]
-    if extracted.get("summary"):
-        plan["summary"] = extracted["summary"]
-    if extracted.get("steps"):
-        plan["steps"] = extracted["steps"]
-    target = normalize_target(extracted.get("target"))
+    fill_card(plan, extracted)
+    raw_target = extracted.get("target") if isinstance(extracted.get("target"), dict) else {}
+    target = normalize_target(raw_target)
     current = plan.get("target") or {}
+    explicit_category = str(raw_target.get("category") or "").strip().lower()
     plan["target"] = {
         "mcp": target["mcp"] or current.get("mcp", ""),
-        "category": target["category"] or current.get("category", "dev"),
+        "category": explicit_category if explicit_category in CATEGORIES else (current.get("category") or "dev"),
         "feature": target["feature"] or current.get("feature", ""),
     }
     if not plan.get("title"):
         plan["title"] = "未命名任务"
-    return set_status(plan, STATUS_REVIEW, "Agent 收集完了，提交给你看")
+    if plan.get("handoff"):
+        return set_status(plan, STATUS_REVIEW, "转接管理员")
+    return set_status(plan, STATUS_COLLECTING, "还在确认，不转接")
 
 
 def apply_edits(plan: dict, payload: dict) -> dict:
     plan["title"] = str(payload.get("title") or plan.get("title") or "").strip()[:300]
-    plan["summary"] = str(payload.get("summary", plan.get("summary") or "")).strip()[:8000]
-    plan["target"] = normalize_target(payload.get("target", plan.get("target")))
-    plan["steps"] = normalize_steps(payload.get("steps", plan.get("steps")))
+    card = card_from(payload)
+    card["handoff"] = normalize_handoff(payload.get("handoff"))
+    plan.update(card)
+    if "target" in payload:
+        plan["target"] = normalize_target(payload.get("target"))
+    if plan.get("handoff") and plan.get("status") == STATUS_COLLECTING:
+        return set_status(plan, STATUS_REVIEW, "转接管理员")
     return write_plan(plan)
 
 
 def set_status(plan: dict, status: str, note: str = "") -> dict:
     previous = str(plan.get("status") or "")
-    if previous == status:
-        return plan
-    plan["status"] = status
-    history = plan.get("history")
-    if not isinstance(history, list):
-        history = []
-    history.append({"at": now(), "from": previous, "to": status, "note": note})
-    plan["history"] = history
+    if previous != status:
+        plan["status"] = status
+        history = plan.get("history")
+        if not isinstance(history, list):
+            history = []
+        history.append({"at": now(), "from": previous, "to": status, "note": note})
+        plan["history"] = history
     return write_plan(plan)
 
 
 def plan_markdown(plan: dict) -> str:
     target = plan.get("target") or {}
+    fields = (
+        ("标题（总结）", plan.get("title") or "未命名任务"),
+        ("涉及的功能", plan.get("functions")),
+        ("涉及存储过程", plan.get("procedures")),
+        ("用户描述的原话记录", plan.get("userWords")),
+        ("用户核心诉求", plan.get("coreRequest")),
+        ("诉求是否合理", plan.get("reasonable") or "未确认"),
+        ("默认解决方案", plan.get("defaultSolution")),
+        ("默认解决方案影响的范围", plan.get("impactScope")),
+        ("用户是否接受默认解决方案", plan.get("accepted") or "未确认"),
+        ("是否转接管理员", "是" if plan.get("handoff") else "否"),
+    )
     lines = [f"# {plan.get('title') or '未命名任务'}", ""]
     lines.append(f"- 库：{target.get('mcp') or '未指定'}")
     lines.append(f"- 类别：{target.get('category') or 'dev'}")
     lines.append(f"- 归档时间：{now()}")
     lines.append("")
-    lines.append((plan.get("summary") or "").strip() or "（没有说明）")
-    lines.append("")
-    lines.append("## 步骤")
-    lines.append("")
-    steps = plan.get("steps") or []
-    if not steps:
-        lines.append("- （还没有步骤）")
-    for step in steps:
-        mark = "x" if step.get("done") else " "
-        lines.append(f"- [{mark}] {step.get('title') or '未命名步骤'}")
-        detail = str(step.get("detail") or "").strip()
-        if detail:
-            lines.append(f"  - {detail}")
-    lines.append("")
+    for label, value in fields:
+        lines.append(f"## {label}")
+        lines.append("")
+        lines.append(str(value or "").strip() or "（空）")
+        lines.append("")
     return "\n".join(lines)
 
 

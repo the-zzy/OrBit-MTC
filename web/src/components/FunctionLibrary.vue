@@ -78,18 +78,18 @@ const kindCounts = computed(() => {
 })
 
 const searching = computed(() => !!query.value.trim())
-const showingAll = computed(() => !searching.value && selectedKind.value === allKind)
-const showingOrDroid = computed(() => !searching.value && selectedKind.value === ordroidKind)
-const showingTypes = computed(() => searching.value || showingAll.value)
+const showingAll = computed(() => selectedKind.value === allKind)
+const showingOrDroid = computed(() => selectedKind.value === ordroidKind)
+const showingTypes = computed(() => showingAll.value)
 const shownRows = computed(() => {
-  if (searching.value) {
-    const q = query.value.trim().toLowerCase()
-    return [...activeRows.value].sort((a, b) => (
-      Number(b.c.toLowerCase() === q) - Number(a.c.toLowerCase() === q)
-    ))
-  }
-  if (showingAll.value) return activeRows.value
-  return activeRows.value.filter((row) => functionKind(row) === selectedKind.value)
+  const rows = showingAll.value
+    ? activeRows.value
+    : activeRows.value.filter((row) => functionKind(row) === selectedKind.value)
+  if (!searching.value) return rows
+  const q = query.value.trim().toLowerCase()
+  return [...rows].sort((a, b) => (
+    Number(b.c.toLowerCase() === q) - Number(a.c.toLowerCase() === q)
+  ))
 })
 
 function rowFor(command) {
@@ -134,14 +134,8 @@ async function pullFunctions() {
 
 watch(selectedKind, rememberList)
 
-watch(query, (value) => {
+watch(query, () => {
   rememberList()
-  const q = value.trim().toLowerCase()
-  if (!q) return
-  const exact = activeRows.value.filter((row) => row.c.toLowerCase() === q)
-  const candidates = exact.length ? exact : activeRows.value
-  const kinds = [...new Set(candidates.map(functionKind))]
-  if (kinds.length === 1) selectedKind.value = kinds[0]
   if (ledger.value) ledger.value.scrollTop = 0
 })
 
@@ -186,7 +180,10 @@ function getAiContext() {
   const lines = [`「${plantLabel.value}」功能列表，共 ${activeRows.value.length} 个功能（${counts}）。`]
   if (searching.value || selectedKind.value !== allKind) {
     const rows = shownRows.value
-    const scope = searching.value ? `搜索「${query.value.trim()}」` : `筛选「${kindLabel(selectedKind.value)}」`
+    const scope = [
+      selectedKind.value !== allKind ? `筛选「${kindLabel(selectedKind.value)}」` : '',
+      searching.value ? `搜索「${query.value.trim()}」` : '',
+    ].filter(Boolean).join('，')
     lines.push(`用户正在${scope}，匹配 ${rows.length} 条：`)
     lines.push(...rows.slice(0, 150).map((row) => `${row.c} ${row.n}${row.o ? `（${row.o}）` : ''}`))
     if (rows.length > 150) lines.push(`……其余 ${rows.length - 150} 条从略，可让用户换个关键词。`)
@@ -231,7 +228,7 @@ defineExpose({
         v-for="kind in kindOrder"
         :key="kind"
         type="button"
-        :class="{ on: !searching && selectedKind === kind }"
+        :class="{ on: selectedKind === kind }"
         @click="pickKind(kind)"
       >
         <svg

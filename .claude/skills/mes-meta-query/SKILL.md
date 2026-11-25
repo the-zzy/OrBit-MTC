@@ -9,6 +9,10 @@ description: >-
 
 架构表在所有 MES 库里结构一致，字段完全一样。表或列查不到就是环境问题，不是要换一套查法。
 
+> 本技能**只读**。要新建/改造对象，走对应技能：
+> 查询元对象（报表）→ `dev-report-metadata`；静态事务 → `dev-static-txn`；
+> 移动事务 → `dev`；存储过程 → `stored-procedure-rules`。
+
 工具：`scripts/query_meta.ps1`。只读，复用 `db/catalog/{MCP名}` 和 `secrets/{MCP名}.env` 的连接，不输出凭据。
 
 ## 先定对象类型
@@ -49,7 +53,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 | `params` | 事务对象名或 ID | 静态/移动事务对象的字段和按钮 |
 | `search` | 名称片段 | 插件、元对象、静态事务、移动事务、SysObject |
 | `menu` | 插件命令 | 应用 / 用户组 / 菜单组 |
-| `proc` | 过程名 | `sys.sql_modules.definition` |
+| `proc` | 过程名 | 默认落到 `var/procs/{Env}/{过程名}.sql`，只返回路径和大小；加 `-Full` 才返回全文 |
 | `schema` | 表名 | 列、类型、可空、自增、索引（含键列/包含列）、行数、体积，一次拿全 |
 | `sql` | `-Sql "SELECT ..."` | 一条只读查询结果，最多 `-Limit` 行（默认 200） |
 
@@ -76,7 +80,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 # 看过程定义：优先落到固定位置复用，不要每次回库
 .venv/Scripts/python.exe -I scripts/proc_local.py --source jiban-mes-prod --name AlreadyCancelSNQueryDoMethod
-# 只有该库没有 MCP procedure 工具、且不想落盘时，才用：
+# 没有 proc_local 时，-Action proc 也只落盘返回路径；确实要全文再加 -Full
 ... -Action proc -Key AlreadyCancelSNQueryDoMethod
 ```
 

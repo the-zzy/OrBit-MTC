@@ -1,9 +1,10 @@
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import AgentMessage from './AgentMessage.vue'
 import PlanCard from './PlanCard.vue'
 import { useAgentChat } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
+import { takeAttachments } from '../utils/chatFiles'
 
 const planState = usePlan()
 const { plan: currentPlan, busy: planBusy, error: planError } = planState
@@ -16,6 +17,8 @@ const archived = ref([])
 const railView = ref('chat')
 const listError = ref('')
 const draft = ref('')
+const attachments = ref([])
+const fileInput = ref(null)
 const scroller = ref(null)
 const input = ref(null)
 
@@ -27,6 +30,7 @@ const MODE_TABS = [
 const activeId = computed(() => chat.conversationId.value)
 const canChat = computed(() => chat.canChat.value)
 const isPlan = computed(() => mode.value === 'plan')
+const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
 const visibleList = computed(() => (archivedView.value ? archived.value : conversations.value))
 const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史对话'))
@@ -35,10 +39,45 @@ const modeTabs = computed(() => {
   if (!available.length) return MODE_TABS
   return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
 })
-const serverOptions = computed(() => {
-  const list = status.value.servers || []
-  return status.value.admin === false ? list.filter((name) => !name.endsWith('-test')) : list
+const serverOptions = computed(() => status.value.libraries || [])
+const pickedLibrary = computed(() => serverOptions.value.find((item) => item.id === source.value) || null)
+const planWritten = computed(() => {
+  const plan = currentPlan.value
+  if (!plan) return false
+  return ['functions', 'procedures', 'userWords', 'coreRequest', 'defaultSolution', 'impactScope'].some((key) => String(plan[key] || '').trim())
 })
+const planOpen = ref(false)
+const planAnchor = ref(null)
+const planBox = ref({ top: 52, right: 16, maxHeight: 560 })
+const planStatusLabel = computed(() => {
+  const value = currentPlan.value?.status || ''
+  if (isRegular.value && value === 'review') return '已交给管理员'
+  return { collecting: '收集中', review: '待优化', archived: '已归档' }[value] || '收集中'
+})
+
+function placePlan() {
+  const el = planAnchor.value
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  planBox.value = {
+    top: Math.round(rect.bottom + 8),
+    right: Math.max(12, Math.round(window.innerWidth - rect.right)),
+    maxHeight: Math.max(220, Math.round(window.innerHeight - rect.bottom - 20)),
+  }
+}
+
+function togglePlan() {
+  if (planOpen.value) {
+    planOpen.value = false
+    return
+  }
+  placePlan()
+  planOpen.value = true
+}
+
+function onPlanKey(event) {
+  if (event.key === 'Escape') planOpen.value = false
+}
 
 function setMode(id) {
   mode.value = id
@@ -72,16 +111,46 @@ async function scrollToEnd() {
 }
 
 function startNew() {
+  planOpen.value = false
   chat.newConversation()
   currentPlan.value = null
   draft.value = ''
+  attachments.value = []
   nextTick(() => input.value?.focus())
+}
+
+function knownLibrary(id) {
+  const name = String(id || '')
+  return serverOptions.value.some((item) => item.id === name) ? name : ''
+}
+
+function libraryFromMessages(list) {
+  const items = list || []
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    const timeline = items[i].timeline || []
+    for (let j = timeline.length - 1; j >= 0; j -= 1) {
+      const parts = String(timeline[j].rawName || '').split('__')
+      if (parts[0] === 'mcp' && parts[1]) return parts[1]
+    }
+  }
+  return ''
 }
 
 async function open(id) {
   if (id === activeId.value) return
-  await chat.openConversation(id)
+  planOpen.value = false
+  const opened = await chat.openConversation(id)
+  if (!opened) return
+  currentPlan.value = null
   await planState.load(id)
+  const next = knownLibrary(opened.source)
+    || knownLibrary(libraryFromMessages(messages.value))
+    || knownLibrary(currentPlan.value?.target?.mcp)
+  if (next) source.value = next
+  const modeIds = modeTabs.value.map((tab) => tab.id)
+  if (opened.mode && modeIds.includes(opened.mode)) mode.value = opened.mode
+  draft.value = ''
+  attachments.value = []
   await scrollToEnd()
 }
 
@@ -123,24 +192,54 @@ function toggleRail() {
   railView.value = archivedView.value ? 'chat' : 'tasks'
 }
 
+async function addFiles(files) {
+  const added = await takeAttachments(files, attachments.value, (message) => { error.value = message })
+  if (added.length) {
+    attachments.value = attachments.value.concat(added)
+    error.value = ''
+  }
+}
+
+function onPaste(event) {
+  const files = [...(event.clipboardData?.files || [])]
+  const usable = files.some((file) => String(file.type || '').startsWith('image/') || String(file.name || '').toLowerCase().endsWith('.md'))
+  if (!usable) return
+  event.preventDefault()
+  addFiles(files)
+}
+
+function removeAttachment(index) {
+  attachments.value.splice(index, 1)
+}
+
 async function send() {
   const text = draft.value.trim()
-  if (!text || sending.value) return
+  const pending = attachments.value.slice()
+  const shots = pending.filter((item) => item.kind !== 'markdown')
+  const docs = pending.filter((item) => item.kind === 'markdown')
+  if ((!text && !pending.length) || sending.value) return
+  if (!source.value) {
+    error.value = '先选一个库：基板、总装、光元WMS 或 光元MES。'
+    return
+  }
   if (!canChat.value) {
     await chat.loadStatus()
     if (!chat.canChat.value) return
   }
-  // 计划模式先立一张空计划，Agent 这一轮收集完直接往里填。
+  // 计划模式先把库记到任务卡上。卡的内容由助手写，不让人开一张空卡。
   if (isPlan.value && !currentPlan.value) {
-    await planState.create(chat.conversationId.value, text.slice(0, 40))
+    await planState.create(chat.conversationId.value, text.slice(0, 40), source.value)
   }
   draft.value = ''
-  await chat.send(text, scrollToEnd)
+  attachments.value = []
+  await chat.send(text, scrollToEnd, shots, docs)
   await scrollToEnd()
 }
 
-async function createPlan() {
-  await planState.create(chat.conversationId.value, '')
+function pickLibrary(id) {
+  source.value = id
+  error.value = ''
+  nextTick(() => input.value?.focus())
 }
 
 async function savePlan(value) {
@@ -148,7 +247,7 @@ async function savePlan(value) {
 }
 
 async function submitPlan(value) {
-  await planState.save(value)
+  await planState.save({ ...value, handoff: true })
   await planState.submit()
 }
 
@@ -178,8 +277,31 @@ watch(() => chat.savedTick.value, () => {
 
 // 切到计划模式时，把这段对话已有的计划捞出来。
 watch(isPlan, async (on) => {
-  if (!on || currentPlan.value) return
+  if (!on) {
+    planOpen.value = false
+    return
+  }
+  if (currentPlan.value) return
   await planState.load(chat.conversationId.value)
+})
+
+watch(planWritten, (on) => {
+  if (!on) planOpen.value = false
+})
+
+watch(planOpen, (on) => {
+  if (on) {
+    window.addEventListener('resize', placePlan)
+    window.addEventListener('keydown', onPlanKey)
+  } else {
+    window.removeEventListener('resize', placePlan)
+    window.removeEventListener('keydown', onPlanKey)
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', placePlan)
+  window.removeEventListener('keydown', onPlanKey)
 })
 
 onMounted(async () => {
@@ -240,15 +362,46 @@ onMounted(async () => {
       <header class="head">
         <div class="head-info">
           <strong>super-agent</strong>
-          <span>{{ status.model || '模型未接入' }}<span v-if="status.servers?.length"> · {{ status.servers.length }} 套库</span></span>
+          <span>{{ status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : '请先选库' }}</span>
+          <button v-if="pickedLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
         </div>
         <div class="head-right">
-          <label class="db-pick" title="这一轮只查选中的库；换库就换选择">
-            <select v-model="source">
-              <option value="">全部库</option>
-              <option v-for="name in serverOptions" :key="name" :value="name">{{ name }}</option>
-            </select>
-          </label>
+          <div v-if="isPlan && planWritten" class="plan-dock">
+            <button
+              ref="planAnchor"
+              type="button"
+              class="plan-chip"
+              :class="{ on: planOpen }"
+              :aria-expanded="planOpen"
+              :title="currentPlan?.title || '任务卡'"
+              @click="togglePlan"
+            >
+              <span>任务卡</span>
+              <span v-if="currentPlan?.title" class="chip-title">{{ currentPlan.title }}</span>
+              <span class="chip-badge" :class="currentPlan?.status || 'collecting'">{{ planStatusLabel }}</span>
+            </button>
+            <div v-show="planOpen" class="plan-shade" @click="planOpen = false"></div>
+            <div
+              v-show="planOpen"
+              class="plan-pop"
+              role="dialog"
+              aria-label="任务卡"
+              :style="{ top: planBox.top + 'px', right: planBox.right + 'px', maxHeight: planBox.maxHeight + 'px' }"
+            >
+              <PlanCard
+                :plan="currentPlan"
+                :libraries="serverOptions"
+                :readonly="isRegular"
+                :busy="planBusy"
+                :error="planError"
+                @save="savePlan"
+                @submit="submitPlan"
+                @reopen="planState.reopen()"
+                @complete="completePlan"
+                @remove="removePlan"
+              />
+            </div>
+          </div>
           <div class="tabs" role="tablist">
             <button
               v-for="tab in modeTabs"
@@ -268,24 +421,48 @@ onMounted(async () => {
         </div>
       </header>
 
-      <div ref="scroller" class="feed" aria-live="polite">
-        <div v-if="!messages.length" class="welcome">
-          <template v-if="isPlan">
-            <h3>要收集什么任务？</h3>
-            <p>说清需求，Agent 会查库查代码把事实摆出来，再拆成能落地的步骤。计划卡就在这段对话下面，你改完定稿就归档进 tasks/。</p>
+      <div ref="scroller" class="feed" :class="{ choose: !messages.length }" aria-live="polite">
+        <div v-if="!pickedLibrary && !messages.length" class="library-pick">
+          <h3>先选一个库</h3>
+          <p v-if="isRegular">选好正式库，把问题发过来。助手自己写任务卡，交给管理员处理。</p>
+          <p v-else>选好正式库再开始。助手写好任务卡，你按卡解决问题。</p>
+          <div class="library-choices">
+            <button
+              v-for="item in serverOptions"
+              :key="item.id"
+              type="button"
+              @click="pickLibrary(item.id)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+        </div>
+        <div v-else-if="!messages.length" class="welcome">
+          <template v-if="isPlan && isRegular">
+            <h3>要提什么需求？</h3>
+            <p>这一轮只看{{ pickedLibrary.label }}。把要改的事发过来。没说清的地方和做起来会卡住的点，助手会问你；问完再写成任务卡交给管理员。</p>
             <div class="suggestions">
-              <button type="button" @click="ask('总装某批号报检没推到 QMS，帮我查清原因并给出处理计划')">排查问题</button>
-              <button type="button" @click="ask('给基板加一个订单自动完成的功能，出实施计划')">新功能</button>
-              <button type="button" @click="ask('梳理 KDYN 装箱合盘校验现在怎么做，给出改造计划')">梳理现状</button>
+              <button type="button" @click="ask('某个功能的提示想改一下，先看现在能不能做')">改提示</button>
+              <button type="button" @click="ask('报检想加一个校验，看现有功能是否可行')">加校验</button>
+              <button type="button" @click="ask('入库想少扫一次，看现有页面能不能做到')">少一步</button>
+            </div>
+          </template>
+          <template v-else-if="isPlan">
+            <h3>要处理什么任务？</h3>
+            <p>这一轮只看{{ pickedLibrary.label }}。说清需求，助手查完事实自己写任务卡。你按这张卡解决问题。</p>
+            <div class="suggestions">
+              <button type="button" @click="ask('某批号报检没推到 QMS，查清原因并写成任务卡')">排查问题</button>
+              <button type="button" @click="ask('加一个订单自动完成的功能，写成任务卡')">新功能</button>
+              <button type="button" @click="ask('梳理装箱合盘校验现在怎么做，写成任务卡')">梳理现状</button>
             </div>
           </template>
           <template v-else>
             <h3>要做什么？</h3>
-            <p>可以查八套库、读仓库，也能接着历史对话往下干。只读模式，不会改动任何东西。</p>
+            <p>这一轮只查{{ pickedLibrary.label }}，也能读仓库、接着历史对话往下干。只读模式，不会改动任何东西。</p>
             <div class="suggestions">
-              <button type="button" @click="ask('最近有哪些基板 MES 的功能？')">看看基板功能</button>
+              <button type="button" @click="ask('最近有哪些功能？')">看看功能</button>
               <button type="button" @click="ask('帮我梳理一下当前项目里 skills 有哪些')">盘点技能</button>
-              <button type="button" @click="ask('查一下基板测试库的 SysMetadata 前 5 条')">查一条数据</button>
+              <button type="button" @click="ask('查一下 SysMetadata 前 5 条')">查一条数据</button>
             </div>
           </template>
           <p v-if="!canChat" class="setup">模型还没接入，检查 secrets/llm.env。</p>
@@ -294,43 +471,67 @@ onMounted(async () => {
         <article v-for="(message, index) in messages" :key="index" class="turn" :class="message.role">
           <span class="role">{{ message.role === 'user' ? '你' : 'AI' }}</span>
           <div v-if="message.role === 'assistant'" class="body">
-            <AgentMessage :message="message" />
-            <div v-if="sending && index === messages.length - 1 && !message.timeline?.length" class="working">正在思考…</div>
+            <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" />
+            <div v-if="sending && index === messages.length - 1 && !message.timeline?.length" class="working">
+              正在思考…
+            </div>
           </div>
-          <div v-else class="body user-body">{{ message.content }}</div>
+          <div v-else class="body user-body">
+            <div v-if="message.images?.length" class="shots">
+              <img v-for="(shot, shotIndex) in message.images" :key="shotIndex" :src="shot.url || shot.preview" alt="附件图片" />
+            </div>
+            <div v-if="message.files?.length" class="docs">
+              <span v-for="(file, fileIndex) in message.files" :key="fileIndex">{{ file.name }}</span>
+            </div>
+            <div v-if="message.content">{{ message.content }}</div>
+          </div>
         </article>
 
-        <PlanCard
-          v-if="isPlan"
-          :plan="currentPlan"
-          :busy="planBusy"
-          :error="planError"
-          @save="savePlan"
-          @submit="submitPlan"
-          @reopen="planState.reopen()"
-          @complete="completePlan"
-          @remove="removePlan"
-          @create="createPlan"
-        />
       </div>
 
       <p v-if="error" class="error" role="alert">{{ error }}</p>
 
+      <div v-if="messages.length && !pickedLibrary" class="resume-lib">
+        <span>接着这段对话，先选一个库</span>
+        <button
+          v-for="item in serverOptions"
+          :key="item.id"
+          type="button"
+          @click="pickLibrary(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      </div>
+
       <div class="composer">
-        <textarea
-          ref="input"
-          v-model="draft"
-          rows="3"
-          :placeholder="isPlan ? '说清要做什么，我来查事实、拆步骤…' : '问点什么，或者让我去查库…'"
-          :disabled="sending"
-          @keydown.enter.exact.prevent="send"
-        ></textarea>
-        <button v-if="sending" type="button" class="send stop" aria-label="停止" title="停止" @click="stop">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
-        </button>
-        <button v-else type="button" class="send" :disabled="!draft.trim()" aria-label="发送" title="发送" @click="send">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
-        </button>
+        <div v-if="attachments.length" class="pending-shots">
+          <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'markdown' }">
+            <img v-if="item.kind !== 'markdown'" :src="item.preview" alt="" />
+            <span v-else class="file-name">{{ item.name }}</span>
+            <button type="button" :aria-label="item.kind === 'markdown' ? '移除文件' : '移除图片'" title="移除" @click="removeAttachment(index)">×</button>
+          </span>
+        </div>
+        <div class="composer-row">
+          <textarea
+            ref="input"
+            v-model="draft"
+            rows="3"
+            :placeholder="!pickedLibrary ? '先在中间选一个库' : isPlan && isRegular ? '把问题发过来，也可以贴图片或 Markdown…' : isPlan ? '说清要做什么，也可以贴图片或 Markdown…' : '问点什么，或者贴一张图、一个 Markdown…'"
+            :disabled="sending || !source"
+            @paste="onPaste"
+            @keydown.enter.exact.prevent="send"
+          ></textarea>
+          <button type="button" class="attach" :disabled="sending || !source" aria-label="添加图片或 Markdown" title="添加图片或 Markdown" @click="fileInput?.click()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.4" /><path d="m8 16 2.5-2.5 2 2L16 12l4 4" /></svg>
+          </button>
+          <input ref="fileInput" class="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,.md,text/markdown" multiple @change="addFiles($event.target.files); $event.target.value = ''" />
+          <button v-if="sending" type="button" class="send stop" aria-label="停止" title="停止" @click="stop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+          </button>
+          <button v-else type="button" class="send" :disabled="(!draft.trim() && !attachments.length) || !source" aria-label="发送" title="发送" @click="send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
+          </button>
+        </div>
       </div>
       <p class="foot">Enter 发送 · 对话保存在 super-agent/conversations · 继续聊会自动接上上下文</p>
     </div>
@@ -392,6 +593,9 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 8px 58px 8px 9px;
   border: 0;
   border-radius: 2px;
@@ -405,6 +609,7 @@ onMounted(async () => {
 .entry.on { background: #e4dccd; }
 
 .entry strong {
+  min-width: 0;
   overflow: hidden;
   font-size: 12.5px;
   font-weight: 600;
@@ -505,6 +710,16 @@ onMounted(async () => {
 .head-info strong { font-size: 15px; font-weight: 650; }
 .head-info span { overflow: hidden; color: #6f6256; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
+.change-lib {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #496552;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .live {
   padding: 3px 9px;
   border-radius: 999px;
@@ -522,6 +737,39 @@ onMounted(async () => {
   padding: 16px 18px;
   scroll-behavior: smooth;
 }
+
+.feed.choose { display: flex; flex-direction: column; }
+
+.library-pick,
+.feed.choose .welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.library-pick {
+  gap: 8px;
+  padding: 28px 6px;
+}
+
+.library-pick h3 { margin: 0; font-size: 17px; }
+.library-pick p { margin: 0 0 8px; color: #6f6256; font-size: 13px; line-height: 1.6; }
+
+.library-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.library-choices button {
+  min-width: 108px;
+  padding: 12px 18px;
+  border: 1px solid #d4c6b4;
+  border-radius: 2px;
+  background: #fdfaf3;
+  color: #3d342b;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.library-choices button:hover { border-color: #3f5748; background: #e2ecdf; }
 
 .welcome { padding: 26px 6px; }
 .welcome h3 { margin: 0 0 6px; font-size: 17px; }
@@ -586,21 +834,128 @@ onMounted(async () => {
   line-height: 1.65;
 }
 
-.working { color: #8a7d6f; font-size: 13px; }
+.shots { display: flex; flex-wrap: wrap; gap: 6px; }
+.shots + div { margin-top: 6px; }
+.shots img { max-width: 180px; max-height: 140px; border-radius: 6px; object-fit: cover; background: #fff; }
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8a7d6f;
+  font-size: 13px;
+}
+
+.working::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #496552;
+  animation: working-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes working-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working::before { animation: none; }
+}
 
 .error { margin: 0; padding: 8px 16px; color: #8a3b32; font-size: 12.5px; }
 
+.resume-lib {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 16px 0;
+  color: #6f6256;
+  font-size: 12.5px;
+}
+
+.resume-lib button {
+  width: auto;
+  padding: 4px 10px;
+  border: 1px solid #d4c6b4;
+  border-radius: 999px;
+  background: #fdfaf3;
+  color: #3d342b;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.resume-lib button:hover { border-color: #3f5748; background: #e2ecdf; }
+
 .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
 
-.db-pick select {
-  height: 26px;
-  padding: 0 6px;
+.plan-dock { position: relative; }
+
+.plan-chip {
+  position: relative;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+  padding: 3px 4px 3px 10px;
   border: 1px solid #d4c6b4;
-  border-radius: 2px;
-  background: #efe8db;
-  color: #4a4036;
-  font-size: 11.5px;
+  border-radius: 999px;
+  background: #fdfaf3;
+  color: #3d342b;
+  font-size: 12px;
   cursor: pointer;
+}
+
+.plan-chip:hover,
+.plan-chip.on { border-color: #3f5748; background: #e2ecdf; }
+
+.chip-title {
+  min-width: 0;
+  overflow: hidden;
+  color: #6f6256;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #efe8db;
+  color: #6f6256;
+  font-size: 11px;
+}
+
+.chip-badge.review { background: #e2ecdf; color: #3f6a48; }
+.chip-badge.archived { background: #dfe4ea; color: #46566b; }
+
+.plan-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent;
+}
+
+.plan-pop {
+  position: fixed;
+  z-index: 41;
+  width: min(460px, calc(100vw - 28px));
+  overflow: auto;
+  border: 1px solid #d4c6b4;
+  border-radius: 4px;
+  background: #f7f2e8;
+  box-shadow: 0 12px 28px rgba(61, 52, 43, 0.16);
+}
+
+.plan-pop :deep(.plan-card) {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .tabs {
@@ -638,14 +993,71 @@ onMounted(async () => {
 
 .composer {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
   margin: 12px 16px 0;
   padding: 6px 6px 6px 10px;
   border: 1px solid #d4c6b4;
   border-radius: 10px;
   background: #fdfaf3;
 }
+
+.composer-row { display: flex; align-items: flex-end; gap: 8px; }
+
+.pending-shots { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.shot { position: relative; display: block; }
+.shot img { display: block; width: 52px; height: 52px; object-fit: cover; border-radius: 4px; }
+.shot.markdown {
+  display: flex;
+  align-items: center;
+  max-width: 180px;
+  height: 28px;
+  padding: 0 16px 0 8px;
+  border: 1px solid #d4c6b4;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+.shot.markdown .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs { display: flex; flex-wrap: wrap; gap: 6px; }
+.docs span {
+  padding: 2px 8px;
+  border: 1px solid #d4c6b4;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+.shot button {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #3d342b;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.attach {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid #d4c6b4;
+  border-radius: 8px;
+  background: #efe8db;
+  color: #4a4036;
+  cursor: pointer;
+}
+.attach:disabled { color: #b3a795; cursor: default; }
+.attach svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.file { display: none; }
 
 .composer textarea {
   flex: 1;
@@ -684,5 +1096,6 @@ onMounted(async () => {
 @media (max-width: 900px) {
   .agent-page { flex: none; grid-template-columns: 1fr; }
   .rail { max-height: 200px; }
+  .chip-title { display: none; }
 }
 </style>

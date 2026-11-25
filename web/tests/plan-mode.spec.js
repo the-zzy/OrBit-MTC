@@ -17,28 +17,22 @@ test('plan mode shows the plan panel and keeps it editable', async ({ page }) =>
   expect(login.ok()).toBeTruthy()
 
   await page.goto('http://127.0.0.1:3000/agent')
-  await page.waitForTimeout(1500)
-
+  await page.getByRole('button', { name: '基板' }).waitFor()
   await page.getByRole('tab', { name: '计划' }).click()
-  await page.waitForTimeout(800)
-  await expect(page.locator('.plan-card')).toBeVisible()
-  // 计划卡在对话流里，不另占一栏。
-  await expect(page.locator('.agent-page')).not.toHaveClass(/planning/)
-  await expect(page.locator('.feed .plan-card')).toBeVisible()
+  await page.screenshot({ path: 'test-results/pick-library.png', fullPage: false })
+  await expect(page.locator('.library-choices')).toBeVisible()
+  await expect(page.getByRole('button', { name: '总装' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '光元WMS' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '光元MES' })).toBeVisible()
+  // 空对话不放任务卡。卡由助手写好后再出现。
+  await expect(page.locator('.plan-card')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '先开一张空计划' })).toHaveCount(0)
 
-  await page.locator('.plan-card .head .ghost').first().click()
-  await page.waitForTimeout(800)
-  await expect(page.locator('.plan-card .field input').first()).toBeVisible()
+  await page.getByRole('button', { name: '基板' }).click()
+  await expect(page.locator('.welcome')).toContainText('任务卡')
+  await expect(page.locator('.plan-card')).toHaveCount(0)
+  await expect(page.locator('.composer textarea')).toBeEnabled()
 
   await page.screenshot({ path: 'test-results/plan-mode.png', fullPage: false })
   expect(errors).toEqual([])
-
-  // 测试建的计划不留着。
-  const plans = await page.evaluate(async () => {
-    const response = await fetch('/api/agent/plans')
-    return response.ok ? (await response.json()).plans : []
-  })
-  for (const item of plans) {
-    await page.request.delete(`http://127.0.0.1:3000/api/agent/plans/${item.id}`)
-  }
 })

@@ -21,7 +21,7 @@ Action：
   params   按事务对象名/ID 查 MESTxnObject 或 MobileObject 的字段和按钮
   search   按名称模糊搜索插件、元对象、事务对象、移动对象、SysObject
   menu     按插件命令查应用/菜单组
-  proc     按过程名查定义
+  proc     按过程名落到 var/procs/{Env}/{过程名}.sql 并返回路径；-Full 才返回全文
   schema   一次查全表结构：列、索引、行数、体积（写 SELECT 前先跑这个）
   sql      执行一条只读 SELECT（禁止写操作）
 
@@ -39,7 +39,9 @@ param(
 
     [string]$Sql = '',
 
-    [int]$Limit = 200
+    [int]$Limit = 200,
+
+    [switch]$Full
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,7 +63,7 @@ function Read-EnvFile([string]$path) {
 
 function Write-Result($payload) {
     [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-    Write-Output ($payload | ConvertTo-Json -Depth 10)
+    Write-Output ($payload | ConvertTo-Json -Depth 10 -Compress)
 }
 
 function Convert-Cell($value) {
@@ -652,11 +654,35 @@ SELECT ISNULL((SELECT SUM(p.rows) FROM sys.partitions AS p
             if ($procedureName -notmatch '^[A-Za-z0-9_\.]+$') { throw '过程名不合法' }
             if ($procedureName -notmatch '\.') { $procedureName = 'dbo.' + $procedureName }
             $rows = Run-Query @"
-SELECT OBJECT_NAME(m.object_id) AS ProcedureName, m.definition
+SELECT OBJECT_NAME(m.object_id) AS ProcedureName, m.definition,
+       CONVERT(varchar(19), o.modify_date, 120) AS modifyDate,
+       LEN(m.definition) AS chars
 FROM sys.sql_modules AS m
+JOIN sys.objects AS o ON o.object_id = m.object_id
 WHERE m.object_id = OBJECT_ID(@name)
 "@ @{ name = $procedureName }
-            Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; rows = $rows })
+            if ($rows.Count -eq 0) {
+                Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; error = '没有这个存储过程' })
+                break
+            }
+            if ($Full) {
+                Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; rows = $rows })
+                break
+            }
+            $shortName = $procedureName.Split('.')[-1]
+            $procDir = Join-Path $root "var/procs/$Env"
+            New-Item -ItemType Directory -Force -Path $procDir | Out-Null
+            $procPath = Join-Path $procDir "$shortName.sql"
+            [System.IO.File]::WriteAllText($procPath, [string](Get-Cell $rows[0] 'definition'), (New-Object System.Text.UTF8Encoding($false)))
+            Write-Result ([ordered]@{
+                action     = $Action
+                env        = $Env
+                key        = $procedureName
+                path       = $procPath
+                chars      = Get-Cell $rows[0] 'chars'
+                modifyDate = Get-Cell $rows[0] 'modifyDate'
+                hint       = '已落到本地，用 Grep 定位后 Read 片段；确实要全文再加 -Full'
+            })
         }
 
         'sql' {

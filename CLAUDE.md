@@ -30,6 +30,7 @@
 | 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
 | 开发调度 | `.claude/skills/dev/SKILL.md` |
 | 开发静态事务对象（PC 端事务页：新建对象、加网格、加按钮、改文案） | `.claude/skills/dev-static-txn/SKILL.md` |
+| 开发查询元对象/报表（新建报表元对象、配取数过程、挂菜单） | `.claude/skills/dev-report-metadata/SKILL.md` |
 | 运维调度 | `.claude/skills/ops/SKILL.md` |
 | 读存储过程（按需取、定位跳读） | `.claude/skills/ops-proc-read/SKILL.md` |
 | 存储过程强制规则 | `.claude/skills/stored-procedure-rules/SKILL.md` |
@@ -54,9 +55,11 @@ Python 一律用 `.venv/Scripts/python.exe`，MCP 和脚本同源。系统 `pyth
 
 - **口径没问清之前不要大范围查库**。先花一句话把关键分歧点列出来问用户（哪套库、哪个口径、哪张表、要不要线上环境），确认了再查。查库前先想清楚这次要回答什么问题、几条 SQL 就够。
 - **查库、调研、读代码这类活不要起 subagent**。subagent 拿不到主会话已经查到的结论，会重复查、重复产出，还把结果再灌一遍上下文。直接在主会话做。
-- **大结果不进上下文**。脚本输出重定向到文件再筛；MCP 查询只取需要的列和行数。
+- **大结果不进上下文**。脚本输出重定向到文件再筛；MCP 查询只取需要的列和行数，超过 30 行先聚合/计数或收窄过滤再取明细。
+- **找文件用 Glob 或定向路径**，不要 `ls` 整个目录（`library/jiban/` 这种有几百个插件目录）。
 - **过程用到再取，取到固定位置复用**。`scripts/proc_local.py` 落到 `var/procs/{MCP名}/`，命中就 `cached`；不批量拉全库，不整份读大过程，先 grep 定位再跳读（见 `ops-proc-read` 技能）。
 - **写 SELECT 前先跑 `query_meta.ps1 -Action schema`**，一次拿全列名、索引、行数、体积，别分四次查、别猜列名。
+- **一次说清，别先长后短**。用户说"看不懂/说人话"时直接给简版，不要先写详细版再补一段白话版 —— 两份都留在上下文里，纯浪费 token。
 
 ## super-agent
 

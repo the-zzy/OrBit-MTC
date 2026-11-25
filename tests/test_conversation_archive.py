@@ -96,6 +96,41 @@ class ConversationArchiveTests(unittest.TestCase):
         response = self.client.post("/api/agent/conversations/conv-missing-1/archive")
         self.assertEqual(response.status_code, 404)
 
+    def test_open_returns_the_library_and_mode(self):
+        record = {
+            "timestamp": "2026-11-20T10:00:00+08:00",
+            "mode": "plan",
+            "source": "jiban-mes-prod",
+            "user": "看看装箱",
+            "timeline": [{"kind": "text", "text": "好"}],
+        }
+        self.conversations.mkdir(parents=True, exist_ok=True)
+        (self.conversations / f"{CONVERSATION_ID}.jsonl").write_text(
+            json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
+        opened = self.client.get(f"/api/agent/conversations/{CONVERSATION_ID}")
+        self.assertEqual(opened.status_code, 200)
+        body = opened.json()
+        self.assertEqual(body["mode"], "plan")
+        self.assertEqual(body["source"], "jiban-mes-prod")
+
+    def test_open_reads_the_library_from_older_tool_names(self):
+        record = {
+            "timestamp": "2026-11-20T10:00:00+08:00",
+            "mode": "readonly",
+            "user": "查一下",
+            "timeline": [{"kind": "tool", "rawName": "mcp__zongzhuang-mes-prod__query", "result": "ok"}],
+        }
+        self.conversations.mkdir(parents=True, exist_ok=True)
+        (self.conversations / f"{CONVERSATION_ID}.jsonl").write_text(
+            json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
+        body = self.client.get(f"/api/agent/conversations/{CONVERSATION_ID}").json()
+        self.assertEqual(body["source"], "zongzhuang-mes-prod")
+        self.assertEqual(body["mode"], "readonly")
+
 
 if __name__ == "__main__":
     unittest.main()

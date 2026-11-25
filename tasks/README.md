@@ -30,6 +30,7 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 | 需求5：套模、工装数量自动补充及申请 | `tasks/requirements/req5-tooling-auto-replenish.md` | 进行中（数据体检完成，方案待确认） | `tasks/jiban-mes-prod/dev/tooling-auto-replenish/`（`e:/work` 无对应卡） |
 | 需求6：基板物料超周期前置管控——节点数据优化 | `tasks/requirements/req6-substrate-material-overdue-control.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-material-overage-control/` |
 | 需求7：物料超周期返检流程优化 | `tasks/requirements/req7-material-overdue-reinspection.md` | 未完成 | 同上（与需求 6 同一张卡） |
+| 需求8：SMT 套料检查作为上料放行前置条件（套料门禁） | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/plan.md` | 方案已出，待开发 | 基板正式（`jiban-mes-prod`） |
 
 ## 当前任务
 
@@ -38,6 +39,7 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 | PDOT 移动盘点 PDA 网关 | `tasks/shuma-mes-prod/dev/pdot-pda-api/` |
 | CKD 装箱（越南）合盘校验 | `tasks/jiban-mes-prod/dev/pda-ckd-packing-yn/` |
 | PDA_BindBarCodeDoMethod 一对多绑定修复 | `tasks/jiban-mes-prod/dev/pda-bind-barcode-domethod/` |
+| SMT 套料检查放行门禁 | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/` |
 
 ## 历史任务（已完成，从 `e:/work` 接过）
 

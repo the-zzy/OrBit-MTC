@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -92,6 +93,22 @@ class FunctionIndexTests(unittest.TestCase):
             "PluginMESMobile.dll", "[MOBILETXN:移动收货][N]",
             {}, {}, mobile_names, mobile_descriptions, parameters,
         ), "MobileReceive / MobileCheck")
+        parameters["[mobiletxn:移动收货][n]"].append("MissingObject")
+        self.assertEqual(app.tagged_object_name(
+            "PluginMESMobile.dll", "[MOBILETXN:移动收货][N]",
+            {}, {}, mobile_names, mobile_descriptions, parameters,
+        ), "MobileReceive / MobileCheck")
+
+    def test_refresh_includes_plugins_missing_from_the_index(self):
+        catalog = [
+            {"cmd": "ABNOR", "created": datetime(2024, 11, 18, 18, 33, 17)},
+            {"cmd": "NEW1", "created": datetime(2026, 11, 24, 15, 0, 0)},
+            {"cmd": "KEEP", "created": datetime(2020, 1, 1, 0, 0, 0)},
+        ]
+        selected = app.commands_to_refresh(
+            catalog, {"KEEP"}, datetime(2026, 11, 24, 14, 43, 42), False,
+        )
+        self.assertEqual(selected, ["ABNOR", "NEW1"])
 
 
 if __name__ == "__main__":

@@ -1,16 +1,62 @@
 <script setup>
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 const props = defineProps({
   message: { type: Object, required: true },
+  // 计划模式里，普通用户只看问他们的话和思考，不看查库和工具过程。
+  quiet: { type: Boolean, default: false },
+  // 任务卡的 JSON 由卡片展示，对话里不重复贴出来。
+  hideJson: { type: Boolean, default: false },
 })
 
 marked.setOptions({ gfm: true, breaks: true })
 
+const root = ref(null)
+// 思考结束后默认收起。用户点开过的，记在这里，不跟着新的一轮被关掉。
+const pinned = ref({})
+
+function thoughtOpen(item, index) {
+  if (item.running) return true
+  return pinned.value[index] === true
+}
+
+function toggleThought(item, index) {
+  if (item.running) return
+  pinned.value = { ...pinned.value, [index]: !pinned.value[index] }
+}
+
+watch(
+  () => (props.message.timeline || [])
+    .filter((item) => item.kind === 'thinking' && item.running)
+    .map((item) => item.text?.length || 0)
+    .join(','),
+  async (signature) => {
+    if (!signature) return
+    await nextTick()
+    root.value?.querySelectorAll('.thought.live .thought-text').forEach((node) => {
+      node.scrollTop = node.scrollHeight
+    })
+  },
+)
+
+function spokenText(text) {
+  let value = String(text || '')
+  if (props.hideJson || props.quiet) {
+    value = value.replace(/```json[\s\S]*?```/gi, '').replace(/```json[\s\S]*$/gi, '')
+  }
+  if (props.quiet) {
+    value = value
+      .split(/\n{2,}/)
+      .filter((part) => !/library\/|先从这里看/.test(part))
+      .join('\n\n')
+  }
+  return value.trim()
+}
+
 function markdown(text) {
-  return DOMPurify.sanitize(marked.parse(text || ''))
+  return DOMPurify.sanitize(marked.parse(spokenText(text)))
 }
 
 function toolKind(item) {
@@ -134,20 +180,34 @@ const meta = computed(() => props.message.meta)
 </script>
 
 <template>
-  <div class="transcript">
+  <div ref="root" class="transcript">
     <template v-for="(item, index) in message.timeline" :key="index">
-      <details v-if="item.kind === 'thinking'" class="thought" :open="item.running">
-        <summary>
+      <div
+        v-if="item.kind === 'thinking'"
+        class="thought"
+        :class="{ live: item.running, open: thoughtOpen(item, index) }"
+      >
+        <button
+          type="button"
+          class="thought-bar"
+          :aria-expanded="thoughtOpen(item, index)"
+          @click="toggleThought(item, index)"
+        >
+          <span class="chev" aria-hidden="true"></span>
           <span class="dot thought-dot" aria-hidden="true"></span>
           <span v-if="item.running">正在思考…</span>
           <span v-else>思考了 {{ seconds(item.ms) }}s</span>
-        </summary>
-        <p class="thought-text">{{ item.text }}</p>
-      </details>
+        </button>
+        <div class="thought-body">
+          <div class="thought-clip">
+            <p class="thought-text">{{ item.text }}<span v-if="item.running" class="caret" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </div>
 
-      <div v-else-if="item.kind === 'text'" class="markdown" v-html="markdown(item.text)"></div>
+      <div v-else-if="item.kind === 'text' && spokenText(item.text)" class="markdown" v-html="markdown(item.text)"></div>
 
-      <details v-else class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open">
+      <details v-else-if="!quiet && item.kind !== 'text'" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open">
         <summary>
           <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path v-if="toolKind(item) === 'bash'" d="M5 7l4 5-4 5M12 17h7" />
@@ -218,7 +278,7 @@ const meta = computed(() => props.message.meta)
     </template>
 
     <p v-if="message.error" class="tool-error">{{ message.error }}</p>
-    <p v-if="meta" class="tool-meta">
+    <p v-if="meta && !quiet" class="tool-meta">
       {{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s
       <span v-if="meta.costUsd"> · ${{ Number(meta.costUsd).toFixed(4) }}</span>
     </p>
@@ -233,15 +293,77 @@ const meta = computed(() => props.message.meta)
   border-left: 2px solid #cfc4b2;
   padding: 2px 0 2px 10px;
 }
-.thought summary {
-  display: flex; align-items: center; gap: 7px;
-  color: #8a7f71; font-size: 12px; cursor: pointer; list-style: none;
+.thought.live { border-left-color: #7d9a84; }
+.thought-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a7f71;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
-.thought summary::-webkit-details-marker { display: none; }
+.thought.live .thought-bar { cursor: default; }
+.chev {
+  width: 0;
+  height: 0;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  border-left: 5px solid #b3a795;
+  transition: transform 0.18s ease;
+}
+.thought.open .chev { transform: rotate(90deg); }
 .thought-dot { background: #b3a795; }
+.thought.live .thought-dot {
+  background: #496552;
+  animation: thought-pulse 1.1s ease-in-out infinite;
+}
+.thought-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+.thought.open .thought-body { grid-template-rows: 1fr; }
+.thought-clip { min-height: 0; overflow: hidden; }
 .thought-text {
-  margin: 6px 0 2px; color: #8a7f71; font-size: 12.5px; line-height: 1.65;
-  font-style: italic; white-space: pre-wrap;
+  margin: 6px 0 2px;
+  max-height: 140px;
+  overflow: auto;
+  color: #8a7f71;
+  font-size: 12.5px;
+  line-height: 1.65;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+.thought.live .thought-text {
+  padding: 6px 8px;
+  background: #e7eee6;
+  border-radius: 3px;
+}
+.caret {
+  display: inline-block;
+  width: 6px;
+  height: 0.95em;
+  margin-left: 2px;
+  background: #7d9a84;
+  vertical-align: text-bottom;
+  animation: thought-blink 1s steps(1) infinite;
+}
+@keyframes thought-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+@keyframes thought-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thought.live .thought-dot,
+  .caret,
+  .chev,
+  .thought-body { animation: none; transition: none; }
 }
 
 .tool {

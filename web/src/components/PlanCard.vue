@@ -3,11 +3,13 @@ import { computed, ref, watch } from 'vue'
 
 const props = defineProps({
   plan: { type: Object, default: null },
+  libraries: { type: Array, default: () => [] },
   busy: { type: Boolean, default: false },
   error: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['save', 'submit', 'reopen', 'complete', 'remove', 'create'])
+const emit = defineEmits(['save', 'submit', 'reopen', 'complete', 'remove'])
 
 const MCP_NAMES = [
   'jiban-mes-prod',
@@ -26,46 +28,100 @@ const STATUS_LABELS = {
   archived: '已归档',
 }
 
-const draft = ref({ title: '', summary: '', target: { mcp: '', category: 'dev', feature: '' }, steps: [] })
+const libraryOptions = computed(() => (
+  props.libraries.length ? props.libraries : MCP_NAMES.map((name) => ({ id: name, label: name }))
+))
+
+const LEAD_FIELDS = [
+  { key: 'title', label: '标题（总结）', placeholder: '一句话总结这件事' },
+  { key: 'functions', label: '涉及的功能', long: true, placeholder: '插件命令、界面名或功能名' },
+  { key: 'procedures', label: '涉及存储过程', long: true, placeholder: '过程名，没有就写无' },
+  { key: 'userWords', label: '用户描述的原话记录', long: true, placeholder: '照录用户怎么说的' },
+  { key: 'coreRequest', label: '用户核心诉求', long: true, placeholder: '到底要什么' },
+]
+const SOLUTION_FIELDS = [
+  { key: 'defaultSolution', label: '默认解决方案', long: true, placeholder: '不改代码时，现有功能能怎么做' },
+  { key: 'impactScope', label: '默认解决方案影响的范围', long: true, placeholder: '影响到哪些界面、单据或人' },
+]
+
+function emptyDraft() {
+  return {
+    title: '',
+    functions: '',
+    procedures: '',
+    userWords: '',
+    coreRequest: '',
+    reasonable: '',
+    defaultSolution: '',
+    impactScope: '',
+    accepted: '',
+    handoff: false,
+    target: { mcp: '', category: 'dev', feature: '' },
+  }
+}
+
+const draft = ref(emptyDraft())
 
 function sync(next) {
   if (!next) {
-    draft.value = { title: '', summary: '', target: { mcp: '', category: 'dev', feature: '' }, steps: [] }
+    draft.value = emptyDraft()
     return
   }
   draft.value = {
+    ...emptyDraft(),
     title: next.title || '',
-    summary: next.summary || '',
+    functions: next.functions || '',
+    procedures: next.procedures || '',
+    userWords: next.userWords || '',
+    coreRequest: next.coreRequest || '',
+    reasonable: next.reasonable || '',
+    defaultSolution: next.defaultSolution || '',
+    impactScope: next.impactScope || '',
+    accepted: next.accepted || '',
+    handoff: !!next.handoff,
     target: {
       mcp: next.target?.mcp || '',
       category: next.target?.category || 'dev',
       feature: next.target?.feature || '',
     },
-    steps: (next.steps || []).map((step) => ({
-      id: step.id || '',
-      title: step.title || '',
-      detail: step.detail || '',
-      done: !!step.done,
-    })),
   }
 }
 
 watch(() => props.plan, sync, { immediate: true, deep: false })
 
 const status = computed(() => props.plan?.status || '')
-const statusLabel = computed(() => STATUS_LABELS[status.value] || '收集中')
-const locked = computed(() => status.value === 'archived')
+const statusLabel = computed(() => {
+  if (props.readonly && status.value === 'review') return '已交给管理员'
+  return STATUS_LABELS[status.value] || '收集中'
+})
+const locked = computed(() => props.readonly || status.value === 'archived')
+const libraryLabel = computed(() => {
+  const id = draft.value.target.mcp
+  return libraryOptions.value.find((item) => item.id === id)?.label || ''
+})
 const lastNote = computed(() => {
   const history = props.plan?.history || []
   return history.length ? history[history.length - 1].note || '' : ''
 })
 
-function addStep() {
-  draft.value.steps.push({ id: '', title: '', detail: '', done: false })
-}
+const READ_FIELDS = [
+  { key: 'title', label: '标题（总结）' },
+  { key: 'functions', label: '涉及的功能' },
+  { key: 'procedures', label: '涉及存储过程' },
+  { key: 'userWords', label: '用户描述的原话记录' },
+  { key: 'coreRequest', label: '用户核心诉求' },
+  { key: 'reasonable', label: '诉求是否合理' },
+  { key: 'defaultSolution', label: '默认解决方案' },
+  { key: 'impactScope', label: '默认解决方案影响的范围' },
+  { key: 'accepted', label: '用户是否接受默认解决方案' },
+]
 
-function removeStep(index) {
-  draft.value.steps.splice(index, 1)
+const filledReading = computed(() => READ_FIELDS
+  .map((item) => ({ label: item.label, value: String(draft.value[item.key] || '').trim() }))
+  .filter((item) => item.value && item.value !== '未确认'))
+
+function setHandoff(event) {
+  draft.value.handoff = event.target.value === '是'
 }
 </script>
 
@@ -76,71 +132,89 @@ function removeStep(index) {
       <strong>这张任务卡</strong>
       <span v-if="plan" class="badge" :class="status">{{ statusLabel }}</span>
       <span class="spacer" />
-      <button v-if="!plan" type="button" class="ghost" :disabled="busy" @click="emit('create')">先开一张空计划</button>
     </header>
 
-    <p v-if="plan && lastNote" class="note">{{ lastNote }}</p>
+    <p v-if="plan && lastNote && !readonly" class="note">{{ lastNote }}</p>
 
     <div v-if="!plan" class="blank">
-      切到「计划」模式发一条需求，Agent 查完事实，计划会落在这张卡上，你直接改。
+      助手写好任务卡后，会出现在这里。
     </div>
 
     <div v-else class="body">
-      <label class="field">
-        <span>标题</span>
-        <input v-model="draft.title" type="text" :disabled="locked" placeholder="这次要做什么" />
+      <template v-if="readonly">
+        <p class="handoff">{{ draft.handoff ? '已交给管理员处理。' : '上面的问题确认完，这张卡才会交给管理员。' }}</p>
+        <p v-if="libraryLabel" class="where">库：{{ libraryLabel }}</p>
+        <div v-for="item in filledReading" :key="item.label" class="read">
+          <span>{{ item.label }}</span>
+          <p>{{ item.value }}</p>
+        </div>
+      </template>
+
+      <template v-else>
+      <p v-if="libraryLabel" class="where">库：{{ libraryLabel }}</p>
+
+      <label v-for="item in LEAD_FIELDS" :key="item.key" class="field">
+        <span>{{ item.label }}</span>
+        <textarea
+          v-if="item.long"
+          v-model="draft[item.key]"
+          rows="3"
+          :disabled="locked"
+          :placeholder="item.placeholder"
+        ></textarea>
+        <input v-else v-model="draft[item.key]" type="text" :disabled="locked" :placeholder="item.placeholder" />
       </label>
 
       <label class="field">
-        <span>说明</span>
-        <textarea v-model="draft.summary" rows="3" :disabled="locked" placeholder="动到哪几套库和表、怎么验收"></textarea>
+        <span>诉求是否合理</span>
+        <select v-model="draft.reasonable" :disabled="locked">
+          <option value="">未确认</option>
+          <option value="是">是</option>
+          <option value="否">否</option>
+        </select>
       </label>
 
-      <div class="target">
+      <label v-for="item in SOLUTION_FIELDS" :key="item.key" class="field">
+        <span>{{ item.label }}</span>
+        <textarea v-model="draft[item.key]" rows="3" :disabled="locked" :placeholder="item.placeholder"></textarea>
+      </label>
+
+      <div class="choices">
         <label class="field">
-          <span>库</span>
-          <select v-model="draft.target.mcp" :disabled="locked">
-            <option value="">选一个</option>
-            <option v-for="name in MCP_NAMES" :key="name" :value="name">{{ name }}</option>
+          <span>用户是否接受默认解决方案</span>
+          <select v-model="draft.accepted" :disabled="locked">
+            <option value="">未确认</option>
+            <option value="是">是</option>
+            <option value="否">否</option>
           </select>
         </label>
         <label class="field">
-          <span>类别</span>
+          <span>是否转接管理员</span>
+          <select :value="draft.handoff ? '是' : '否'" :disabled="locked" @change="setHandoff">
+            <option value="否">否</option>
+            <option value="是">是</option>
+          </select>
+        </label>
+      </div>
+
+      <div v-if="!readonly" class="target">
+        <label class="field">
+          <span>归档类别</span>
           <select v-model="draft.target.category" :disabled="locked">
             <option v-for="name in CATEGORIES" :key="name" :value="name">{{ name }}</option>
           </select>
         </label>
         <label class="field grow">
-          <span>功能名</span>
-          <input
-            v-model="draft.target.feature"
-            type="text"
-            :disabled="locked"
-            placeholder="小写英文加连字符"
-          />
+          <span>归档功能名</span>
+          <input v-model="draft.target.feature" type="text" :disabled="locked" placeholder="小写英文加连字符，定稿时用" />
         </label>
       </div>
 
-      <div class="steps-head">
-        <span>步骤</span>
-        <button type="button" class="link" :disabled="locked" @click="addStep">+ 加一步</button>
-      </div>
+      </template>
 
-      <ol class="steps">
-        <li v-for="(step, index) in draft.steps" :key="index">
-          <input v-model="step.done" type="checkbox" :disabled="locked" aria-label="完成" />
-          <div class="step-body">
-            <input v-model="step.title" type="text" :disabled="locked" placeholder="步骤标题" />
-            <textarea v-model="step.detail" rows="2" :disabled="locked" placeholder="这一步查什么、改哪里、产出什么"></textarea>
-          </div>
-          <button type="button" class="drop" :disabled="locked" aria-label="删掉这一步" title="删掉这一步" @click="removeStep(index)">×</button>
-        </li>
-        <li v-if="!draft.steps.length" class="empty-step">还没有步骤。Agent 收集完会填上。</li>
-      </ol>
-
-      <div class="acts">
+      <div v-if="!readonly" class="acts">
         <button type="button" class="primary" :disabled="busy || locked" @click="emit('save', draft)">保存</button>
-        <button v-if="status === 'collecting'" type="button" :disabled="busy" @click="emit('submit', draft)">提交给我看</button>
+        <button v-if="status === 'collecting'" type="button" :disabled="busy" @click="emit('submit', draft)">转接管理员</button>
         <button v-if="status === 'review'" type="button" :disabled="busy" @click="emit('reopen')">继续收集</button>
         <button v-if="status !== 'archived'" type="button" class="done" :disabled="busy" @click="emit('complete', draft)">定稿并归档</button>
         <button type="button" class="ghost" :disabled="busy" @click="emit('remove')">删掉</button>
@@ -199,6 +273,13 @@ function removeStep(index) {
 
 .note { margin: 0 0 10px; color: #8a7d6f; font-size: 11.5px; line-height: 1.5; }
 .blank { color: #6f6256; font-size: 12.5px; line-height: 1.6; }
+
+.handoff { margin: 0; color: #3f6a48; font-size: 12.5px; line-height: 1.5; }
+.where { margin: 0; color: #6f6256; font-size: 12px; }
+.read { display: flex; flex-direction: column; gap: 2px; }
+.read span { color: #6f6256; font-size: 11.5px; }
+.read p { margin: 0; color: #3d342b; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .body { display: flex; flex-direction: column; gap: 10px; }
 

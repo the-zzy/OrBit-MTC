@@ -40,12 +40,12 @@ export function usePlan() {
     plan.value = data.plans?.[0] || null
   }
 
-  async function create(conversationId, title) {
+  async function create(conversationId, title, source) {
     const created = await run(() =>
       request('/api/agent/plans', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conversationId, title: title || '' }),
+        body: JSON.stringify({ conversationId, title: title || '', source: source || '' }),
       })
     )
     if (created) plan.value = created
@@ -61,9 +61,16 @@ export function usePlan() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: draft.title,
-          summary: draft.summary,
+          functions: draft.functions,
+          procedures: draft.procedures,
+          userWords: draft.userWords,
+          coreRequest: draft.coreRequest,
+          reasonable: draft.reasonable,
+          defaultSolution: draft.defaultSolution,
+          impactScope: draft.impactScope,
+          accepted: draft.accepted,
+          handoff: !!draft.handoff,
           target: draft.target,
-          steps: draft.steps,
         }),
       })
     )

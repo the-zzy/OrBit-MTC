@@ -29,7 +29,7 @@ var/procs/{MCP名}/_index.tsv          过程名 <TAB> 修改时间
 
 **只取当前要看的那个过程，不要批量拉全库**（一套库一万多个过程、上百 MB）。需要看第二个时再取第二个。
 
-`MCP名` 按 `mes-db` 的英文名。没有 `proc_local.py` 可用时退回 `scripts/proc_tool.py get --out var/procs/{MCP名}/{过程名}.sql`。
+`MCP名` 按 `mes-db` 的英文名。没有 `proc_local.py` 可用时退回 `scripts/proc_tool.py get --out var/procs/{MCP名}/{过程名}.sql`，或 `query_meta.ps1 -Action proc`（默认也落盘只返回路径，`-Full` 才回全文）。
 
 ## 二、先看大小，再决定怎么读
 
@@ -39,7 +39,7 @@ var/procs/{MCP名}/_index.tsv          过程名 <TAB> 修改时间
 
 | 大小 | 读法 |
 |---|---|
-| < 20 KB | 整份 Read 可接受 |
+| < 20 KB | 整份 Read 可接受；但**只需要其中 1~3 段时仍先 Grep 定位再跳读**，整份进上下文后每轮都要重复带上 |
 | 20~60 KB | 先用 Grep 定位，只读命中行前后各 30~60 行 |
 | > 60 KB | 必须 Grep 定位，**禁止整份读** |
 
@@ -81,6 +81,7 @@ rg -n "SET @I_ReturnMessage|RETURN -1" var/procs/jiban-mes-prod/Xxx.sql
 ## 六、不要做的事
 
 - 不要为了看一段逻辑把 60 KB 过程整份读进来。
+- 不要整读过程后只用其中两三段 —— 先 Grep 定位，只读要的那几段。
 - 不要每轮都重新 `proc_local.py --refresh`，先让 `cached` 命中。
 - 不要用 `proc_tool.py get` 重复取已经在 `var/procs/` 里的过程。
 - 不要改过程 —— 读是读，改走 `stored-procedure-rules`，且先备份成 `.rollback.sql`。
