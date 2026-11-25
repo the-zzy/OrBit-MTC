@@ -44,7 +44,7 @@ FEATURES = {
         ("方法 KittingOK 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingOK' AND IsHidden=0", 1),
         ("方法 AbnormalList 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='AbnormalList' AND IsHidden=0", 1),
         ("网格参数 KittingList", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='KittingList' AND IsGrid=1 AND IsHidden=0 AND ControlLine=10", 1),
-        ("只读统计参数 5 个", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName IN ('SlotTotal','SlotOK','AbnormalCount','SlotDataIssue','KittingResult') AND IsReadOnly=1", 5),
+        ("只读统计参数 6 个", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName IN ('SlotTotal','SlotOK','AbnormalCount','SlotDataIssue','ReplaceCount','KittingResult') AND IsReadOnly=1", 6),
         ("PDA 挂载 OrDroid_MobileObject", "SELECT COUNT(*) AS C FROM dbo.OrDroid_MobileObject WHERE MobileObjectId=(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit')", 1),
         ("PC 挂载 SysParameter", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:上料缺漏查询PDA]' AND ParameterValue='SMTKittingAudit'", 1),
         ("按钮文案 核对", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingScan' AND Text2=N'核对'", 1),

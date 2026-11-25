@@ -34,6 +34,9 @@
 
 **未发布**：`Gate`（两个上料过程没改）、`Report`（报表）、`Push`（推送配置项）
 
+> 2026-11-25 二次发布：去隐藏参数 + 替代料口径对齐旧「SMT 套料检查」（替代料算正常，不计异常，单列 `ReplaceCount`）。
+> 正式库 `SMTKittingRelease` 的参数变成 11 个，页面需重开。
+
 > 正式库 `SMTKittingGateEnabled=0`（手动关的）。门禁过程虽然装了，但上料过程没调它，所以完全不生效。
 > `SysParameter.insert.sql` 已改成**已存在就不改值**，以后重跑部署不会把开关顶回 1。
 
@@ -53,7 +56,7 @@
 - 表：`SMTKittingRelease`（状态，前缀 SKRE）、`SMTKittingReleaseItem`（异常明细，SKIT）、`SMTKittingReleaseLog`（流水，自增不登记）
 - 过程：`PDA_SMTKittingAudit`（`@Command='SCAN'/'OK'`）、`PDA_SMTKittingAbnormalListDoMethod`、`PDA_SMTKittingGateCheck`
 - 改造：`PDA_SMTCheckMLotInput`（第 123 行后插门禁）、`PDA_SMTCheckMLotInput2`（第 119 行后），回滚件 `proc/*.rollback.sql`
-- 移动事务：`MBO10000018X` / `SMTKittingAudit` / 「（新）SMT套料检查」，3 方法 + 16 参数
+- 移动事务：`MBO10000018X` / `SMTKittingAudit` / 「（新）SMT套料检查」，3 方法 + 11 参数（4 输入 + 6 只读 + 1 网格）
 - PDA 挂载：`OrDroid_MobileObject` → `OD0100000005` seq `25`
 - PC 挂载：`SysParameter` `[MOBILETXN:上料缺漏查询PDA]` / `SMTKittingAudit` / ValueEx `8` / 「（新）SMT套料检查」
 - 配置：`SMTKittingGateEnabled=1`（**正式库是 0**）、`SMTKittingGateShadowMode=1`、`SMTKittingGateResetTimes=07:30,18:30`、`SMTKittingGateAccessCode`（空）

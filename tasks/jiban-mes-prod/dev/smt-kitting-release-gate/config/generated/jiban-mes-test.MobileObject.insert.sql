@@ -47,7 +47,7 @@ BEGIN
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodScan, @MboId, 'KittingScan', '01', 'PDA_SMTKittingAudit',
-         N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList',
+         N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList',
          0, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
@@ -55,7 +55,7 @@ ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
            RefreshGridParameter = 'KittingList',
-           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,KittingResult,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList'
     WHERE  MobileObjectMethodId = @MethodScan;
 
 SELECT TOP 1 @MethodOk = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingOK';
@@ -66,13 +66,13 @@ BEGIN
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodOk, @MboId, 'KittingOK', '02', 'PDA_SMTKittingAudit',
-         N'MOName,Side,MachineNumber,Operator,AbnormalCount,KittingList',
+         N'MOName,Side,MachineNumber,Operator,AbnormalCount,ReplaceCount,KittingList',
          0, 0, '', '0', GETDATE());
 END;
 ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
-           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,ReplaceCount,KittingList'
     WHERE  MobileObjectMethodId = @MethodOk;
 
 SELECT TOP 1 @MethodList = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'AbnormalList';
@@ -156,7 +156,8 @@ INSERT INTO @TDef (Seq, Module, Label, NewId) VALUES
     (3, 'AbnormalCount', N'异常数',   'STX10000D9C7' ),
     (4, 'SlotDataIssue', N'数据问题', 'STX10000D9C8' ),
     (5, 'KittingResult', N'结论',     'STX10000D9C9'),
-    (6, 'KittingList',   N'差异明细', 'STX10000D9CA');
+    (6, 'KittingList',   N'差异明细', 'STX10000D9CA'),
+    (7, 'ReplaceCount',  N'替代料',   'STX10000D9CB');
 
 DECLARE @TModule NVARCHAR(100);
 DECLARE @TLabel  NVARCHAR(400);
@@ -228,8 +229,9 @@ INSERT INTO @PDef (Seq, Name, Typ, Hidden, Sel, VList, Must, Grid, Ctrl, RO) VAL
     ( 6, 'SlotOK',        'I', 0, 0, '',                      0, 0, NULL, 1),
     ( 7, 'AbnormalCount', 'I', 0, 0, '',                      0, 0, NULL, 1),
     ( 8, 'SlotDataIssue', 'I', 0, 0, '',                      0, 0, NULL, 1),
-    ( 9, 'KittingResult', 'C', 0, 0, '',                      0, 0, NULL, 1),
-    (10, 'KittingList',   'C', 0, 0, '',                      0, 1, 10  , 0);
+    ( 9, 'ReplaceCount',  'I', 0, 0, '',                      0, 0, NULL, 1),
+    (10, 'KittingResult', 'C', 0, 0, '',                      0, 0, NULL, 1),
+    (11, 'KittingList',   'C', 0, 0, '',                      0, 1, 10  , 0);
 
 WHILE EXISTS (SELECT 1 FROM @PDef)
 BEGIN

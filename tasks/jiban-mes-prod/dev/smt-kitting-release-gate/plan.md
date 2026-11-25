@@ -215,7 +215,7 @@ P1 表只走 `CreateDate` / `(MOId, ProductId)` 已有索引，禁 `SELECT *`、
 | 判定 | 条件 | 是否计入 NG |
 |---|---|---|
 | 正常 | 有在机记录且 `LotProductId = SMTMountItem.ProductId` | 否 |
-| 替代料待确认 | 料号不等，但存在于 `SMTMountItemReplace`（按 `SMTMountItemId + ProductId` 匹配） | **是**（异常类型 3） |
+| 替代料 | 料号不等，但存在于 `SMTMountItemReplace`（按 `SMTMountItemId + ProductId` 匹配） | **否**（类型 3，计入正常数，单列 `ReplaceCount`）；口径对齐旧的「SMT 套料检查」，那边只提示「下一站有替代料」不判 NG |
 | 料号不符 | 有记录，料号既不等于 BOM，也不在替代表 | 是（类型 2） |
 | 未扫描 | 该站位在 `MOLotOnRecord` 无在机记录 | 是（类型 1） |
 | 记录缺机台/面别 | 该站位在 `MOLotOnRecord` 存在记录，但该记录缺 `MachineNumber` 或缺 `Side`，无法与本机台站位直接对应 | **否**，单列提示（类型 4） |
@@ -308,7 +308,7 @@ CREATE UNIQUE INDEX UX_SMTKittingRelease
 | `BOMProductId` | CHAR(12) | 应扫料号 |
 | `LotProductId` | CHAR(12) | 实扫料号（未扫为空） |
 | `LotSN` | NVARCHAR(100) | 实物批号 |
-| `AbnormalType` | INT | 1 未扫 / 2 料号不符 / 3 替代料待确认 / 4 记录缺机台或面别 |
+| `AbnormalType` | INT | 1 未扫 / 2 料号不符 / 3 替代料（合法，不计异常）/ 4 记录缺机台或面别 |
 | `IsProcessed` | BIT | 是否已处理 |
 | `ProcessTime` | DATETIME | 处理时间 |
 | `ProcessOperator` | NVARCHAR(50) | 处理人工号（取页面参数） |
@@ -346,12 +346,12 @@ CREATE INDEX IX_SMTKittingReleaseItem_Release
 | `StatusBeforeReset` | INT | 仅 `SYS_RESET` 行填：重置前是 1(NG) / 2(OK) / 0(无) |
 | `ClosureStatus` | INT | 0 不适用 / 1 未闭环 / 2 已闭环 |
 | `SlotTotal` | INT | 站位总数 |
-| `SlotOK` | INT | 正常站位数 |
+| `SlotOK` | INT | 正常站位数（含替代料） |
 | `SlotMiss` | INT | 未扫站位数 |
 | `SlotMismatch` | INT | 料号不符站位数 |
-| `SlotReplace` | INT | 替代料待确认站位数 |
+| `SlotReplace` | INT | 替代料站位数（合法上料，不计异常） |
 | `SlotDataIssue` | INT | 记录缺机台或面别的站位数 |
-| `AbnormalCount` | INT | = SlotMiss + SlotMismatch + SlotReplace |
+| `AbnormalCount` | INT | = SlotMiss + SlotMismatch |
 | `DurationSec` | INT | 本轮核对耗时（秒） |
 | `Remark` | NVARCHAR(200) | 备注（如「班次重置」「异常清零」） |
 | `CreateDate` | DATETIME | |

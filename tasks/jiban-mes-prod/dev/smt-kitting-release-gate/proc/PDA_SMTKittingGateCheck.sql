@@ -114,7 +114,7 @@ BEGIN
                     WHERE   I.SMTKittingReleaseId = @ReleaseId
                     AND     I.SLotNO = @SLotNO
                     AND     I.IsCancel = 0
-                    AND     I.AbnormalType IN ( 1, 2, 3 ) )
+                    AND     I.AbnormalType IN ( 1, 2 ) )
         BEGIN
             RETURN 0;
         END;

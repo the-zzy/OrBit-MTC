@@ -267,6 +267,7 @@ BEGIN
                     0                   AS SlotOK,
                     0                   AS AbnormalCount,
                     0                   AS SlotDataIssue,
+                    0                   AS ReplaceCount,
                     N'已放行'            AS KittingResult;
 
             SET @I_ReturnMessage = N'ServerMessage:已点 OK，该机台全部放行。';
@@ -417,7 +418,10 @@ BEGIN
         FROM    #KitItem K
         INNER JOIN #KitOn O ON O.SLotNO = K.SLotNO;
 
-        -- 料号不符中，属于替代表（贴片表登记了替代料）的改判为「替代料待确认」
+        -- 料号不符中，命中替代表（贴片表登记了替代料）的改判为「替代料」
+        -- ⚠️ 口径对齐旧的「SMT 套料检查」：替代表里登记过的料是**通过**的，
+        --    旧过程只提示「下一站有替代料，请核对料站表」，不判 NG。
+        --    所以 3 不计入异常、不写异常明细，只单列计数给现场看用了几个替代料。
         UPDATE  K
         SET     K.AbnormalType = 3
         FROM    #KitItem K
@@ -478,20 +482,22 @@ BEGIN
         ------------------------------------------------------------
         -- 7. 统计
         ------------------------------------------------------------
-        SELECT  @SlotOK         = COUNT(CASE WHEN K.AbnormalType = 0 THEN 1 END),
+        -- 正常数含替代料：替代料是合法上料，和旧「SMT 套料检查」判定一致
+        SELECT  @SlotOK         = COUNT(CASE WHEN K.AbnormalType IN ( 0, 3 ) THEN 1 END),
                 @SlotMiss       = COUNT(CASE WHEN K.AbnormalType = 1 THEN 1 END),
                 @SlotMismatch   = COUNT(CASE WHEN K.AbnormalType = 2 THEN 1 END),
                 @SlotReplace    = COUNT(CASE WHEN K.AbnormalType = 3 THEN 1 END),
                 @SlotDataIssue  = COUNT(CASE WHEN K.AbnormalType = 4 THEN 1 END)
         FROM    #KitItem K;
 
-        SET @AbnormalCount = @SlotMiss + @SlotMismatch + @SlotReplace;
+        -- 只有「未扫描」「料号不符」算异常；替代料、数据问题都不算
+        SET @AbnormalCount = @SlotMiss + @SlotMismatch;
 
         ------------------------------------------------------------
         -- 8. 落库：放行状态 + 异常明细 + 核对流水
         --    ReleaseStatus：0=已扫描无异常待品质点 OK，1=NG，2=OK
-        --    异常明细只写 1/2/3（真异常），它是门禁的白名单依据；
-        --    类型 4（记录缺机台/面别）不写明细，只在流水里计数
+        --    异常明细只写 1/2（真异常），它是门禁的白名单依据；
+        --    类型 3（替代料）和 4（记录缺机台/面别）不写明细，只在流水里计数
         ------------------------------------------------------------
         DECLARE @OldReleaseId CHAR(12) = '';
         DECLARE @OldReleaseStatus INT = 0;
@@ -553,7 +559,7 @@ BEGIN
             0, GETDATE(), GETDATE()
         );
 
-        -- 写异常明细（只写真异常 1/2/3）
+        -- 写异常明细（只写真异常 1/2）
         INSERT INTO dbo.SMTKittingReleaseItem
         (
             SMTKittingReleaseItemId, SMTKittingReleaseId, SLotNO, LineSequence,
@@ -565,7 +571,7 @@ BEGIN
                 K.BOMProductId, K.LotProductId, K.LotSN, K.AbnormalType,
                 0, NULL, '', 0, GETDATE(), GETDATE()
         FROM    #KitItem K
-        WHERE   K.AbnormalType IN ( 1, 2, 3 );
+        WHERE   K.AbnormalType IN ( 1, 2 );
 
         -- 写核对流水（品质本次扫描）
         SELECT  @RoundNo = COUNT(*) + 1
@@ -597,7 +603,7 @@ BEGIN
         ------------------------------------------------------------
         -- 9. 结果集 1：异常明细（网格）
         --    口径同 MES 静态事务：**先网格、后界面字段**。
-        --    类型 4 属于数据问题，不是异常，不进清单
+        --    类型 3 替代料、类型 4 数据问题都不是异常，不进清单
         ------------------------------------------------------------
         SELECT  @MachineNumber                          AS MachineNumber,
                 K.SLotNO                                AS SLotNO,
@@ -608,7 +614,7 @@ BEGIN
                     ELSE ISNULL(K.LotProductName, N'')
                 END                                     AS LotProductName
         FROM    #KitItem K
-        WHERE   K.AbnormalType IN ( 1, 2, 3 )
+        WHERE   K.AbnormalType IN ( 1, 2 )
         ORDER BY K.LineSequence;
 
         ------------------------------------------------------------
@@ -624,10 +630,14 @@ BEGIN
                 @SlotOK             AS SlotOK,
                 @AbnormalCount      AS AbnormalCount,
                 @SlotDataIssue      AS SlotDataIssue,
+                @SlotReplace        AS ReplaceCount,
                 CASE WHEN @AbnormalCount > 0 THEN N'不通过' ELSE N'通过' END AS KittingResult;
 
-        SET @I_ReturnMessage = CASE WHEN @AbnormalCount > 0
-                                    THEN N'ServerMessage:比对完成，异常 ' + CAST(@AbnormalCount AS NVARCHAR(10)) + N' 处，未通过。'
+        SET @I_ReturnMessage = CASE
+                                    WHEN @AbnormalCount > 0
+                                        THEN N'ServerMessage:比对完成，异常 ' + CAST(@AbnormalCount AS NVARCHAR(10)) + N' 处，未通过。'
+                                    WHEN @SlotReplace > 0
+                                        THEN N'ServerMessage:比对完成，全部正常（其中替代料 ' + CAST(@SlotReplace AS NVARCHAR(10)) + N' 个），请确认后点 OK。'
                                     ELSE N'ServerMessage:比对完成，全部正常，请确认后点 OK。'
                                END;
 
