@@ -39,6 +39,10 @@ ELSE
 -- ⚠️ TxnParameter 只列**页面上真实存在**的参数。
 --    之前把 MOId/ProductId/MachineModel/SMTMountId 这些隐藏参数也列进去了，
 --    客户端会把上一次扫描的值带过来，工单/机台一换就串号。
+-- 核对方法：**隐藏**（IsHidden=1）。
+--   触发方式 = 机台号输入框挂联动方法 '[KittingScan]'（见参数段），
+--   扫完/输完机台号客户端自动跑，结果集1 刷差异明细网格、结果集2 回填统计字段，
+--   页面**不再出「核对」按钮**（同插件 MBO10000003H 的 MachineScan 一个套路）。
 SELECT TOP 1 @MethodScan = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingScan';
 IF ISNULL(@MethodScan, '') = ''
 BEGIN
@@ -48,12 +52,12 @@ BEGIN
     VALUES
         (@MethodScan, @MboId, 'KittingScan', '01', 'PDA_SMTKittingAudit',
          N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList',
-         0, 0, 'KittingList', '0', GETDATE());
+         1, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
     -- 核对时直接把差异明细刷到网格
     UPDATE dbo.MobileObjectMethod
-    SET    IsHidden = 0,
+    SET    IsHidden = 1,
            RefreshGridParameter = 'KittingList',
            TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList'
     WHERE  MobileObjectMethodId = @MethodScan;
@@ -128,9 +132,23 @@ END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
 
+-- 移动事务标题（客户端按对象名取标题，取不到就显示英文）
+SET @StxId = ''; SET @StxLabel = N'SMT套料检查';
+SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'SMTKittingAudit';
+IF ISNULL(@StxId, '') = ''
+BEGIN
+    INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
+    VALUES ('{{STX_ID13}}', N'[Public Text]', 'SMTKittingAudit', '', 'SMTKittingAudit', @StxLabel, GETDATE());
+END;
+ELSE
+    UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
+
 -- 网格列中文名（网格表头取 SysText.Text2，缺了就是空白列）
+-- ⚠️ 用 BIN2 精确匹配：库里另有老对象的 'BomProductname'（同样叫"正确料号"），
+--    大小写不敏感会命中它，导致 BOMProductName 这一列没有自己的翻译行，
+--    客户端按名字精确取列头时取不到 → 列头显示英文。
 SET @StxId = ''; SET @StxLabel = N'正确料号';
-SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'BOMProductName';
+SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'BOMProductName' COLLATE Latin1_General_BIN2;
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
@@ -196,6 +214,7 @@ DECLARE @PType CHAR(1);
 DECLARE @PIsHidden BIT;
 DECLARE @PIsSelect BIT;
 DECLARE @PValueList NVARCHAR(200);
+DECLARE @PLink NVARCHAR(200);
 DECLARE @PIsMust BIT;
 DECLARE @PIsGrid BIT;
 DECLARE @PCtrl INT;
@@ -209,6 +228,7 @@ DECLARE @PDef TABLE
     Hidden BIT NOT NULL,
     Sel    BIT NOT NULL,
     VList  NVARCHAR(200) NOT NULL,
+    Link   NVARCHAR(200) NOT NULL,
     Must   BIT NOT NULL,
     Grid   BIT NOT NULL,
     Ctrl   INT NULL,
@@ -220,18 +240,21 @@ DECLARE @PDef TABLE
 --    参照同插件的 MaterialCheckTimeout.SLotNOList（那边网格名叫 SLotNOList）。
 -- ⚠️ 表格列不在这里加：需求 #3 锁死异常清单 5 列、顺序不可调。
 --    统计值一律走页面参数（IsGrid=0）。
-INSERT INTO @PDef (Seq, Name, Typ, Hidden, Sel, VList, Must, Grid, Ctrl, RO) VALUES
-    ( 1, 'Operator',      'C', 0, 0, '',                      0, 0, NULL, 0),
-    ( 2, 'MOName',        'C', 0, 0, '',                      0, 0, NULL, 0),
-    ( 3, 'Side',          'C', 0, 1, 'SMTMountSide_ViewList', 0, 0, NULL, 0),
-    ( 4, 'MachineNumber', 'C', 0, 0, '',                      0, 0, NULL, 0),
-    ( 5, 'SlotTotal',     'I', 0, 0, '',                      0, 0, NULL, 1),
-    ( 6, 'SlotOK',        'I', 0, 0, '',                      0, 0, NULL, 1),
-    ( 7, 'AbnormalCount', 'I', 0, 0, '',                      0, 0, NULL, 1),
-    ( 8, 'SlotDataIssue', 'I', 0, 0, '',                      0, 0, NULL, 1),
-    ( 9, 'ReplaceCount',  'I', 0, 0, '',                      0, 0, NULL, 1),
-    (10, 'KittingResult', 'C', 0, 0, '',                      0, 0, NULL, 1),
-    (11, 'KittingList',   'C', 0, 0, '',                      0, 1, 10  , 0);
+-- ⚠️ 机台号挂联动方法 '[KittingScan]'：扫完/输完机台号，客户端**自动执行核对**，
+--    不用再点「核对」按钮（同插件 MBO10000003H 的 MachineNumber → '[MachineScan]' 就是这个套路）。
+--    代价：每改一次机台号就落一条核对记录（旧的作废）。
+INSERT INTO @PDef (Seq, Name, Typ, Hidden, Sel, VList, Link, Must, Grid, Ctrl, RO) VALUES
+    ( 1, 'Operator',      'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
+    ( 2, 'MOName',        'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
+    ( 3, 'Side',          'C', 0, 1, 'SMTMountSide_ViewList', '',                      0, 0, NULL, 0),
+    ( 4, 'MachineNumber', 'C', 0, 0, '',                      '[KittingScan]',         0, 0, NULL, 0),
+    ( 5, 'SlotTotal',     'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 6, 'SlotOK',        'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 7, 'AbnormalCount', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 8, 'SlotDataIssue', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 9, 'ReplaceCount',  'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    (10, 'KittingResult', 'C', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    (11, 'KittingList',   'C', 0, 0, '',                      '',                      0, 1, 10  , 0);
 
 WHILE EXISTS (SELECT 1 FROM @PDef)
 BEGIN
@@ -244,6 +267,7 @@ BEGIN
             @PIsHidden   = Hidden,
             @PIsSelect   = Sel,
             @PValueList  = VList,
+            @PLink       = Link,
             @PIsMust     = Must,
             @PIsGrid     = Grid,
             @PCtrl       = Ctrl,
@@ -263,13 +287,14 @@ BEGIN
         SET @Pid = LEFT(CONVERT(VARCHAR(36), NEWID()), 8) + '-' + SUBSTRING(CONVERT(VARCHAR(36), NEWID()), 10, 3);
         INSERT INTO dbo.MobileObjectParameter
             (MobileObjectParameterId, MobileObjectId, MobileObjectParameterName, DataType, ParameterSequence, IsValueListUsage, ControlLine, ValueList, LinkToValueListParameter, IsReadOnly, IsHidden, HiddenCondition, IsPicture, IsSplitLine, IsGrid, IsShowTime, IsSaveValueToLocal, IsMustInput, AccessCode, CreateDate, DecimalPlace)
-        VALUES (@Pid, @MboId, @PName, @PType, @PSeq, @PIsSelect, @PCtrl, @PValueList, '', @PReadOnly, @PIsHidden, '', 0, 0, @PIsGrid, 0, 0, @PIsMust, '', GETDATE(), 0);
+        VALUES (@Pid, @MboId, @PName, @PType, @PSeq, @PIsSelect, @PCtrl, @PValueList, @PLink, @PReadOnly, @PIsHidden, '', 0, 0, @PIsGrid, 0, 0, @PIsMust, '', GETDATE(), 0);
     END
     ELSE
         UPDATE dbo.MobileObjectParameter
         SET    ParameterSequence = @PSeq,
                IsValueListUsage = @PIsSelect,
                ValueList        = @PValueList,
+               LinkToValueListParameter = @PLink,
                IsHidden         = @PIsHidden,
                IsMustInput      = @PIsMust,
                IsGrid           = @PIsGrid,
@@ -292,11 +317,21 @@ AND    MobileObjectParameterName IN ('MOId', 'ProductId', 'ProductName',
                                     'MachineModel', 'SMTMountId', 'SMTMountName');
 
 -- 挂到 SMT 上料组（SMTP）末位
+-- ⚠️ PDA 插件 OD0100000005 最多挂 24 个事务，超了现场会被叫去删。
+--    正式库 2026-11-26 已挂满 24 项（IT 已提醒），本功能**不挂 PDA**，
+--    只走 PC 端（SysParameter 页签）。组已满时这里直接跳过，别插成第 25 项。
 IF NOT EXISTS (SELECT 1 FROM dbo.OrDroid_MobileObject WHERE MobileObjectId = @MboId)
 BEGIN
-    SET @MountId = '{{OMO_ID}}';
-    INSERT INTO dbo.OrDroid_MobileObject (OrDroid_MobileObjectId, OrDroidPluginId, MobileObjectId, MobileObjectSequence)
-    VALUES (@MountId, 'OD0100000005', @MboId, '25');
+    IF (SELECT COUNT(*) FROM dbo.OrDroid_MobileObject WHERE OrDroidPluginId = 'OD0100000005') >= 24
+    BEGIN
+        PRINT N'>> PDA 组 OD0100000005 已满 24 项，跳过 PDA 挂载（只走 PC 端）';
+    END;
+    ELSE
+    BEGIN
+        SET @MountId = '{{OMO_ID}}';
+        INSERT INTO dbo.OrDroid_MobileObject (OrDroid_MobileObjectId, OrDroidPluginId, MobileObjectId, MobileObjectSequence)
+        VALUES (@MountId, 'OD0100000005', @MboId, '25');
+    END;
 END;
 
 ------------------------------------------------------------

@@ -34,7 +34,7 @@ $runner = Join-Path $repo 'scripts/proc_sql.ps1'
 if (-not (Test-Path $runner)) { throw "runner not found: $runner" }
 
 $steps = @(
-    @{ Name = 'proc/PDA_SMTCheckMLotInput.rollback.sql';  File = 'proc/PDA_SMTCheckMLotInput.rollback.sql' },
+    # 只回滚换料（上门禁的那半边）。上料那份 2026-11-27 已撤销，不再发布。
     @{ Name = 'proc/PDA_SMTCheckMLotInput2.rollback.sql'; File = 'proc/PDA_SMTCheckMLotInput2.rollback.sql' }
 )
 

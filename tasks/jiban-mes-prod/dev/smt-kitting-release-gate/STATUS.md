@@ -13,7 +13,7 @@
 |---|---|---|
 | 1 | 3 张表 + 元对象登记 | ✅ 测试库已建并验收，**正式库已装** |
 | 2 | 3 个新过程（扫描落库 / 点OK / 清单 / 门禁判定） | ✅ 测试库已跑通，**正式库已装** |
-| 3 | 门禁接入 `PDA_SMTCheckMLotInput` / `Input2` | ✅ 测试库实测拦截生效（上料 + 换料两个入口都验过）；**正式库未装**（按要求先不发管控） |
+| 3 | 门禁接入 `PDA_SMTCheckMLotInput` / `Input2` | ⛔ **2026-11-27 撤销并已回滚**（卡控点改「上线/开工」，见下） |
 | 4 | 界面挂载（移动事务 + PDA/PDA系统参数两处） | ✅ 测试库已装并验过；**正式库已装**（`MBO100000195`，PDA seq 25 / PC ValueEx 8，两处都末位） |
 | 5 | MES 报表 + 企业微信推送 | ✅ 报表三层已建并跑通（测试库）；推送已建，**群 Key 待客户**，开关默认关。**正式库未装** |
 | 5b | 报表菜单挂载 | ⬜ **待定用户组**（元对象已建，没挂 `SysMenu`，挂不上就看不见） |
@@ -45,6 +45,96 @@
 - 企业微信群 Key → `SMTKittingPushWXKey` + `SMTKittingPushWorkCodes`，再把 `SMTKittingPushEnabled` 改 1
 - 报表挂哪个用户组
 - 上料管控（Gate）：等影子模式实现 + 权限码到位后再发
+
+## 2026-11-27 现场问题：页面字段没翻译（已修）
+
+**现象**：套料检查页面（PC 端）字段标题/按钮/网格列显示英文；PDA 端功能入口也没了。
+
+**原因**：2026-11-26 凌晨 03:59~04:02 有人在客户端把本功能**手工重建了一遍**（新建 11 条 `SysText` 行，每条隔 16 秒，只填了 `Text1` 英文名，`Text2` 空），把 11-25 部署时**已有中文的旧行删掉重建**了；重建时还把 **PDA 挂载行丢了**（`OrDroid_MobileObject` 里 `OD0100000005` 组原 seq 25 的 SMTKittingAudit 不见了，现在组内最大 seq=24）。
+
+> 翻译表 = `SysText`（`TextOwner`=归属、`TextModule`=字段/控件名、`Text1`=英文、`Text2`=简体中文、`Text3`=繁体）。页面字段标题、按钮文字、网格列头**全靠 `SysText.Text2`**。
+
+**已修（正式库 jiban-mes-prod）**：
+
+| 功能 | TextModule | 中文 |
+|---|---|---|
+| 套料核对 | SMTKittingAudit / SlotTotal / SlotOK / AbnormalCount / SlotDataIssue / ReplaceCount / KittingResult / KittingList / KittingScan / KittingOK / AbnormalList | SMT套料检查 / 站位总数 / 正常数 / 异常数 / 数据问题 / 替代料 / 结论 / 差异明细 / 核对 / OK放行 / 异常清单 |
+| 套料核对 | BOMProductName（新建精确大小写行 `STX10000D9LD`） | 正确料号 |
+| 替代料网格 | SubstituteList / SubNeedQty / SubBomQty / SubIssuedQty / GridSubstitute / GridSubstituteClear | 替代料使用情况 / 需求 / BOM/板 / 已发 / 替代料刷新 / 清空替代料网格 |
+
+> ⚠️ **大小写坑**：`BOMProductName` 与老对象的 `BomProductname` 只差大小写。SQL 比较大小写不敏感，部署脚本的 UPDATE 会命中老行，导致新列没有自己的翻译行；客户端按名字精确取列头就取不到。模板已改成 `COLLATE Latin1_General_BIN2` 精确匹配。
+> 原值备份在 `var/systext_kitting_backup.tsv`（回滚就是把 Text2 写回 NULL）。
+
+**同步改的交付物**：`config/MobileObject.insert.sql.tpl`（加标题文案 + BOMProductName 精确匹配）、`config/verify.py`（UI 自检从 3 条文案检查扩到 12 条，防止再漏）。
+
+**遗留**：**PDA 不挂载**（用户确认）：插件 `OD0100000005` 最多 24 个事务，正式库已挂满，IT 已提醒过，插第 25 项会被叫去删。功能只走 **PC 端**（`SysParameter` 页签组 `[MOBILETXN:上料缺漏查询PDA]`）。
+> 模板已改：PDA 组已满 24 项时直接跳过 PDA 挂载（打印提示），避免下次重跑 UI 又插成第 25 项；`config/verify.py` 的挂载检查也改成「组满则允许不挂」。
+> 11-26 那次手工重建把 11-25 挂的 seq 25 删掉了，正好把组恢复到 24 项 —— 这次不用补回。
+
+## 2026-11-27 决策：门禁只保留在**换料**，上料撤销
+
+**用户口径（最终）**：
+- **上料不需要新增卡控** —— 核对结果对上料没用：没上料时核对全是"未扫描"，卡了等于不让上料；上对了核对是 OK，本来就不用拦；上错了核对是 NG，那是换料要处理的事。加上时序（上料那一刻还没有核对状态 → 走"未纳管"必然放行），上料那半边**已撤销**。
+- **换料要保留门禁**：卡的是「**核对存在异常时，不允许换已经正常的料（正常换正常），必须先处理异常的站位**」。异常站位本身放行（修复通道）。
+
+**已执行**：
+
+| 库 | 上料 `PDA_SMTCheckMLotInput` | 换料 `PDA_SMTCheckMLotInput2` |
+|---|---|---|
+| 测试库 | ⛔ 已还原（不含门禁） | ✅ 已恢复（`proc/patched/PDA_SMTCheckMLotInput2.sql`） |
+| 正式库 | 本来没插 | ❌ **未发布**（待补影子模式后发） |
+
+- `config/verify.py` 的 Gate 检查项：上料=不得含门禁、换料=必须含门禁、判定过程必须在 → 两库 3/3 通过。
+- `deploy.ps1` 的 Gate 分组只发换料一份；`rollback.ps1` 只回滚换料。
+- 判定过程 `PDA_SMTKittingGateCheck`、3 张表、核对页面、报表全部保留。
+
+**换料这套门禁的口径**（`PDA_SMTKittingGateCheck`，只读）：
+
+| 序 | 条件 | 结果 |
+|---|---|---|
+| 1 | `SMTKittingGateEnabled` ≠ '1' | 放行（总开关，正式库=0） |
+| 2 | 机台号归一化（空格/横线→下划线）、面别、站位转大写 | — |
+| 3 | 传了工单号 → 按工单号重查 MOId | — |
+| 4 | 站位为空 / 查不到工单 | 放行 |
+| 5 | `SMTKittingRelease` 查不到（工单+机台+面别、未作废） | 放行（未纳管） |
+| 6 | 状态行时间 < 本班次重置点（07:30/18:30） | 放行 |
+| 7 | 状态行的贴片表 ≠ 当前贴站表 | 放行 |
+| 8 | `ReleaseStatus=2`（品质已点 OK，无异常了） | 放行（随便换） |
+| 9 | 当前站位在异常明细里（类型1/2、未作废） | 放行（**异常站位修复通道**） |
+| 10 | 其余（正常站位 + 机台还有异常） | **拦截**：「该机台套料未通过（异常 N 处），仅允许处理异常站位。当前站位 [X] 不在异常清单内，请先完成套料核对。」 |
+| 11 | 门禁自身报错 | 放行（fail-open，不锁产线） |
+
+**已知冲突（待现场确认）**：换料过程本身有「扫描站位【错料】，请检查!」——**换不同料号会被拦死**。所以核对判出的类型2「料号不符」站位，我们的门禁放行但换料做不了（要改料号只能走卸料/人工）。若这块要闭环，得先明确"料号不符"类异常的处理路径。
+
+**发布前必做**：影子模式 —— 已于 2026-11-27 补进 `PDA_SMTKittingGateCheck`：
+
+- `SMTKittingGateShadowMode='1'`（正式库、测试库的值本来就是 1，但**之前没有任何过程读它**，等于空壳）：命中拦截时**只记录不拦**，往 `SMTKittingReleaseLog` 写一条 `ConfirmSource='SYS_SHADOW'` 的记录（记机台、面别、站位、异常数、应拦截原因），现场无感，事后可统计"如果真拦会拦多少次、拦在哪些站位"。
+- `SMTKittingGateShadowMode='0'` → 真拦。
+- 报表侧同步过滤：`PDA_SMTKittingLogQueryDoMethod` / `PDA_SMTKittingShiftSummaryQueryDoMethod` 的 `ConfirmSource` 条件改成 `NOT IN ('SYS_PUSH','SYS_SHADOW')`（影子记录不进核对流水报表，需要时直接查流水表）。
+- 测试库已验证（造临时状态行：机台 TEST_01/A面/NG，异常站位 X1）：
+  | 场景 | 结果 |
+  |---|---|
+  | 换异常站位 X1 | 放行（修复通道） ✔ |
+  | 换正常站位 X2（影子模式开） | 放行 + 写 1 条 SYS_SHADOW ✔ |
+  | 关影子模式再换 X2 | **真拦**，提示「该机台套料未通过（异常 3 处），仅允许处理异常站位。当前站位 [X2] 不在异常清单内，请先完成套料核对。」 ✔ |
+- **正式库换料门禁暂不发布**（用户决定：先补代码、观察后再发）。发的时候要连新版 `PDA_SMTKittingGateCheck` 一起发（正式库那份还是旧的、没有影子模式分支）。
+
+## 2026-11-27 交互改版：扫机台号即核对，不点按钮
+
+用户要求：**机台号上挂核对动作，不用点「核对」按钮**。
+
+**做法**（同插件已有套路 `MBO10000003H` 的 `MachineNumber → '[MachineScan]'`）：
+
+| 对象 | 改动 |
+|---|---|
+| `MobileObjectParameter` | `MachineNumber.LinkToValueListParameter = '[KittingScan]'` → 输完/扫完机台号，客户端自动调 `KittingScan` |
+| `MobileObjectMethod` | `KittingScan.IsHidden = 1` → 页面不再出「核对」按钮（方法本身留着给联动调用） |
+
+结果：过程 `PDA_SMTKittingAudit` 不用改（`@I_Sender='KittingScan'` → Command=SCAN）。过程返回**结果集1 = 差异明细网格行**（`RefreshGridParameter='KittingList'` 刷网格）、**结果集2 = 统计字段行**（回填站位总数/正常数/异常数/数据问题/替代料/结论）—— 与联动方法「结果集1 刷网格、结果集2 回填」一致。
+
+**代价**：每改一次机台号就落一条核对记录（同机台同面别的旧记录作废），原来点一次按钮落一条；机台号填错也会留记录。
+
+已同步到正式库 `MBO100000195` 与测试库 `MBO10000018X`，`config/MobileObject.insert.sql.tpl` 也改了（参数段加 `Link` 列、`KittingScan` 改隐藏），`config/verify.py` 自检项改为「KittingScan 隐藏 + 机台号挂联动」，正式库 22/22 通过。
 
 ## 验收标准进度（2026-11-25 测试库实测）
 

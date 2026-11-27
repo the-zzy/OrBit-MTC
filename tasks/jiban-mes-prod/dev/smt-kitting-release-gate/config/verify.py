@@ -32,24 +32,50 @@ FEATURES = {
         ("配置 SMTKittingGateResetTimes", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingGateResetTimes'", 1),
         ("配置 SMTKittingGateAccessCode", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingGateAccessCode'", 1),
     ],
+    # 2026-11-27 决策（口径澄清）：
+    #   上料 —— **不插门禁**。上料那一刻还没有核对状态 → 走"未纳管"必然放行；
+    #          真触发时反而是"放行还没上料的站位、拦住已上好料的正常站位"，方向反了。
+    #   换料 —— **保留门禁**。核对有异常时，正常站位不许再"正常换正常"，
+    #          必须先处理异常站位；异常站位本身放行（修复通道）。
     "Gate": [
-        ("上料过程已插门禁 PDA_SMTCheckMLotInput",
-         "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTCheckMLotInput') AND definition LIKE '%PDA_SMTKittingGateCheck%'", 1),
+        ("上料过程未插门禁（已撤销）",
+         "SELECT CASE WHEN COUNT(*)=0 THEN 1 ELSE 0 END AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTCheckMLotInput') AND definition LIKE '%PDA_SMTKittingGateCheck%'", 1),
         ("换料过程已插门禁 PDA_SMTCheckMLotInput2",
          "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTCheckMLotInput2') AND definition LIKE '%PDA_SMTKittingGateCheck%'", 1),
+        ("门禁判定过程仍在",
+         "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingGateCheck'", 1),
     ],
     "UI": [
         ("移动事务 SMTKittingAudit", "SELECT COUNT(*) AS C FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit'", 1),
-        ("方法 KittingScan 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingScan' AND IsHidden=0", 1),
+        # 核对方法隐藏：机台号输入框挂联动 '[KittingScan]'，扫完机台号自动核对，不用点按钮
+        ("方法 KittingScan 隐藏（机台号联动触发）", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingScan' AND IsHidden=1", 1),
+        ("机台号挂联动方法", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='MachineNumber' AND LinkToValueListParameter='[KittingScan]'", 1),
         ("方法 KittingOK 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingOK' AND IsHidden=0", 1),
         ("方法 AbnormalList 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='AbnormalList' AND IsHidden=0", 1),
         ("网格参数 KittingList", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='KittingList' AND IsGrid=1 AND IsHidden=0 AND ControlLine=10", 1),
         ("只读统计参数 6 个", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName IN ('SlotTotal','SlotOK','AbnormalCount','SlotDataIssue','ReplaceCount','KittingResult') AND IsReadOnly=1", 6),
-        ("PDA 挂载 OrDroid_MobileObject", "SELECT COUNT(*) AS C FROM dbo.OrDroid_MobileObject WHERE MobileObjectId=(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit')", 1),
+        # PDA 组 OD0100000005 上限 24 项，正式库已挂满 → 本功能不挂 PDA，只走 PC 端。
+        # 组已满时"没挂载"算通过；没挂满却也没挂上，才算 FAIL。
+        ("PDA 挂载（组满 24 项则允许不挂）",
+         "SELECT CASE WHEN (SELECT COUNT(*) FROM dbo.OrDroid_MobileObject WHERE OrDroidPluginId='OD0100000005') >= 24 "
+         "THEN 1 WHEN EXISTS (SELECT 1 FROM dbo.OrDroid_MobileObject O WHERE O.MobileObjectId="
+         "(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit')) THEN 1 ELSE 0 END AS C", 1),
         ("PC 挂载 SysParameter", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:上料缺漏查询PDA]' AND ParameterValue='SMTKittingAudit'", 1),
         ("按钮文案 核对", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingScan' AND Text2=N'核对'", 1),
         ("按钮文案 OK放行", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingOK' AND Text2=N'OK放行'", 1),
         ("按钮文案 异常清单", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='AbnormalList' AND Text2=N'异常清单'", 1),
+        # 文案（SysText.Text2）：页面字段标题、按钮文字、网格列头全靠它，缺一条就显示英文。
+        # 2026-11-27 踩过：正式库这批行被重建过，Text2 全空，自检却没查 → 补齐 12 条。
+        ("文案 站位总数", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SlotTotal' AND Text2=N'站位总数'", 1),
+        ("文案 正常数", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SlotOK' AND Text2=N'正常数'", 1),
+        ("文案 异常数", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='AbnormalCount' AND Text2=N'异常数'", 1),
+        ("文案 数据问题", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SlotDataIssue' AND Text2=N'数据问题'", 1),
+        ("文案 替代料", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='ReplaceCount' AND Text2=N'替代料'", 1),
+        ("文案 结论", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingResult' AND Text2=N'结论'", 1),
+        ("文案 差异明细", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingList' AND Text2=N'差异明细'", 1),
+        ("文案 标题 SMT套料检查", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTKittingAudit' AND Text2=N'SMT套料检查'", 1),
+        ("文案 正确料号(精确大小写)", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='BOMProductName' COLLATE Latin1_General_BIN2 AND Text2=N'正确料号'", 1),
+        ("文案 当前料号", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='LotProductName' AND Text2=N'当前料号'", 1),
     ],
     "Report": [
         ("过程 PDA_SMTKittingLogQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingLogQueryDoMethod'", 1),

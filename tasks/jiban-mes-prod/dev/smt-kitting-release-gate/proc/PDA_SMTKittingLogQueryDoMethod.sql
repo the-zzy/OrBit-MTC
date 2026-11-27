@@ -95,7 +95,7 @@ BEGIN
         FROM    dbo.SMTKittingReleaseLog L WITH ( NOLOCK )
         LEFT JOIN dbo.MO M WITH ( NOLOCK )
                ON M.MOId = L.MOId
-        WHERE   L.ConfirmSource <> 'SYS_PUSH'
+        WHERE   L.ConfirmSource NOT IN ('SYS_PUSH', 'SYS_SHADOW')
         AND     L.ShiftDate >= @FromDate
         AND     L.ShiftDate <= @ToDate
         AND     ( @ShiftCode = '' OR L.ShiftCode = @ShiftCode )

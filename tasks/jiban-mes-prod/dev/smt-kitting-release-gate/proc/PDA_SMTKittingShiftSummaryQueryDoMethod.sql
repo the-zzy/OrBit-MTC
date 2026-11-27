@@ -68,7 +68,7 @@ BEGIN
                                      THEN DATEDIFF(MINUTE, L.ConfirmTime, GETDATE()) END), 0) AS DECIMAL(10,1))
                                                                                AS 平均等待分钟
         FROM    dbo.SMTKittingReleaseLog L WITH ( NOLOCK )
-        WHERE   L.ConfirmSource <> 'SYS_PUSH'
+        WHERE   L.ConfirmSource NOT IN ('SYS_PUSH', 'SYS_SHADOW')
         AND     L.ShiftDate >= @FromDate
         AND     L.ShiftDate <= @ToDate
         AND     ( @ShiftCode = '' OR L.ShiftCode = @ShiftCode )

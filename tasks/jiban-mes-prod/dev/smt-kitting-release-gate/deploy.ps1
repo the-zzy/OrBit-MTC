@@ -80,10 +80,16 @@ $features = [ordered]@{
             'literal:proc/PDA_SMTKittingShiftPushDoMethod.sql'
         )
     }
+    # Gate = **换料**放行门禁（2026-11-27 口径澄清后保留）。
+    #   卡的是：核对有异常时，正常站位不许再"正常换正常"，必须先处理异常站位；
+    #   异常站位放行（修复通道）。
+    #   ⚠️ 上料那份（proc/patched/PDA_SMTCheckMLotInput.sql）**已撤销，不要发布**：
+    #     上料那一刻还没有核对状态 → 永远走"未纳管"放行，方向还是反的。
+    #   ⚠️ 正式库发布前必须先补影子模式（SMTKittingGateShadowMode 现在没有过程读它），
+    #     否则一装就是硬拦。
     Gate = @{
         DependsOn = @('Core')
         Steps = @(
-            'literal:proc/patched/PDA_SMTCheckMLotInput.sql',
             'literal:proc/patched/PDA_SMTCheckMLotInput2.sql'
         )
     }
