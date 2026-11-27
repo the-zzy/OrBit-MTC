@@ -9,6 +9,8 @@ const props = defineProps({
   quiet: { type: Boolean, default: false },
   // 任务卡的 JSON 由卡片展示，对话里不重复贴出来。
   hideJson: { type: Boolean, default: false },
+  // 实时额度：历史对话用回合当时的快照，正在进行的对话用页面当前的。
+  quota: { type: Object, default: null },
 })
 
 marked.setOptions({ gfm: true, breaks: true })
@@ -307,6 +309,31 @@ function cell(value) {
 }
 
 const meta = computed(() => props.message.meta)
+const quota = computed(() => props.message.quota || props.quota || (props.message.meta && props.message.meta.quota) || null)
+
+function tokens(usage) {
+  if (!usage || typeof usage !== 'object') return ''
+  const input = Number(usage.input_tokens || 0)
+  const output = Number(usage.output_tokens || 0)
+  const cacheRead = Number(usage.cache_read_input_tokens || 0)
+  const cacheWrite = Number(usage.cache_creation_input_tokens || 0)
+  const total = input + output + cacheRead + cacheWrite
+  if (!total) return ''
+  return String(total)
+}
+
+function money(cost) {
+  if (!cost || typeof cost !== 'object') return ''
+  const amount = Number(cost.total || 0)
+  if (!amount) return ''
+  const text = amount < 0.01 ? amount.toFixed(6) : amount.toFixed(4)
+  return `¥${text}`
+}
+
+function quotaText(value) {
+  if (!value || !value.ok) return ''
+  return value.headline || ''
+}
 </script>
 
 <template>
@@ -327,6 +354,8 @@ const meta = computed(() => props.message.meta)
       </div>
 
       <div v-else-if="item.kind === 'text' && spokenText(item.text)" class="markdown" v-html="markdown(item.text)"></div>
+
+      <p v-else-if="item.kind === 'notice'" class="notice-line">{{ item.text }}</p>
 
       <details v-else-if="toolVisible(item)" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open ?? (toolKind(item) === 'edit' || toolKind(item) === 'write' || toolKind(item) === 'bash' || toolKind(item) === 'query')">
         <summary @click="onSummaryClick($event, item)">
@@ -490,9 +519,17 @@ const meta = computed(() => props.message.meta)
     </Teleport>
 
     <p v-if="message.error" class="tool-error">{{ message.error }}</p>
+    <details v-if="message.stderr" class="tool-stderr">
+      <summary>进程 stderr</summary>
+      <pre>{{ message.stderr }}</pre>
+    </details>
     <p v-if="meta && !quiet" class="tool-meta">
       {{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s
-      <span v-if="meta.costUsd"> · ${{ Number(meta.costUsd).toFixed(4) }}</span>
+      <span v-if="money(meta.cost)" :title="'按 ' + (meta.cost.basis || '') + ' 折算'"> · {{ money(meta.cost) }}</span>
+      <span v-if="tokens(meta.usage)"> · {{ tokens(meta.usage) }} tok</span>
+      <span v-if="quotaText(quota)" class="quota-line"> · {{ quotaText(quota) }}</span>
+      <span v-if="meta.traceId" class="trace-id" :title="'trace ' + meta.traceId"> · trace {{ meta.traceId.slice(0, 8) }}</span>
+      <span v-if="meta.exitCode" class="tool-error-code"> · 退出码 {{ meta.exitCode }}</span>
     </p>
   </div>
 </template>
@@ -620,6 +657,13 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
 
 .hint { margin: 8px 11px; color: #8a7f71; font-size: 11.5px; }
 .tool-meta { margin: 2px 0 0; color: #8a7f71; font-size: 11px; }
+.trace-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.notice-line { margin: 2px 0; padding: 5px 9px; border-left: 2px solid #c8a45c; background: #f7f1e2; color: #6f6256; font-size: 12px; }
+.quota-line { color: #4a6b57; }
+.tool-error-code { color: #a4453c; }
+.tool-stderr { margin: 4px 0 0; font-size: 11px; color: #8a7f71; }
+.tool-stderr summary { cursor: pointer; }
+.tool-stderr pre { margin: 4px 0 0; padding: 6px 8px; background: #f6f1e8; border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
 .tool-error { margin: 0; color: #a33; font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 

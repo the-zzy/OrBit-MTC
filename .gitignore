@@ -12,5 +12,6 @@ secrets/
 *.log
 super-agent/conversations/
 super-agent/plans/
+super-agent/audit.jsonl
 .claude/settings.local.json
 sp/

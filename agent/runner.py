@@ -151,6 +151,12 @@ def _build_env(model: str = "") -> dict[str, str]:
             "ANTHROPIC_AUTH_TOKEN": key,
             "ANTHROPIC_MODEL": chosen,
             "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", chosen),
+            # MiniMax 官方 Claude Code 配置：把 sonnet/opus/haiku 三个别名都指到同一个模型，
+            # CLI 才不会因为模型名不认识而回退。
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": config.get("LLM_SONNET_MODEL", chosen),
+            "ANTHROPIC_DEFAULT_OPUS_MODEL": config.get("LLM_OPUS_MODEL", chosen),
+            "ANTHROPIC_DEFAULT_HAIKU_MODEL": config.get("LLM_HAIKU_MODEL", chosen),
+            "CLAUDE_CODE_AUTO_COMPACT_WINDOW": config.get("LLM_AUTO_COMPACT_WINDOW", "1000000"),
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         }
     )
@@ -201,14 +207,31 @@ def _tool_result_text(block: dict) -> str:
     return "\n".join(parts)
 
 
+SESSION_GONE = "No conversation found with session ID"
+
+
+def _session_gone(event: dict) -> bool:
+    """判断是不是会话没了：CLI 的会话有有效期，也会被清掉。"""
+    blob = f"{event.get('message', '')} {event.get('stderr', '')}"
+    return SESSION_GONE.lower() in blob.lower()
+
+
 def stream(
     prompt: str,
     mode: str = "readonly",
     session_id: str = "",
     sources: list[str] | None = None,
     model: str = "",
+    trace_id: str = "",
 ) -> Iterator[dict]:
-    """跑一个回合，逐条产出事件。"""
+    """跑一个回合，逐条产出事件。
+
+    trace_id 串起这一回合的所有事件，回合结束后连同 usage、退出码、stderr 一起交出去，
+    页面和 jsonl 都能靠它把一次调用复现出来。
+
+    接着上一轮跑时，如果那段会话已经没了（过期、被清、CLI 换版本），
+    自动去掉 --resume 重开一轮，不把死会话写进留档。
+    """
     if not prompt.strip():
         raise AgentError("请输入问题")
     if mode not in ALLOWED_MODES:
@@ -221,6 +244,45 @@ def stream(
         sources = [name for name in _mcp_servers() if name in set(sources)] or None
     if not _run_lock.acquire(blocking=False):
         raise AgentError("上一个回合还没结束，请稍等")
+    try:
+        pending: list[dict] = []
+        produced = False
+        for event in _run_once(prompt, mode, session_id, sources, model, trace_id):
+            if produced:
+                yield event
+                continue
+            if event["type"] in ("text", "thinking_start", "tool"):
+                produced = True
+                for item in pending:
+                    yield item
+                pending = []
+                yield event
+                continue
+            pending.append(event)
+            if event["type"] == "error" and session_id and _session_gone(event):
+                yield {
+                    "type": "notice",
+                    "text": "这段对话的上下文已经过期，已自动新开一轮。历史还留在左边。",
+                    "traceId": trace_id,
+                }
+                yield from _run_once(prompt, mode, "", sources, model, trace_id)
+                pending = []
+                return
+        for item in pending:
+            yield item
+    finally:
+        _run_lock.release()
+
+
+def _run_once(
+    prompt: str,
+    mode: str,
+    session_id: str,
+    sources: list[str] | None,
+    model: str,
+    trace_id: str,
+) -> Iterator[dict]:
+    """跑一次，不带重试。"""
     process = None
     try:
         chosen = model if model in model_names() else ""
@@ -243,6 +305,7 @@ def stream(
         answered = False
         block_types: dict[int, str] = {}
         thinking_start = 0.0
+        result_payload: dict = {}
         for raw in process.stdout:
             line = raw.decode("utf-8", errors="replace").strip()
             if not line:
@@ -254,7 +317,12 @@ def stream(
             kind = event.get("type")
 
             if kind == "system" and event.get("subtype") == "init":
-                yield {"type": "meta", "sessionId": event.get("session_id", ""), "model": event.get("model", "")}
+                yield {
+                    "type": "meta",
+                    "sessionId": event.get("session_id", ""),
+                    "model": event.get("model", ""),
+                    "traceId": trace_id,
+                }
             elif kind == "stream_event":
                 inner = event.get("event") or {}
                 inner_type = inner.get("type")
@@ -298,24 +366,52 @@ def stream(
                             "text": _tool_result_text(block)[:20000],
                         }
             elif kind == "result":
-                yield {
-                    "type": "done",
+                result_payload = {
                     "sessionId": event.get("session_id", "") or session_id,
                     "turns": event.get("num_turns", 0),
                     "durationMs": event.get("duration_ms", 0),
                     "costUsd": event.get("total_cost_usd", 0),
+                    "usage": event.get("usage") or {},
                     "isError": bool(event.get("is_error")) or event.get("subtype") not in (None, "success"),
                     "subtype": event.get("subtype", ""),
                 }
                 if not answered and isinstance(event.get("result"), str) and event["result"].strip():
                     yield {"type": "text", "text": event["result"].strip()}
-        process.wait(timeout=30)
+        # 收尾：等进程退出，把退出码和 stderr 留住。失败时才知道是模型报错还是进程没起来。
+        try:
+            process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
         err = (process.stderr.read() or b"").decode("utf-8", errors="replace").strip()
-        if process.returncode and err:
-            yield {"type": "error", "message": err.splitlines()[-1][:300]}
+        exit_code = process.returncode
+        yield {
+            "type": "done",
+            "traceId": trace_id,
+            "sessionId": result_payload.get("sessionId", ""),
+            "turns": result_payload.get("turns", 0),
+            "durationMs": result_payload.get("durationMs", 0),
+            "costUsd": result_payload.get("costUsd", 0),
+            "usage": result_payload.get("usage") or {},
+            "isError": bool(result_payload.get("isError")) or bool(exit_code),
+            "subtype": result_payload.get("subtype", ""),
+            "exitCode": exit_code,
+            "stderr": err[-4000:],
+        }
+        if exit_code and err:
+            yield {
+                "type": "error",
+                "message": err.splitlines()[-1][:300],
+                "traceId": trace_id,
+                "exitCode": exit_code,
+                "stderr": err[-4000:],
+            }
     except FileNotFoundError as exc:
         raise AgentError("找不到 claude 命令") from exc
     finally:
         if process and process.poll() is None:
             process.terminate()
-        _run_lock.release()

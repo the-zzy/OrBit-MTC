@@ -9,7 +9,7 @@ const props = defineProps({
   readonly: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['save', 'submit', 'reopen', 'complete', 'remove'])
+const emit = defineEmits(['save', 'submit', 'reopen', 'complete'])
 
 const MCP_NAMES = [
   'jiban-mes-prod',
@@ -217,7 +217,6 @@ function setHandoff(event) {
         <button v-if="status === 'collecting'" type="button" :disabled="busy" @click="emit('submit', draft)">转接管理员</button>
         <button v-if="status === 'review'" type="button" :disabled="busy" @click="emit('reopen')">继续收集</button>
         <button v-if="status !== 'archived'" type="button" class="done" :disabled="busy" @click="emit('complete', draft)">定稿并归档</button>
-        <button type="button" class="ghost" :disabled="busy" @click="emit('remove')">删掉</button>
       </div>
 
       <p v-if="error" class="error">{{ error }}</p>
@@ -353,7 +352,7 @@ function setHandoff(event) {
 
 .empty-step { color: #8a7d6f; font-size: 12px; }
 
-.acts { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #e2d9c9; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 8px; border-top: 1px solid #e2d9c9; }
 
 .acts button, .head .ghost {
   padding: 6px 11px;

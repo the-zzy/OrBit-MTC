@@ -448,6 +448,12 @@ def update_tasks_readme(title: str, folder: str) -> None:
     TASKS_README.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def discard_plan(plan: dict) -> dict:
+    """作废：留着记录，不写进 tasks/。"""
+    plan["archivePath"] = ""
+    return set_status(plan, STATUS_ARCHIVED, "已作废，未归档到 tasks")
+
+
 def archive_plan(plan: dict) -> dict:
     target = plan.get("target") or {}
     mcp = str(target.get("mcp") or "").strip()

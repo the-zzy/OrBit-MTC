@@ -10,6 +10,30 @@ function newId() {
   return window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
 }
 
+// 刷新页面后还能回到上一段对话：会话号存在浏览器里，数据仍在服务器。
+const SESSION_KEY = 'orbit.superagent.session'
+
+function readSavedSession() {
+  try {
+    const raw = window.localStorage.getItem(SESSION_KEY)
+    if (!raw) return null
+    const data = JSON.parse(raw)
+    if (!data || typeof data.conversationId !== 'string' || !data.conversationId) return null
+    return data
+  } catch {
+    return null
+  }
+}
+
+function writeSavedSession(data) {
+  try {
+    if (!data || !data.conversationId) window.localStorage.removeItem(SESSION_KEY)
+    else window.localStorage.setItem(SESSION_KEY, JSON.stringify(data))
+  } catch {
+    /* 浏览器不让写就算了 */
+  }
+}
+
 function toolSummary(event) {
   const input = event.input || {}
   const name = String(event.name || '')
@@ -34,6 +58,7 @@ function applyEvent(event, reply, session, onPlan) {
   if (event.type === 'meta') {
     if (event.sessionId) session.value = event.sessionId
     reply.model = event.model || reply.model
+    if (event.traceId) reply.traceId = event.traceId
   } else if (event.type === 'thinking_start') {
     reply.timeline.push({ kind: 'thinking', text: '', ms: 0, running: true })
   } else if (event.type === 'thinking_delta') {
@@ -74,12 +99,26 @@ function applyEvent(event, reply, session, onPlan) {
   } else if (event.type === 'plan') {
     reply.plan = event.plan || null
     onPlan?.(event.plan || null)
+  } else if (event.type === 'notice') {
+    reply.timeline.push({ kind: 'notice', text: event.text || '' })
   } else if (event.type === 'done') {
     if (event.sessionId) session.value = event.sessionId
-    reply.meta = { turns: event.turns, durationMs: event.durationMs, costUsd: event.costUsd }
+    if (event.traceId) reply.traceId = event.traceId
+    reply.meta = {
+      turns: event.turns,
+      durationMs: event.durationMs,
+      costUsd: event.costUsd,
+      cost: event.cost || {},
+      usage: event.usage || {},
+      traceId: event.traceId || reply.traceId || '',
+      exitCode: event.exitCode ?? null,
+      stderr: event.stderr || '',
+    }
     reply.tools.forEach((item) => { item.running = false })
   } else if (event.type === 'error') {
     reply.error = event.message || '出错了'
+    if (event.stderr) reply.stderr = event.stderr
+    if (event.exitCode !== undefined) reply.exitCode = event.exitCode
   }
 }
 
@@ -126,7 +165,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
       images: shots.map((item) => ({ preview: item.preview, mediaType: item.mediaType })),
       files: docs.map((item) => ({ name: item.name })),
     })
-    const reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: '' })
+    const reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: '', traceId: '', stderr: '', exitCode: null })
     messages.value.push(reply)
     sending.value = true
     error.value = ''
@@ -184,6 +223,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
       controller.value = null
       sending.value = false
       savedTick.value += 1
+      writeSavedSession({ conversationId: conversationId.value, sessionId: sessionId.value })
     }
   }
 
@@ -197,6 +237,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     sessionId.value = ''
     conversationId.value = newId()
     error.value = ''
+    writeSavedSession({ conversationId: conversationId.value, sessionId: '' })
   }
 
   async function openConversation(id) {
@@ -219,6 +260,18 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     }
   }
 
+  // 刷新页面后回到上一段对话。
+  async function restoreSession() {
+    const saved = readSavedSession()
+    if (!saved) return null
+    const opened = await openConversation(saved.conversationId)
+    if (!opened) {
+      writeSavedSession(null)
+      return null
+    }
+    return opened
+  }
+
   return {
     conversationId,
     sessionId,
@@ -237,5 +290,6 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     stop,
     newConversation,
     openConversation,
+    restoreSession,
   }
 }

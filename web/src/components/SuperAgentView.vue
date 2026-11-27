@@ -41,6 +41,20 @@ const modeTabs = computed(() => {
   return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
 })
 const serverOptions = computed(() => status.value.libraries || [])
+const quota = ref({ provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: '' })
+const quotaText = computed(() => {
+  if (quota.value.ok) return quota.value.headline || '额度已读取'
+  if (quota.value.error) return `${quota.value.label || '额度'}未知`
+  return '额度…'
+})
+const quotaTitle = computed(() => {
+  if (quota.value.ok) {
+    const lines = (quota.value.items || []).map((item) => `${item.label}：${item.value}`)
+    const at = quota.value.fetchedAt ? `更新于 ${quota.value.fetchedAt.replace('T', ' ')}` : ''
+    return [quota.value.headline, ...lines, at].filter(Boolean).join('\n')
+  }
+  return quota.value.error || '还没查过额度'
+})
 const pickedLibrary = computed(() => serverOptions.value.find((item) => item.id === source.value) || null)
 const planWritten = computed(() => {
   const plan = currentPlan.value
@@ -93,6 +107,44 @@ function stamp(value) {
   return sameDay ? `${pad(date.getHours())}:${pad(date.getMinutes())}` : `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
+async function loadQuota(force = false) {
+  try {
+    const response = await fetch(`/api/agent/billing${force ? '?force=1' : ''}`)
+    if (!response.ok) throw new Error('查不到额度')
+    quota.value = await response.json()
+  } catch (err) {
+    quota.value = { provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: err instanceof Error ? err.message : '查不到额度' }
+  }
+}
+
+// 额度轮询：60 秒一次，页面藏起来就停，露出来立刻补一次。
+const QUOTA_POLL_MS = 60_000
+let quotaTimer = null
+
+function startQuotaPolling() {
+  stopQuotaPolling()
+  quotaTimer = window.setInterval(() => {
+    if (document.hidden) return
+    loadQuota(true)
+  }, QUOTA_POLL_MS)
+}
+
+function stopQuotaPolling() {
+  if (quotaTimer !== null) {
+    window.clearInterval(quotaTimer)
+    quotaTimer = null
+  }
+}
+
+function onVisibilityChange() {
+  if (document.hidden) {
+    stopQuotaPolling()
+    return
+  }
+  loadQuota(true)
+  startQuotaPolling()
+}
+
 async function loadList() {
   try {
     const response = await fetch('/api/agent/conversations')
@@ -142,6 +194,11 @@ async function open(id) {
   planOpen.value = false
   const opened = await chat.openConversation(id)
   if (!opened) return
+  await afterOpen(opened, id)
+}
+
+// 打开之后统一做的事：认库、认模式、清输入。
+async function afterOpen(opened, id) {
   currentPlan.value = null
   await planState.load(id)
   const next = knownLibrary(opened.source)
@@ -153,18 +210,6 @@ async function open(id) {
   draft.value = ''
   attachments.value = []
   await scrollToEnd()
-}
-
-async function remove(id) {
-  if (!window.confirm('删除这段对话？删除后不能恢复。')) return
-  try {
-    const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}`, { method: 'DELETE' })
-    if (!response.ok) throw new Error('删除失败')
-    if (id === activeId.value) startNew()
-    await loadList()
-  } catch (err) {
-    listError.value = err instanceof Error ? err.message : '删除失败'
-  }
 }
 
 // 归档只是把这段对话收起来，文件还在，历史任务里能放回来。
@@ -390,11 +435,6 @@ async function completePlan(value) {
   await planState.complete()
 }
 
-async function removePlan() {
-  if (!window.confirm('删掉这张计划？删了不能恢复。')) return
-  await planState.remove()
-}
-
 function stop() {
   chat.stop()
 }
@@ -406,6 +446,7 @@ function ask(text) {
 
 watch(() => chat.savedTick.value, () => {
   loadList()
+  loadQuota()
   scrollToEnd()
 })
 
@@ -437,12 +478,20 @@ onUnmounted(() => {
   window.removeEventListener('resize', placePlan)
   window.removeEventListener('keydown', onPlanKey)
   window.removeEventListener('pointerdown', onPagePointer)
+  window.removeEventListener('visibilitychange', onVisibilityChange)
+  stopQuotaPolling()
 })
 
 onMounted(async () => {
   window.addEventListener('pointerdown', onPagePointer)
+  window.addEventListener('visibilitychange', onVisibilityChange)
   await chat.loadStatus()
   await loadList()
+  loadQuota()
+  startQuotaPolling()
+  // 刷新页面后回到上一段对话，别让人以为正在做的事丢了。
+  const restored = await chat.restoreSession()
+  if (restored) await afterOpen(restored, chat.conversationId.value)
 })
 </script>
 
@@ -480,7 +529,6 @@ onMounted(async () => {
               title="放回历史对话"
               @click.stop="restore(item.id)"
             >恢复</span>
-            <span class="entry-remove" role="button" title="删除" aria-label="删除" @click.stop="remove(item.id)">×</span>
           </span>
         </button>
         <p v-if="!visibleList.length" class="rail-empty">
@@ -535,7 +583,6 @@ onMounted(async () => {
                 @submit="submitPlan"
                 @reopen="planState.reopen()"
                 @complete="completePlan"
-                @remove="removePlan"
               />
             </div>
           </div>
@@ -554,6 +601,15 @@ onMounted(async () => {
             </button>
           </div>
           <span class="lock" title="工作台只开放只读：能查库、读代码，不能改文件或执行命令">只读</span>
+          <button
+            type="button"
+            class="quota"
+            :class="{ off: !quota.ok }"
+            :title="quotaTitle"
+            @click="loadQuota(true)"
+          >
+            {{ quotaText }}
+          </button>
           <span class="live" :class="{ off: !canChat }">{{ canChat ? '可用' : '未接入' }}</span>
         </div>
       </header>
@@ -608,7 +664,7 @@ onMounted(async () => {
         <article v-for="(message, index) in messages" :key="index" class="turn" :class="message.role">
           <span class="role">{{ message.role === 'user' ? '你' : 'AI' }}</span>
           <div v-if="message.role === 'assistant'" class="body">
-            <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" />
+            <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" :quota="quota" />
             <div v-if="sending && index === messages.length - 1 && !message.timeline?.length" class="working">
               正在思考…
             </div>
@@ -705,7 +761,7 @@ onMounted(async () => {
 
 <style scoped>
 .agent-page {
-  height: 100vh;
+  height: 100%;
   min-height: 0;
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
@@ -807,21 +863,6 @@ onMounted(async () => {
 }
 
 .entry-act:hover { border-color: #a9b8a5; background: #e2ecdf; color: #3f6a48; }
-
-.entry-remove {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  color: #8a7d6f;
-  font-size: 14px;
-  line-height: 1;
-  visibility: hidden;
-}
-
-.entry:hover .entry-remove { visibility: visible; }
-.entry-remove:hover { background: #d8cdbb; color: #7a352d; }
 
 .rail-empty, .rail-error { margin: 6px 4px; color: #8a7d6f; font-size: 12px; line-height: 1.5; }
 .rail-error { color: #8a3b32; }
@@ -1170,6 +1211,22 @@ onMounted(async () => {
   font-size: 11px;
 }
 
+.quota {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border: 1px solid #c9d6cd;
+  border-radius: 999px;
+  background: #eef3ee;
+  color: #4a6b57;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.quota.off { background: #f0eae2; border-color: #d4c6b4; color: #8a7d6f; }
+
 .composer {
   position: relative;
   display: flex;
@@ -1335,7 +1392,7 @@ onMounted(async () => {
 .foot { margin: 8px 16px 12px; color: #8a7d6f; font-size: 11px; }
 
 @media (max-width: 900px) {
-  .agent-page { height: 100vh; grid-template-columns: 1fr; }
+  .agent-page { height: 100%; grid-template-columns: 1fr; }
   .rail { max-height: 200px; }
   .chip-title { display: none; }
 }
