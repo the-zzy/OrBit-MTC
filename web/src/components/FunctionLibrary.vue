@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { functionIndexLoaders } from '../functions.js'
 import { functionPlants } from '../functionPlants.js'
 import { pluginKind } from '../utils/functionRoutes.js'
@@ -8,7 +8,7 @@ const props = defineProps({
   plant: { type: String, required: true },
   initialRoute: { type: Object, default: () => ({}) },
 })
-const emit = defineEmits(['open', 'route-change'])
+const emit = defineEmits(['open', 'route-change', 'plant-change'])
 
 const allKind = '全部'
 const ordroidKind = 'OrDroid移动事务对象'
@@ -27,6 +27,25 @@ function rememberList() {
 }
 
 const plantLabel = computed(() => functionPlants.find((item) => item.id === props.plant)?.label || '')
+
+// 标题上的厂名可以直接展开切换厂别。
+const plantMenuOpen = ref(false)
+
+function togglePlantMenu() {
+  plantMenuOpen.value = !plantMenuOpen.value
+}
+
+function pickPlant(id) {
+  plantMenuOpen.value = false
+  if (id !== props.plant) emit('plant-change', id)
+}
+
+function closePlantMenu() {
+  plantMenuOpen.value = false
+}
+
+onMounted(() => document.addEventListener('click', closePlantMenu))
+onUnmounted(() => document.removeEventListener('click', closePlantMenu))
 
 function functionSource(row) {
   return row.s ?? (row.a === 'OrDroid' ? 'OrDroid' : '')
@@ -209,7 +228,21 @@ defineExpose({
 <template>
   <div class="function-library">
     <div class="fn-bar">
-      <h1>{{ plantLabel }}</h1>
+      <div class="plant-pick">
+        <button type="button" class="plant-btn" title="切换厂别" @click.stop="togglePlantMenu">
+          <h1>{{ plantLabel }}</h1>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+        </button>
+        <div v-if="plantMenuOpen" class="plant-menu">
+          <button
+            v-for="item in functionPlants"
+            :key="item.id"
+            type="button"
+            :class="{ on: item.id === plant }"
+            @click="pickPlant(item.id)"
+          >{{ item.label }}</button>
+        </div>
+      </div>
       <p class="count">{{ indexLoading ? '正在读取…' : `${shownRows.length} 个功能` }}</p>
       <input
         v-model="query"

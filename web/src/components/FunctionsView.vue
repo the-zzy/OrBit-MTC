@@ -10,7 +10,7 @@ const props = defineProps({
   plant: { type: String, required: true },
   initialRoute: { type: Object, required: true },
 })
-const emit = defineEmits(['route-change'])
+const emit = defineEmits(['route-change', 'plant-change'])
 
 const localRoute = ref({ ...emptyFunctionRoute(), ...props.initialRoute })
 const openRow = ref(null)
@@ -94,6 +94,7 @@ defineExpose({ getAiContext, handleEscape })
       :initial-route="localRoute"
       @open="openFunction"
       @route-change="syncRoute"
+      @plant-change="emit('plant-change', $event)"
     />
   </div>
 </template>
