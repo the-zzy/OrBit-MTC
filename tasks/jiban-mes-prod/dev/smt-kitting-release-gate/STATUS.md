@@ -136,6 +136,33 @@
 
 已同步到正式库 `MBO100000195` 与测试库 `MBO10000018X`，`config/MobileObject.insert.sql.tpl` 也改了（参数段加 `Link` 列、`KittingScan` 改隐藏），`config/verify.py` 自检项改为「KittingScan 隐藏 + 机台号挂联动」，正式库 22/22 通过。
 
+## 2026-11-27 界面改版：三个字段 + 回车清机台号 + 新消息 + 网格只读
+
+用户要求（照旧「SMT 套料检查」`MBO1000000Y5` 的版面）：
+
+| 要求 | 做法 |
+|---|---|
+| 新增三个字段 | 页面加 **产能/小时（Capacity，只读）**、**站位表名称（SMTMountName，只读）**；**机器编号（MachineNumber）本来就有**，位置对齐旧页面 |
+| 字段大小一样 | `MobileObject` 布局改成 **三列 / 字段宽 76 / 间距 1**（跟 `MBO1000000Y5` 完全一致）；版面：工单号｜操作员｜产能/小时 → 站位表名称（`ControlLine=1` 独占一行）→ A/B面｜机器编号 → 只读统计 → 差异明细网格 |
+| 机器编号回车完成后清空输入框 | 核对过程结果集 2 的 `MachineNumber` 回传**空串** → 客户端清框；真正的机台号另存隐藏参数 `KittingMachineNumber` |
+| 比对完成消息 | `套料比对完成，全部正常（其中替代料 N 个），【料号】+【工单号】+【机器编码】，请确认后点 OK`（NG 时：`套料比对完成，异常 N 处，未通过：料号 + 工单号 + 机器编码。`；点 OK 后：`已点 OK，料号 + 工单号 + 机器编码，全部放行。`） |
+| 网格只读 | `MobileObjectParameter.KittingList.IsReadOnly = 1` |
+
+**机台号清空后怎么还能点 OK / 看异常清单**：三个方法（`KittingScan` / `KittingOK` / `AbnormalList`）的 `TxnParameter` 都加了 `KittingMachineNumber`，服务端优先用它定位机台；万一隐藏字段没回传，退回「本工单+面别最近一次核对记录上的机台号」兜底。
+
+产能/小时口径跟旧页面一致：`SMTCapacity.StandardCapacity`，条件 = 产品 + 面别 + `LEFT(WorkCenterModel,2)=LEFT(机型,2)`。
+
+**测试库实测**（工单 `001011242772` / 机台 `S37_01` / A 面，158 站位全正常、6 个替代料）：
+
+```
+结果集2: MOName=001011242772  MachineNumber=(空)  KittingMachineNumber=S37_01
+         SMTMountName=PN515T600P9S13ABT  Capacity=351  SlotTotal=158  ReplaceCount=6  结论=通过
+消息:    套料比对完成，全部正常（其中替代料 6 个），515T600P9S13 + 001011242772 + S37_01，请确认后点 OK。
+点 OK:   已点 OK，515T600P9S13 + 001011242772 + S37_01，全部放行。（机台号框已空，靠隐藏字段定位成功）
+```
+
+正式库 `MBO100000195` 与测试库 `MBO10000018X` 均已发布，`config/verify.py` 加了 8 个新自检项，两库 UI **33/33 通过**。
+
 ## 验收标准进度（2026-11-25 测试库实测）
 
 22 条里已验 **10 条**（#2 #3 #4 #5 #6 #7 #8 #19 #20 #22），9 条通过、#22 待决策。
@@ -210,5 +237,5 @@ powershell -File rollback.ps1 -Env jiban-mes-test -Feature Gate # 回滚门禁
 - 正式库发报表 + 推送：`deploy.ps1 -Env jiban-mes-prod -Feature Report,Push`（报表元对象建了也要挂 `SysMenu` 才看得见）
 - 客户给企业微信群机器人 Key + 接收人工号 → 填 `SMTKittingPushWXKey` / `SMTKittingPushWorkCodes`，再把 `SMTKittingPushEnabled` 改 `1`
 - 定报表挂在哪个用户组/菜单组 → 补 `SysMenu` 挂载（`config/ReportMenu.insert.sql.tpl` 待写）
-- ⚠️ **影子模式没实现**：`SMTKittingGateShadowMode` 写进了库但**没有任何过程读它**，门禁现在是真拦。plan 的 P3 影子模式（原意先只记录不拦、跑 1~2 周）等于跳过了 —— 要不要补由用户定
+- ⚠️ **影子模式已实现但正式库还没用上**：`SMTKittingGateShadowMode=1` 的分支在 2026-11-27 已补进 `PDA_SMTKittingGateCheck`（测试库验证过），但正式库那份过程还是旧的；发换料门禁时要连新版一起发
 - 客户确认 PC 端与 PDA 端都要这个功能（原始确认稿说"PDA 上也会多出这个按钮"，现按两处都做）

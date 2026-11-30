@@ -25,12 +25,13 @@ BEGIN
     INSERT INTO dbo.MobileObject
         (MobileObjectId, MobileObjectName, MobileObjectDesc, IsActivity, ColumnCount, FieldWidth, FieldSpace, MsgCount, AccessCode, CreateDate)
     VALUES
-        (@MboId, 'SMTKittingAudit', N'（新）SMT套料检查', 1, 2, 100, 4, 5, '', GETDATE());
+        (@MboId, 'SMTKittingAudit', N'（新）SMT套料检查', 1, 3, 76, 1, 5, '', GETDATE());
 END;
 ELSE
-    -- 一行两列布局；已存在的行也要改，否则重跑补不上
+    -- 三列布局（跟旧的「SMT 套料检查」一样：工单号/操作员/产能小时 一行，字段大小一致）；
+    -- 已存在的行也要改，否则重跑补不上
     UPDATE dbo.MobileObject
-    SET ColumnCount = 2, FieldWidth = 100, FieldSpace = 4, MobileObjectDesc = N'（新）SMT套料检查'
+    SET ColumnCount = 3, FieldWidth = 76, FieldSpace = 1, MobileObjectDesc = N'（新）SMT套料检查'
     WHERE MobileObjectId = @MboId;
 
 -- 方法：01 核对 / 02 点OK / 03 异常清单
@@ -51,7 +52,7 @@ BEGIN
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodScan, @MboId, 'KittingScan', '01', 'PDA_SMTKittingAudit',
-         N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList',
+         N'MOName,Side,MachineNumber,Operator,Capacity,SMTMountName,KittingMachineNumber,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList',
          1, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
@@ -59,7 +60,7 @@ ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 1,
            RefreshGridParameter = 'KittingList',
-           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,Capacity,SMTMountName,KittingMachineNumber,AbnormalCount,SlotTotal,SlotOK,SlotDataIssue,ReplaceCount,KittingResult,KittingList'
     WHERE  MobileObjectMethodId = @MethodScan;
 
 SELECT TOP 1 @MethodOk = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingOK';
@@ -70,13 +71,13 @@ BEGIN
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodOk, @MboId, 'KittingOK', '02', 'PDA_SMTKittingAudit',
-         N'MOName,Side,MachineNumber,Operator,AbnormalCount,ReplaceCount,KittingList',
+         N'MOName,Side,MachineNumber,Operator,Capacity,SMTMountName,KittingMachineNumber,AbnormalCount,ReplaceCount,KittingList',
          0, 0, '', '0', GETDATE());
 END;
 ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
-           TxnParameter = N'MOName,Side,MachineNumber,Operator,AbnormalCount,ReplaceCount,KittingList'
+           TxnParameter = N'MOName,Side,MachineNumber,Operator,Capacity,SMTMountName,KittingMachineNumber,AbnormalCount,ReplaceCount,KittingList'
     WHERE  MobileObjectMethodId = @MethodOk;
 
 SELECT TOP 1 @MethodList = MobileObjectMethodId FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId AND MobileObjectMethodName = 'AbnormalList';
@@ -87,14 +88,14 @@ BEGIN
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter, IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
     VALUES
         (@MethodList, @MboId, 'AbnormalList', '03', 'PDA_SMTKittingAbnormalListDoMethod',
-         N'MOName,MachineNumber,Side',
+         N'MOName,MachineNumber,Side,KittingMachineNumber',
          0, 0, 'KittingList', '0', GETDATE());
 END;
 ELSE
     UPDATE dbo.MobileObjectMethod
     SET    IsHidden = 0,
            RefreshGridParameter = 'KittingList',
-           TxnParameter = N'MOName,MachineNumber,Side'
+           TxnParameter = N'MOName,MachineNumber,Side,KittingMachineNumber'
     WHERE  MobileObjectMethodId = @MethodList;
 
 -- 按钮中文名：按钮文字取 SysText.Text2（TextModule = 方法名）
@@ -133,7 +134,9 @@ ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
 
 -- 移动事务标题（客户端按对象名取标题，取不到就显示英文）
-SET @StxId = ''; SET @StxLabel = N'SMT套料检查';
+-- ⚠️ PC 端页签标题优先取 SysText，取不到才用 SysParameter.ParameterDescription，
+--    所以「（新）」必须写在这里，否则页签跟旧的那个「SMT 套料检查」长得一模一样。
+SET @StxId = ''; SET @StxLabel = N'（新）SMT套料检查';
 SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'SMTKittingAudit';
 IF ISNULL(@StxId, '') = ''
 BEGIN
@@ -167,6 +170,7 @@ END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
 -- 只读统计字段的中文名（核对完页面上要能直接看到结论，不用自己数网格）
+-- Capacity / SMTMountName 跟旧「SMT 套料检查」同名同义，库里已有翻译行，这里保证它在。
 DECLARE @TDef TABLE (Seq INT NOT NULL, Module NVARCHAR(100) NOT NULL, Label NVARCHAR(400) NOT NULL, NewId CHAR(12) NOT NULL);
 INSERT INTO @TDef (Seq, Module, Label, NewId) VALUES
     (1, 'SlotTotal',     N'站位总数', 'STX10000D9LM' ),
@@ -175,7 +179,9 @@ INSERT INTO @TDef (Seq, Module, Label, NewId) VALUES
     (4, 'SlotDataIssue', N'数据问题', 'STX10000D9LP' ),
     (5, 'KittingResult', N'结论',     'STX10000D9LQ'),
     (6, 'KittingList',   N'差异明细', 'STX10000D9LR'),
-    (7, 'ReplaceCount',  N'替代料',   'STX10000D9LS');
+    (7, 'ReplaceCount',  N'替代料',   'STX10000D9LS'),
+    (8, 'Capacity',      N'产能/小时', 'STX10000D9LU'),
+    (9, 'SMTMountName',  N'站位表名称', 'STX10000D9LV');
 
 DECLARE @TModule NVARCHAR(100);
 DECLARE @TLabel  NVARCHAR(400);
@@ -243,18 +249,31 @@ DECLARE @PDef TABLE
 -- ⚠️ 机台号挂联动方法 '[KittingScan]'：扫完/输完机台号，客户端**自动执行核对**，
 --    不用再点「核对」按钮（同插件 MBO10000003H 的 MachineNumber → '[MachineScan]' 就是这个套路）。
 --    代价：每改一次机台号就落一条核对记录（旧的作废）。
+--
+-- 版面照旧「SMT 套料检查」（MBO1000000Y5）摆：
+--    第1行 工单号 | 操作员 | 产能/小时
+--    第2行 站位表名称（ControlLine=1 独占一行）
+--    第3行 A/B面
+--    ...   只读统计
+--    倒数第2行 机器编号（ControlLine=1，跟站位表名称一样宽，紧贴差异明细）
+--    最后   差异明细网格（网格只读）
+-- ⚠️ KittingMachineNumber 是**隐藏**参数：机台号输入框在比对完成后会被清空，
+--    真正的机台号存这里，点 OK / 异常清单靠它定位本机台的核对结果。
 INSERT INTO @PDef (Seq, Name, Typ, Hidden, Sel, VList, Link, Must, Grid, Ctrl, RO) VALUES
-    ( 1, 'Operator',      'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
-    ( 2, 'MOName',        'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
-    ( 3, 'Side',          'C', 0, 1, 'SMTMountSide_ViewList', '',                      0, 0, NULL, 0),
-    ( 4, 'MachineNumber', 'C', 0, 0, '',                      '[KittingScan]',         0, 0, NULL, 0),
-    ( 5, 'SlotTotal',     'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    ( 6, 'SlotOK',        'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    ( 7, 'AbnormalCount', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    ( 8, 'SlotDataIssue', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    ( 9, 'ReplaceCount',  'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    (10, 'KittingResult', 'C', 0, 0, '',                      '',                      0, 0, NULL, 1),
-    (11, 'KittingList',   'C', 0, 0, '',                      '',                      0, 1, 10  , 0);
+    ( 1, 'MOName',        'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
+    ( 2, 'Operator',      'C', 0, 0, '',                      '',                      0, 0, NULL, 0),
+    ( 3, 'Capacity',      'C', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 4, 'SMTMountName',  'C', 0, 0, '',                      '',                      0, 0, 1    , 1),
+    ( 5, 'Side',          'C', 0, 1, 'SMTMountSide_ViewList', '',                      0, 0, NULL, 0),
+    ( 6, 'SlotTotal',     'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 7, 'SlotOK',        'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 8, 'AbnormalCount', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    ( 9, 'SlotDataIssue', 'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    (10, 'ReplaceCount',  'I', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    (11, 'KittingResult', 'C', 0, 0, '',                      '',                      0, 0, NULL, 1),
+    (12, 'MachineNumber', 'C', 0, 0, '',                      '[KittingScan]',         0, 0, 1    , 0),
+    (13, 'KittingList',   'C', 0, 0, '',                      '',                      0, 1, 10  , 1),
+    (14, 'KittingMachineNumber', 'C', 1, 0, '',               '',                      0, 0, NULL, 1);
 
 WHILE EXISTS (SELECT 1 FROM @PDef)
 BEGIN
@@ -311,10 +330,11 @@ WHERE  MobileObjectId = @MboId AND MobileObjectParameterName = 'SLotNOList';
 --    工单号/机台号一换，残留的 MOId 会把料站表定位到别人的表上
 --    （实测串到另一张 143 站位的表，结果全是"未扫描"）。
 --    这些值一律由服务端按工单号 + 机台号自己重算。
+--    ⚠️ SMTMountName 不在删除名单里：它现在是页面上的可见字段（站位表名称）。
 DELETE FROM dbo.MobileObjectParameter
 WHERE  MobileObjectId = @MboId
 AND    MobileObjectParameterName IN ('MOId', 'ProductId', 'ProductName',
-                                    'MachineModel', 'SMTMountId', 'SMTMountName');
+                                    'MachineModel', 'SMTMountId');
 
 -- 挂到 SMT 上料组（SMTP）末位
 -- ⚠️ PDA 插件 OD0100000005 最多挂 24 个事务，超了现场会被叫去删。

@@ -47,12 +47,28 @@ FEATURES = {
     ],
     "UI": [
         ("移动事务 SMTKittingAudit", "SELECT COUNT(*) AS C FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit'", 1),
+        # 版面照旧「SMT 套料检查」：三列、字段宽 76
+        ("版面 三列", "SELECT COUNT(*) AS C FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit' AND ColumnCount=3 AND FieldWidth=76", 1),
         # 核对方法隐藏：机台号输入框挂联动 '[KittingScan]'，扫完机台号自动核对，不用点按钮
         ("方法 KittingScan 隐藏（机台号联动触发）", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingScan' AND IsHidden=1", 1),
         ("机台号挂联动方法", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='MachineNumber' AND LinkToValueListParameter='[KittingScan]'", 1),
+        # 机器编号独占一行（ControlLine=1，跟站位表名称一样宽），紧贴在差异明细网格上一行
+        ("机器编号整行且紧贴网格", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingAudit' AND p.MobileObjectParameterName='MachineNumber' AND p.ControlLine=1 AND p.ParameterSequence='12'", 1),
         ("方法 KittingOK 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingOK' AND IsHidden=0", 1),
         ("方法 AbnormalList 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='AbnormalList' AND IsHidden=0", 1),
         ("网格参数 KittingList", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='KittingList' AND IsGrid=1 AND IsHidden=0 AND ControlLine=10", 1),
+        # 2026-11-27：差异明细网格设为只读
+        ("网格只读", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName='KittingList' AND IsReadOnly=1", 1),
+        # 新增三个字段：产能/小时、站位表名称（机器编号本来就有）
+        ("字段 产能/小时", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingAudit' AND p.MobileObjectParameterName='Capacity' AND p.IsReadOnly=1 AND p.IsHidden=0", 1),
+        ("字段 站位表名称", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingAudit' AND p.MobileObjectParameterName='SMTMountName' AND p.IsReadOnly=1 AND p.IsHidden=0", 1),
+        # 隐藏参数：机台号输入框清空后靠它
+        ("隐藏字段 KittingMachineNumber", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingAudit' AND p.MobileObjectParameterName='KittingMachineNumber' AND p.IsHidden=1", 1),
+        ("核对方法传 KittingMachineNumber", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingScan' AND TxnParameter LIKE '%KittingMachineNumber%'", 1),
+        ("点OK方法传 KittingMachineNumber", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingOK' AND TxnParameter LIKE '%KittingMachineNumber%'", 1),
+        ("异常清单传 KittingMachineNumber", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='AbnormalList' AND TxnParameter LIKE '%KittingMachineNumber%'", 1),
+        # 核对过程：回填机台号清空 + 隐藏字段 + 产能/小时 + 新消息
+        ("核对过程清空机台号", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingAudit') AND definition LIKE '%KittingMachineNumber%' AND definition LIKE '%Capacity%'", 1),
         ("只读统计参数 6 个", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter WHERE MobileObjectParameterName IN ('SlotTotal','SlotOK','AbnormalCount','SlotDataIssue','ReplaceCount','KittingResult') AND IsReadOnly=1", 6),
         # PDA 组 OD0100000005 上限 24 项，正式库已挂满 → 本功能不挂 PDA，只走 PC 端。
         # 组已满时"没挂载"算通过；没挂满却也没挂上，才算 FAIL。
@@ -73,9 +89,11 @@ FEATURES = {
         ("文案 替代料", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='ReplaceCount' AND Text2=N'替代料'", 1),
         ("文案 结论", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingResult' AND Text2=N'结论'", 1),
         ("文案 差异明细", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingList' AND Text2=N'差异明细'", 1),
-        ("文案 标题 SMT套料检查", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTKittingAudit' AND Text2=N'SMT套料检查'", 1),
+        ("文案 标题 SMT套料检查", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTKittingAudit' AND Text2=N'（新）SMT套料检查'", 1),
         ("文案 正确料号(精确大小写)", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='BOMProductName' COLLATE Latin1_General_BIN2 AND Text2=N'正确料号'", 1),
         ("文案 当前料号", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='LotProductName' AND Text2=N'当前料号'", 1),
+        ("文案 产能/小时", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='Capacity' AND Text2=N'产能/小时'", 1),
+        ("文案 站位表名称", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTMountName' AND Text2=N'站位表名称'", 1),
     ],
     "Report": [
         ("过程 PDA_SMTKittingLogQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingLogQueryDoMethod'", 1),
