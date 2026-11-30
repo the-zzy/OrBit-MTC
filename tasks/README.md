@@ -17,6 +17,21 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 - `tasks/`：任务交付物。部署脚本、回滚脚本、测试数据、BP/WG、接口文档、变更说明都放这里。
 - `library/{plant}/{command}/`：工作台的功能元数据缓存。`object.json` 由工作台拉取维护，SQL 只放被 `object.json` 引用的过程。
 
+## 需求池
+
+尚未启动的需求记录，定库后再按上方结构落交付目录。
+
+| 需求 | 记录 | 状态 | 对应原卡 / 交付目录 |
+|---|---|---|---|
+| 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 已完成 | — |
+| 需求2：PCN 锁定批号在总装上线扫描时群推送 | `tasks/requirements/req2-pcn-lock-aups-push.md` | 未完成 | 衍生自 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/` |
+| 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 未完成 | — |
+| 需求4：首件制作资料清单准备及系统核查/信息收集 | `tasks/requirements/req4-first-article-docs-preparation.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-first-article-doc-checklist/` |
+| 需求5：套模、工装数量自动补充及申请 | `tasks/requirements/req5-tooling-auto-replenish.md` | 进行中（数据体检完成，方案待确认） | `tasks/jiban-mes-prod/dev/tooling-auto-replenish/`（`e:/work` 无对应卡） |
+| 需求6：基板物料超周期前置管控——节点数据优化 | `tasks/requirements/req6-substrate-material-overdue-control.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-material-overage-control/` |
+| 需求7：物料超周期返检流程优化 | `tasks/requirements/req7-material-overdue-reinspection.md` | 未完成 | 同上（与需求 6 同一张卡） |
+| 需求8：SMT 套料检查作为上料放行前置条件（套料门禁） | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/plan.md` | 方案已出，待开发 | 基板正式（`jiban-mes-prod`） |
+
 ## 当前任务
 
 | 任务 | 目录 |
@@ -24,3 +39,20 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 | PDOT 移动盘点 PDA 网关 | `tasks/shuma-mes-prod/dev/pdot-pda-api/` |
 | CKD 装箱（越南）合盘校验 | `tasks/jiban-mes-prod/dev/pda-ckd-packing-yn/` |
 | PDA_BindBarCodeDoMethod 一对多绑定修复 | `tasks/jiban-mes-prod/dev/pda-bind-barcode-domethod/` |
+| SMT 套料检查放行门禁 | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/` |
+
+## 历史任务（已完成，从 `e:/work` 接过）
+
+来源是旧工作台 `e:/work/15-Tasks` 的任务卡，按 OA 申请主题认领。**只接摘要卡，交付实体仍在 `e:/work`**。
+
+> **口径**：下列任务业务上均已完成。卡内记录以**库内实际存储过程与对象为准**，文字与库内不一致时以库内为准；各卡「历史遗留」段只作追溯，不代表未完成。
+
+| 任务 | 申请主题 | 涉及环境 | 状态 | 摘要卡 |
+|---|---|---|---|---|
+| 越南退料标签补印 | 越南退料制程条码开发 | 总装正式（总装测试为基准） | 已完成 2026-10-19 | `tasks/zongzhuang-mes-prod/dev/vn-return-label-reprint/` |
+| 工单清尾[二手IC] | 二手IC管控，实现二手IC与PCBA条码绑定 | 基板正式 + 基板测试 | 已完成 | `tasks/jiban-mes-prod/dev/dcmocleartail-secondhand-ic/` |
+| 烽火老化测试插件优化 | 烽火老化测试插件优化 / 烽火测试功能补充逻辑 | 基板正式 + 基板测试 | 已完成 2026-11-03 | `tasks/jiban-mes-prod/dev/bfho-burnfenghuo/` |
+| PCN 送还首件开发 | PCN 送还首件开发 | 基板正式 + 通信正式 | 已完成 2026-10-19 | `tasks/jiban-mes-prod/dev/pcn-first-article-lock/`（通信侧 `tasks/tongxin-mes-prod/dev/pcn-first-article-lock/`） |
+| 总装温湿度接口发布（易维联） | 总装温湿度接口发布-接入易维联数据平台 | 总装正式 + 网关 8020/8030/8021 | 已完成 | `tasks/zongzhuang-mes-prod/dev/temp-humidity-1weilian-api/` |
+| SMT 料站表 vs 产品 BOM 对比 | SMT 料站表 vs 产品 BOM 对比 | 基板正式（+基板测试） | 已完成 | `tasks/jiban-mes-prod/dev/smt-station-bom-compare/` |
+| OQCF 目检补采与 T-CON 抽检 | OOCF 自检补采与 T-CON 抽检数据基础建设 | 基板正式 + 基板测试 | 已完成 | `tasks/jiban-mes-prod/dev/oqcf-tcon-sample/` |

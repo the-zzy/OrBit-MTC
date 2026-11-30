@@ -21,7 +21,8 @@ Action：
   params   按事务对象名/ID 查 MESTxnObject 或 MobileObject 的字段和按钮
   search   按名称模糊搜索插件、元对象、事务对象、移动对象、SysObject
   menu     按插件命令查应用/菜单组
-  proc     按过程名查定义
+  proc     按过程名落到 var/procs/{Env}/{过程名}.sql 并返回路径；-Full 才返回全文
+  schema   一次查全表结构：列、索引、行数、体积（写 SELECT 前先跑这个）
   sql      执行一条只读 SELECT（禁止写操作）
 
 输出 UTF-8 JSON。
@@ -31,14 +32,16 @@ param(
     [string]$Env,
 
     [Parameter(Mandatory = $true)]
-    [ValidateSet('plugin', 'txn', 'mobile', 'query', 'groups', 'fields', 'methods', 'params', 'search', 'menu', 'proc', 'sql')]
+    [ValidateSet('plugin', 'txn', 'mobile', 'query', 'groups', 'fields', 'methods', 'params', 'search', 'menu', 'proc', 'schema', 'sql')]
     [string]$Action,
 
     [string]$Key = '',
 
     [string]$Sql = '',
 
-    [int]$Limit = 200
+    [int]$Limit = 200,
+
+    [switch]$Full
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,7 +63,7 @@ function Read-EnvFile([string]$path) {
 
 function Write-Result($payload) {
     [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-    Write-Output ($payload | ConvertTo-Json -Depth 10)
+    Write-Output ($payload | ConvertTo-Json -Depth 10 -Compress)
 }
 
 function Convert-Cell($value) {
@@ -604,16 +607,82 @@ ORDER BY a.ApplicationName, u.UserGroupName, g.MenuGroupName
             Write-Result ([ordered]@{ action = $Action; env = $Env; key = $Key; rows = $rows })
         }
 
+        'schema' {
+            $table = $Key.Trim()
+            if ($table -notmatch '^[A-Za-z0-9_\.]+$') { throw '表名不合法' }
+            if ($table -notmatch '\.') { $table = 'dbo.' + $table }
+            $columns = Run-Query @"
+SELECT c.COLUMN_NAME AS name, c.DATA_TYPE AS type,
+       c.CHARACTER_MAXIMUM_LENGTH AS maxLen, c.NUMERIC_PRECISION AS numPrecision,
+       c.NUMERIC_SCALE AS numScale, c.IS_NULLABLE AS nullable,
+       COLUMNPROPERTY(OBJECT_ID(c.TABLE_SCHEMA + '.' + c.TABLE_NAME), c.COLUMN_NAME, 'IsIdentity') AS isIdentity
+FROM INFORMATION_SCHEMA.COLUMNS AS c
+WHERE c.TABLE_SCHEMA = @s AND c.TABLE_NAME = @t
+ORDER BY c.ORDINAL_POSITION
+"@ @{ s = $table.Split('.')[0]; t = $table.Split('.')[1] }
+            $indexes = Run-Query @"
+SELECT i.name AS name, i.type_desc AS typeDesc, i.is_unique AS isUnique, i.is_primary_key AS isPrimary,
+       STUFF((SELECT ',' + c.name
+              FROM sys.index_columns AS ic
+              JOIN sys.columns AS c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+              WHERE ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
+              ORDER BY ic.key_ordinal FOR XML PATH('')), 1, 1, '') AS keyCols,
+       STUFF((SELECT ',' + c.name
+              FROM sys.index_columns AS ic
+              JOIN sys.columns AS c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+              WHERE ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 1
+              ORDER BY ic.key_ordinal FOR XML PATH('')), 1, 1, '') AS includeCols
+FROM sys.indexes AS i
+WHERE i.object_id = OBJECT_ID(@name) AND i.type > 0
+ORDER BY i.index_id
+"@ @{ name = $table }
+            $stats = Run-Query @"
+SELECT ISNULL((SELECT SUM(p.rows) FROM sys.partitions AS p
+               WHERE p.object_id = OBJECT_ID(@name) AND p.index_id IN (0,1)), 0) AS rowEst,
+       ISNULL((SELECT SUM(a.total_pages) * 8 / 1024
+               FROM sys.partitions AS p
+               JOIN sys.allocation_units AS a
+                 ON (a.type IN (1,3) AND a.container_id = p.hobt_id)
+                 OR (a.type = 2 AND a.container_id = p.partition_id)
+               WHERE p.object_id = OBJECT_ID(@name) AND p.index_id IN (0,1)), 0) AS totalMB
+"@ @{ name = $table }
+            Write-Result ([ordered]@{ action = $Action; env = $Env; key = $table; columns = $columns; indexes = $indexes; stats = $stats })
+        }
+
         'proc' {
             $procedureName = $Key.Trim()
             if ($procedureName -notmatch '^[A-Za-z0-9_\.]+$') { throw '过程名不合法' }
             if ($procedureName -notmatch '\.') { $procedureName = 'dbo.' + $procedureName }
             $rows = Run-Query @"
-SELECT OBJECT_NAME(m.object_id) AS ProcedureName, m.definition
+SELECT OBJECT_NAME(m.object_id) AS ProcedureName, m.definition,
+       CONVERT(varchar(19), o.modify_date, 120) AS modifyDate,
+       LEN(m.definition) AS chars
 FROM sys.sql_modules AS m
+JOIN sys.objects AS o ON o.object_id = m.object_id
 WHERE m.object_id = OBJECT_ID(@name)
 "@ @{ name = $procedureName }
-            Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; rows = $rows })
+            if ($rows.Count -eq 0) {
+                Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; error = '没有这个存储过程' })
+                break
+            }
+            if ($Full) {
+                Write-Result ([ordered]@{ action = $Action; env = $Env; key = $procedureName; rows = $rows })
+                break
+            }
+            $shortName = $procedureName.Split('.')[-1]
+            $procDir = Join-Path $root "var/procs/$Env"
+            New-Item -ItemType Directory -Force -Path $procDir | Out-Null
+            $procPath = Join-Path $procDir "$shortName.sql"
+            [System.IO.File]::WriteAllText($procPath, [string](Get-Cell $rows[0] 'definition'), (New-Object System.Text.UTF8Encoding($false)))
+            Write-Result ([ordered]@{
+                action     = $Action
+                env        = $Env
+                key        = $procedureName
+                path       = $procPath
+                chars      = Get-Cell $rows[0] 'chars'
+                modifyDate = Get-Cell $rows[0] 'modifyDate'
+                hint       = '已落到本地，用 Grep 定位后 Read 片段；确实要全文再加 -Full'
+            })
         }
 
         'sql' {

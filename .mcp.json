@@ -39,6 +39,11 @@
       "type": "stdio",
       "command": ".venv/Scripts/python.exe",
       "args": ["-I", "db/mcp_server.py", "--source", "shuma-mes-prod"]
+    },
+    "mexico-mes-prod": {
+      "type": "stdio",
+      "command": ".venv/Scripts/python.exe",
+      "args": ["-I", "db/mcp_server.py", "--source", "mexico-mes-prod"]
     }
   }
 }

@@ -9,7 +9,7 @@
   "metadata": "DC StoveStation Scan",
   "objects": [
     {
-      "id": "DC StoveStation Scan",
+      "id": "MTO10000004C",
       "name": "DC StoveStation Scan",
       "text": "炉后目检",
       "parentId": "",
@@ -21,8 +21,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:25+08:00",
-        "valueList": "2026-11-16T14:29:25+08:00"
+        "style": "2026-11-24T09:46:01+08:00",
+        "valueList": "2026-11-24T09:46:01+08:00"
       },
       "style": {
         "tree": {
@@ -4130,7 +4130,7 @@
       ]
     },
     {
-      "id": "DC StoveStation AutoScan Before",
+      "id": "MTO1000001B1",
       "name": "DC StoveStation AutoScan Before",
       "text": "炉前自动检查",
       "parentId": "",
@@ -4142,8 +4142,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:01+08:00",
+        "valueList": "2026-11-24T09:46:01+08:00"
       },
       "style": {
         "tree": {
@@ -11822,7 +11822,7 @@
       ]
     },
     {
-      "id": "DC StoveStation DefectScan",
+      "id": "MTO10000004D",
       "name": "DC StoveStation DefectScan",
       "text": "炉后不良采集",
       "parentId": "",
@@ -11834,8 +11834,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -15330,7 +15330,7 @@
       ]
     },
     {
-      "id": "Panel Defect Collect",
+      "id": "MTO1000001AY",
       "name": "Panel Defect Collect",
       "text": "拼版不良采集",
       "parentId": "",
@@ -15342,8 +15342,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -18701,7 +18701,7 @@
       "valueLists": []
     },
     {
-      "id": "DC StoveStation AutoScan",
+      "id": "MTO10000013I",
       "name": "DC StoveStation AutoScan",
       "text": "炉后自动检查",
       "parentId": "",
@@ -18713,8 +18713,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -26395,7 +26395,7 @@
       ]
     },
     {
-      "id": "DC MOClearTail",
+      "id": "MTO10000014V",
       "name": "DC MOClearTail",
       "text": "工单清尾",
       "parentId": "",
@@ -26407,8 +26407,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -30758,7 +30758,7 @@
       ]
     },
     {
-      "id": "DC MOClearTailSecondHandIC",
+      "id": "MTO1000001B3",
       "name": "DC MOClearTailSecondHandIC",
       "text": "工单清尾[二手IC]",
       "parentId": "",
@@ -30770,8 +30770,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -33182,7 +33182,7 @@
       ]
     },
     {
-      "id": "SMTPrdRemarkSnPrint",
+      "id": "MTO10000019U",
       "name": "SMTPrdRemarkSnPrint",
       "text": "SMT产品标识卡",
       "parentId": "",
@@ -33194,8 +33194,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:02+08:00",
+        "valueList": "2026-11-24T09:46:02+08:00"
       },
       "style": {
         "tree": {
@@ -35520,7 +35520,7 @@
       ]
     },
     {
-      "id": "DC StoveStationScoreEntry",
+      "id": "MTO10000019W",
       "name": "DC StoveStationScoreEntry",
       "text": "炉后交接报表",
       "parentId": "",
@@ -35532,8 +35532,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:26+08:00",
-        "valueList": "2026-11-16T14:29:26+08:00"
+        "style": "2026-11-24T09:46:03+08:00",
+        "valueList": "2026-11-24T09:46:03+08:00"
       },
       "style": {
         "tree": {
@@ -39717,7 +39717,7 @@
       ]
     },
     {
-      "id": "DC StoveStationScoreEntryCheck",
+      "id": "MTO1000001A0",
       "name": "DC StoveStationScoreEntryCheck",
       "text": "炉后交接报表查询",
       "parentId": "",
@@ -39729,8 +39729,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:27+08:00",
-        "valueList": "2026-11-16T14:29:27+08:00"
+        "style": "2026-11-24T09:46:03+08:00",
+        "valueList": "2026-11-24T09:46:03+08:00"
       },
       "style": {
         "tree": {
@@ -40506,7 +40506,7 @@
       "valueLists": []
     },
     {
-      "id": "SMTPrdRemarkSnRevoke",
+      "id": "MTO1000001AR",
       "name": "SMTPrdRemarkSnRevoke",
       "text": "",
       "parentId": "",
@@ -40518,8 +40518,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T14:29:27+08:00",
-        "valueList": "2026-11-16T14:29:27+08:00"
+        "style": "2026-11-24T09:46:03+08:00",
+        "valueList": "2026-11-24T09:46:03+08:00"
       },
       "style": {
         "tree": {
@@ -53402,6 +53402,7 @@
     ]
   },
   "pulled": {
-    "txn": "2026-11-16T14:29:27+08:00"
-  }
+    "txn": "2026-11-24T09:46:03+08:00"
+  },
+  "channel": "PC"
 }

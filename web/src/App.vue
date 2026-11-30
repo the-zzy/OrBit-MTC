@@ -11,6 +11,7 @@ import { emptyFunctionRoute, functionPath, readFunctionRoute } from './utils/fun
 const FunctionsView = defineAsyncComponent(() => import('./components/FunctionsView.vue'))
 const MemoryGraphView = defineAsyncComponent(() => import('./components/MemoryGraphView.vue'))
 const SuperAgentView = defineAsyncComponent(() => import('./components/SuperAgentView.vue'))
+const TasksView = defineAsyncComponent(() => import('./components/TasksView.vue'))
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -26,17 +27,18 @@ const modules = [
   { id: 'workbench', label: 'Workbench 工作台' },
   { id: 'layout', label: 'Architecture 架构' },
   { id: 'agent', label: 'super-agent' },
+  { id: 'tasks', label: 'Tasks 任务' },
   { id: 'skills', label: 'Skills 技能' },
   { id: 'env', label: 'Environment 环境' },
   { id: 'functions', label: 'Functions 功能' },
   { id: 'logic', label: '功能逻辑' },
 ]
 const moduleIds = new Set(modules.map((item) => item.id))
-const visibleModules = computed(() => modules.filter((item) => loginRole.value === 'admin' || item.id !== 'agent'))
+const visibleModules = computed(() => modules)
 
 function readRoute() {
   const path = decodeURIComponent(window.location.pathname)
-  const file = path.match(/^\/\.?AGENTS\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
+  const file = path.match(/^\/\.?claude\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
   const firstPlant = functionPlants[0].id
   if (file) return { menu: 'skills', skillId: file[1], plant: firstPlant }
   const parts = path.split('/').filter(Boolean)
@@ -126,7 +128,7 @@ const factories = [
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
-const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'agent')
+const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'tasks')
 const grouped = computed(() => {
   if (!board.value) return []
   const all = [...board.value.test, ...board.value.prod]
@@ -212,8 +214,8 @@ function onSheetClick(event) {
   }
   if (url.origin !== window.location.origin) return
   const path = decodeURIComponent(url.pathname)
-  const file = path.match(/^\/\.?AGENTS\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
-  if (!file && !/^\/\.?AGENTS\//i.test(path)) return
+  const file = path.match(/^\/\.?claude\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/i)
+  if (!file && !/^\/\.?claude\//i.test(path)) return
   event.preventDefault()
   if (!file) return
   if (current.value !== 'skills') current.value = 'skills'
@@ -268,14 +270,9 @@ async function loadBoard() {
   }
 }
 
-function applyRole() {
-  if (loginRole.value !== 'admin' && current.value === 'agent') current.value = 'env'
-}
-
 async function enter(identity) {
   loginUser.value = identity?.user || ''
   loginRole.value = identity?.role || 'user'
-  applyRole()
   auth.value = 'in'
   if (openSkillId.value) openSkill({ id: openSkillId.value })
   else remember()
@@ -306,7 +303,6 @@ onMounted(async () => {
     }
     loginUser.value = data.user || ''
     loginRole.value = data.role || 'user'
-    applyRole()
     auth.value = 'in'
   } catch {
     auth.value = 'out'
@@ -324,6 +320,7 @@ onUnmounted(() => {
 
 <template>
   <LoginView v-if="auth !== 'in'" :checking="auth === 'checking'" @success="enter" />
+  <SuperAgentView v-else-if="current === 'agent'" @leave="openModule('workbench')" />
   <div v-else class="shell">
     <aside class="side">
       <p class="mark">OrBit</p>
@@ -383,7 +380,7 @@ onUnmounted(() => {
         </ul>
       </template>
 
-      <SuperAgentView v-else-if="current === 'agent'" />
+      <TasksView v-else-if="current === 'tasks'" />
 
       <template v-else-if="current === 'skills'">
         <template v-if="skillDoc">

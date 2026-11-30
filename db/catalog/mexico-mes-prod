@@ -1,0 +1,8 @@
+ORDER=9
+STAGE=prod
+LABEL='墨西哥 MES 正式'
+HOST=172.16.9.244
+MACHINE=W2K16-TPL
+DB=OrBitXIZC
+TOOLS=mexico-mes-prod-query
+CAUTION='墨西哥正式生产库。只读查询，不能看过程正文，不能执行过程。'

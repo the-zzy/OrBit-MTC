@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from agent import plan as agent_plan
 from server import app
 
 CATALOG = {
@@ -92,7 +93,7 @@ class SkillReadTests(unittest.TestCase):
 
     def test_path_and_hyphenated_backticks_count_in_reading_order(self):
         known = {"dev-create-table", "dev-kanban-echart", "dev-api-interface"}
-        text = "技能 `dev-kanban-echart`。见 [dev-create-table](/.AGENTS/skills/dev-create-table/SKILL.md)。\n"
+        text = "技能 `dev-kanban-echart`。见 [dev-create-table](/.claude/skills/dev-create-table/SKILL.md)。\n"
         self.assertEqual(
             app.skill_reads(text, "dev-api-interface", known),
             ["dev-kanban-echart", "dev-create-table"],
@@ -108,7 +109,10 @@ class SkillReadTests(unittest.TestCase):
         self.assertIn("sql-query-safety", rows["ops"])
         self.assertEqual(rows["mes-db"], ["mes-meta-query", "sql-query-safety"])
         self.assertEqual(rows["sql-query-safety"], ["mes-db"])
-        self.assertEqual(rows["dev-api-interface"], ["dev-kanban-echart", "dev-create-table"])
+        self.assertEqual(
+            rows["dev-api-interface"],
+            ["dev-kanban-echart", "output-path-convention", "stored-procedure-rules", "dev-create-table"],
+        )
         self.assertEqual(rows["dev-create-table"], ["mes-db"])
         self.assertIn("ops-query-metadata-survey", rows["dev-label-mrt"])
         self.assertIn("dev-create-table", rows["dev-label-mrt"])
@@ -212,6 +216,94 @@ class WorkbenchLoginTests(unittest.TestCase):
                 )
                 self.assertEqual(response.status_code, 403)
                 self.assertIn("管理员", response.json()["detail"])
+
+    def test_plain_user_agent_is_plan_mode_only(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(app._sessions, clear=True):
+            catalog, secrets = write_login_files(Path(folder))
+            with (
+                patch.object(app, "CATALOG", catalog),
+                patch.object(app, "SECRETS", secrets),
+                patch.object(agent_plan, "PLAN_DIR", Path(folder) / "plans"),
+            ):
+                user = TestClient(app.app)
+                user.post("/api/login", json={"username": "bob", "password": "bobpw"})
+                status = user.get("/api/agent/status").json()
+                self.assertFalse(status["admin"])
+                self.assertEqual([item["id"] for item in status["modes"]], ["plan"])
+                self.assertEqual(
+                    status["servers"],
+                    ["jiban-mes-prod", "zongzhuang-mes-prod", "guangyuan-wms-prod", "guangyuan-mes-prod"],
+                )
+                self.assertEqual(
+                    [item["label"] for item in status["libraries"]],
+                    ["基板", "总装", "光元WMS", "光元MES"],
+                )
+
+                chat = user.post(
+                    "/api/agent/chat",
+                    json={"conversationId": "conv-plain-01", "messages": [{"role": "user", "content": "hi"}]},
+                )
+                self.assertEqual(chat.status_code, 403)
+
+                readonly = user.post(
+                    "/api/agent/run",
+                    json={"conversationId": "conv-plain-01", "prompt": "hi", "mode": "readonly"},
+                )
+                self.assertEqual(readonly.status_code, 403)
+                self.assertIn("计划模式", readonly.json()["detail"])
+
+                plan_run = user.post(
+                    "/api/agent/run",
+                    json={"conversationId": "conv-plain-01", "prompt": "hi", "mode": "plan"},
+                )
+                self.assertEqual(plan_run.status_code, 400)
+                self.assertIn("选择库", plan_run.json()["detail"])
+
+                created = user.post("/api/agent/plans", json={"conversationId": "conv-plain-01", "title": "普通用户计划"})
+                self.assertEqual(created.status_code, 200)
+                self.assertEqual(created.json()["account"], "bob")
+
+                admin = TestClient(app.app)
+                admin.post("/api/login", json={"username": "root", "password": "rootpw"})
+                admin_plan = admin.post("/api/agent/plans", json={"title": "管理员计划"})
+                self.assertEqual(user.get(f"/api/agent/plans/{admin_plan.json()['id']}").status_code, 404)
+                listed = [item["id"] for item in user.get("/api/agent/plans").json()["plans"]]
+                self.assertEqual(listed, [created.json()["id"]])
+
+                admin_status = admin.get("/api/agent/status").json()
+                self.assertTrue(admin_status["admin"])
+                self.assertEqual([item["id"] for item in admin_status["modes"]], ["readonly", "plan"])
+                self.assertEqual(
+                    [item["label"] for item in admin_status["libraries"]],
+                    ["基板", "总装", "光元WMS", "光元MES"],
+                )
+                self.assertTrue(all(item["id"].endswith("-prod") for item in admin_status["libraries"]))
+
+                missing = admin.post(
+                    "/api/agent/run",
+                    json={"conversationId": "conv-admin-01", "prompt": "hi", "mode": "readonly"},
+                )
+                self.assertEqual(missing.status_code, 400)
+                self.assertIn("选择库", missing.json()["detail"])
+
+                denied = admin.post(
+                    "/api/agent/run",
+                    json={
+                        "conversationId": "conv-admin-01",
+                        "prompt": "hi",
+                        "mode": "readonly",
+                        "source": "jiban-mes-test",
+                    },
+                )
+                self.assertEqual(denied.status_code, 403)
+                self.assertIn("正式", denied.json()["detail"])
+
+                user_missing = user.post(
+                    "/api/agent/run",
+                    json={"conversationId": "conv-plain-02", "prompt": "hi", "mode": "plan"},
+                )
+                self.assertEqual(user_missing.status_code, 400)
+                self.assertIn("选择库", user_missing.json()["detail"])
 
     def test_test_source_is_read_from_catalog_stage(self):
         with tempfile.TemporaryDirectory() as folder:

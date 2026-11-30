@@ -3,7 +3,7 @@
 -- 环境：数码正式环境（shuma-mes-prod），SQL Server 2016
 -- 说明：保持原有 PDA_PanDianScanOpreatorDoMethod / PDA_GetPanDianRefListDoMethod 业务逻辑
 --       对外 2 个接口，后台也仅 2 个存储过程，通过 @Action 分支处理
---       遵循 .AGENTS/rules/stored-procedure-rules.md：
+--       遵循 .claude/skills/stored-procedure-rules/SKILL.md：
 --       1. 存储过程内部禁止显式事务，由外层调用方控制
 --       2. 必须使用 TRY/CATCH，异常写入 SqlProcedureIssueLog
 --       3. 统一返回值：成功 RETURN 0，失败 RETURN -1
@@ -856,7 +856,7 @@ END
 GO
 
 -- =============================================
--- 调用示例（参考 .AGENTS/skills/dev-utils-toolkit/functions/call-api.md 风格）
+-- 调用示例（参考 .claude/skills/dev-utils-toolkit/functions/call-api.md 风格）
 -- =============================================
 
 -- 3.1 初始化

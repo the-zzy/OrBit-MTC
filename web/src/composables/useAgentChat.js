@@ -30,7 +30,7 @@ function toolLabel(name) {
     .replace('__execute', ' · 执行')
 }
 
-function applyEvent(event, reply, session) {
+function applyEvent(event, reply, session, onPlan) {
   if (event.type === 'meta') {
     if (event.sessionId) session.value = event.sessionId
     reply.model = event.model || reply.model
@@ -60,7 +60,7 @@ function applyEvent(event, reply, session) {
       result: '',
       isError: false,
       running: true,
-      open: ['Edit', 'MultiEdit', 'Write'].includes(event.name),
+      open: ['Edit', 'MultiEdit', 'Write', 'Bash'].includes(event.name) || String(event.name).endsWith('__query'),
     }
     reply.timeline.push(step)
     reply.tools.push(step)
@@ -71,6 +71,9 @@ function applyEvent(event, reply, session) {
       step.isError = !!event.isError
       step.running = false
     }
+  } else if (event.type === 'plan') {
+    reply.plan = event.plan || null
+    onPlan?.(event.plan || null)
   } else if (event.type === 'done') {
     if (event.sessionId) session.value = event.sessionId
     reply.meta = { turns: event.turns, durationMs: event.durationMs, costUsd: event.costUsd }
@@ -80,16 +83,18 @@ function applyEvent(event, reply, session) {
   }
 }
 
-export function useAgentChat({ getContext } = {}) {
+export function useAgentChat({ getContext, onPlan } = {}) {
   const conversationId = ref(newId())
   const sessionId = ref('')
   const mode = ref('readonly')
+  const source = ref('')
   const messages = ref([])
   const sending = ref(false)
   const error = ref('')
   const status = ref({ ready: false, model: '', modes: [] })
   const controller = ref(null)
   const savedTick = ref(0)
+  let openSerial = 0
 
   const modes = computed(() => (status.value.modes?.length ? status.value.modes : MODE_FALLBACK))
   const modeNote = computed(() => modes.value.find((item) => item.id === mode.value)?.note || '')
@@ -98,17 +103,29 @@ export function useAgentChat({ getContext } = {}) {
   async function loadStatus() {
     try {
       const response = await fetch('/api/agent/status')
-      if (response.ok) status.value = await response.json()
+      if (response.ok) {
+        status.value = await response.json()
+        const ids = (status.value.modes || []).map((item) => item.id)
+        if (status.value.admin === false && ids.includes('plan')) mode.value = 'plan'
+        else if (ids.length && !ids.includes(mode.value)) mode.value = ids[0]
+      }
     } catch {
       /* 保留默认值 */
     }
   }
 
-  async function send(text, onEvent) {
+  async function send(text, onEvent, images = [], files = [], model = '') {
     const prompt = String(text || '').trim()
-    if (!prompt || sending.value) return
+    const shots = (images || []).filter((item) => item?.data)
+    const docs = (files || []).filter((item) => item?.text)
+    if ((!prompt && !shots.length && !docs.length) || sending.value) return
     const context = typeof getContext === 'function' ? getContext() : {}
-    messages.value.push({ role: 'user', content: prompt })
+    messages.value.push({
+      role: 'user',
+      content: prompt,
+      images: shots.map((item) => ({ preview: item.preview, mediaType: item.mediaType })),
+      files: docs.map((item) => ({ name: item.name })),
+    })
     const reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: '' })
     messages.value.push(reply)
     sending.value = true
@@ -122,7 +139,11 @@ export function useAgentChat({ getContext } = {}) {
           conversationId: conversationId.value,
           sessionId: sessionId.value,
           prompt,
+          images: shots.map((item) => ({ mediaType: item.mediaType, data: item.data })),
+          files: docs.map((item) => ({ name: item.name, text: item.text })),
           mode: mode.value,
+          model,
+          source: source.value,
           context,
         }),
         signal: controller.value.signal,
@@ -146,7 +167,7 @@ export function useAgentChat({ getContext } = {}) {
           const line = chunk.split('\n').find((item) => item.startsWith('data:'))
           if (line) {
             try {
-              applyEvent(JSON.parse(line.slice(5).trim()), reply, sessionId)
+              applyEvent(JSON.parse(line.slice(5).trim()), reply, sessionId, onPlan)
             } catch {
               /* 跳过坏行 */
             }
@@ -179,17 +200,22 @@ export function useAgentChat({ getContext } = {}) {
   }
 
   async function openConversation(id) {
+    const token = ++openSerial
     controller.value?.abort()
     error.value = ''
     try {
       const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}`)
       if (!response.ok) throw new Error('读不到这段对话')
       const data = await response.json()
+      if (token !== openSerial) return null
       messages.value = data.messages || []
       sessionId.value = data.sessionId || ''
       conversationId.value = id
+      return { source: data.source || '', mode: data.mode || '' }
     } catch (err) {
+      if (token !== openSerial) return null
       error.value = err instanceof Error ? err.message : '读不到这段对话'
+      return null
     }
   }
 
@@ -197,6 +223,7 @@ export function useAgentChat({ getContext } = {}) {
     conversationId,
     sessionId,
     mode,
+    source,
     modes,
     modeNote,
     messages,

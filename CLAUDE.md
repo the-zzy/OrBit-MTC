@@ -1,1 +1,66 @@
-@AGENT.md
+# OrBit
+
+跟用户说中文。执行命令、MCP 和工具名用英文。
+
+## 三块
+
+- `web/` 是工作台，给人看八套库。
+- `server/` 读 `db/catalog/`，把目录给页面。
+- `agent/` 调用大模型。还没有 `secrets/llm.env` 时，就告诉用户还没接入，不要发请求。浏览器里的助手走 `/api/agent/run`，每回合起一个无头 `claude`，只读；工作台给别人用，不要放开写入和执行。
+- `super-agent/` 是对用户说的话。`agent/llm.py` 调用时带上。
+
+项目目录可以整份搬走。路径相对于仓库根目录来写。
+
+任务交付物写到 `tasks/{库}/{类别}/{功能}/`。`library/` 只放工作台拉取的功能元数据。
+
+工作台的 `super-agent` 有计划模式：Agent 收集任务 → 提交给用户看 → 用户改 → 定稿归档。计划存 `super-agent/plans/{id}.json`，归档时写 `tasks/{库}/{类别}/{功能}/plan.md` 并更新 `tasks/README.md`。计划模式同样只读。
+
+`secrets/` 里的凭据不读进对话，不打印，不提交。
+
+工作台由 Agent 启动，用户不用自己起。执行 `scripts/start-workbench.ps1`：接口 `127.0.0.1:8765`，页面 `127.0.0.1:3000`，幂等，已在监听就跳过。起完确认两个端口都在监听再说好了；没起来看 `var/workbench.log` 和 `var/{api,page}.err.log`。
+
+## 技能
+
+技能都在 `.claude/skills/{技能名}/SKILL.md`，按需读，不用全读。
+
+| 要做什么 | 读哪份 |
+|---|---|
+| 查库选库 | `.claude/skills/mes-db/SKILL.md` |
+| 查 SELECT 前的安全判定 | `.claude/skills/sql-query-safety/SKILL.md` |
+| 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
+| 开发调度 | `.claude/skills/dev/SKILL.md` |
+| 开发静态事务对象（PC 端事务页：新建对象、加网格、加按钮、改文案） | `.claude/skills/dev-static-txn/SKILL.md` |
+| 开发查询元对象/报表（新建报表元对象、配取数过程、挂菜单） | `.claude/skills/dev-report-metadata/SKILL.md` |
+| 运维调度 | `.claude/skills/ops/SKILL.md` |
+| 读存储过程（按需取、定位跳读） | `.claude/skills/ops-proc-read/SKILL.md` |
+| 存储过程强制规则 | `.claude/skills/stored-procedure-rules/SKILL.md` |
+| 交付物输出目录 | `.claude/skills/output-path-convention/SKILL.md` |
+| 工作台/助手自身配置（CLAUDE.md、.claude/、hooks、MCP、权限、技能） | `.claude/skills/claude-code-config/SKILL.md` |
+
+要一次跑完整条链、让子代理并行干活时用工作流：`/ops-flow`、`/dev-flow`（`.claude/workflows/*.js`）。工作流和技能共用 `/` 命名空间，所以带 `-flow` 后缀，别改成和技能同名。
+
+## 数据库
+
+查库先读 `.claude/skills/mes-db/SKILL.md`。
+
+执行任何 SELECT 前先读 `.claude/rules/sql-query-safety.md`（全局红线，子代理查库同样适用）；判定流程见 `.claude/skills/sql-query-safety/SKILL.md`。
+
+Python 一律用 `.venv/Scripts/python.exe`，MCP 和脚本同源。系统 `python` 是 WindowsApps 别名桩：退出码 49、无输出。看到这种结果先换解释器，不要怀疑库或凭据。
+
+一个 MCP 只连一个库。这个对话查哪套，就只调用哪套的工具。换库就换 MCP，不在参数里改地址或库名。
+
+没写系统就是 MES。只有仓储写 WMS。默认账号是 `AIAssistant`；数码 MES 正式账号是 `zhuozy`。凭据在 `secrets/{MCP名}.env`。
+
+## 做事方式
+
+- **口径没问清之前不要大范围查库**。先花一句话把关键分歧点列出来问用户（哪套库、哪个口径、哪张表、要不要线上环境），确认了再查。查库前先想清楚这次要回答什么问题、几条 SQL 就够。
+- **查库、调研、读代码这类活不要起 subagent**。subagent 拿不到主会话已经查到的结论，会重复查、重复产出，还把结果再灌一遍上下文。直接在主会话做。
+- **大结果不进上下文**。脚本输出重定向到文件再筛；MCP 查询只取需要的列和行数，超过 30 行先聚合/计数或收窄过滤再取明细。
+- **找文件用 Glob 或定向路径**，不要 `ls` 整个目录（`library/jiban/` 这种有几百个插件目录）。
+- **过程用到再取，取到固定位置复用**。`scripts/proc_local.py` 落到 `var/procs/{MCP名}/`，命中就 `cached`；不批量拉全库，不整份读大过程，先 grep 定位再跳读（见 `ops-proc-read` 技能）。
+- **改同一文件多处时，锚点取短且唯一的一行**。长块只要前面被改过一次就必然 `String to replace not found`，白跑一轮。
+- **一次说清，别先长后短**。用户说"看不懂/说人话"时直接给简版，不要先写详细版再补一段白话版 —— 两份都留在上下文里，纯浪费 token。
+
+## super-agent
+
+对用户说的话写在 `super-agent/`。`agent/llm.py` 调用大模型时带上这里的说明。

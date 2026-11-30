@@ -8,9 +8,9 @@ var/
 .venv/
 __pycache__/
 *.py[cod]
-secrets/*.env
-secrets/*.json
+secrets/
+*.log
 super-agent/conversations/
+super-agent/plans/
 .claude/settings.local.json
-.claude/skills/
 sp/

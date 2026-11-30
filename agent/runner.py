@@ -17,16 +17,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / "secrets" / "llm.env"
 MCP_FILE = ROOT / ".mcp.json"
+VAR = ROOT / "var"
 
 MODES = {
     "readonly": {
         "label": "只读",
         "note": "能读仓库、查八套库，不改文件、不执行命令",
     },
+    "plan": {
+        "label": "计划",
+        "note": "收集任务、查清事实、出实施计划，不改文件、不执行命令",
+    },
 }
 
 # 工作台是给别人用的，只开放只读。要改文件或执行命令请用 VSCode / 终端。
-ALLOWED_MODES = ("readonly",)
+# plan 模式同样只读，只是让 Agent 按计划格式回话。
+ALLOWED_MODES = ("readonly", "plan")
 
 READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite"]
 EDIT_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit"]
@@ -68,48 +74,90 @@ def _mcp_servers() -> list[str]:
     return sorted((data.get("mcpServers") or {}).keys())
 
 
+def server_names() -> list[str]:
+    return _mcp_servers()
+
+
+def _scoped_mcp_config(sources: list[str] | None) -> Path | None:
+    """只把本次要查的库写进临时配置；八套全开时沿用项目 .mcp.json。"""
+    if not sources:
+        return None
+    all_servers = _mcp_servers()
+    chosen = [name for name in all_servers if name in set(sources)]
+    if not chosen:
+        raise AgentError("没有可用的库")
+    if len(chosen) == len(all_servers):
+        return None
+    try:
+        data = json.loads(MCP_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise AgentError("读不到 .mcp.json") from error
+    servers = data.get("mcpServers") or {}
+    scoped = {name: servers[name] for name in chosen if name in servers}
+    if not scoped:
+        raise AgentError("没有可用的库")
+    VAR.mkdir(parents=True, exist_ok=True)
+    path = VAR / f"mcp-{'-'.join(scoped)}.json"
+    path.write_text(json.dumps({"mcpServers": scoped}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def model_names(config: dict[str, str] | None = None) -> list[str]:
+    """可选模型。LLM_MODELS 用逗号分开，默认模型始终排在第一个。"""
+    config = _load_config() if config is None else config
+    names: list[str] = []
+    for name in [config.get("LLM_MODEL", ""), *config.get("LLM_MODELS", "").split(",")]:
+        cleaned = name.strip()
+        if cleaned and cleaned not in names:
+            names.append(cleaned)
+    return names
+
+
 def describe() -> dict:
     config = _load_config()
     ready = bool(config.get("LLM_BASE_URL") and config.get("LLM_API_KEY") and config.get("LLM_MODEL"))
+    names = model_names(config) if ready else []
     return {
         "ready": ready and _cli_path() is not None,
-        "model": config.get("LLM_MODEL", "") if ready else "",
+        "model": names[0] if names else "",
+        "models": names,
         "cli": _cli_path() or "",
         "modes": [{"id": key, **value} for key, value in MODES.items() if key in ALLOWED_MODES],
         "servers": _mcp_servers(),
     }
 
 
-def _allowed_tools(mode: str) -> list[str]:
+def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
     base = EDIT_TOOLS if mode == "edit" else READ_TOOLS
     tools = list(base)
-    for server in _mcp_servers():
+    for server in sources or _mcp_servers():
         tools.append(f"mcp__{server}__query")
-        if mode == "readonly":
+        if mode in ("readonly", "plan"):
             for extra in ("procedure", "list_tables", "describe_table"):
                 tools.append(f"mcp__{server}__{extra}")
     return tools
 
 
-def _build_env() -> dict[str, str]:
+def _build_env(model: str = "") -> dict[str, str]:
     config = _load_config()
-    base, key, model = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", ""), config.get("LLM_MODEL", "")
-    if not base or not key or not model:
+    base, key, default_model = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", ""), config.get("LLM_MODEL", "")
+    if not base or not key or not default_model:
         raise AgentError("还没接入大模型")
+    chosen = model if model in model_names(config) else default_model
     env = dict(os.environ)
     env.update(
         {
             "ANTHROPIC_BASE_URL": base,
             "ANTHROPIC_AUTH_TOKEN": key,
-            "ANTHROPIC_MODEL": model,
-            "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", model),
+            "ANTHROPIC_MODEL": chosen,
+            "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", chosen),
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         }
     )
     return env
 
 
-def _command(mode: str, session_id: str) -> list[str]:
+def _command(mode: str, session_id: str, sources: list[str] | None = None, model: str = "") -> list[str]:
     cli = _cli_path()
     if not cli:
         raise AgentError("找不到 claude 命令")
@@ -125,13 +173,18 @@ def _command(mode: str, session_id: str) -> list[str]:
         "--permission-mode",
         "default",
     ]
+    config_path = _scoped_mcp_config(sources)
+    if config_path is not None:
+        args += ["--mcp-config", str(config_path), "--strict-mcp-config"]
     if mode == "full":
         args += ["--dangerously-skip-permissions"]
     else:
-        args += ["--allowedTools", ",".join(_allowed_tools(mode))]
+        args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
         args += ["--disallowedTools", ",".join(DENY_ALWAYS + ["Bash", "Task"])]
     if session_id:
         args += ["--resume", session_id]
+    if model:
+        args += ["--model", model]
     return args
 
 
@@ -148,18 +201,31 @@ def _tool_result_text(block: dict) -> str:
     return "\n".join(parts)
 
 
-def stream(prompt: str, mode: str = "readonly", session_id: str = "") -> Iterator[dict]:
+def stream(
+    prompt: str,
+    mode: str = "readonly",
+    session_id: str = "",
+    sources: list[str] | None = None,
+    model: str = "",
+) -> Iterator[dict]:
     """跑一个回合，逐条产出事件。"""
     if not prompt.strip():
         raise AgentError("请输入问题")
     if mode not in ALLOWED_MODES:
         raise AgentError("工作台只允许只读模式")
+    if sources is not None:
+        known = set(_mcp_servers())
+        unknown = [name for name in sources if name not in known]
+        if unknown:
+            raise AgentError(f"没有这套库：{unknown[0]}")
+        sources = [name for name in _mcp_servers() if name in set(sources)] or None
     if not _run_lock.acquire(blocking=False):
         raise AgentError("上一个回合还没结束，请稍等")
     process = None
     try:
-        command = _command(mode, session_id)
-        env = _build_env()
+        chosen = model if model in model_names() else ""
+        command = _command(mode, session_id, sources, chosen)
+        env = _build_env(chosen)
         process = subprocess.Popen(
             command,
             cwd=str(ROOT),
