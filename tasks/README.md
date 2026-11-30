@@ -23,7 +23,7 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 
 | 需求 | 记录 | 状态 | 对应原卡 / 交付目录 |
 |---|---|---|---|
-| 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 已完成 | — |
+| 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 完成状态已上；定时任务草稿每天 02:00（流水号未领）；差异子页已挂正式 | — |
 | 需求2：PCN 锁定批号在总装上线扫描时群推送 | `tasks/requirements/req2-pcn-lock-aups-push.md` | 未完成 | 衍生自 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/` |
 | 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 未完成 | — |
 | 需求4：首件制作资料清单准备及系统核查/信息收集 | `tasks/requirements/req4-first-article-docs-preparation.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-first-article-doc-checklist/` |
