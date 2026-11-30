@@ -29,9 +29,12 @@
 | 查 SELECT 前的安全判定 | `.claude/skills/sql-query-safety/SKILL.md` |
 | 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
 | 开发调度 | `.claude/skills/dev/SKILL.md` |
-| 开发静态事务对象（PC 端事务页：新建对象、加网格、加按钮、改文案） | `.claude/skills/dev-static-txn/SKILL.md` |
-| 开发查询元对象/报表（新建报表元对象、配取数过程、挂菜单） | `.claude/skills/dev-report-metadata/SKILL.md` |
 | 运维调度 | `.claude/skills/ops/SKILL.md` |
+| 标准元对象 | 运维 `.claude/skills/ops-metadata-survey/SKILL.md`；开发 `.claude/skills/dev-standard-metadata/SKILL.md` |
+| 静态事务对象 | 运维 `.claude/skills/ops-static-txn-survey/SKILL.md`；开发 `.claude/skills/dev-static-txn/SKILL.md` |
+| 查询元对象 | 运维 `.claude/skills/ops-query-metadata-survey/SKILL.md`；开发 `.claude/skills/dev-report-metadata/SKILL.md` |
+| 移动事务对象 | 运维 `.claude/skills/ops-mobile-txn-survey/SKILL.md`；开发 `.claude/skills/dev-mobile-txn/SKILL.md` |
+| 插件配置（普通插件 `SysPlugIn`、OrDroid 插件 `OrDroidPlugin`、PC 菜单） | `.claude/skills/dev-plugin/SKILL.md` |
 | 读存储过程（按需取、定位跳读） | `.claude/skills/ops-proc-read/SKILL.md` |
 | 存储过程强制规则 | `.claude/skills/stored-procedure-rules/SKILL.md` |
 | 交付物输出目录 | `.claude/skills/output-path-convention/SKILL.md` |

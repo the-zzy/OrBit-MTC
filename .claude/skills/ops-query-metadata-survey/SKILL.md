@@ -11,7 +11,7 @@ description: >-
 
 少数查询元对象同时带列表、详情和保存，属于「查询 + 维护」页面，按后面的分支处理。
 
-只读。不建表，不改元对象，不改过程。
+只读。不建表，不改元对象，不改过程。要新建或改报表，转 `.claude/skills/dev-report-metadata/SKILL.md`。标准维护页走 `dev-standard-metadata`。
 
 查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程和结果列写「这套库看不了过程，说不清怎么用」。
 

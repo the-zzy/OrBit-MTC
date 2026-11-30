@@ -1,8 +1,8 @@
 ---
 name: dev
 description: >-
-  开发调度。用户输入 /dev 时使用。只调度开发相关技能：建表、梳理已有功能、看板、API、标签、工具函数。
-  不做运维排错，不修生产事故。
+  开发调度。用户输入 /dev 时使用。只调度开发相关技能：四类对象（标准元、静态事务、查询元、移动事务）的新建和修改、建表、看板、API、标签、工具函数。
+  不做运维排错，不修生产事故。已有对象怎么用走对应运维梳理技能。
 ---
 
 # 开发调度
@@ -17,16 +17,28 @@ description: >-
 
 要查库、看过程、写交付到 `tasks/` 时，先读 `.claude/skills/mes-db/SKILL.md`，选定唯一一套库。查 `SELECT` 前再读 `.claude/skills/sql-query-safety/SKILL.md`。
 
+## 四类对象
+
+同一类对象拆成两份技能：运维回答「已有的怎么用」，开发才新建和改。先复用 `tasks/{MCP名}/flow/.../survey.md`，没有才按运维那份梳，须带流程图。
+
+| 对象 | 运维 | 开发 |
+|---|---|---|
+| 标准元对象 | `.claude/skills/ops-metadata-survey/SKILL.md` | `.claude/skills/dev-standard-metadata/SKILL.md` |
+| 静态事务对象 | `.claude/skills/ops-static-txn-survey/SKILL.md` | `.claude/skills/dev-static-txn/SKILL.md` |
+| 查询元对象 | `.claude/skills/ops-query-metadata-survey/SKILL.md` | `.claude/skills/dev-report-metadata/SKILL.md` |
+| 移动事务对象 | `.claude/skills/ops-mobile-txn-survey/SKILL.md` | `.claude/skills/dev-mobile-txn/SKILL.md` |
+
+开发格和运维格不要混用。新建标准元不要抄查询元的只读默认值；新建移动事务不要拿 `dev-static-txn` 的 `ObjectScript` 去填。
+
+挂到已有功能下面、只要显示不要保存和删除，仍读标准元技能。那是子页，不是查询元。
+
 ## 按意图点名
 
 | 用户要做什么 | 读这份 |
 |---|---|
+| 四类对象：已有怎么用，或新建/改 | 上一节对应那一格 |
+| 注册或改插件（`SysPlugIn` / `OrDroidPlugin`）、挂 PC 菜单 | `.claude/skills/dev-plugin/SKILL.md` |
 | 新建或改 `{表名}_MTable.sql` | `.claude/skills/dev-create-table/SKILL.md` |
-| 已有标准元怎么用（先复用 survey，没有才梳，须带流程图） | `.claude/skills/ops-metadata-survey/SKILL.md` |
-| 已有查询元怎么用（同上） | `.claude/skills/ops-query-metadata-survey/SKILL.md` |
-| 已有工位端事务怎么用（同上） | `.claude/skills/ops-static-txn-survey/SKILL.md` |
-| 已有 PDA 事务怎么用（同上） | `.claude/skills/ops-mobile-txn-survey/SKILL.md` |
-| 新建/改静态事务对象（PC 端事务页：加网格、加按钮、改文案、配套过程与脚本） | `.claude/skills/dev-static-txn/SKILL.md` |
 | 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
 | 看板、ECharts、`WebAPI_` | `.claude/skills/dev-kanban-echart/SKILL.md` |
 | 对外 API、网关 bson、ESB | `.claude/skills/dev-api-interface/SKILL.md` |
@@ -37,14 +49,9 @@ description: >-
 
 一次需求要几份技能时，按上表列出顺序，先告诉用户再逐个 Read。未确认方案前不要开写交付。表里没有的那类活，先看下节。
 
-## 还没有的开发技能
+## 还没有单独步骤的
 
-下面这些旧工作台有，这边还没迁。用户要做时直接说还没迁，不要用梳理技能顶替新建，也不要自己编一整套流程：
-
-- 新建标准元、更新标准元
-- 新建查询元、按钮、弹窗
-- 新建 PDA 事务（移动事务）—— 静态事务已迁，见 `dev-static-txn`
-- 注册标准元/查询元插件（静态事务的插件注册行已由 `dev-static-txn` 覆盖）
+弹窗（`DialogParameter` / `UDialogParameter`）没有独立技能。标准元和查询元都是抄同组既有按钮；同组没有就停下来问。
 
 ## 禁止
 

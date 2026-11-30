@@ -9,7 +9,7 @@ description: >-
 
 移动事务对象跑在 PDA（OrDroid）上。一个 PDA 插件可以挂多个 MobileObject，表现为同一次打开后的多个页面或页签，按 `MobileObjectSequence` 排序。
 
-只读。不建表，不改移动事务对象，不改过程。
+只读。不建表，不改移动事务对象，不改过程。要新建或改，转 `.claude/skills/dev-mobile-txn/SKILL.md`。
 
 查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程部分写「这套库看不了过程，说不清怎么用」。
 

@@ -10,8 +10,9 @@ description: >-
 架构表在所有 MES 库里结构一致，字段完全一样。表或列查不到就是环境问题，不是要换一套查法。
 
 > 本技能**只读**。要新建/改造对象，走对应技能：
-> 查询元对象（报表）→ `dev-report-metadata`；静态事务 → `dev-static-txn`；
-> 移动事务 → `dev`；存储过程 → `stored-procedure-rules`。
+> 标准元 → `dev-standard-metadata`；查询元 → `dev-report-metadata`；静态事务 → `dev-static-txn`；移动事务 → `dev-mobile-txn`。
+> 插件行（`SysPlugIn` / `OrDroidPlugin`）和 PC 菜单 → `dev-plugin`。
+> 存储过程 → `stored-procedure-rules`。只读梳理走对应 `ops-*-survey`。
 
 工具：`scripts/query_meta.ps1`。只读，复用 `db/catalog/{MCP名}` 和 `secrets/{MCP名}.env` 的连接，不输出凭据。
 

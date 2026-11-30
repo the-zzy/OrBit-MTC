@@ -19,8 +19,10 @@ description: >-
 | 梳理已有事务**怎么用**、画流程图 | `ops-static-txn-survey`（只读，不重复造） |
 | 新建/改**物理表** + `SysObject` 登记 | `dev-create-table`（本技能不碰物理表） |
 | 存储过程通用红线（禁显式事务、TRY/CATCH、返回值） | `stored-procedure-rules`（引用；本技能只补静态事务接口约定，见 `references/proc-interface.md`） |
-| 移动事务（PDA，`MobileObject*` / `PluginMESMobile.dll`） | **不在本技能范围**，另开 `dev-mobile-txn` |
-| 菜单挂载与权限分配 | **脚本造不出来**，交业务侧在客户端手工分配（`SysMenu.AccessList` 是 varbinary 加密签名） |
+| 移动事务（PDA，`MobileObject*` / `PluginMESMobile.dll`） | `dev-mobile-txn`。网格 `ControlLine`、`TxnParameter`、`SysText` 两边相同；`ObjectScript` 和「全部列禁止 NULL」不要搬过去 |
+| 标准元 / 查询元 | `dev-standard-metadata` / `dev-report-metadata`。不是事务页 |
+| 插件行 `SysPlugIn`、命令、`PluginParameter` | `dev-plugin`。绑定串仍是本节的 `[MESTXN:对象名]`，对象体仍在本技能 |
+| 菜单挂载与权限分配 | **脚本造不出来**，交业务侧在客户端手工分配（`SysMenu.AccessList` 是 varbinary 加密签名）。`dev-plugin` 也不为静态事务插 `SysMenu` |
 
 交付目录：`tasks/{MCP名}/dev/{功能英文名}/`（`output-path-convention`）。
 
