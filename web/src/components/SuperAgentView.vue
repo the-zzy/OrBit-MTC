@@ -4,13 +4,22 @@ import AgentMessage from './AgentMessage.vue'
 import PlanCard from './PlanCard.vue'
 import { useAgentChat } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
-import { takeAttachments } from '../utils/chatFiles'
+import { takeAttachments, isTextFile, ACCEPT } from '../utils/chatFiles'
+import { useTheme } from '../composables/useTheme'
 
+const props = defineProps({
+  // 进助手前在看的那一页，提问时一起带给模型。
+  getContext: { type: Function, default: () => ({}) },
+})
 const emit = defineEmits(['leave'])
+const { dark, toggle: toggleTheme } = useTheme()
 const planState = usePlan()
 const { plan: currentPlan, busy: planBusy, error: planError } = planState
 
-const chat = useAgentChat({ onPlan: (next) => planState.adopt(next) })
+const chat = useAgentChat({
+  getContext: () => props.getContext(),
+  onPlan: (next) => planState.adopt(next),
+})
 const { messages, sending, error, status, mode, source } = chat
 
 const conversations = ref([])
@@ -24,13 +33,25 @@ const scroller = ref(null)
 const input = ref(null)
 
 const MODE_TABS = [
-  { id: 'readonly', label: '对话', note: '问一句答一句，只读不改任何东西' },
-  { id: 'plan', label: '计划', note: '收集任务、查清事实、出计划，你优化后定稿归档' },
+  { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
+  { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
+  { id: 'admin', label: '管理员开发', note: '全部权限：当前项目开发、git、技能优化，都可做' },
 ]
+
+// 权限面板的图标：计划=清单，开发=代码括号，管理员开发=闪电。
+const PERM_ICONS = {
+  plan: 'M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1zM6 7h12v13H6zM9 11h6M9 15h4',
+  dev: 'M8 6 3 12l5 6M16 6l5 6-5 6',
+  admin: 'M13 2 4 14h6l-1 8 9-12h-6l1-8z',
+}
 
 const activeId = computed(() => chat.conversationId.value)
 const canChat = computed(() => chat.canChat.value)
 const isPlan = computed(() => mode.value === 'plan')
+const isDev = computed(() => mode.value === 'dev')
+const isAdminDev = computed(() => mode.value === 'admin')
+// 管理员开发不用选库：MES 数据按需要自己挑库，其余档位必须先选。
+const needsLibrary = computed(() => !isAdminDev.value)
 const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
 const visibleList = computed(() => (archivedView.value ? archived.value : conversations.value))
@@ -40,6 +61,8 @@ const modeTabs = computed(() => {
   if (!available.length) return MODE_TABS
   return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
 })
+const currentMode = computed(() => modeTabs.value.find((item) => item.id === mode.value) || MODE_TABS[0])
+const permOpen = ref(false)
 const serverOptions = computed(() => status.value.libraries || [])
 const quota = ref({ provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: '' })
 const quotaText = computed(() => {
@@ -97,6 +120,11 @@ function onPlanKey(event) {
 function setMode(id) {
   mode.value = id
 }
+
+// 管理员开发档不锁库：把之前选的那套清掉，四套正式库都放开。
+watch(mode, (value) => {
+  if (value === 'admin') source.value = ''
+})
 
 function stamp(value) {
   const date = new Date(value)
@@ -158,9 +186,51 @@ async function loadList() {
   }
 }
 
-async function scrollToEnd() {
+// 生成过程中用户可能往回翻内容。自动滚动只在「用户还贴着底部」时跟随，
+// 否则每一段新内容都会把页面拽回去。
+const NEAR_BOTTOM = 60
+const atBottom = ref(true)
+let programScroll = false
+
+function isNearBottom() {
+  const el = scroller.value
+  if (!el) return true
+  return el.scrollHeight - el.scrollTop - el.clientHeight <= NEAR_BOTTOM
+}
+
+function onFeedScroll() {
+  // 程序自己滚的别算成用户操作。
+  if (programScroll) return
+  atBottom.value = isNearBottom()
+}
+
+function markProgramScroll() {
+  programScroll = true
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { programScroll = false })
+  })
+}
+
+// force=true 用于「发消息」「打开对话」这类该跳到底的场合；
+// 流式生成过程中不 force，只在用户本来就贴着底部时跟着滚。
+async function scrollToEnd(force = false) {
+  const follow = force || atBottom.value
   await nextTick()
-  if (scroller.value) scroller.value.scrollTop = scroller.value.scrollHeight
+  const el = scroller.value
+  if (!el) return
+  if (follow) {
+    markProgramScroll()
+    el.scrollTo({ top: el.scrollHeight, behavior: 'auto' })
+    atBottom.value = true
+  }
+}
+
+function jumpToBottom() {
+  const el = scroller.value
+  if (!el) return
+  markProgramScroll()
+  el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  atBottom.value = true
 }
 
 function startNew() {
@@ -209,7 +279,8 @@ async function afterOpen(opened, id) {
   if (opened.mode && modeIds.includes(opened.mode)) mode.value = opened.mode
   draft.value = ''
   attachments.value = []
-  await scrollToEnd()
+  // 打开一段对话，直接看最新的一轮。
+  await scrollToEnd(true)
 }
 
 // 归档只是把这段对话收起来，文件还在，历史任务里能放回来。
@@ -248,7 +319,7 @@ async function addFiles(files) {
 
 function onPaste(event) {
   const files = [...(event.clipboardData?.files || [])]
-  const usable = files.some((file) => String(file.type || '').startsWith('image/') || String(file.name || '').toLowerCase().endsWith('.md'))
+  const usable = files.some((file) => String(file.type || '').startsWith('image/') || isTextFile(file))
   if (!usable) return
   event.preventDefault()
   addFiles(files)
@@ -275,8 +346,10 @@ const slashOpen = computed(() => slashQuery.value !== null && !slashFolded.value
 const slashItems = computed(() => {
   const items = [
     { id: 'new', group: '对话', label: '新对话', note: '另起一段，不接上文', run: startNew },
-    { id: 'library', group: '对话', label: '换库', note: '重新选这一轮要查的库', run: () => { source.value = '' } },
   ]
+  if (needsLibrary.value) {
+    items.push({ id: 'library', group: '对话', label: '换库', note: '重新选这一轮要查的库', run: () => { source.value = '' } })
+  }
   if (messages.value.length && activeId.value) {
     items.push({ id: 'archive', group: '对话', label: '归档', note: '把这段对话收进历史任务', run: () => archive(activeId.value) })
     items.push({ id: 'export', group: '对话', label: '导出', note: '把这段对话存成 Markdown', run: exportChat })
@@ -318,8 +391,10 @@ function onComposerFocus() {
 function onPagePointer(event) {
   const target = event.target
   if (target instanceof Element && target.closest('.composer')) return
+  if (target instanceof Element && target.closest('.perm')) return
   slashFolded.value = true
   modelOpen.value = false
+  permOpen.value = false
 }
 
 function pickModel(name) {
@@ -394,10 +469,10 @@ async function send() {
   }
   const text = draft.value.trim()
   const pending = attachments.value.slice()
-  const shots = pending.filter((item) => item.kind !== 'markdown')
-  const docs = pending.filter((item) => item.kind === 'markdown')
+  const shots = pending.filter((item) => item.kind !== 'file')
+  const docs = pending.filter((item) => item.kind === 'file')
   if ((!text && !pending.length) || sending.value) return
-  if (!source.value) {
+  if (needsLibrary.value && !source.value) {
     error.value = '先选一个库：基板、总装、光元WMS 或 光元MES。'
     return
   }
@@ -411,6 +486,8 @@ async function send() {
   }
   draft.value = ''
   attachments.value = []
+  // 自己刚发的消息，一定看得到：从底部开始跟。
+  await scrollToEnd(true)
   await chat.send(text, scrollToEnd, shots, docs, pickedModel.value)
   await scrollToEnd()
 }
@@ -547,8 +624,8 @@ onMounted(async () => {
         <div class="head-info">
           <button type="button" class="bench" @click="emit('leave')">工作台</button>
           <strong>super-agent</strong>
-          <span>{{ status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : '请先选库' }}</span>
-          <button v-if="pickedLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
+          <span>{{ status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : (needsLibrary ? '请先选库' : '全部库') }}</span>
+          <button v-if="pickedLibrary && needsLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
         </div>
         <div class="head-right">
           <div v-if="isPlan && planWritten" class="plan-dock">
@@ -586,21 +663,23 @@ onMounted(async () => {
               />
             </div>
           </div>
-          <div class="tabs" role="tablist">
-            <button
-              v-for="tab in modeTabs"
-              :key="tab.id"
-              type="button"
-              role="tab"
-              :aria-selected="mode === tab.id"
-              :class="{ on: mode === tab.id }"
-              :title="tab.note"
-              @click="setMode(tab.id)"
-            >
-              {{ tab.label }}
-            </button>
-          </div>
-          <span class="lock" title="工作台只开放只读：能查库、读代码，不能改文件或执行命令">只读</span>
+          <button
+            type="button"
+            class="theme-toggle"
+            :title="dark ? '切到暖色（太阳）' : '切到暗色（月亮）'"
+            :aria-label="dark ? '切到暖色' : '切到暗色'"
+            :aria-pressed="dark"
+            @click="toggleTheme"
+          >
+            <svg v-if="!dark" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" />
+            </svg>
+            <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+            </svg>
+          </button>
+          <span class="lock" :title="currentMode.note">{{ currentMode.label }}</span>
           <button
             type="button"
             class="quota"
@@ -614,8 +693,8 @@ onMounted(async () => {
         </div>
       </header>
 
-      <div ref="scroller" class="feed" :class="{ choose: !messages.length }" aria-live="polite">
-        <div v-if="!pickedLibrary && !messages.length" class="library-pick">
+      <div ref="scroller" class="feed" :class="{ choose: !messages.length }" aria-live="polite" @scroll.passive="onFeedScroll">
+        <div v-if="needsLibrary && !pickedLibrary && !messages.length" class="library-pick">
           <h3>先选一个库</h3>
           <p v-if="isRegular">选好正式库，把问题发过来。助手自己写任务卡，交给管理员处理。</p>
           <p v-else>选好正式库再开始。助手写好任务卡，你按卡解决问题。</p>
@@ -631,7 +710,25 @@ onMounted(async () => {
           </div>
         </div>
         <div v-else-if="!messages.length" class="welcome">
-          <template v-if="isPlan && isRegular">
+          <template v-if="isAdminDev">
+            <h3>管理员开发</h3>
+            <p>全部权限：能开发当前项目、跑 git、优化技能，也能做 MES 业务。交付物照样写进 tasks/。</p>
+            <div class="suggestions">
+              <button type="button" @click="ask('按管理员开发，先看一下 server/ 和 web/ 现在的结构')">改工作台</button>
+              <button type="button" @click="ask('按管理员开发，检查 .claude/skills 里哪些技能需要更新')">优化技能</button>
+              <button type="button" @click="ask('看一下当前分支和未提交改动，告诉我有哪些风险')">看 git 状态</button>
+            </div>
+          </template>
+          <template v-else-if="isDev">
+            <h3>要开发什么？</h3>
+            <p>MES 开发档：只走 ops 和 dev 两个大模块，不动工作台本体。能改交付物、跑命令、查库，交付物写进 tasks/。</p>
+            <div class="suggestions">
+              <button type="button" @click="ask('按 /dev 新建一个标准元对象，先告诉我需要哪些信息')">做新功能</button>
+              <button type="button" @click="ask('按 /dev 改一个存储过程，先问我要过程名和改动点')">改过程</button>
+              <button type="button" @click="ask('看一下 tasks/ 里还没做完的任务，列出来让我挑')">处理任务</button>
+            </div>
+          </template>
+          <template v-else-if="isPlan && isRegular">
             <h3>要提什么需求？</h3>
             <p>这一轮只看{{ pickedLibrary.label }}。把要改的事发过来。没说清的地方和做起来会卡住的点，助手会问你；问完再写成任务卡交给管理员。</p>
             <div class="suggestions">
@@ -664,7 +761,7 @@ onMounted(async () => {
         <article v-for="(message, index) in messages" :key="index" class="turn" :class="message.role">
           <span class="role">{{ message.role === 'user' ? '你' : 'AI' }}</span>
           <div v-if="message.role === 'assistant'" class="body">
-            <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" :quota="quota" />
+            <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" />
             <div v-if="sending && index === messages.length - 1 && !message.timeline?.length" class="working">
               正在思考…
             </div>
@@ -681,10 +778,20 @@ onMounted(async () => {
         </article>
 
       </div>
+      <button
+        v-show="!atBottom && messages.length"
+        type="button"
+        class="to-bottom"
+        title="回到最新"
+        aria-label="回到最新"
+        @click="jumpToBottom"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </button>
 
       <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-      <div v-if="messages.length && !pickedLibrary" class="resume-lib">
+      <div v-if="messages.length && !pickedLibrary && needsLibrary" class="resume-lib">
         <span>接着这段对话，先选一个库</span>
         <button
           v-for="item in serverOptions"
@@ -719,39 +826,78 @@ onMounted(async () => {
           </button>
         </div>
         <div v-if="attachments.length" class="pending-shots">
-          <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'markdown' }">
-            <img v-if="item.kind !== 'markdown'" :src="item.preview" alt="" />
+          <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'file' }">
+            <img v-if="item.kind !== 'file'" :src="item.preview" alt="" />
             <span v-else class="file-name">{{ item.name }}</span>
-            <button type="button" :aria-label="item.kind === 'markdown' ? '移除文件' : '移除图片'" title="移除" @click="removeAttachment(index)">×</button>
+            <button type="button" :aria-label="item.kind === 'file' ? '移除文件' : '移除图片'" title="移除" @click="removeAttachment(index)">×</button>
           </span>
         </div>
         <div class="composer-row">
-          <button type="button" class="slash-btn" title="命令" aria-label="命令" @click="openCommands">/</button>
           <textarea
             ref="input"
             v-model="draft"
-            rows="3"
-            :placeholder="!pickedLibrary ? '先在中间选一个库' : '问点什么，输入 / 打开命令'"
-            :disabled="sending || !source"
+            rows="2"
+            :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : '问点什么，输入 / 打开命令'"
+            :disabled="sending || (needsLibrary && !source)"
             @paste="onPaste"
             @focus="onComposerFocus"
             @keydown="onComposerKey"
           ></textarea>
-          <div class="model-pick">
-            <button type="button" class="model-btn" :disabled="!models.length || sending" @click="modelOpen = !modelOpen">
-              {{ pickedModel || '模型' }}
-            </button>
+          <div class="composer-bar">
+            <div class="bar-left">
+              <button type="button" class="slash-btn" title="命令" aria-label="命令" @click="openCommands">/</button>
+              <div class="model-pick">
+                <button type="button" class="model-btn" :disabled="!models.length || sending" @click="modelOpen = !modelOpen">
+                  {{ pickedModel || '模型' }}
+                </button>
+              </div>
+            </div>
+            <div class="bar-right">
+              <div class="perm">
+                <button
+                  type="button"
+                  class="perm-btn"
+                  :class="{ on: permOpen }"
+                  :aria-expanded="permOpen"
+                  :title="currentMode.note"
+                  @click="permOpen = !permOpen; modelOpen = false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="PERM_ICONS[currentMode.id] || PERM_ICONS.readonly" /></svg>
+                  <span>{{ currentMode.label }}</span>
+                  <span class="perm-caret" aria-hidden="true">▾</span>
+                </button>
+                <div v-show="permOpen" class="perm-menu" role="menu">
+                  <p class="perm-title">权限</p>
+                  <button
+                    v-for="tab in modeTabs"
+                    :key="tab.id"
+                    type="button"
+                    role="menuitemradio"
+                    :aria-checked="mode === tab.id"
+                    :class="{ on: mode === tab.id }"
+                    @click="setMode(tab.id); permOpen = false"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="PERM_ICONS[tab.id] || PERM_ICONS.readonly" /></svg>
+                    <span class="perm-text">
+                      <strong>{{ tab.label }}</strong>
+                      <em>{{ tab.note }}</em>
+                    </span>
+                    <span v-if="mode === tab.id" class="perm-tick" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="attach" :disabled="sending || (needsLibrary && !source)" aria-label="添加图片或文件" title="添加图片或文件" @click="fileInput?.click()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.4" /><path d="m8 16 2.5-2.5 2 2L16 12l4 4" /></svg>
+              </button>
+              <input ref="fileInput" class="file" type="file" :accept="ACCEPT" multiple @change="addFiles($event.target.files); $event.target.value = ''" />
+              <button v-if="sending" type="button" class="send stop" aria-label="停止" title="停止" @click="stop">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+              </button>
+              <button v-else type="button" class="send" :disabled="(!draft.trim() && !attachments.length) || (needsLibrary && !source)" aria-label="发送" title="发送" @click="send">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
+              </button>
+            </div>
           </div>
-          <button type="button" class="attach" :disabled="sending || !source" aria-label="添加图片或 Markdown" title="添加图片或 Markdown" @click="fileInput?.click()">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.4" /><path d="m8 16 2.5-2.5 2 2L16 12l4 4" /></svg>
-          </button>
-          <input ref="fileInput" class="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,.md,text/markdown" multiple @change="addFiles($event.target.files); $event.target.value = ''" />
-          <button v-if="sending" type="button" class="send stop" aria-label="停止" title="停止" @click="stop">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
-          </button>
-          <button v-else type="button" class="send" :disabled="(!draft.trim() && !attachments.length) || !source" aria-label="发送" title="发送" @click="send">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14" /></svg>
-          </button>
         </div>
       </div>
       <p class="foot">/ 打开命令 · 右边可换模型 · Enter 发送</p>
@@ -767,7 +913,7 @@ onMounted(async () => {
   grid-template-columns: 250px minmax(0, 1fr);
   gap: 12px;
   padding: 12px;
-  background: #e7e0d2;
+  background: var(--s-e7e0d2);
 }
 
 .rail {
@@ -775,9 +921,9 @@ onMounted(async () => {
   flex-direction: column;
   min-height: 0;
   padding: 12px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 2px;
-  background: #f4efe4;
+  background: var(--s-f4efe4);
 }
 
 .new {
@@ -786,10 +932,10 @@ onMounted(async () => {
   justify-content: center;
   gap: 6px;
   padding: 8px 10px;
-  border: 1px solid #3f5748;
+  border: 1px solid var(--b-3f5748);
   border-radius: 2px;
-  background: #496552;
-  color: #fff;
+  background: var(--s-496552);
+  color: var(--t-ffffff);
   font-size: 13px;
   cursor: pointer;
 }
@@ -798,7 +944,7 @@ onMounted(async () => {
 
 .rail-title {
   margin: 14px 4px 6px;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 12px;
 }
 
@@ -823,13 +969,13 @@ onMounted(async () => {
   border: 0;
   border-radius: 2px;
   background: transparent;
-  color: #3d342b;
+  color: var(--t-3d342b);
   text-align: left;
   cursor: pointer;
 }
 
-.entry:hover { background: #ece4d7; }
-.entry.on { background: #e4dccd; }
+.entry:hover { background: var(--s-ece4d7); }
+.entry.on { background: var(--s-e4dccd); }
 
 .entry strong {
   min-width: 0;
@@ -840,7 +986,7 @@ onMounted(async () => {
   white-space: nowrap;
 }
 
-.entry-meta { color: #8a7d6f; font-size: 11px; }
+.entry-meta { color: var(--t-8a7d6f); font-size: 11px; }
 
 .entry-acts {
   position: absolute;
@@ -853,19 +999,19 @@ onMounted(async () => {
 
 .entry-act {
   padding: 1px 5px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 3px;
-  background: #fdfaf3;
-  color: #6f6256;
+  background: var(--s-fdfaf3);
+  color: var(--t-6f6256);
   font-size: 10.5px;
   line-height: 1.5;
   cursor: pointer;
 }
 
-.entry-act:hover { border-color: #a9b8a5; background: #e2ecdf; color: #3f6a48; }
+.entry-act:hover { border-color: var(--b-a9b8a5); background: var(--s-e2ecdf); color: var(--t-3f6a48); }
 
-.rail-empty, .rail-error { margin: 6px 4px; color: #8a7d6f; font-size: 12px; line-height: 1.5; }
-.rail-error { color: #8a3b32; }
+.rail-empty, .rail-error { margin: 6px 4px; color: var(--t-8a7d6f); font-size: 12px; line-height: 1.5; }
+.rail-error { color: var(--t-8a3b32); }
 
 .rail-foot {
   display: flex;
@@ -874,36 +1020,64 @@ onMounted(async () => {
   gap: 8px;
   margin-top: 8px;
   padding: 7px 9px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 2px;
-  background: #fdfaf3;
-  color: #3d342b;
+  background: var(--s-fdfaf3);
+  color: var(--t-3d342b);
   font-size: 12.5px;
   cursor: pointer;
 }
 
-.rail-foot:hover { border-color: #a9b8a5; background: #f1ece1; }
-.rail-foot.on { border-color: #3f5748; background: #496552; color: #fff; }
+.rail-foot:hover { border-color: var(--b-a9b8a5); background: var(--s-f1ece1); }
+.rail-foot.on { border-color: var(--b-3f5748); background: var(--s-496552); color: var(--t-ffffff); }
 
 .rail-foot .count {
   padding: 1px 7px;
   border-radius: 999px;
-  background: #efe8db;
-  color: #6f6256;
+  background: var(--s-efe8db);
+  color: var(--t-6f6256);
   font-size: 11px;
 }
 
-.rail-foot.on .count { background: #3f5748; color: #fff; }
+.rail-foot.on .count { background: var(--s-3f5748); color: var(--t-ffffff); }
 
 .main {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 2px;
-  background: #f7f2e8;
+  background: var(--s-f7f2e8);
 }
+
+.to-bottom {
+  position: absolute;
+  right: 26px;
+  bottom: 116px;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 999px;
+  background: var(--s-fdfaf3);
+  color: var(--t-496552);
+  box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.16);
+  cursor: pointer;
+}
+.to-bottom svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.to-bottom:hover { border-color: var(--b-496552); background: var(--s-e2ecdf); }
 
 .head {
   display: flex;
@@ -911,7 +1085,7 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  border-bottom: 1px solid #e2d9c9;
+  border-bottom: 1px solid var(--b-e2d9c9);
 }
 
 .head-info { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
@@ -920,21 +1094,21 @@ onMounted(async () => {
   padding: 0;
   border: 0;
   background: none;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 12px;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.bench:hover { color: #3d342b; }
+.bench:hover { color: var(--t-3d342b); }
 .head-info strong { font-size: 15px; font-weight: 650; }
-.head-info span { overflow: hidden; color: #6f6256; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.head-info span { overflow: hidden; color: var(--t-6f6256); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
 .change-lib {
   padding: 0;
   border: 0;
   background: none;
-  color: #496552;
+  color: var(--t-496552);
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -943,19 +1117,21 @@ onMounted(async () => {
 .live {
   padding: 3px 9px;
   border-radius: 999px;
-  background: #e2ecdf;
-  color: #3f6a48;
+  background: var(--s-e2ecdf);
+  color: var(--t-3f6a48);
   font-size: 11px;
 }
 
-.live.off { background: #f0e2df; color: #8a3b32; }
+.live.off { background: var(--s-f0e2df); color: var(--t-8a3b32); }
 
 .feed {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding: 16px 18px;
-  scroll-behavior: smooth;
+  /* 滚动行为由脚本按场景指定（跟随用 auto，跳回用 smooth），这里不要全局设 smooth。 */
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
 }
 
 .feed.choose { display: flex; flex-direction: column; }
@@ -974,47 +1150,47 @@ onMounted(async () => {
 }
 
 .library-pick h3 { margin: 0; font-size: 17px; }
-.library-pick p { margin: 0 0 8px; color: #6f6256; font-size: 13px; line-height: 1.6; }
+.library-pick p { margin: 0 0 8px; color: var(--t-6f6256); font-size: 13px; line-height: 1.6; }
 
 .library-choices { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .library-choices button {
   min-width: 108px;
   padding: 12px 18px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 2px;
-  background: #fdfaf3;
-  color: #3d342b;
+  background: var(--s-fdfaf3);
+  color: var(--t-3d342b);
   font-size: 15px;
   cursor: pointer;
 }
 
-.library-choices button:hover { border-color: #3f5748; background: #e2ecdf; }
+.library-choices button:hover { border-color: var(--b-3f5748); background: var(--s-e2ecdf); }
 
 .welcome { padding: 26px 6px; }
 .welcome h3 { margin: 0 0 6px; font-size: 17px; }
-.welcome p { margin: 0 0 14px; color: #6f6256; font-size: 13px; }
+.welcome p { margin: 0 0 14px; color: var(--t-6f6256); font-size: 13px; }
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .suggestions button {
   width: auto;
   padding: 6px 11px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 999px;
-  background: #fdfaf3;
-  color: #3d342b;
+  background: var(--s-fdfaf3);
+  color: var(--t-3d342b);
   font-size: 12.5px;
   cursor: pointer;
 }
 
-.suggestions button:hover { border-color: #a9b8a5; background: #f1ece1; }
-.setup { margin-top: 16px; color: #8a3b32; }
+.suggestions button:hover { border-color: var(--b-a9b8a5); background: var(--s-f1ece1); }
+.setup { margin-top: 16px; color: var(--t-8a3b32); }
 
 .turn {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .turn.user { flex-direction: row-reverse; }
@@ -1026,20 +1202,22 @@ onMounted(async () => {
   height: 26px;
   flex: none;
   border-radius: 8px;
-  background: #e5eadf;
-  color: #496552;
+  background: var(--s-e5eadf);
+  color: var(--t-496552);
   font-size: 10px;
   font-weight: 700;
 }
 
-.turn.user .role { background: #e8e0d4; color: #6f6256; }
+.turn.user .role { background: var(--s-e8e0d4); color: var(--t-6f6256); }
 
 .body {
   flex: 1;
   max-width: calc(100% - 40px);
-  padding: 10px 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--b-e3d9c6);
   border-radius: 4px 12px 12px 12px;
-  background: #f0ece3;
+  background: var(--s-fdfaf3);
+  box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.06);
   overflow-wrap: anywhere;
 }
 
@@ -1047,22 +1225,22 @@ onMounted(async () => {
   flex: 0 1 auto;
   max-width: 68%;
   border-radius: 12px 4px 12px 12px;
-  background: #496552;
-  color: #fff;
+  background: var(--s-496552);
+  color: var(--t-ffffff);
   white-space: pre-wrap;
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .shots { display: flex; flex-wrap: wrap; gap: 6px; }
 .shots + div { margin-top: 6px; }
-.shots img { max-width: 180px; max-height: 140px; border-radius: 6px; object-fit: cover; background: #fff; }
+.shots img { max-width: 180px; max-height: 140px; border-radius: 6px; object-fit: cover; background: var(--s-ffffff); }
 
 .working {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #8a7d6f;
+  color: var(--t-8a7d6f);
   font-size: 13px;
 }
 
@@ -1072,7 +1250,7 @@ onMounted(async () => {
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: #496552;
+  background: var(--s-496552);
   animation: working-pulse 1.1s ease-in-out infinite;
 }
 
@@ -1085,7 +1263,7 @@ onMounted(async () => {
   .working::before { animation: none; }
 }
 
-.error { margin: 0; padding: 8px 16px; color: #8a3b32; font-size: 12.5px; }
+.error { margin: 0; padding: 8px 16px; color: var(--t-8a3b32); font-size: 12.5px; }
 
 .resume-lib {
   display: flex;
@@ -1093,22 +1271,22 @@ onMounted(async () => {
   align-items: center;
   gap: 8px;
   margin: 10px 16px 0;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 12.5px;
 }
 
 .resume-lib button {
   width: auto;
   padding: 4px 10px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 999px;
-  background: #fdfaf3;
-  color: #3d342b;
+  background: var(--s-fdfaf3);
+  color: var(--t-3d342b);
   font-size: 12.5px;
   cursor: pointer;
 }
 
-.resume-lib button:hover { border-color: #3f5748; background: #e2ecdf; }
+.resume-lib button:hover { border-color: var(--b-3f5748); background: var(--s-e2ecdf); }
 
 .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
 
@@ -1122,21 +1300,21 @@ onMounted(async () => {
   gap: 6px;
   max-width: 280px;
   padding: 3px 4px 3px 10px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 999px;
-  background: #fdfaf3;
-  color: #3d342b;
+  background: var(--s-fdfaf3);
+  color: var(--t-3d342b);
   font-size: 12px;
   cursor: pointer;
 }
 
 .plan-chip:hover,
-.plan-chip.on { border-color: #3f5748; background: #e2ecdf; }
+.plan-chip.on { border-color: var(--b-3f5748); background: var(--s-e2ecdf); }
 
 .chip-title {
   min-width: 0;
   overflow: hidden;
-  color: #6f6256;
+  color: var(--t-6f6256);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1145,13 +1323,13 @@ onMounted(async () => {
   flex: none;
   padding: 2px 7px;
   border-radius: 999px;
-  background: #efe8db;
-  color: #6f6256;
+  background: var(--s-efe8db);
+  color: var(--t-6f6256);
   font-size: 11px;
 }
 
-.chip-badge.review { background: #e2ecdf; color: #3f6a48; }
-.chip-badge.archived { background: #dfe4ea; color: #46566b; }
+.chip-badge.review { background: var(--s-e2ecdf); color: var(--t-3f6a48); }
+.chip-badge.archived { background: var(--s-dfe4ea); color: var(--t-46566b); }
 
 .plan-shade {
   position: fixed;
@@ -1165,10 +1343,10 @@ onMounted(async () => {
   z-index: 41;
   width: min(460px, calc(100vw - 28px));
   overflow: auto;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 4px;
-  background: #f7f2e8;
-  box-shadow: 0 12px 28px rgba(61, 52, 43, 0.16);
+  background: var(--s-f7f2e8);
+  box-shadow: 0 12px 28px rgba(var(--shadow-rgb), 0.16);
 }
 
 .plan-pop :deep(.plan-card) {
@@ -1178,37 +1356,123 @@ onMounted(async () => {
   background: transparent;
 }
 
-.tabs {
-  display: flex;
+.perm {
+  position: relative;
   flex: none;
-  padding: 2px;
-  border: 1px solid #d4c6b4;
-  border-radius: 999px;
-  background: #efe8db;
 }
 
-.tabs button {
-  padding: 3px 12px;
-  border: 0;
+.perm-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 999px;
-  background: transparent;
-  color: #6f6256;
+  background: var(--s-efe8db);
+  color: var(--t-3d342b);
   font-size: 12px;
   cursor: pointer;
 }
-
-.tabs button.on {
-  background: #496552;
-  color: #fff;
+.perm-btn.on { border-color: var(--b-496552); background: var(--s-e2ecdf); }
+.perm-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: var(--t-496552);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+.perm-caret { color: var(--t-8a7d6f); font-size: 10px; }
+
+.perm-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 280px;
+  padding: 6px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 10px;
+  background: var(--s-fdfaf3);
+  box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.16);
+}
+
+.perm-title {
+  margin: 2px 6px 6px;
+  color: var(--t-8a7d6f);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.perm-menu button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--t-3d342b);
+  text-align: left;
+  cursor: pointer;
+}
+.perm-menu button:hover { background: var(--s-f1ece1); }
+.perm-menu button.on { background: var(--s-e2ecdf); }
+.perm-menu button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--t-496552);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.perm-text { display: grid; gap: 2px; min-width: 0; }
+.perm-text strong { font-size: 13px; font-weight: 650; }
+.perm-text em { color: var(--t-8a7d6f); font-size: 11.5px; font-style: normal; line-height: 1.5; }
+.perm-tick { margin-left: auto; align-self: center; color: var(--t-3f6a48); font-size: 13px; }
 
 .lock {
   padding: 3px 9px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 999px;
-  background: #efe8db;
-  color: #6f6256;
+  background: var(--s-efe8db);
+  color: var(--t-6f6256);
   font-size: 11px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 999px;
+  background: var(--s-efe8db);
+  color: var(--t-6f6256);
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--b-496552);
+  color: var(--t-496552);
+}
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .quota {
@@ -1217,15 +1481,15 @@ onMounted(async () => {
   text-overflow: ellipsis;
   white-space: nowrap;
   padding: 3px 9px;
-  border: 1px solid #c9d6cd;
+  border: 1px solid var(--b-c9d6cd);
   border-radius: 999px;
-  background: #eef3ee;
-  color: #4a6b57;
+  background: var(--s-eef3ee);
+  color: var(--t-4a6b57);
   font-size: 11px;
   cursor: pointer;
 }
 
-.quota.off { background: #f0eae2; border-color: #d4c6b4; color: #8a7d6f; }
+.quota.off { background: var(--s-f0eae2); border-color: var(--b-d4c6b4); color: var(--t-8a7d6f); }
 
 .composer {
   position: relative;
@@ -1233,10 +1497,10 @@ onMounted(async () => {
   flex-direction: column;
   gap: 6px;
   margin: 12px 16px 0;
-  padding: 6px 6px 6px 10px;
-  border: 1px solid #d4c6b4;
+  padding: 8px 8px 6px 10px;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 10px;
-  background: #fdfaf3;
+  background: var(--s-fdfaf3);
 }
 
 .slash, .model-menu {
@@ -1248,15 +1512,15 @@ onMounted(async () => {
   max-height: 280px;
   overflow: auto;
   padding: 6px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 10px;
-  background: #fdfaf3;
-  box-shadow: 0 10px 28px rgba(61, 52, 43, 0.12);
+  background: var(--s-fdfaf3);
+  box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
 }
 .model-menu { left: auto; min-width: 220px; }
 .slash-group {
   margin: 6px 8px 2px;
-  color: #8a7d6f;
+  color: var(--t-8a7d6f);
   font-size: 11px;
 }
 .slash button, .model-menu button {
@@ -1269,38 +1533,52 @@ onMounted(async () => {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #3d342b;
+  color: var(--t-3d342b);
   text-align: left;
   cursor: pointer;
 }
-.slash button.on, .slash button:hover, .model-menu button.on, .model-menu button:hover { background: #efe8db; }
+.slash button.on, .slash button:hover, .model-menu button.on, .model-menu button:hover { background: var(--s-efe8db); }
 .slash button strong { font-size: 13px; font-weight: 650; }
-.slash button span, .slash-empty { color: #8a7d6f; font-size: 12px; }
+.slash button span, .slash-empty { color: var(--t-8a7d6f); font-size: 12px; }
 .slash-empty { margin: 6px 8px; }
 
 .slash-btn, .model-btn {
   display: grid;
   place-items: center;
   flex: none;
-  height: 34px;
-  border: 1px solid #d4c6b4;
+  height: 28px;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 8px;
-  background: #fff;
-  color: #3d342b;
+  background: var(--s-ffffff);
+  color: var(--t-3d342b);
   cursor: pointer;
 }
-.slash-btn { width: 34px; font-weight: 650; }
+.slash-btn { width: 28px; font-weight: 650; }
 .model-btn {
   max-width: 180px;
   padding: 0 10px;
+  border-radius: 999px;
   overflow: hidden;
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.model-btn:disabled, .slash-btn:disabled { color: #b3a795; cursor: default; }
+.model-btn:disabled, .slash-btn:disabled { color: var(--t-b3a795); cursor: default; }
 
-.composer-row { display: flex; align-items: flex-end; gap: 8px; }
+.composer-row { display: flex; flex-direction: column; gap: 6px; }
+
+/* 工具栏一行：左边命令和模型，右边权限、附件、发送。
+   跟 VS Code 的输入框一致，上面是整宽文本区，下面一条对齐的按钮行。 */
+.composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--b-e8e0d2);
+}
+.bar-left,
+.bar-right { display: flex; align-items: center; gap: 6px; }
 
 .pending-shots { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -1312,18 +1590,18 @@ onMounted(async () => {
   max-width: 180px;
   height: 28px;
   padding: 0 16px 0 8px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 6px;
-  background: #fff;
+  background: var(--s-ffffff);
   font-size: 12px;
 }
 .shot.markdown .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .docs { display: flex; flex-wrap: wrap; gap: 6px; }
 .docs span {
   padding: 2px 8px;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 6px;
-  background: #fff;
+  background: var(--s-ffffff);
   font-size: 12px;
 }
 .shot button {
@@ -1334,8 +1612,8 @@ onMounted(async () => {
   height: 16px;
   border: 0;
   border-radius: 8px;
-  background: #3d342b;
-  color: #fff;
+  background: var(--s-3d342b);
+  color: var(--t-ffffff);
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
@@ -1344,28 +1622,28 @@ onMounted(async () => {
 .attach {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex: none;
-  border: 1px solid #d4c6b4;
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 8px;
-  background: #efe8db;
-  color: #4a4036;
+  background: var(--s-efe8db);
+  color: var(--t-4a4036);
   cursor: pointer;
 }
-.attach:disabled { color: #b3a795; cursor: default; }
-.attach svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.attach:disabled { color: var(--t-b3a795); cursor: default; }
+.attach svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .file { display: none; }
 
 .composer textarea {
-  flex: 1;
-  min-height: 44px;
+  width: 100%;
+  min-height: 38px;
   max-height: 150px;
-  padding: 4px 0;
+  padding: 2px 2px;
   border: 0;
   outline: none;
   background: transparent;
-  color: #3d342b;
+  color: var(--t-3d342b);
   font: inherit;
   font-size: 13.5px;
   line-height: 1.6;
@@ -1375,21 +1653,21 @@ onMounted(async () => {
 .send {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border: 0;
   border-radius: 8px;
-  background: #496552;
-  color: #fff;
+  background: var(--s-496552);
+  color: var(--t-ffffff);
   cursor: pointer;
 }
 
-.send:disabled { background: #cfc8ba; cursor: default; }
-.send.stop { background: #8a4a42; }
-.send svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.send:disabled { background: var(--s-cfc8ba); cursor: default; }
+.send.stop { background: var(--s-8a4a42); }
+.send svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.foot { margin: 8px 16px 12px; color: #8a7d6f; font-size: 11px; }
+.foot { margin: 8px 16px 12px; color: var(--t-8a7d6f); font-size: 11px; }
 
 @media (max-width: 900px) {
   .agent-page { height: 100%; grid-template-columns: 1fr; }

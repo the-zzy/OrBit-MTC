@@ -23,8 +23,9 @@ description: >-
 | 命令列 | `PluginCommand` `char(5)` | `OrDroidPluginCommand` |
 | 文件名列 | `PluginFileName` | `OrDroidPluginFileName` |
 | 挂到界面 | 标准元、查询元走 `SysMenu` | 页面挂在 `OrDroid_MobileObject`，步骤在 `dev-mobile-txn` |
+| 怎么生成 | 脚本插 `SysPlugIn` 一行 | **只能用客户端插件管理页的「Create OrDriod Plugin」按钮**，见 §2 |
 
-两边命令各自唯一，不是同一张表。`KDYN`（PC 标准元）和 `CKDYN`（PDA）只差一个字母，查错表会得到空行。每次都两边都查。
+两边命令各自唯一，不是同一张表。`KDYN`（PC 标准元）和 `CKDYN`（PDA）只差一个字母，查错表会得到空行。
 
 对象本体：
 
@@ -38,21 +39,47 @@ description: >-
 
 `PluginFileName` 对不上就停，不按命令名猜。
 
-## 1. 先查两边
+## 1. 先查标准插件
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   -Env {MCP名} -Action plugin -Key {命令}
 ```
 
-`Channel=PC` 是 `SysPlugIn`，`Channel=OrDroid` 是 `OrDroidPlugin`。比较命令时两边都 `RTRIM`。
+**插件查找只查标准插件 `SysPlugIn`**：标准插件占绝大多数，排查时不需要 OrDroid 插件。比较命令时两边都 `RTRIM`。
 
 - 目标表 0 行：可以新建。命令先跟用户确认，5 位以内，不足补尾空格。
 - 目标表多行：停下列出来问。
 - 命令已在：复用这一行的 ID，不再插一行。要改 `PluginFileName`（等于换成另一类对象）先停下来问。
 - 只加页面、插件已经在：不新建插件行。标准元子页面用 `ParentMetadataId`；PDA 多页用已有 `OrDroidPluginId`。
 
-## 2. 普通插件 `SysPlugIn`
+查不到就是没有：`-Action plugin` 返回 `found=false` 就直接回「库里没有这个插件」，不要再用 `%关键词%` 去各张表扩展搜一遍。
+
+## 2. 生成插件的合法路径
+
+| 需求 | 走哪条路 |
+|---|---|
+| 「生成插件」「注册插件」「加个插件入口」 | **默认就是标准插件**：`SysPlugIn` 一行，按 §3 插 |
+| 要 PDA 端的 OrDroid 插件 | **特殊需求**：走客户端插件管理页的按钮，脚本不手写 INSERT |
+
+OrDroid 插件的合法路径：MES 客户端的**插件管理**页（插件命令 `PLUG`，元对象 `SysPlugIn`）上的按钮 **「Create OrDriod Plugin」**，过程 `CreateOrDriodPluginDoMethod`。这个过程一次做完：
+
+1. 只接受 `PluginType='5'`（移动事务对象）的插件；不是就报「非移动事务对象类型，不可生成OrDroid插件」。
+2. 同一命令已经有 `OrDroidPlugin` 行 → 拒绝重复生成（「已生成，请勿重复生成」）。
+3. 插 `OrDroidPlugin` 一行（`OrDroidPluginType='1'`、`IsActivity=1`、`OrDroidPluginFileName` 是空串）。
+4. 按 `SysParameter` 里 `[MOBILETXN:]` 的顺序插 `OrDroid_MobileObject` 页面映射行。
+5. 插 `SysText` 一行（`TextOwner='[Public Text]'`）。
+
+**编码（插件命令）必须一致**：`OrDroidPlugin.OrDroidPluginCommand` 原样取 PC 插件的 `SysPlugIn.PluginCommand`，不另取号、不加前缀后缀、不改大小写。按钮生成天然如此（过程直接把 `PluginCommand` 抄过去），两边同命令，PDA 端才对得上。
+
+所以：
+
+- 交付脚本里**不出现** `INSERT INTO dbo.OrDroidPlugin`，**没有备用路径**。要 OrDroid 插件，就在 README 里写明「请在客户端插件管理页选中这条插件，点『Create OrDriod Plugin』」，并把要挂的页面（`[MOBILETXN:]` 参数）准备好。
+- 生成后用 `-Action mobile -Key 命令` 核对：能取到 `OrDroid_MobileObject` 的页面映射，命令和 PC 插件一致。
+- 只往已有 OrDroid 插件加页面时，不重新生成插件。页面行 `OrDroid_MobileObject`（`OrDroidPluginId`、`MobileObjectId`、`MobileObjectSequence`）和组是否已满，按 `dev-mobile-txn` 做。
+- PC 侧若还要一个普通插件入口，另插一行 `SysPlugIn`，`PluginFileName='PluginMESMobile.dll'`、`PluginType='5'`。这是第二行，不是把 OrDroid 那一行改到 `SysPlugIn`。
+
+## 3. 普通插件 `SysPlugIn`
 
 已交付脚本里出现过的列（查询元模板和静态事务模板的并集）：
 
@@ -70,6 +97,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 `IsActivity=1`，`Protected=0`，`IsHidden=0`，`IsUseWorkflow=0`。标准元与查询元同一套列，`PluginFileName` 和 `MetadataId` 按 `dev-standard-metadata` 的差异表填。
 
+移动事务的 PC 插件 `PluginType='5'`（`PluginMESMobile.dll` 那一类；`1` 是普通 PC 插件）。
+
 绑定：
 
 | 类型 | `PluginParameter` | 另外要写的 |
@@ -84,7 +113,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 命令占用时停下换命令，不覆盖原行。重复会 `NamingConflicts`。
 
-## 3. 普通插件的菜单
+## 4. 普通插件的菜单
 
 只给标准元和查询元插菜单。静态事务的 `SysMenu.AccessList` 是加密签名，脚本不插，交客户端。移动事务的 PC 页签不走 `SysMenu`。
 
@@ -97,46 +126,32 @@ VALUES (@MenuId, @MenuGroupId, @PluginId, @MenuSequence);
 
 `MenuId` 用 `SMU` 前缀或 `SysGetObjectPKId @ObjectName = N'SysMenu'`，同样只选一套。
 
-## 4. OrDroid 插件 `OrDroidPlugin`
-
-本仓库没有 `OrDroidPlugin` 的 INSERT 模板。不要拿 `SysPlugIn` 的列名去插这张表。
-
-`query_meta.ps1 -Action mobile` 已经读到的列：
-
-`OrDroidPluginId` `OrDroidPluginCommand` `OrDroidPluginName` `OrDroidPluginDescription` `OrDroidPluginFileName` `IsHorizontal`
-
-新建前先 `-Action schema -Key OrDroidPlugin`，再抄同库一条既有 PDA 插件，INSERT 列和它对齐。`OrDroidPluginFileName` 抄那条既有行，不写成 `SysPlugIn.PluginFileName`。
-
-`gen_config.py` 还没有这张表的前缀。既有 ID 形如 `OD0100000005`。先看同表字母头再取号，不用 `NEWID` 截断。
-
-只往已有 OrDroid 插件加页面时，不插入新的 `OrDroidPlugin`。页面行 `OrDroid_MobileObject`（`OrDroidPluginId`、`MobileObjectId`、`MobileObjectSequence`）和组是否已满，按 `dev-mobile-txn` 做。
-
-PC 侧若还要一个普通插件入口，另插一行 `SysPlugIn`，`PluginFileName='PluginMESMobile.dll'`。这是第二行，不是把 OrDroid 那一行改到 `SysPlugIn`。
-
 ## 5. 交付和验收
 
 | 文件 | 内容 |
 |---|---|
-| `config/plugin.insert.sql.tpl` | 本次要动的那张插件表，幂等 |
+| `config/plugin.insert.sql.tpl` | 只放 `SysPlugIn` 的插入，幂等。OrDroid 插件不在这文件里 |
 | `config/menu.insert.sql.tpl` | 仅标准元、查询元需要菜单时 |
-| `README.md` | 命令、哪张表、菜单组或 OrDroid 插件 ID、没有改对象本体时写明 |
+| `README.md` | 命令、哪张表、菜单组；还要 OrDroid 插件时写明「请在客户端插件管理页点『Create OrDriod Plugin』」；没有改对象本体时写明 |
 
 | 检查 | 判据 |
 |---|---|
-| 查两边 | `plugin` 动作能看到新行，频道对 |
+| 查标准插件 | `plugin` 动作能看到新行 |
 | 命令 | `RTRIM` 后唯一；长度在 5 以内 |
 | 类型 | `PluginFileName` 和对象技能一致 |
 | 绑定 | 标准元/查询元的 `MetadataId` 指对本元对象；静态事务的 `PluginParameter` 在 `SysParameter` 里有同名行 |
 | 菜单 | 只出现在标准元或查询元上；没有写 `AccessList` |
-| OrDroid | 列来自同表既有行，不是 `SysPlugIn` 的列 |
+| OrDroid | 走按钮生成；脚本里没有 `INSERT INTO dbo.OrDroidPlugin`；`OrDroidPluginCommand` 与 PC 插件的 `PluginCommand` 一致 |
 
 ## 6. 坑
 
-1. 只查 `SysPlugIn`，漏了 `OrDroidPlugin`。
-2. 用 `SysPlugIn` 的列插入 `OrDroidPlugin`。
-3. 命令已存在仍再插一行。
-4. 把查询元的 `SOPId`（12 空格）和静态事务的 `SOPId`（空串）抄混。
-5. 移动事务 PC 页签插了 `SysMenu`。
-6. 调用 `SysPluginSaveData`（表名少一个 I，基板库没有）。
-7. 测试库的 `PluginId` 拿到正式库执行。
-8. 子页面或 PDA 加一页时又新建一套插件。
+1. 插件查找只查 `SysPlugIn`，不要顺手把 `OrDroidPlugin` 也拉一遍；查不到直接说没有，别用 `%关键词%` 扩展搜。
+2. 「生成插件」默认生成标准插件；OrDroid 插件是特殊需求，走客户端按钮，脚本里不出现 `INSERT INTO dbo.OrDroidPlugin`。
+3. 用 `SysPlugIn` 的列插入 `OrDroidPlugin`。
+4. OrDroid 插件另取编码（加前缀、改长度）。编码必须和 PC 插件的 `PluginCommand` 一模一样。
+5. 命令已存在仍再插一行。
+6. 把查询元的 `SOPId`（12 空格）和静态事务的 `SOPId`（空串）抄混。
+7. 移动事务 PC 页签插了 `SysMenu`。
+8. 调用 `SysPluginSaveData`（表名少一个 I，基板库没有）。
+9. 测试库的 `PluginId` 拿到正式库执行。
+10. 子页面或 PDA 加一页时又新建一套插件。

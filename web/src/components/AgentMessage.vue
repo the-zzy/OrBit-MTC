@@ -9,8 +9,6 @@ const props = defineProps({
   quiet: { type: Boolean, default: false },
   // 任务卡的 JSON 由卡片展示，对话里不重复贴出来。
   hideJson: { type: Boolean, default: false },
-  // 实时额度：历史对话用回合当时的快照，正在进行的对话用页面当前的。
-  quota: { type: Object, default: null },
 })
 
 marked.setOptions({ gfm: true, breaks: true })
@@ -309,8 +307,9 @@ function cell(value) {
 }
 
 const meta = computed(() => props.message.meta)
-const quota = computed(() => props.message.quota || props.quota || (props.message.meta && props.message.meta.quota) || null)
 
+// token 一律按 M（百万）单位显示，三位有效数字。
+// 长对话里缓存命中会堆到几千万，原始数字又长又占地方。
 function tokens(usage) {
   if (!usage || typeof usage !== 'object') return ''
   const input = Number(usage.input_tokens || 0)
@@ -319,7 +318,9 @@ function tokens(usage) {
   const cacheWrite = Number(usage.cache_creation_input_tokens || 0)
   const total = input + output + cacheRead + cacheWrite
   if (!total) return ''
-  return String(total)
+  const scaled = total / 1000000
+  const text = scaled >= 1 ? scaled.toFixed(2) : scaled.toPrecision(3)
+  return `${text}M`
 }
 
 function money(cost) {
@@ -328,11 +329,6 @@ function money(cost) {
   if (!amount) return ''
   const text = amount < 0.01 ? amount.toFixed(6) : amount.toFixed(4)
   return `¥${text}`
-}
-
-function quotaText(value) {
-  if (!value || !value.ok) return ''
-  return value.headline || ''
 }
 </script>
 
@@ -526,8 +522,7 @@ function quotaText(value) {
     <p v-if="meta && !quiet" class="tool-meta">
       {{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s
       <span v-if="money(meta.cost)" :title="'按 ' + (meta.cost.basis || '') + ' 折算'"> · {{ money(meta.cost) }}</span>
-      <span v-if="tokens(meta.usage)"> · {{ tokens(meta.usage) }} tok</span>
-      <span v-if="quotaText(quota)" class="quota-line"> · {{ quotaText(quota) }}</span>
+      <span v-if="tokens(meta.usage)"> · {{ tokens(meta.usage) }}</span>
       <span v-if="meta.traceId" class="trace-id" :title="'trace ' + meta.traceId"> · trace {{ meta.traceId.slice(0, 8) }}</span>
       <span v-if="meta.exitCode" class="tool-error-code"> · 退出码 {{ meta.exitCode }}</span>
     </p>
@@ -536,26 +531,112 @@ function quotaText(value) {
 
 <style scoped>
 .transcript { display: flex; flex-direction: column; gap: 8px; }
-.transcript :deep(.markdown) { font-size: 13.5px; line-height: 1.65; }
+.transcript :deep(.markdown) { font-size: 13px; line-height: 1.55; }
 
-.thought { border-left: 2px solid #cfc4b2; padding: 2px 0 2px 10px; }
-.thought.live { border-left-color: #7d9a84; }
+/* markdown 里的标题、表格、列表都走浏览器默认值的话，h2 会到 1.5em，
+   整段回复的标题比正文大一大截。这里统一压到正文的档次上。 */
+.markdown :deep(h1),
+.markdown :deep(h2),
+.markdown :deep(h3),
+.markdown :deep(h4) {
+  margin: 10px 0 4px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--t-3d342b);
+}
+.markdown :deep(h1) { font-size: 14.5px; }
+.markdown :deep(h2) { font-size: 13.5px; }
+.markdown :deep(h3) { font-size: 13px; }
+.markdown :deep(h4) { font-size: 12.5px; }
+.markdown :deep(h1:first-child),
+.markdown :deep(h2:first-child),
+.markdown :deep(h3:first-child) { margin-top: 0; }
+
+.markdown :deep(p) { margin: 4px 0; }
+.markdown :deep(ul),
+.markdown :deep(ol) { margin: 4px 0; padding-left: 20px; }
+.markdown :deep(li) { margin: 1px 0; }
+.markdown :deep(li > p) { margin: 1px 0; }
+.markdown :deep(blockquote) {
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--b-cfc4b2);
+  color: var(--t-6f6256);
+}
+.markdown :deep(code) {
+  padding: 1px 5px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 4px;
+  background: var(--s-f4efe5);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.markdown :deep(pre) {
+  margin: 6px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 6px;
+  background: var(--s-f4efe5);
+  overflow: auto;
+}
+.markdown :deep(pre code) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 11.5px;
+}
+.markdown :deep(a) { color: var(--t-6ba4ee); }
+.markdown :deep(table) {
+  margin: 6px 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.markdown :deep(th),
+.markdown :deep(td) {
+  padding: 4px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  text-align: left;
+}
+.markdown :deep(th) {
+  background: var(--s-efe8db);
+  color: var(--t-3f5748);
+  font-weight: 650;
+  text-align: center;
+}
+.markdown :deep(hr) { margin: 12px 0; border: 0; border-top: 1px solid var(--b-e3d9c6); }
+
+/* 正文主体留卡片底色，思考条和结尾句共用浅底色带，形成上中下三块 */
+.markdown :deep(p:last-of-type) {
+  margin: 3px 0 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--s-f1ede2);
+}
+
+.thought {
+  padding: 5px 10px;
+  border-left: 2px solid var(--b-cfc4b2);
+  border-radius: 8px;
+  background: var(--s-f1ede2);
+}
+.thought.live { border-left-color: var(--b-7d9a84); }
 .thought-bar {
   display: flex; align-items: center; gap: 7px;
-  padding: 0; border: 0; background: none; color: #8a7f71;
+  padding: 0; border: 0; background: none; color: var(--t-8a7f71);
   font: inherit; font-size: 12px; cursor: pointer;
 }
 .chev {
   width: 0; height: 0;
   border-top: 3.5px solid transparent;
   border-bottom: 3.5px solid transparent;
-  border-left: 5px solid #b3a795;
+  border-left: 5px solid var(--b-b3a795);
   transition: transform 0.18s ease;
 }
 .thought.open .chev { transform: rotate(90deg); }
-.thought-dot { background: #b3a795; }
+.thought-dot { background: var(--s-b3a795); }
 .thought.live .thought-dot {
-  background: #496552;
+  background: var(--s-496552);
   animation: thought-pulse 1.1s ease-in-out infinite;
 }
 .thought-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
@@ -563,11 +644,11 @@ function quotaText(value) {
 .thought-clip { min-height: 0; overflow: hidden; }
 .thought-text {
   margin: 6px 0 2px; max-height: 140px; overflow: auto;
-  color: #8a7f71; font-size: 12.5px; line-height: 1.65; font-style: italic; white-space: pre-wrap;
+  color: var(--t-8a7f71); font-size: 12.5px; line-height: 1.65; font-style: italic; white-space: pre-wrap;
 }
 .caret {
   display: inline-block; width: 6px; height: 0.95em; margin-left: 2px;
-  background: #7d9a84; vertical-align: text-bottom; animation: thought-blink 1s steps(1) infinite;
+  background: var(--s-7d9a84); vertical-align: text-bottom; animation: thought-blink 1s steps(1) infinite;
 }
 @keyframes thought-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -579,43 +660,43 @@ function quotaText(value) {
 }
 
 .tool {
-  border: 1px solid #ded4c4; border-radius: 9px; overflow: hidden; background: #f8f4ea;
+  border: 1px solid var(--b-ded4c4); border-radius: 9px; overflow: hidden; background: var(--s-f8f4ea);
 }
-.tool.failed { border-color: #d3a49e; }
+.tool.failed { border-color: var(--b-d3a49e); }
 .tool summary {
   display: flex; align-items: center; gap: 8px;
-  padding: 7px 10px; background: #f1ebe0; cursor: pointer; list-style: none;
+  padding: 7px 10px; background: var(--s-f1ebe0); cursor: pointer; list-style: none;
 }
 .tool summary::-webkit-details-marker { display: none; }
-.tool-icon { width: 14px; height: 14px; flex: none; fill: none; stroke: #7d7264; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool-title { flex: none; color: #3f5748; font-size: 12.5px; font-weight: 650; }
+.tool-icon { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--t-7d7264); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tool-title { flex: none; color: var(--t-3f5748); font-size: 12.5px; font-weight: 650; }
 .tool-summary {
-  flex: 1; min-width: 0; overflow: hidden; color: #8a7f71; font-size: 11.5px;
+  flex: 1; min-width: 0; overflow: hidden; color: var(--t-8a7f71); font-size: 11.5px;
   font-family: ui-monospace, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap;
 }
-.tool-state { flex: none; color: #8a7f71; font-size: 11px; }
-.tool-state.bad { color: #a3423a; }
-.tool-body { border-top: 1px solid #ded4c4; cursor: zoom-in; }
+.tool-state { flex: none; color: var(--t-8a7f71); font-size: 11px; }
+.tool-state.bad { color: var(--t-a3423a); }
+.tool-body { border-top: 1px solid var(--b-ded4c4); cursor: zoom-in; }
 .tool-body.flat { cursor: auto; border-top: 0; }
 
 .tool-body pre {
   margin: 0; padding: 9px 11px; max-height: 260px; overflow: auto;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word; color: #3f3a33;
+  white-space: pre-wrap; word-break: break-word; color: var(--t-3f3a33);
 }
-.tool-body pre.sql { background: #f4efe5; }
+.tool-body pre.sql { background: var(--s-f4efe5); }
 
-.io-part + .io-part { border-top: 1px solid #e0d6c6; }
+.io-part + .io-part { border-top: 1px solid var(--b-e0d6c6); }
 .io-label {
   padding: 6px 11px 0;
-  color: #6d6458;
+  color: var(--t-6d6458);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 .bash-in {
-  background: #2f3330;
-  color: #e8e4da;
+  background: var(--s-2f3330);
+  color: var(--t-e8e4da);
 }
 .more {
   display: block;
@@ -623,48 +704,47 @@ function quotaText(value) {
   padding: 4px 11px 6px;
   border: 0;
   background: transparent;
-  color: #6d6458;
+  color: var(--t-6d6458);
   font: inherit;
   font-size: 11.5px;
   text-align: left;
   cursor: pointer;
 }
-.more:hover { color: #3f5748; }
+.more:hover { color: var(--t-3f5748); }
 
 .split.tall { max-height: 360px; overflow: auto; }
 .split-head, .split-row { display: grid; grid-template-columns: 1fr 1fr; }
 .split-head {
   position: sticky; top: 0; z-index: 1;
-  background: #efe8db; color: #5c5347; font-size: 11px; font-weight: 650;
+  background: var(--s-efe8db); color: var(--t-5c5347); font-size: 11px; font-weight: 650;
 }
 .split-head span { padding: 4px 8px; }
-.split-head span + span, .split-cell + .split-cell { border-left: 1px solid #e0d6c6; }
+.split-head span + span, .split-cell + .split-cell { border-left: 1px solid var(--b-e0d6c6); }
 .split-cell {
   padding: 1px 8px; min-width: 0;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word; color: #3f3a33;
+  white-space: pre-wrap; word-break: break-word; color: var(--t-3f3a33);
 }
-.split-cell.del { background: #f6d4ce; color: #8d2f28; text-decoration: line-through; }
-.split-cell.add { background: #d5efd2; color: #1d6a32; }
-.split-cell.gap { color: #a49a8c; font-style: italic; }
-.split-cell.pad { background: #f7f3eb; }
+.split-cell.del { background: var(--s-f6d4ce); color: var(--t-8d2f28); text-decoration: line-through; }
+.split-cell.add { background: var(--s-d5efd2); color: var(--t-1d6a32); }
+.split-cell.gap { color: var(--t-a49a8c); font-style: italic; }
+.split-cell.pad { background: var(--s-f7f3eb); }
 
 .table-wrap { max-height: 280px; overflow: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-th, td { padding: 5px 9px; border-bottom: 1px solid #e8e0d2; text-align: left; white-space: nowrap; }
-th { position: sticky; top: 0; background: #efe8db; color: #5c5347; font-weight: 600; }
-td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
+th, td { padding: 5px 9px; border-bottom: 1px solid var(--b-e8e0d2); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--s-efe8db); color: var(--t-5c5347); font-weight: 600; }
+td { font-family: ui-monospace, Consolas, monospace; color: var(--t-3f3a33); }
 
-.hint { margin: 8px 11px; color: #8a7f71; font-size: 11.5px; }
-.tool-meta { margin: 2px 0 0; color: #8a7f71; font-size: 11px; }
+.hint { margin: 8px 11px; color: var(--t-8a7f71); font-size: 11.5px; }
+.tool-meta { margin: 2px 0 0; color: var(--t-8a7f71); font-size: 11px; }
 .trace-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-.notice-line { margin: 2px 0; padding: 5px 9px; border-left: 2px solid #c8a45c; background: #f7f1e2; color: #6f6256; font-size: 12px; }
-.quota-line { color: #4a6b57; }
-.tool-error-code { color: #a4453c; }
-.tool-stderr { margin: 4px 0 0; font-size: 11px; color: #8a7f71; }
+.notice-line { margin: 2px 0; padding: 5px 9px; border-left: 2px solid var(--b-c8a45c); background: var(--s-f7f1e2); color: var(--t-6f6256); font-size: 12px; }
+.tool-error-code { color: var(--t-a4453c); }
+.tool-stderr { margin: 4px 0 0; font-size: 11px; color: var(--t-8a7f71); }
 .tool-stderr summary { cursor: pointer; }
-.tool-stderr pre { margin: 4px 0 0; padding: 6px 8px; background: #f6f1e8; border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
-.tool-error { margin: 0; color: #a33; font-size: 12px; }
+.tool-stderr pre { margin: 4px 0 0; padding: 6px 8px; background: var(--s-f6f1e8); border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
+.tool-error { margin: 0; color: var(--t-aa3333); font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
 .zoom-back {
@@ -675,7 +755,7 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   align-items: center;
   justify-content: center;
   padding: 28px 18px;
-  background: rgba(47, 42, 36, 0.46);
+  background: rgba(var(--shadow-rgb), 0.46);
 }
 .zoom-panel {
   display: flex;
@@ -683,25 +763,25 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   width: min(960px, 100%);
   max-height: min(86vh, 900px);
   overflow: hidden;
-  background: #f8f4ea;
-  border: 1px solid #ded4c4;
+  background: var(--s-f8f4ea);
+  border: 1px solid var(--b-ded4c4);
   border-radius: 12px;
-  box-shadow: 0 18px 50px rgba(47, 42, 36, 0.28);
+  box-shadow: 0 18px 50px rgba(var(--shadow-rgb), 0.28);
 }
 .zoom-bar {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: #f1ebe0;
-  border-bottom: 1px solid #ded4c4;
+  background: var(--s-f1ebe0);
+  border-bottom: 1px solid var(--b-ded4c4);
 }
-.zoom-bar strong { flex: none; color: #3f5748; font-size: 13px; }
+.zoom-bar strong { flex: none; color: var(--t-3f5748); font-size: 13px; }
 .zoom-bar span {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: #8a7f71;
+  color: var(--t-8a7f71);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
   text-overflow: ellipsis;
@@ -712,12 +792,12 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   padding: 4px 8px;
   border: 0;
   background: transparent;
-  color: #5c5347;
+  color: var(--t-5c5347);
   font: inherit;
   font-size: 12.5px;
   cursor: pointer;
 }
-.zoom-close:hover { color: #3f5748; }
+.zoom-close:hover { color: var(--t-3f5748); }
 .zoom-body { min-height: 0; overflow: auto; }
 .zoom-body .tool-body pre,
 .zoom-body .table-wrap,

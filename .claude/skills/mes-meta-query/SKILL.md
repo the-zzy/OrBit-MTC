@@ -31,6 +31,12 @@ description: >-
 
 插件命令是定长 `char`，表里常带尾随空格（如 `KDYN `），比较时两边都 `RTRIM`。
 
+## 插件查找只有标准插件这一条路
+
+- **插件查找只查 `SysPlugIn`**（标准插件）。标准插件占绝大多数，排查时不需要 OrDroid 插件。`-Action plugin` 已经只查这一张表。
+- **查不到就是没有**：`-Action plugin` 返回 `found=false` 就直接回「库里没有这个插件」，不要再换 `%关键词%` 去扩展搜一遍各张表。扩展搜索是用户只记得中文名、主动要「找功能」时才用的（`-Action search`），不是查不到后的兜底动作。
+- **OrDroid 插件不是排查入口**。PDA 端功能用 `-Action mobile -Key 命令` 查移动事务对象；只有开发 PDA 页面时才直接查 `OrDroidPlugin`。
+
 ## 调用
 
 ```powershell
@@ -44,7 +50,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 | 动作 | `-Key` | 返回 |
 |---|---|---|
-| `plugin` | 插件命令 | SysPlugIn 和 OrDroidPlugin 两边的插件行 |
+| `plugin` | 插件命令 | 标准插件（`SysPlugIn`）那一行。查不到返回 `found=false`，直接回「没有」 |
 | `txn` | 插件命令 | 静态事务对象、字段、按钮，一个插件多对象时全部返回 |
 | `mobile` | 插件命令 | 移动事务对象、字段、按钮；PC 和 OrDroid 两边的映射都查 |
 | `query` | 插件命令或 MetadataName | 查询元对象、元字段组、各组的查询条件和按钮 |
@@ -52,7 +58,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 | `fields` | MetadataId | `SysMetadataQuery` 查询条件 |
 | `methods` | MetadataId 或 MetadataFieldGroupId | `SysMetadataMethod` 按钮 |
 | `params` | 事务对象名或 ID | 静态/移动事务对象的字段和按钮 |
-| `search` | 名称片段 | 插件、元对象、静态事务、移动事务、SysObject |
+| `search` | 名称片段 | 标准插件、元对象、静态事务、移动事务、SysObject（不含 OrDroid 插件） |
 | `menu` | 插件命令 | 应用 / 用户组 / 菜单组 |
 | `proc` | 过程名 | 默认落到 `var/procs/{Env}/{过程名}.sql`，只返回路径和大小；加 `-Full` 才返回全文 |
 | `schema` | 表名 | 列、类型、可空、自增、索引（含键列/包含列）、行数、体积，一次拿全 |
@@ -115,7 +121,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 | 表 | 关键列 |
 |---|---|
 | `SysPlugIn` | `PluginId` `PluginCommand` `PluginName` `PluginFileName` `PluginParameter` `MetadataId` |
-| `OrDroidPlugin` | `OrDroidPluginId` `OrDroidPluginCommand` `OrDroidPluginName` `OrDroidPluginFileName` |
+| `OrDroidPlugin` | `OrDroidPluginId` `OrDroidPluginCommand` `OrDroidPluginName` `OrDroidPluginFileName`（只在 PDA 开发/移动事务排查时查） |
 
 插件类型：
 
@@ -187,7 +193,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   → MobileObject.MobileObjectName
 
 移动事务（OrDroid 侧）
-  → OrDroidPlugin.OrDroidPluginCommand
+  → OrDroidPlugin.OrDroidPluginCommand（与 PC 插件的 PluginCommand 同命令）
   → OrDroidPluginId
   → OrDroid_MobileObject.MobileObjectId
   → MobileObject

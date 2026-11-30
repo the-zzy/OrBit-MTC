@@ -96,8 +96,9 @@ description: >-
   留记录但不写进 `tasks/`）。
 - **审计只追加**：`super-agent/audit.jsonl`，记谁在什么时候归档/放回/新建/改/作废了哪条记录。
   读用 `GET /api/agent/audit`：管理员看全部，普通用户只看自己的。
-- **按人分开**：对话、计划、附件、trace 都按登录账号过滤，普通用户只看得见自己的；
-  管理员保留全部视野（现场需求要有人接手）。额度是共享订阅池，对所有登录用户可见。
+- **按人分开**：历史对话只对本人可见，管理员也一样，只看自己的；早期没记账号的对话
+  归不到人，只有管理员能看。计划保留管理员全部视野（现场需求要有人接手）；附件和 trace
+  跟着对话走。额度是共享订阅池，对所有登录用户可见。
 - **会话没了自动重开**：`agent/runner.py` 发现 CLI 报 `No conversation found with session ID`，
   就去掉 `--resume` 重跑一次并给页面一条 notice，不把死会话写进留档。
 - **刷新不丢会话**：浏览器 `localStorage` 的 `orbit.superagent.session` 存当前 conversationId，
@@ -151,6 +152,18 @@ description: >-
 - 退出码 `0` 放行，`2` 阻断（stderr 会回喂给 Claude 当原因），其他是非阻断错误
 - `type` 可选 `command` `prompt` `agent` `http`；`command` 可配 `args` `if` `shell` `timeout` `onFailure` `once` `async`
 - `onFailure` 取 `continue` 或 `block`
+
+本仓库现有的四个 hook：
+
+| hook | 拦什么 |
+|---|---|
+| `.claude/hooks/check_sql.py` | `mcp__*__query` 的列名错、表不存在、别名没定义、聚合套子查询、保留字别名、大表裸查 |
+| `.claude/hooks/check_edit.py` | Edit 少传 `file_path`、锚点没命中或出现多次、锚点过长 |
+| `.claude/hooks/guard_secrets.py` | 把 `secrets/` 里的凭据值读进对话（只看文件名放行） |
+| `.claude/hooks/check_python_exe.py` | Bash 里裸调 `python`（WindowsApps 别名桩，退出码 49） |
+
+改 hook 时注意：阻断消息要写清楚「哪里错了、正确写法是什么」，模型拿到 stderr 就能直接改，
+不用再试错。`check_sql.py` 的表结构缓存落在 `var/schema/{env}/`，12 小时过期。
 
 ### 技能 frontmatter
 

@@ -91,6 +91,7 @@ function openPlant(id) {
 
 function openModule(id) {
   if (id !== 'functions') {
+    if (id === 'agent') capturePage()
     current.value = id
     return
   }
@@ -153,16 +154,10 @@ const skillHtml = computed(() => {
   return DOMPurify.sanitize(marked.parse(markdownBody(skillDoc.value.text)))
 })
 
-const skillOrder = [
-  'dev', 'ops',
-  'mes-db', 'sql-query-safety', 'mes-meta-query',
-  'ops-metadata-survey', 'ops-query-metadata-survey', 'ops-static-txn-survey', 'ops-mobile-txn-survey',
-  'dev-create-table', 'dev-kanban-echart', 'dev-api-interface', 'dev-label-mrt', 'dev-utils-toolkit', 'dev-frontend-design',
-]
-
 function sortSkillIds(ids) {
-  const rank = new Map(skillOrder.map((id, index) => [id, index]))
-  return [...ids].sort((a, b) => (rank.get(a) ?? 100) - (rank.get(b) ?? 100) || a.localeCompare(b))
+  const skills = board.value?.skills || []
+  const rank = new Map(skills.map((skill, index) => [skill.id, index]))
+  return [...ids].sort((a, b) => (rank.get(a) ?? 999) - (rank.get(b) ?? 999) || a.localeCompare(b))
 }
 
 const skillTies = computed(() => {
@@ -221,7 +216,11 @@ function onSheetClick(event) {
   openSkill({ id: file[1] })
 }
 
-function aiPageContext() {
+// 助手整屏后看不到别的页面，这里记住进助手前在看的那一页，提问时一起带上。
+const lastPage = ref({ title: '', url: '', text: '' })
+
+function capturePage() {
+  if (current.value === 'agent') return
   const functionsContext = current.value === 'functions' ? functionsPage.value?.getAiContext() : null
   let pageTitle = functionsContext?.title || title.value
   if (current.value === 'skills' && skillDoc.value) {
@@ -238,10 +237,16 @@ function aiPageContext() {
       functionsContext?.code ? `\n当前 SQL 全文：\n${functionsContext.code.slice(0, 9000)}` : '',
     ].filter(Boolean).join('\n\n')
   }
-  return {
+  lastPage.value = {
     title: pageTitle.trim().slice(0, 300),
     url: window.location.pathname + window.location.search,
     text: text.slice(0, 16000),
+  }
+}
+
+function aiPageContext() {
+  return {
+    ...lastPage.value,
     selection: (window.getSelection()?.toString() || '').trim().slice(0, 4000),
   }
 }
@@ -341,7 +346,7 @@ onUnmounted(() => {
     <main class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc }">
       <header v-if="!wide && !agentMode" class="top"><h1>{{ title }}</h1></header>
 
-      <SuperAgentView v-if="current === 'agent'" @leave="openModule('workbench')" />
+      <SuperAgentView v-if="current === 'agent'" :get-context="aiPageContext" @leave="openModule('workbench')" />
 
       <template v-else>
         <FunctionsView
@@ -444,11 +449,7 @@ onUnmounted(() => {
         </template>
       </template>
     </main>
-    <AiAssistant
-      v-if="loginRole === 'admin' && current !== 'agent'"
-      :get-context="aiPageContext"
-      :server-configured="!!board?.agent?.ready"
-    />
+    <AiAssistant v-if="current !== 'agent'" @open-agent="openModule('agent')" />
   </div>
 </template>
 

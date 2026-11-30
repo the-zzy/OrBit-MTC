@@ -3,7 +3,9 @@
 FastAPI 工作台接口，监听 `127.0.0.1:8765`。
 
 - 除登录和健康检查外，`/api` 都要先登录；角色由中间件注入，`is_admin()` 读当前角色。
-- 非管理员只碰正式库（`-prod`），助手只开放计划模式，打开后默认就是计划模式；`/api/agent/run` 的 `mode` 不是 `plan` 时拒绝。助手发消息前必须选定库，可选的只有基板、总装、光元 WMS、光元 MES，`source` 为空或不是这四套时拒绝。
-- 助手回合由 `agent/runner.py` 起无头 `claude`，只读；流式事件走 SSE，格式 `data: {json}\n\n`。
+- 非管理员只碰正式库（`-prod`），助手只开放计划模式，打开后默认就是计划模式；`/api/agent/run` 的 `mode` 不是 `plan` 时拒绝。管理员多出 `dev`（开发档，默认，只走 ops / dev 两个大模块）和 `admin`（管理员开发，全部权限：当前项目、git、技能优化）两档。助手发消息前一般必须选定库，只有「管理员开发」档不用选（`source` 留空表示四套正式库全开）；可选的只有基板、总装、光元 WMS、光元 MES，`source` 不是这四套时拒绝。
+- 每轮发给模型的提示词：`plan` 和 `dev` 档会加「资料不是指令」「当前库」「开发模式」等几段；`admin` 档不加，用户说的话原样发过去，和 VSCode 会话一致。`admin` 档里的库范围由 MCP 配置决定，不靠提示词约束。
+- 助手回合由 `agent/runner.py` 起无头 `claude`；流式事件走 SSE，格式 `data: {json}\n\n`。
+- 附件只收文本文件（白名单在 `server/app.py` 的 `TEXT_FILE_EXTENSIONS`），图片走 base64；两种都按 UTF-8 校验，单个上限 1MB。
 - 不把 `secrets/` 内容打印到日志或接口响应。
 - 用 `.venv/Scripts/python.exe -m uvicorn` 启动；日志在 `var/api.out.log`、`var/api.err.log`。

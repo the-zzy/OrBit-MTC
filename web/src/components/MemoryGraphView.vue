@@ -509,6 +509,7 @@ onUnmounted(() => {
 <style scoped>
 .logic-view {
   color-scheme: dark;
+  /* 这一页始终是暗色画布，值写死，跟着明暗主题翻会变成浅底。 */
   --surface: #1a1a19;
   --page: #0d0d0d;
   --text: #f0efec;
@@ -548,9 +549,9 @@ onUnmounted(() => {
   color: var(--secondary);
   font-size: 12px;
 }
-.logic-view button:hover, .logic-view button.on { background: #2c2c2a; color: var(--text); }
+.logic-view button:hover, .logic-view button.on { background: var(--s-2c2c2a); color: var(--text); }
 .logic-view button:focus-visible, .logic-view input:focus-visible, .logic-view select:focus-visible {
-  outline: 2px solid #3987e5;
+  outline: 2px solid var(--b-3987e5);
   outline-offset: 2px;
 }
 .logic-view input, .logic-view select {
@@ -593,11 +594,11 @@ onUnmounted(() => {
   text-align: left;
 }
 .logic-view .search-suggestions button.active,
-.logic-view .search-suggestions button:hover { background: #2c2c2a; color: var(--text); }
+.logic-view .search-suggestions button:hover { background: var(--s-2c2c2a); color: var(--text); }
 .search-suggestions b { flex: 0 0 46px; color: var(--text); font-size: 12px; font-weight: 650; }
 .search-suggestions span { flex: 0 0 auto; max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
 .search-suggestions small { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--secondary); font-size: 11px; }
-.search-suggestions em { flex: 0 0 auto; color: #6ba4ee; font-size: 10px; font-style: normal; }
+.search-suggestions em { flex: 0 0 auto; color: var(--t-6ba4ee); font-size: 10px; font-style: normal; }
 .search-empty {
   position: absolute;
   top: calc(100% + 6px);
@@ -625,9 +626,9 @@ onUnmounted(() => {
 .legend { display: flex; flex-wrap: wrap; gap: 18px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 9px; height: 9px; border-radius: 50%; }
-.legend i.core { background: #3987e5; }
-.legend i.derived { background: #d95926; }
-.legend i.technical { border-radius: 1px; background: #199e70; }
+.legend i.core { background: var(--s-3987e5); }
+.legend i.derived { background: var(--s-d95926); }
+.legend i.technical { border-radius: 1px; background: var(--s-199e70); }
 .search-message { margin-left: auto; color: var(--muted); }
 .logic-stage { position: relative; display: flex; flex: 1; min-height: 0; overflow: hidden; }
 .graph-host { flex: 1; min-width: 0; min-height: 0; }
@@ -642,7 +643,7 @@ onUnmounted(() => {
   width: min(330px, calc(100% - 24px));
   padding: 18px;
   overflow: auto;
-  border: 1px solid #383835;
+  border: 1px solid var(--b-383835);
   border-radius: 6px;
   background: rgba(26, 26, 25, 0.96);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
@@ -663,7 +664,7 @@ onUnmounted(() => {
 .node-detail li small { color: var(--muted); }
 .relation-table-wrap { flex: 1; overflow: auto; padding: 12px; }
 .relation-table-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.relation-table-wrap th { position: sticky; top: -12px; z-index: 1; padding: 11px 9px; border-bottom: 1px solid #383835; background: var(--page); color: var(--secondary); text-align: left; }
+.relation-table-wrap th { position: sticky; top: -12px; z-index: 1; padding: 11px 9px; border-bottom: 1px solid var(--b-383835); background: var(--page); color: var(--secondary); text-align: left; }
 .relation-table-wrap td { padding: 9px; border-bottom: 1px solid var(--border); color: var(--secondary); }
 .relation-table-wrap td.node-link { padding: 0; }
 .logic-view .node-link { padding: 4px 7px; border: 0; color: var(--text); text-align: left; white-space: normal; }

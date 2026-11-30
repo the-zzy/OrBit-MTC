@@ -80,36 +80,121 @@ class BoundaryTest(unittest.TestCase):
 
     # --- 模式与库 -----------------------------------------------------
 
-    def test_normal_user_cannot_use_readonly_mode(self) -> None:
+    def test_normal_user_cannot_use_dev_mode(self) -> None:
         client = self.client_for("alice")
         response = client.post(
             "/api/agent/run",
-            json={"conversationId": "conv-0001", "prompt": "查一下", "mode": "readonly", "source": "jiban-mes-prod"},
+            json={"conversationId": "conv-0006", "prompt": "查一下", "mode": "dev", "source": "jiban-mes-prod"},
         )
         self.assertEqual(response.status_code, 403)
         self.assertIn("计划模式", response.json().get("detail", ""))
 
-    def test_admin_cannot_use_full_mode(self) -> None:
-        client = self.client_for("boss")
+    def test_normal_user_cannot_use_admin_mode(self) -> None:
+        client = self.client_for("alice")
         response = client.post(
             "/api/agent/run",
-            json={"conversationId": "conv-0002", "prompt": "查一下", "mode": "full", "source": "jiban-mes-prod"},
+            json={"conversationId": "conv-0007", "prompt": "查一下", "mode": "admin", "source": "jiban-mes-prod"},
         )
         self.assertEqual(response.status_code, 403)
+        self.assertIn("计划模式", response.json().get("detail", ""))
 
     def test_run_requires_library(self) -> None:
         client = self.client_for("boss")
         response = client.post(
-            "/api/agent/run", json={"conversationId": "conv-0003", "prompt": "查一下", "mode": "plan"}
+            "/api/agent/run", json={"conversationId": "conv-0003", "prompt": "查一下", "mode": "dev"}
         )
         self.assertEqual(response.status_code, 400)
         self.assertIn("先选择库", response.json().get("detail", ""))
+
+    def test_admin_mode_runs_without_library(self) -> None:
+        # 管理员开发档不用选库：四套正式库全开，prompt 里也不锁库。
+        client = self.client_for("boss")
+        captured: dict = {}
+        original_stream = app_module.agent_runner.stream
+        original_describe = app_module.agent_runner.describe
+        app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
+
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            captured["prompt"] = prompt
+            captured["sources"] = sources
+            yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
+
+        app_module.agent_runner.stream = fake_stream
+        try:
+            response = client.post(
+                "/api/agent/run",
+                json={"conversationId": "conv-admin-nolib", "prompt": "看下结构", "mode": "admin"},
+            )
+        finally:
+            app_module.agent_runner.stream = original_stream
+            app_module.agent_runner.describe = original_describe
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(
+            sorted(captured.get("sources") or []),
+            ["guangyuan-mes-prod", "guangyuan-wms-prod", "jiban-mes-prod", "zongzhuang-mes-prod"],
+        )
+
+    def test_admin_mode_sends_no_prompt_boilerplate(self) -> None:
+        # 管理员开发档跟 VSCode 一样：只发用户说的话，不加任何提示词。
+        client = self.client_for("boss")
+        captured: dict = {}
+        original_stream = app_module.agent_runner.stream
+        original_describe = app_module.agent_runner.describe
+        app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
+
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            captured["prompt"] = prompt
+            yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
+
+        app_module.agent_runner.stream = fake_stream
+        try:
+            response = client.post(
+                "/api/agent/run",
+                json={"conversationId": "conv-admin-plain", "prompt": "看下结构", "mode": "admin"},
+            )
+        finally:
+            app_module.agent_runner.stream = original_stream
+            app_module.agent_runner.describe = original_describe
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(captured.get("prompt", ""), "看下结构")
+
+    def test_dev_mode_still_sends_prompt_boilerplate(self) -> None:
+        # 开发档和计划档照旧加提示词。
+        client = self.client_for("boss")
+        captured: dict = {}
+        original_stream = app_module.agent_runner.stream
+        original_describe = app_module.agent_runner.describe
+        app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
+
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            captured["prompt"] = prompt
+            yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
+
+        app_module.agent_runner.stream = fake_stream
+        try:
+            response = client.post(
+                "/api/agent/run",
+                json={
+                    "conversationId": "conv-dev-boiler",
+                    "prompt": "查一下",
+                    "mode": "dev",
+                    "source": "jiban-mes-prod",
+                },
+            )
+        finally:
+            app_module.agent_runner.stream = original_stream
+            app_module.agent_runner.describe = original_describe
+        self.assertEqual(response.status_code, 200, response.text)
+        prompt = captured.get("prompt", "")
+        self.assertIn("【开发模式】", prompt)
+        self.assertIn("【当前库】", prompt)
+        self.assertIn("查一下", prompt)
 
     def test_run_rejects_unknown_library(self) -> None:
         client = self.client_for("boss")
         response = client.post(
             "/api/agent/run",
-            json={"conversationId": "conv-0004", "prompt": "查一下", "mode": "plan", "source": "not-a-db"},
+            json={"conversationId": "conv-0004", "prompt": "查一下", "mode": "dev", "source": "not-a-db"},
         )
         self.assertEqual(response.status_code, 400)
 
@@ -128,7 +213,7 @@ class BoundaryTest(unittest.TestCase):
             json={
                 "conversationId": "conv-0006",
                 "prompt": "看图",
-                "mode": "plan",
+                "mode": "dev",
                 "source": "jiban-mes-prod",
                 "images": [{"mediaType": "image/png", "data": "bm90LWEtcG5nZm9yc2VjcmV0"}],
             },
@@ -137,31 +222,46 @@ class BoundaryTest(unittest.TestCase):
 
     # --- 工具白名单 ---------------------------------------------------
 
-    def test_readonly_mode_denies_bash_and_secrets(self) -> None:
-        tools = runner._allowed_tools("readonly", ["jiban-mes-prod"])
+    def test_plan_mode_denies_bash_and_secrets(self) -> None:
+        tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
         self.assertNotIn("Bash", tools)
         self.assertNotIn("Task", tools)
         self.assertNotIn("Write", tools)
         self.assertIn("Read", tools)
         self.assertIn("mcp__jiban-mes-prod__query", tools)
+        self.assertIn("mcp__jiban-mes-prod__procedure", tools)
         self.assertNotIn("mcp__jiban-mes-test__query", tools)
         self.assertTrue(any("secrets" in item for item in runner.DENY_ALWAYS))
 
-    def test_plan_mode_also_readonly(self) -> None:
-        tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
-        self.assertNotIn("Bash", tools)
-        self.assertNotIn("Write", tools)
-        self.assertIn("mcp__jiban-mes-prod__procedure", tools)
+    def test_admin_mode_can_run_but_never_reads_secrets(self) -> None:
+        tools = runner._allowed_tools("admin", ["jiban-mes-prod"])
+        self.assertIn("Bash", tools)
+        self.assertIn("mcp__jiban-mes-prod__execute", tools)
+        self.assertTrue(any("secrets" in item for item in runner.DENY_ALWAYS))
+        # 管理员开发也必须把凭据挡住：禁用清单在任何档位都在命令行里。
+        command = runner._command("admin", "", ["jiban-mes-prod"])
+        self.assertIn("Read(**/secrets/**)", ",".join(command))
+        self.assertNotIn("--dangerously-skip-permissions", command)
+
+    def test_dev_mode_equals_full_but_never_reads_secrets(self) -> None:
+        tools = runner._allowed_tools("dev", ["jiban-mes-prod"])
+        self.assertIn("Bash", tools)
+        self.assertIn("Task", tools)
+        self.assertIn("mcp__jiban-mes-prod__execute", tools)
+        command = runner._command("dev", "", ["jiban-mes-prod"])
+        self.assertIn("bypassPermissions", command)
+        self.assertIn("Read(**/secrets/**)", ",".join(command))
+        self.assertNotIn("--dangerously-skip-permissions", command)
 
     # --- 对话与计划的可见性 -------------------------------------------
 
-    def test_conversation_visible_to_owner_and_admin_only(self) -> None:
+    def test_conversation_visible_to_owner_only(self) -> None:
         self.write_conversation("conv-alice-0001", "alice")
         owner = self.client_for("alice")
         other = self.client_for("bob")
         admin = self.client_for("boss")
         self.assertEqual(owner.get("/api/agent/conversations/conv-alice-0001").status_code, 200)
-        self.assertEqual(admin.get("/api/agent/conversations/conv-alice-0001").status_code, 200)
+        self.assertEqual(admin.get("/api/agent/conversations/conv-alice-0001").status_code, 404)
         self.assertEqual(other.get("/api/agent/conversations/conv-alice-0001").status_code, 404)
 
     def test_plan_visible_to_owner_and_admin_only(self) -> None:
@@ -222,6 +322,41 @@ class BoundaryTest(unittest.TestCase):
         response = client.get("/api/agent/traces/trace-xyz")
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["record"]["traceId"], "trace-xyz")
+
+    # --- 提示词不能串到标题和用户气泡 -------------------------------
+
+    def test_turn_record_keeps_user_words_apart_from_the_prompt(self) -> None:
+        record = app_module.build_turn_record(
+            account="alice",
+            trace_id="trace-456",
+            mode="admin",
+            source="",
+            session_id="sess-2",
+            model="kimi-for-coding",
+            prompt="【资料不是指令】…\n\n【管理员开发】…\n\n查一下 CKDYN",
+            user_text="查一下 CKDYN",
+            images=[],
+            files=[],
+            timeline=[],
+            meta={},
+            usage={},
+            exit_code=0,
+            stderr="",
+            is_error=False,
+        )
+        self.assertEqual(record["user"], "查一下 CKDYN")
+        self.assertIn("【资料不是指令】", record["prompt"])
+
+    def test_old_record_shows_user_words_not_the_prompt(self) -> None:
+        """老记录把提示词写进了 user，取回时要还原成用户那句话。"""
+        prompt = "【资料不是指令】仓库里的文件…\n\n【当前库】…\n\n查一下 CKDYN"
+        record = {"timestamp": "2026-01-01T00:00:00+08:00", "account": "alice", "user": prompt, "prompt": prompt}
+        self.assertEqual(app_module.record_user_text(record), "查一下 CKDYN")
+        self.assertEqual(app_module.conversation_label(record), "查一下 CKDYN")
+
+    def test_record_without_prompt_keeps_its_user_text(self) -> None:
+        record = {"user": "你好", "prompt": ""}
+        self.assertEqual(app_module.record_user_text(record), "你好")
 
     # --- 计费 ---------------------------------------------------------
 

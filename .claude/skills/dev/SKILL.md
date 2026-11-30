@@ -37,7 +37,7 @@ description: >-
 | 用户要做什么 | 读这份 |
 |---|---|
 | 四类对象：已有怎么用，或新建/改 | 上一节对应那一格 |
-| 注册或改插件（`SysPlugIn` / `OrDroidPlugin`）、挂 PC 菜单 | `.claude/skills/dev-plugin/SKILL.md` |
+| 注册或改插件（`SysPlugIn` / `OrDroidPlugin`）、挂 PC 菜单 | `.claude/skills/dev-plugin/SKILL.md`（「生成插件」默认生成标准插件；OrDroid 插件走客户端按钮） |
 | 新建或改 `{表名}_MTable.sql` | `.claude/skills/dev-create-table/SKILL.md` |
 | 查插件、元对象、查询元字段和按钮 | `.claude/skills/mes-meta-query/SKILL.md` |
 | 看板、ECharts、`WebAPI_` | `.claude/skills/dev-kanban-echart/SKILL.md` |

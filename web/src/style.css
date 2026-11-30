@@ -1,6 +1,6 @@
 :root {
-  color: #3d342b;
-  background: #e7e0d2;
+  color: var(--t-3d342b);
+  background: var(--s-e7e0d2);
   font-family: "DengXian", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   font-size: 15px;
   line-height: 1.45;

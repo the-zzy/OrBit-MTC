@@ -42,7 +42,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   -Env {MCP名} -Action plugin -Key {插件命令}
 ```
 
-只记得中文名时用 `-Action search`。
+**插件查找只查标准插件**（`SysPlugIn`），排查不需要 OrDroid 插件。**查不到就是没有**：返回 `found=false` 就直接回「库里没有这个插件」，不要再用 `%关键词%` 去各张表扩展搜。只记得中文名、用户主动要找功能时才用 `-Action search`。
 
 `PluginFileName` 与类型的对应只在 `mes-meta-query` 技能「先定对象类型」维护，这里不重复。拿到类型后按下表落到梳理技能：
 

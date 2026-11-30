@@ -19,23 +19,36 @@ ENV_FILE = ROOT / "secrets" / "llm.env"
 MCP_FILE = ROOT / ".mcp.json"
 VAR = ROOT / "var"
 
+# 权限档位：只保留三档。
+# 普通用户只有计划；开发和管理员开发只有管理员能用。
 MODES = {
-    "readonly": {
-        "label": "只读",
-        "note": "能读仓库、查八套库，不改文件、不执行命令",
-    },
     "plan": {
         "label": "计划",
-        "note": "收集任务、查清事实、出实施计划，不改文件、不执行命令",
+        "note": "普通用户用：收集任务、查清事实、出计划，只读",
+    },
+    "dev": {
+        "label": "开发",
+        "note": "MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库",
+    },
+    "admin": {
+        "label": "管理员开发",
+        "note": "全部权限：当前项目开发、git、技能优化，都可做",
     },
 }
+ALLOWED_MODES = ("plan",)
+ADMIN_MODES = ("dev", "admin")
 
-# 工作台是给别人用的，只开放只读。要改文件或执行命令请用 VSCode / 终端。
-# plan 模式同样只读，只是让 Agent 按计划格式回话。
-ALLOWED_MODES = ("readonly", "plan")
+# 每档权限对应的 CLI 权限模式。
+PERMISSION_MODE = {
+    "plan": "default",
+    "dev": "bypassPermissions",
+    "admin": "bypassPermissions",
+}
+FULL_MODES = ("dev", "admin")
 
 READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite"]
-EDIT_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit"]
+FULL_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit", "Bash", "Task"]
+# 凭据永远不读进对话：这一条在任何权限档位下都生效，包括开发和管理员开发。
 DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)"]
 _run_lock = threading.Lock()
 
@@ -113,28 +126,32 @@ def model_names(config: dict[str, str] | None = None) -> list[str]:
     return names
 
 
-def describe() -> dict:
+def describe(admin: bool = False) -> dict:
     config = _load_config()
     ready = bool(config.get("LLM_BASE_URL") and config.get("LLM_API_KEY") and config.get("LLM_MODEL"))
     names = model_names(config) if ready else []
+    allowed = ADMIN_MODES if admin else ALLOWED_MODES
     return {
         "ready": ready and _cli_path() is not None,
         "model": names[0] if names else "",
         "models": names,
         "cli": _cli_path() or "",
-        "modes": [{"id": key, **value} for key, value in MODES.items() if key in ALLOWED_MODES],
+        "modes": [{"id": key, **value} for key, value in MODES.items() if key in allowed],
         "servers": _mcp_servers(),
     }
 
 
 def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
-    base = EDIT_TOOLS if mode == "edit" else READ_TOOLS
+    full = mode in FULL_MODES
+    base = FULL_TOOLS if full else READ_TOOLS
     tools = list(base)
     for server in sources or _mcp_servers():
         tools.append(f"mcp__{server}__query")
-        if mode in ("readonly", "plan"):
+        if not full:
             for extra in ("procedure", "list_tables", "describe_table"):
                 tools.append(f"mcp__{server}__{extra}")
+        else:
+            tools.append(f"mcp__{server}__execute")
     return tools
 
 
@@ -177,16 +194,14 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
         "--max-turns",
         "40",
         "--permission-mode",
-        "default",
+        PERMISSION_MODE.get(mode, "default"),
     ]
     config_path = _scoped_mcp_config(sources)
     if config_path is not None:
         args += ["--mcp-config", str(config_path), "--strict-mcp-config"]
-    if mode == "full":
-        args += ["--dangerously-skip-permissions"]
-    else:
-        args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
-        args += ["--disallowedTools", ",".join(DENY_ALWAYS + ["Bash", "Task"])]
+    # 每一档都显式给允许和禁用清单。跳过权限也一样：凭据永远读不到。
+    args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
+    args += ["--disallowedTools", ",".join(DENY_ALWAYS + ([] if mode in FULL_MODES else ["Bash", "Task"]))]
     if session_id:
         args += ["--resume", session_id]
     if model:
@@ -218,7 +233,7 @@ def _session_gone(event: dict) -> bool:
 
 def stream(
     prompt: str,
-    mode: str = "readonly",
+    mode: str = "plan",
     session_id: str = "",
     sources: list[str] | None = None,
     model: str = "",
@@ -234,8 +249,8 @@ def stream(
     """
     if not prompt.strip():
         raise AgentError("请输入问题")
-    if mode not in ALLOWED_MODES:
-        raise AgentError("工作台只允许只读模式")
+    if mode not in (*ALLOWED_MODES, *ADMIN_MODES):
+        raise AgentError("没有这个权限档位")
     if sources is not None:
         known = set(_mcp_servers())
         unknown = [name for name in sources if name not in known]

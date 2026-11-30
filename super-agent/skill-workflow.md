@@ -43,7 +43,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   -Env {MCP名} -Action plugin -Key {插件命令}
 ```
 
-看 `PluginFileName`，不按命令名猜。只记得中文名用 `-Action search`。对应关系以 `.claude/skills/mes-meta-query/SKILL.md`「先定对象类型」为准，下表只是地图。
+看 `PluginFileName`，不按命令名猜。对应关系以 `.claude/skills/mes-meta-query/SKILL.md`「先定对象类型」为准，下表只是地图。
+
+**插件查找只有标准插件这一条路**：
+
+- 只查标准插件 `SysPlugIn`。标准插件占绝大多数，排查不需要 OrDroid 插件，别顺手把 `OrDroidPlugin` 也拉一遍。
+- **查不到就是没有**：返回 `found=false` 就直接回「库里没有这个插件」，不要改写成 `%关键词%` 去各张表扩展搜一遍（`SysPlugIn`、`SysMetadata`、`MobileObject`、`MESTxnObject`、`SysObject`、存储过程……）。扩展搜是用户只记得中文名、主动要「找功能」时的事，用 `-Action search`。
+- PDA 端功能走 `-Action mobile -Key 命令`；`OrDroidPlugin` 只在开发 PDA 页面时才直接查。
 
 | PluginFileName | 类型 | 运维 | 开发 |
 |---|---|---|---|

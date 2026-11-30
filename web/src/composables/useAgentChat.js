@@ -1,9 +1,9 @@
 import { computed, reactive, ref } from 'vue'
 
 const MODE_FALLBACK = [
-  { id: 'readonly', label: '只读', note: '能读仓库、查八套库，不改文件、不执行命令' },
-  { id: 'edit', label: '可改文件', note: '在只读基础上可以改仓库里的文件，仍不执行命令' },
-  { id: 'full', label: '全权限', note: '可以执行命令和写库，只在本机使用' },
+  { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
+  { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
+  { id: 'admin', label: '管理员开发', note: '全部权限：当前项目开发、git、技能优化，都可做' },
 ]
 
 function newId() {
@@ -125,7 +125,7 @@ function applyEvent(event, reply, session, onPlan) {
 export function useAgentChat({ getContext, onPlan } = {}) {
   const conversationId = ref(newId())
   const sessionId = ref('')
-  const mode = ref('readonly')
+  const mode = ref('plan')
   const source = ref('')
   const messages = ref([])
   const sending = ref(false)
@@ -146,6 +146,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         status.value = await response.json()
         const ids = (status.value.modes || []).map((item) => item.id)
         if (status.value.admin === false && ids.includes('plan')) mode.value = 'plan'
+        else if (status.value.admin && ids.includes('dev')) mode.value = 'dev'
         else if (ids.length && !ids.includes(mode.value)) mode.value = ids[0]
       }
     } catch {

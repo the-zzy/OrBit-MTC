@@ -1,0 +1,27 @@
+{
+  "_comment": [
+    "mes-video 技能配置。",
+    "相对路径以「仓库根」为基准解析；不含机器级写死路径。",
+    "字段优先级：环境变量 ZHUO_E2E_<字段> > 本文件 > 内置默认。"
+  ],
+
+  "workspace": null,
+  "runsDir": "var/video",
+  "python": null,
+  "venvDir": ".venv",
+  "ffmpeg": null,
+
+  "video": {
+    "_comment": "默认只录 OrBit 客户端整窗；fps 8、上限 600 秒、最宽 1280；编码后删帧目录。",
+    "enabled": true,
+    "fps": 8,
+    "maxSeconds": 600,
+    "maxWidth": 1280,
+    "keepFrames": false,
+    "crop": "auto",
+    "windowPattern": "OrBit Browser.*",
+    "windowTitle": null,
+    "budgetSec": 900,
+    "narrate": {"enabled": true, "voice": true, "subtitles": true, "highlight": true}
+  }
+}
