@@ -1,6 +1,6 @@
 ---
 title: 需求3：SN 批量查询 MES 并自动回填 Excel 工具
-status: 进行中（2026-12-01；工具已跑通深圳/墨西哥两站，越南站点待接入）
+status: 进行中（2026-12-02；口径已核实，交付形态改为 MES 静态事务对象，页面件待实施）
 type: 数据报表
 library: zongzhuang-mes-prod
 recorded: 2026-11-23
@@ -9,7 +9,7 @@ recorded: 2026-11-23
 # 需求3：SN 批量查询 MES 并自动回填 Excel 表格工具
 
 > 需求池记录。来源：开发需求申请表单截图（2026-11-23 记录）。
-> 交付目录：`tasks/zongzhuang-mes-prod/dev/sn-batch-query-excel/`（工具、配置、样例与说明见该目录 README）
+> 交付目录：`tasks/zongzhuang-mes-prod/dev/sn-batch-query-excel/`；**口径与实施方案见该目录 `PLAN.md`**。
 
 | 字段 | 内容 |
 |---|---|
@@ -41,10 +41,10 @@ recorded: 2026-11-23
 
 ## 待确认
 
-- 三地 MES 对应哪几套库/连接 —— 已确认两站：**深圳 = 总装 `zongzhuang-mes-prod`（OrBitXIZC @ 172.16.8.31）**、**墨西哥 = `mexico-mes-prod`（TV @ 10.250.9.38，表结构与深圳一致）**；**越南待确认**（是总装库内独立厂区，还是另一套实例？现场截图客户端连的是 `172.16.8.33(OrBitXIZC)`，深圳账号登不上，需独立凭据）。
-- 「解码板采集时间」对应字段 —— 已确认：采集项名 `DataChainAssembly.ItemName = '解码板'`，时间取 `DataChainAssembly.AssemblyTime`。
-- 订单口径 —— 订单号 `MO.SOName`、订单数量 `MO.MOQtyRequired`、线体 `Workcenter.WorkcenterName`；是否要换成 `MOQtyDone` 或销售订单数待业务确认。
-- Excel 里的条码是纯板 SN 还是完整采集值（`SN/工单号-序号`）—— 工具两种都支持，待现场样本确认。
-- 是否需要独立只读账号；查询走 MCP 还是直连 —— 工具走 pymssql 直连，凭据在 `secrets/{MCP名}.env`，不落工具里。
-- 工具运行环境（现场 Windows 机器、是否可装 Python）—— 当前是仓库内 Python + tkinter 界面，是否打成 exe 待定。
+- ~~三地 MES 对应哪几套库~~ —— **已确认**：深圳 = 总装 `zongzhuang-mes-prod`（OrBitXIZC @ 172.16.8.31）、越南 TV = `vietnam-mes-prod`（OrBitXIZC @ 10.254.2.39，实例 VNS2037，账号 zhuozheny）、墨西哥 = `mexico-mes-prod`（TV @ 10.250.9.38）。深圳总装库里已有到越南、墨西哥的链接服务器，一个存储过程可一次查三地。
+- ~~「解码板采集时间」对应字段~~ —— **已确认**：采集项名 `DataChainAssembly.ItemName`，时间取 `DataChainAssembly.AssemblyTime`。采集项名三地不同（越南是「一体板（解码板与电源板）」）。
+- ~~查询对象~~ —— **已确认是整机 SN（= 批号 LotSN）**，即 ASQU 的 @LotSN 入参，不是采集项 SN。
+- ~~订单数量~~ —— **已确认取 `OrderFieldSetting.Quantity`**（订单数量），不是工单数量 `MO.MOQtyRequired`（同一条数据 1904 vs 100）。
+- 交付形态 —— **定为 MES 静态事务对象（PC 端）**，页面流程：选 Excel → 批量查询 → 网格显示 → 导出回填 Excel。
+- 待业务确认：越南旧机型是否另有「解码板」单独采集项要一起匹配；Excel 回填是在原文件追加列还是只导出结果；静态事务对象挂深圳一份（跨链接服务器查三地）还是三地各建一份；一次批量 SN 的规模。
 - 附件 docx 尚未拿到。

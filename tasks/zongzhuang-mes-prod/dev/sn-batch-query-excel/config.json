@@ -4,19 +4,22 @@
       "name": "深圳",
       "env": "zongzhuang-mes-prod",
       "enabled": true,
-      "note": "总装 MES 正式 OrBitXIZC @ 172.16.8.31；线体 Z3xx/SMT/A/D 等，工厂 1000"
+      "collect_items": ["解码板"],
+      "note": "总装 MES 正式 OrBitXIZC @ 172.16.8.31；采集项叫「解码板」，采集值带 /工单号-序号 后缀"
     },
     {
       "name": "越南",
-      "env": "zongzhuang-mes-prod",
-      "enabled": false,
-      "note": "待确认：越南是总装库里的独立厂区（用线体/工厂过滤），还是另有一套实例（截图客户端连的是 172.16.8.33）"
+      "env": "vietnam-mes-prod",
+      "enabled": true,
+      "collect_items": ["一体板（解码板与电源板）"],
+      "note": "越南 TV 正式 OrBitXIZC @ 10.254.2.39（实例 VNS2037，账号 zhuozheny）；采集项叫「一体板（解码板与电源板）」，采集值无后缀"
     },
     {
       "name": "墨西哥",
       "env": "mexico-mes-prod",
       "enabled": true,
-      "note": "墨西哥 MES 正式 TV @ 10.250.9.38；线体 M01/M02…"
+      "collect_items": ["解码板"],
+      "note": "墨西哥 MES 正式 TV @ 10.250.9.38；采集项叫「解码板」，采集值带 /工单号-序号 后缀"
     }
   ],
   "collect_items": ["解码板"],

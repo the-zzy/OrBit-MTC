@@ -61,6 +61,8 @@ class Site:
     env: str
     enabled: bool = True
     note: str = ""
+    collect_items: list[str] | None = None  # 站点专属采集项，缺省用全局
+    match_mode: str | None = None  # 站点专属匹配方式，缺省用全局
 
 
 @dataclass
@@ -88,6 +90,8 @@ def load_config(path: Path | None = None) -> Config:
             env=item.get("env", ""),
             enabled=bool(item.get("enabled", True)),
             note=item.get("note", ""),
+            collect_items=item.get("collect_items"),
+            match_mode=item.get("match_mode"),
         )
         for item in raw.get("sites", [])
     ]
@@ -169,23 +173,25 @@ def _prefix_clause(sns: list[str]) -> str:
 def query_site(site: Site, sns: list[str], cfg: Config) -> tuple[dict[str, list[dict]], str]:
     """查一个站点，返回 {sn: [行...]} 和错误信息。"""
     hits: dict[str, list[dict]] = {}
+    items = site.collect_items or cfg.collect_items
+    mode = site.match_mode or cfg.match_mode
     connection = connect(site.env)
     try:
         cursor = connection.cursor()
         pending = list(sns)
         for start in range(0, len(pending), cfg.batch_size):
             chunk = pending[start : start + cfg.batch_size]
-            if cfg.match_mode in ("exact", "both"):
+            if mode in ("exact", "both"):
                 sql = SELECT_SQL % {
-                    "items": _items_clause(cfg.collect_items),
+                    "items": _items_clause(items),
                     "cmp": _exact_clause(chunk),
                 }
                 _collect(cursor, sql, hits)
-            if cfg.match_mode in ("prefix", "both"):
+            if mode in ("prefix", "both"):
                 prefixable = [sn for sn in chunk if SAFE_SN.match(sn)]
                 if prefixable:
                     sql = SELECT_SQL % {
-                        "items": _items_clause(cfg.collect_items),
+                        "items": _items_clause(items),
                         "cmp": _prefix_clause(prefixable),
                     }
                     _collect(cursor, sql, hits)
