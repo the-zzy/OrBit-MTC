@@ -11,7 +11,7 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 -Env jiban-mes-prod -Action proc -Key AlreadyCancelSNQueryDoMethod
 
 Action：
-  plugin   按插件命令查 SysPlugIn + OrDroidPlugin
+  plugin   按插件命令查标准插件 SysPlugIn（查不到就是没有，不做扩展查询）
   txn      按插件命令查静态事务对象、字段、按钮
   mobile   按插件命令查移动事务对象、字段、按钮
   query    按插件命令或元对象名查查询元对象：元字段组 + 条件 + 按钮
@@ -19,7 +19,7 @@ Action：
   fields   按 MetadataId 查 SysMetadataQuery 条件
   methods  按 MetadataId 或 MetadataFieldGroupId 查 SysMetadataMethod
   params   按事务对象名/ID 查 MESTxnObject 或 MobileObject 的字段和按钮
-  search   按名称模糊搜索插件、元对象、事务对象、移动对象、SysObject
+  search   按名称模糊搜索标准插件、元对象、事务对象、移动对象、SysObject
   menu     按插件命令查应用/菜单组
   proc     按过程名落到 var/procs/{Env}/{过程名}.sql 并返回路径；-Full 才返回全文
   schema   一次查全表结构：列、索引、行数、体积（写 SELECT 前先跑这个）
@@ -301,6 +301,7 @@ try {
     $conn.Open()
     switch ($Action) {
         'plugin' {
+            # 插件查找只查标准插件（SysPlugIn）。OrDroid 插件是特殊需求，不在排查路径上。
             $rows = Run-Query @"
 SELECT 'PC' AS Channel, RTRIM(PluginCommand) AS PluginCommand, PluginName,
        RTRIM(PluginFileName) AS PluginFileName, RTRIM(PluginParameter) AS PluginParameter,
@@ -308,14 +309,13 @@ SELECT 'PC' AS Channel, RTRIM(PluginCommand) AS PluginCommand, PluginName,
 FROM dbo.SysPlugIn AS a WITH (NOLOCK)
 LEFT JOIN dbo.SysMetadata AS b WITH (NOLOCK) ON b.MetadataId = a.MetadataId
 WHERE RTRIM(a.PluginCommand) = @key
-UNION ALL
-SELECT 'OrDroid', RTRIM(OrDroidPluginCommand), OrDroidPluginName,
-       RTRIM(OrDroidPluginFileName), '', '', ''
-FROM dbo.OrDroidPlugin WITH (NOLOCK)
-WHERE RTRIM(OrDroidPluginCommand) = @key
-ORDER BY Channel
 "@ @{ key = $Key }
-            Write-Result ([ordered]@{ action = $Action; env = $Env; key = $Key; rows = $rows })
+            if ($rows.Count -eq 0) {
+                # 查不到就是没有：直接给结论，不要再做 LIKE 扩展查询。
+                Write-Result ([ordered]@{ action = $Action; env = $Env; key = $Key; found = $false; rows = @(); message = '库里没有这个标准插件命令' })
+                break
+            }
+            Write-Result ([ordered]@{ action = $Action; env = $Env; key = $Key; found = $true; rows = $rows })
         }
 
         'txn' {
@@ -566,11 +566,6 @@ SELECT TOP ($Limit) * FROM (
            RTRIM(PluginFileName) AS Detail
     FROM dbo.SysPlugIn WITH (NOLOCK)
     WHERE RTRIM(PluginCommand) LIKE @like OR PluginName LIKE @like
-    UNION ALL
-    SELECT 'PluginOrDroid', RTRIM(OrDroidPluginCommand), OrDroidPluginName,
-           RTRIM(OrDroidPluginFileName)
-    FROM dbo.OrDroidPlugin WITH (NOLOCK)
-    WHERE RTRIM(OrDroidPluginCommand) LIKE @like OR OrDroidPluginName LIKE @like
     UNION ALL
     SELECT 'Metadata', RTRIM(MetadataId), MetadataName, ISNULL(MetadataDescription, '')
     FROM dbo.SysMetadata WITH (NOLOCK)

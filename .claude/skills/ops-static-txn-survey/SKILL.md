@@ -9,7 +9,7 @@ description: >-
 
 静态事务对象是 PC 客户端上的采集、扫描、打印界面。一个插件可以带多个事务对象，表现为同一次打开后的几个页签。
 
-只读。不建表，不改事务对象，不改过程。
+只读。不建表，不改事务对象，不改过程。要新建或改，转 `.claude/skills/dev-static-txn/SKILL.md`。PDA 走 `dev-mobile-txn`。
 
 查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程部分写「这套库看不了过程，说不清怎么用」。
 

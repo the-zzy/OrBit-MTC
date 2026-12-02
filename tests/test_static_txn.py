@@ -242,8 +242,11 @@ class StaticTxnTests(unittest.TestCase):
         self.assertEqual(document["kind"], "静态事务对象")
         self.assertEqual(document["objects"], [])
         self.assertTrue(connection.closed)
-        self.assertEqual(len(connection.cursor_instance.queries), 1)
-        self.assertIn("SysPlugIn", connection.cursor_instance.queries[0])
+        # 静态事务查的是 SysPlugIn / SysParameter / MESTxnObject，
+        # 唯一不能碰的是 SysMetadata —— 静态事务对象没有元对象可查。
+        queries = connection.cursor_instance.queries
+        self.assertIn("SysPlugIn", queries[0])
+        self.assertFalse([sql for sql in queries if "SysMetadata" in sql])
 
 
 if __name__ == "__main__":

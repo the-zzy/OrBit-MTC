@@ -1,0 +1,8 @@
+ORDER=10
+STAGE=prod
+LABEL='越南 TV MES 正式'
+HOST=10.254.2.39
+MACHINE=VNS2037
+DB=OrBitXIZC
+TOOLS=vietnam-mes-prod-query,vietnam-mes-prod-procedure,vietnam-mes-prod-describe_table,vietnam-mes-prod-list_tables
+CAUTION='越南 TV 正式生产库。账号 zhuozheny 有 ALTER 权限：只读查询与看过程正文，不执行过程、不写库。'

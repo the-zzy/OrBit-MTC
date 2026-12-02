@@ -25,7 +25,8 @@ ALTER PROCEDURE [dbo].[PDA_SMTKittingAbnormalListDoMethod]
     @I_Parameter NVARCHAR(100) = '' ,
     @MOName       NVARCHAR(50) = '',
     @MachineNumber NVARCHAR(50) = '',
-    @Side          NVARCHAR(10) = ''
+    @Side          NVARCHAR(10) = '',
+    @KittingMachineNumber NVARCHAR(50) = ''    -- 隐藏字段：页面机台号已清空时用它
 AS
 BEGIN
 
@@ -41,6 +42,11 @@ BEGIN
         SET @Side = UPPER(LTRIM(RTRIM(@Side)));
         -- 机台号写法归一化（现场有 "S08 01" 空格写法，库里是 "S08_01" 下划线）
         SET @MachineNumber = REPLACE(REPLACE(@MachineNumber, ' ', '_'), '-', '_');
+        SET @KittingMachineNumber = UPPER(LTRIM(RTRIM(@KittingMachineNumber)));
+        SET @KittingMachineNumber = REPLACE(REPLACE(@KittingMachineNumber, ' ', '_'), '-', '_');
+        -- 页面上的机台号在比对完成后已被清空 → 优先用隐藏字段
+        IF ISNULL(@MachineNumber, '') = '' AND ISNULL(@KittingMachineNumber, '') <> ''
+            SET @MachineNumber = @KittingMachineNumber;
 
         -- ⚠️ 按界面填的工单号解析 MOId，不信客户端传的 MOId（会残留上一次扫描的）
         DECLARE @MOId CHAR(12) = '';
@@ -55,6 +61,23 @@ BEGIN
         BEGIN
             SET @I_ReturnMessage = N'ServerMessage:工单 [' + ISNULL(@MOName, '') + N'] 无效，请检查!';
             SET @I_ExceptionFieldName = 'MOName';
+            RETURN -1;
+        END;
+
+        -- 兜底机台号：页面机台号已清空且隐藏字段没取到 → 用本工单+面别最近一次核对记录上的机台号
+        IF ISNULL(@MachineNumber, '') = ''
+        BEGIN
+            SELECT TOP 1 @MachineNumber = R.MachineNumber
+            FROM    dbo.SMTKittingRelease R WITH ( NOLOCK )
+            WHERE   R.MOId = @MOId
+            AND     R.Side = @Side
+            AND     R.IsCancel = 0
+            ORDER BY R.ModifyDate DESC;
+        END;
+
+        IF ISNULL(@MachineNumber, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:请先扫描机台号并完成核对!';
             RETURN -1;
         END;
 

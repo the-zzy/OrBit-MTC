@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { functionIndexLoaders } from '../functions.js'
 import { functionPlants } from '../functionPlants.js'
 import { pluginKind } from '../utils/functionRoutes.js'
@@ -8,12 +8,11 @@ const props = defineProps({
   plant: { type: String, required: true },
   initialRoute: { type: Object, default: () => ({}) },
 })
-const emit = defineEmits(['open', 'route-change'])
+const emit = defineEmits(['open', 'route-change', 'plant-change'])
 
 const allKind = '全部'
-const ordroidKind = 'OrDroid移动事务对象'
 const unsupportedPlugins = new Set(['PluginExcelUpLod.dll'])
-const kindOrder = ['标准元对象', '查询元对象', '静态事务对象', '移动事务对象', ordroidKind, '工作流对象']
+const kindOrder = ['标准元对象', '查询元对象', '静态事务对象', '移动事务对象', '工作流对象']
 const liveFunctionRows = ref({})
 const indexLoading = ref(false)
 const indexLoadError = ref('')
@@ -28,23 +27,43 @@ function rememberList() {
 
 const plantLabel = computed(() => functionPlants.find((item) => item.id === props.plant)?.label || '')
 
+// 标题上的厂名可以直接展开切换厂别。
+const plantMenuOpen = ref(false)
+
+function togglePlantMenu() {
+  plantMenuOpen.value = !plantMenuOpen.value
+}
+
+function pickPlant(id) {
+  plantMenuOpen.value = false
+  if (id !== props.plant) emit('plant-change', id)
+}
+
+function closePlantMenu() {
+  plantMenuOpen.value = false
+}
+
+onMounted(() => document.addEventListener('click', closePlantMenu))
+onUnmounted(() => document.removeEventListener('click', closePlantMenu))
+
 function functionSource(row) {
   return row.s ?? (row.a === 'OrDroid' ? 'OrDroid' : '')
 }
 
 function functionKind(row) {
-  if (functionSource(row) === 'OrDroid') return ordroidKind
   return pluginKind(row.f)
 }
 
 function kindLabel(kind) {
-  return kind === ordroidKind ? '移动事务对象' : kind
+  return kind
 }
 
 const activeRows = computed(() => {
   const merged = new Map()
   for (const row of (liveFunctionRows.value[props.plant] || [])) {
     if (unsupportedPlugins.has(row.f)) continue
+    // OrDroid 插件不进功能库：前端只列标准插件。
+    if (functionSource(row) === 'OrDroid') continue
     const source = functionSource(row)
     const key = JSON.stringify([row.c, row.f, row.n, row.o || '', source])
     const existing = merged.get(key)
@@ -79,7 +98,6 @@ const kindCounts = computed(() => {
 
 const searching = computed(() => !!query.value.trim())
 const showingAll = computed(() => selectedKind.value === allKind)
-const showingOrDroid = computed(() => selectedKind.value === ordroidKind)
 const showingTypes = computed(() => showingAll.value)
 const shownRows = computed(() => {
   const rows = showingAll.value
@@ -118,9 +136,9 @@ async function pullFunctions() {
     if (!response.ok) throw new Error(body?.detail || `接口 ${response.status}`)
     liveFunctionRows.value = { ...liveFunctionRows.value, [target]: body.rows }
     if (props.plant !== target) return
-    const changed = body.changed.pc + body.changed.ordroid
+    const changed = body.changed.pc
     functionPullNote.value = body.initial
-      ? `已补全：普通 ${body.totals.pc} / OrDroid ${body.totals.ordroid}`
+      ? `已补全 ${body.totals.pc} 个插件`
       : (changed ? `更新 ${changed} 个插件` : '没有新插件')
   } catch (err) {
     if (props.plant === target) {
@@ -209,15 +227,27 @@ defineExpose({
 <template>
   <div class="function-library">
     <div class="fn-bar">
-      <h1>{{ plantLabel }}</h1>
+      <div class="plant-pick">
+        <button type="button" class="plant-btn" title="切换厂别" @click.stop="togglePlantMenu">
+          <h1>{{ plantLabel }}</h1>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+        </button>
+        <div v-if="plantMenuOpen" class="plant-menu">
+          <button
+            v-for="item in functionPlants"
+            :key="item.id"
+            type="button"
+            :class="{ on: item.id === plant }"
+            @click="pickPlant(item.id)"
+          >{{ item.label }}</button>
+        </div>
+      </div>
       <p class="count">{{ indexLoading ? '正在读取…' : `${shownRows.length} 个功能` }}</p>
       <input
         v-model="query"
         class="search"
         type="search"
-        :placeholder="showingOrDroid
-          ? '系统、OrDroid命令、OrDroid插件名称或移动事务对象名称'
-          : '系统、命令、插件名称或元对象名称'"
+        placeholder="系统、命令、插件名称或元对象名称"
       />
     </div>
     <div class="kinds">
@@ -231,21 +261,7 @@ defineExpose({
         :class="{ on: selectedKind === kind }"
         @click="pickKind(kind)"
       >
-        <svg
-          v-if="kind === ordroidKind"
-          class="source-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="6" y="2" width="12" height="20" rx="2" />
-          <path d="M10 5h4M11 18.5h2" />
-        </svg>
-        <svg v-else class="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="13" rx="1.5" />
           <path d="M8 21h8M12 17v4" />
         </svg>
@@ -266,9 +282,9 @@ defineExpose({
         <thead>
           <tr>
             <th v-if="showingTypes">类型</th>
-            <th>{{ showingOrDroid ? 'OrDroid命令' : '命令' }}</th>
-            <th>{{ showingOrDroid ? 'OrDroid 插件名称' : '插件名称' }}</th>
-            <th>{{ showingOrDroid ? '移动事务对象名称' : '元对象/MES事务对象名称' }}</th>
+            <th>命令</th>
+            <th>插件名称</th>
+            <th>元对象/MES事务对象名称</th>
           </tr>
         </thead>
         <tbody>

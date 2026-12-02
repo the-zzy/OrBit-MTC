@@ -591,8 +591,8 @@ header {
   overflow-wrap: anywhere;
 }
 
-.parse-result.ok { color: #28623c; }
-.parse-result.error { color: #a33e35; }
+.parse-result.ok { color: var(--t-28623c); }
+.parse-result.error { color: var(--t-a33e35); }
 
 .size {
   font-variant-numeric: tabular-nums;

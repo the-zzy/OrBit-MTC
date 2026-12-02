@@ -64,6 +64,7 @@ BEGIN
                 ISNULL(M.MOName, L.MOId)                                        AS 工单号,
                 CASE L.ConfirmSource
                     WHEN 'EMP' THEN N'品质核对'
+                    WHEN 'EMP_CANCEL' THEN N'品质撤销'
                     WHEN 'SYS_RESET' THEN N'班次重置'
                     ELSE L.ConfirmSource
                 END                                                             AS 核对来源,
@@ -75,6 +76,7 @@ BEGIN
                     WHEN 2 THEN N'OK-已放行'
                     WHEN 3 THEN N'待点OK'
                     WHEN 0 THEN N'班次重置放行'
+                    WHEN 4 THEN N'已撤销'
                     ELSE N'其他'
                 END                                                             AS 核对结论,
                 L.AbnormalCount                                                 AS 异常数,
@@ -95,7 +97,7 @@ BEGIN
         FROM    dbo.SMTKittingReleaseLog L WITH ( NOLOCK )
         LEFT JOIN dbo.MO M WITH ( NOLOCK )
                ON M.MOId = L.MOId
-        WHERE   L.ConfirmSource <> 'SYS_PUSH'
+        WHERE   L.ConfirmSource NOT IN ('SYS_PUSH', 'SYS_SHADOW')
         AND     L.ShiftDate >= @FromDate
         AND     L.ShiftDate <= @ToDate
         AND     ( @ShiftCode = '' OR L.ShiftCode = @ShiftCode )

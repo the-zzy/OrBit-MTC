@@ -10,11 +10,19 @@
     "shuma-mes-prod"
   ],
   "env": {
-    "MAX_MCP_OUTPUT_TOKENS": "15000"
+    "MAX_MCP_OUTPUT_TOKENS": "15000",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1"
   },
   "bashOutputMaxChars": 20000,
   "outputStyle": "Concise",
   "permissions": {
+    "allow": [
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:platform.minimax.net.cn)",
+      "WebFetch(domain:platform.minimax.io)",
+      "WebFetch(domain:www.chooseai.io)"
+    ],
     "deny": [
       "Read(./secrets/**)",
       "Read(**/secrets/**)",
@@ -68,6 +76,26 @@
             "type": "command",
             "command": ".venv/Scripts/python.exe -I .claude/hooks/guard_secrets.py",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_edit.py",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__query",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_sql.py",
+            "timeout": 30
           }
         ]
       }

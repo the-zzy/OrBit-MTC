@@ -11,6 +11,7 @@
       Core    5 个新过程 + 门禁配置项（含推送过程，核对过程会调它）
       Gate    改造 2 个上料过程（插入门禁块）—— 改的是在线过程，最敏感
       UI      移动事务对象 + PDA/PC 两处挂载（ID 按目标库实时生成）
+      Plugin  新插件 SMTK + 撤销核对页面（移动事务 SMTKittingCancel）
       Report  3 个报表取数过程 + 查询元对象（3 个页签）
       Push    推送配置项（群机器人 Key 等）
 
@@ -35,7 +36,7 @@ param(
     [ValidateSet('jiban-mes-test', 'jiban-mes-prod')]
     [string]$Env,
 
-    [ValidateSet('Table', 'Core', 'Gate', 'UI', 'Report', 'Push', 'All')]
+    [ValidateSet('Table', 'Core', 'Gate', 'UI', 'Plugin', 'Report', 'Push', 'All')]
     [string[]]$Feature = @(),
 
     [switch]$All,
@@ -80,10 +81,16 @@ $features = [ordered]@{
             'literal:proc/PDA_SMTKittingShiftPushDoMethod.sql'
         )
     }
+    # Gate = **换料**放行门禁（2026-11-27 口径澄清后保留）。
+    #   卡的是：核对有异常时，正常站位不许再"正常换正常"，必须先处理异常站位；
+    #   异常站位放行（修复通道）。
+    #   ⚠️ 上料那份（proc/patched/PDA_SMTCheckMLotInput.sql）**已撤销，不要发布**：
+    #     上料那一刻还没有核对状态 → 永远走"未纳管"放行，方向还是反的。
+    #   ⚠️ 正式库发布前必须先补影子模式（SMTKittingGateShadowMode 现在没有过程读它），
+    #     否则一装就是硬拦。
     Gate = @{
         DependsOn = @('Core')
         Steps = @(
-            'literal:proc/patched/PDA_SMTCheckMLotInput.sql',
             'literal:proc/patched/PDA_SMTCheckMLotInput2.sql'
         )
     }
@@ -91,6 +98,16 @@ $features = [ordered]@{
         DependsOn = @('Core')
         Steps = @(
             'generated:config/MobileObject.insert.sql.tpl:config/generated/$Env.MobileObject.insert.sql'
+        )
+    }
+    # Plugin = 新插件 SMTK（普通插件）+ 撤销核对页面（移动事务 SMTKittingCancel）
+    #   依赖 UI：核对页签要从旧组「上料缺漏查询PDA」迁到新组 '[MOBILETXN:SMT套料核对]'。
+    #   OrDroid 插件由脚本调平台过程 CreateOrDriodPluginDoMethod 生成（与客户端按钮同一条路径）。
+    Plugin = @{
+        DependsOn = @('Core', 'UI')
+        Steps = @(
+            'literal:proc/PDA_SMTKittingCancel.sql',
+            'generated:config/Plugin.insert.sql.tpl:config/generated/$Env.Plugin.insert.sql'
         )
     }
     Report = @{
@@ -126,7 +143,7 @@ if ($List) {
         }
     }
     Write-Host ""
-    Write-Host "执行顺序（依赖在前）: Table -> Core -> Gate/UI/Report/Push"
+    Write-Host "执行顺序（依赖在前）: Table -> Core -> Gate/UI/Plugin/Report/Push"
     exit 0
 }
 
@@ -140,7 +157,7 @@ elseif ($Feature.Count -gt 0) {
     $selected = @($Feature)
 }
 else {
-    throw '指定 -Feature <Table|Core|Gate|UI|Report|Push|All> 或 -All'
+    throw '指定 -Feature <Table|Core|Gate|UI|Plugin|Report|Push|All> 或 -All'
 }
 
 # 展开依赖
@@ -170,15 +187,22 @@ Write-Host "    步骤数: $($steps.Count)    dryRun: $($DryRun.IsPresent)"
 
 # ------------------------------------------------------------------
 # 先把所有 generated 步骤算出来（ID 必须按目标库实时算，两库计数器不同）
+# ⚠️ 所有模板**一次调用** gen_config：多个模板共用一套计数器，
+#    否则各算各的会算出同一个 ID（SysParameter / SysText / MobileObject 都可能撞车）。
 # ------------------------------------------------------------------
+$genSpecs = @()
 foreach ($step in $steps) {
     if (-not $step.Generated) { continue }
     $parts = $step.Spec -split ':'
     $tpl = Join-Path $base $parts[1]
     $out = Join-Path $base ($parts[2] -replace '\$Env', $Env)
+    $genSpecs += $tpl
+    $genSpecs += $out
     Write-Host "--- generate [$($step.Feature)] $($parts[1])"
-    & $python -I (Join-Path $base 'config/gen_config.py') $Env $tpl $out
-    if ($LASTEXITCODE -ne 0) { throw "generate failed: $($parts[1])" }
+}
+if ($genSpecs.Count -gt 0) {
+    & $python -I (Join-Path $base 'config/gen_config.py') $Env @genSpecs
+    if ($LASTEXITCODE -ne 0) { throw "generate failed" }
 }
 
 # ------------------------------------------------------------------

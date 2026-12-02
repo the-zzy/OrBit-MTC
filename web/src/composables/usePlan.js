@@ -92,19 +92,9 @@ export function usePlan() {
   const reopen = () => act('reopen')
   const complete = () => act('complete')
 
-  async function remove() {
-    const current = plan.value
-    if (!current) return null
-    const result = await run(() =>
-      request(`/api/agent/plans/${encodeURIComponent(current.id)}`, { method: 'DELETE' })
-    )
-    if (result) plan.value = null
-    return result
-  }
-
   function adopt(next) {
     if (next) plan.value = next
   }
 
-  return { plan, busy, error, load, create, save, submit, reopen, complete, remove, adopt }
+  return { plan, busy, error, load, create, save, submit, reopen, complete, adopt }
 }

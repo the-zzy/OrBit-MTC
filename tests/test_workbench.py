@@ -245,12 +245,12 @@ class WorkbenchLoginTests(unittest.TestCase):
                 )
                 self.assertEqual(chat.status_code, 403)
 
-                readonly = user.post(
+                denied = user.post(
                     "/api/agent/run",
-                    json={"conversationId": "conv-plain-01", "prompt": "hi", "mode": "readonly"},
+                    json={"conversationId": "conv-plain-01", "prompt": "hi", "mode": "dev"},
                 )
-                self.assertEqual(readonly.status_code, 403)
-                self.assertIn("计划模式", readonly.json()["detail"])
+                self.assertEqual(denied.status_code, 403)
+                self.assertIn("计划模式", denied.json()["detail"])
 
                 plan_run = user.post(
                     "/api/agent/run",
@@ -272,7 +272,10 @@ class WorkbenchLoginTests(unittest.TestCase):
 
                 admin_status = admin.get("/api/agent/status").json()
                 self.assertTrue(admin_status["admin"])
-                self.assertEqual([item["id"] for item in admin_status["modes"]], ["readonly", "plan"])
+                self.assertEqual(
+                    [item["id"] for item in admin_status["modes"]],
+                    ["dev", "admin"],
+                )
                 self.assertEqual(
                     [item["label"] for item in admin_status["libraries"]],
                     ["基板", "总装", "光元WMS", "光元MES"],
@@ -281,7 +284,7 @@ class WorkbenchLoginTests(unittest.TestCase):
 
                 missing = admin.post(
                     "/api/agent/run",
-                    json={"conversationId": "conv-admin-01", "prompt": "hi", "mode": "readonly"},
+                    json={"conversationId": "conv-admin-01", "prompt": "hi", "mode": "dev"},
                 )
                 self.assertEqual(missing.status_code, 400)
                 self.assertIn("选择库", missing.json()["detail"])
@@ -291,7 +294,7 @@ class WorkbenchLoginTests(unittest.TestCase):
                     json={
                         "conversationId": "conv-admin-01",
                         "prompt": "hi",
-                        "mode": "readonly",
+                        "mode": "dev",
                         "source": "jiban-mes-test",
                     },
                 )

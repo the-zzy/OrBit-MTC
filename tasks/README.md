@@ -8,7 +8,7 @@
 tasks/{MCP名}/{类别}/{功能英文名}/
 ```
 
-- `{MCP名}`：`jiban-mes-prod`、`jiban-mes-test`、`zongzhuang-mes-prod`、`zongzhuang-mes-test`、`tongxin-mes-prod`、`guangyuan-mes-prod`、`guangyuan-wms-prod`、`shuma-mes-prod`
+- `{MCP名}`：`jiban-mes-prod`、`jiban-mes-test`、`zongzhuang-mes-prod`、`zongzhuang-mes-test`、`tongxin-mes-prod`、`guangyuan-mes-prod`、`guangyuan-wms-prod`、`shuma-mes-prod`、`mexico-mes-prod`
 - `{类别}`：`dev`、`flow`、`plugin`、`ops`
 - `{功能英文名}`：英文，建表时没有另给名字就用表名
 
@@ -23,14 +23,14 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 
 | 需求 | 记录 | 状态 | 对应原卡 / 交付目录 |
 |---|---|---|---|
-| 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 已完成 | — |
-| 需求2：PCN 锁定批号在总装上线扫描时群推送 | `tasks/requirements/req2-pcn-lock-aups-push.md` | 未完成 | 衍生自 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/` |
-| 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 未完成 | — |
+| 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 进行中（完成状态已上、差异子页已挂正式；预警推送取消；定时任务编排已出，流水号已领，仅剩导入+改数据源+启用） | 收尾步骤见 `tasks/jiban-mes-prod/dev/kd-order-finish/完成步骤.md` |
+| 需求2：PCN 锁定批号在总装上线扫描时群推送 | `tasks/requirements/req2-pcn-lock-aups-push.md` | 已完成（2026-12-02 上线通信正式） | `tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/`（衍生自 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/`） |
+| 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 进行中（口径已核实：整机SN＝批号、订单数量取 OrderFieldSetting.Quantity；交付形态改为静态事务对象，页面件待实施） | `tasks/zongzhuang-mes-prod/dev/sn-batch-query-excel/`（`PLAN.md`） |
 | 需求4：首件制作资料清单准备及系统核查/信息收集 | `tasks/requirements/req4-first-article-docs-preparation.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-first-article-doc-checklist/` |
 | 需求5：套模、工装数量自动补充及申请 | `tasks/requirements/req5-tooling-auto-replenish.md` | 进行中（数据体检完成，方案待确认） | `tasks/jiban-mes-prod/dev/tooling-auto-replenish/`（`e:/work` 无对应卡） |
 | 需求6：基板物料超周期前置管控——节点数据优化 | `tasks/requirements/req6-substrate-material-overdue-control.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-material-overage-control/` |
 | 需求7：物料超周期返检流程优化 | `tasks/requirements/req7-material-overdue-reinspection.md` | 未完成 | 同上（与需求 6 同一张卡） |
-| 需求8：SMT 套料检查作为上料放行前置条件（套料门禁） | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/plan.md` | 方案已出，待开发 | 基板正式（`jiban-mes-prod`） |
+| 需求8：SMT 套料检查作为上料放行前置条件（套料门禁） | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/plan.md` | 核对功能已发正式库；新插件 `SMTK` + 撤销核对已发（2026-12-01）；门禁/报表待发 | 基板正式（`jiban-mes-prod`） |
 
 ## 当前任务
 
@@ -40,6 +40,10 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 | CKD 装箱（越南）合盘校验 | `tasks/jiban-mes-prod/dev/pda-ckd-packing-yn/` |
 | PDA_BindBarCodeDoMethod 一对多绑定修复 | `tasks/jiban-mes-prod/dev/pda-bind-barcode-domethod/` |
 | SMT 套料检查放行门禁 | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/` |
+| AUPS上线拦截提示补全基板订单/工单号并保持红色 | `tasks/tongxin-mes-prod/ops/aups-pcn-lock-message-show-order-mo/` |
+| PCN 锁定批号在 AUPS 上线扫描时群推送（需求2） | `tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/` |
+| 墨西哥退料不良统计口径修正 | `tasks/mexico-mes-prod/ops/linematreturn-fix/` |
+| 光元 WMS 交货单 2609290021-01 造数与改值 | `tasks/guangyuan-wms-prod/ops/delivery-order-2609290021-01/` |
 
 ## 历史任务（已完成，从 `e:/work` 接过）
 

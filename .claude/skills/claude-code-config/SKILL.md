@@ -67,6 +67,50 @@ description: >-
 - 库名要改，两处同时改：`.mcp.json` 的 `mcpServers` 和 `settings.json` 的 `enabledMcpjsonServers`。名字对不上就少一个库。
 - `.venv/Scripts/python.exe` 是唯一解释器。系统 `python` 是 WindowsApps 别名桩，退出码 49、无输出。
 
+## 工作台自检（改助手/接口后跑）
+
+```bash
+.venv/Scripts/python.exe -m unittest discover -s tests/boundary -t .
+```
+
+`tests/boundary/` 只验守卫和权限，不连大模型、不连数据库：登录、模式限制、库白名单、
+对话/计划可见性、工具白名单、留档字段、额度解析。
+
+- 每回合留档在 `super-agent/conversations/{id}.jsonl`：`traceId`、`prompt` 快照、`usage`、
+  `exitCode`、`stderr`。按 trace 查用 `GET /api/agent/traces/{traceId}`。
+- 厂商额度用 `GET /api/agent/billing`：工作台默认 MiniMax，查订阅额度
+  （`GET {base}/v1/token_plan/remains`）；DeepSeek 查余额（`GET {base}/user/balance`）。
+  认厂商看 `secrets/llm.env` 的 `LLM_BASE_URL`；接口不对就用 `LLM_BILLING_URL` 覆盖。
+  厂商没有公开额度接口时会明确报出来，不会瞎猜。
+- 额度轮询：页面每 60 秒刷一次（`?force=1` 跳过服务端 60 秒缓存拿实时数），
+  页面藏起来就停、露出来立刻补刷一次；点额度小标也是强制刷新。
+- 金额口径：订阅制没有单价，`agent/pricing.py` 统一按 **DeepSeek-Flash 高峰价**折算
+  （每百万 token：缓存命中 ¥0.04、缓存未命中 ¥2、输出 ¥8），只作跨厂商可比口径。
+  CLI 自带的 `costUsd` 是按 Anthropic 价目折的，对订阅没意义，只留档不展示。
+  改价格只改 `agent/pricing.py` 的三个常量。
+
+## 对话可删，计划只归档；按人分开
+
+- **对话能删**：`DELETE /api/agent/conversations/{id}` 真删 —— 留档文件、附件目录、归档索引一起清掉，
+  删了找不回来，审计留一条 `conversation.delete`。本人能删自己的，管理员能删任何人的，
+  删别人的对普通用户返回 403。页面在历史对话 / 历史任务两栏每条上都有「删除」，删前弹确认。
+- **计划不删**：`DELETE /api/agent/plans/{id}` 一律 409。改用作废
+  （`POST /api/agent/plans/{id}/discard`，留记录但不写进 `tasks/`）。
+- **归档照旧**：对话归档只是收进历史任务，文件还在，能放回来；计划和对话的审计只追加。
+- **审计只追加**：`super-agent/audit.jsonl`，记谁在什么时候归档/放回/新建/改/作废了哪条记录。
+  读用 `GET /api/agent/audit`：管理员看全部，普通用户只看自己的。
+- **按人分开**：历史对话只对本人可见，管理员也一样，只看自己的；早期没记账号的对话
+  归不到人，只有管理员能看。计划保留管理员全部视野（现场需求要有人接手）；附件和 trace
+  跟着对话走。额度是共享订阅池，对所有登录用户可见。
+- **会话没了自动重开**：`agent/runner.py` 发现 CLI 报 `No conversation found with session ID`，
+  就去掉 `--resume` 重跑一次并给页面一条 notice，不把死会话写进留档。
+- **刷新不丢会话**：浏览器 `localStorage` 的 `orbit.superagent.session` 存当前 conversationId，
+  刷新后自动回到上一段对话。
+- 大模型走 MiniMax：`LLM_BASE_URL=https://api.minimaxi.com/anthropic`、`LLM_PROTOCOL=anthropic`、
+  `LLM_MODEL=MiniMax-M3.1-Flash`。`agent/runner.py` 会按 MiniMax 官方 Claude Code 配置补
+  `ANTHROPIC_DEFAULT_SONNET/OPUS/HAIKU_MODEL` 和 `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000`，
+  少一个 CLI 就报 `unrecognized_model`。换厂商只改 `secrets/llm.env`，别动代码里的模型名。
+
 ## 改配置的动作规则
 
 ### MCP 开关落在哪里
@@ -111,6 +155,18 @@ description: >-
 - 退出码 `0` 放行，`2` 阻断（stderr 会回喂给 Claude 当原因），其他是非阻断错误
 - `type` 可选 `command` `prompt` `agent` `http`；`command` 可配 `args` `if` `shell` `timeout` `onFailure` `once` `async`
 - `onFailure` 取 `continue` 或 `block`
+
+本仓库现有的四个 hook：
+
+| hook | 拦什么 |
+|---|---|
+| `.claude/hooks/check_sql.py` | `mcp__*__query` 的列名错、表不存在、别名没定义、聚合套子查询、保留字别名、大表裸查 |
+| `.claude/hooks/check_edit.py` | Edit 少传 `file_path`、锚点没命中或出现多次、锚点过长 |
+| `.claude/hooks/guard_secrets.py` | 把 `secrets/` 里的凭据值读进对话（只看文件名放行） |
+| `.claude/hooks/check_python_exe.py` | Bash 里裸调 `python`（WindowsApps 别名桩，退出码 49） |
+
+改 hook 时注意：阻断消息要写清楚「哪里错了、正确写法是什么」，模型拿到 stderr 就能直接改，
+不用再试错。`check_sql.py` 的表结构缓存落在 `var/schema/{env}/`，12 小时过期。
 
 ### 技能 frontmatter
 

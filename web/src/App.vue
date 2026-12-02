@@ -2,6 +2,7 @@
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
+import { AUTH_EVENT } from './api-guard.js'
 import { functionPlants } from './functionPlants.js'
 import AiAssistant from './AiAssistant.vue'
 import LoginView from './components/LoginView.vue'
@@ -24,14 +25,14 @@ const auth = ref('checking')
 const loginUser = ref('')
 const loginRole = ref('')
 const modules = [
-  { id: 'workbench', label: 'Workbench 工作台' },
-  { id: 'layout', label: 'Architecture 架构' },
-  { id: 'agent', label: 'super-agent' },
-  { id: 'tasks', label: 'Tasks 任务' },
-  { id: 'skills', label: 'Skills 技能' },
-  { id: 'env', label: 'Environment 环境' },
-  { id: 'functions', label: 'Functions 功能' },
-  { id: 'logic', label: '功能逻辑' },
+  { id: 'workbench', label: 'Workbench 工作台', short: '工作台' },
+  { id: 'layout', label: 'Architecture 架构', short: '架构' },
+  { id: 'agent', label: 'super-agent', short: '助手' },
+  { id: 'tasks', label: 'Tasks 任务', short: '任务' },
+  { id: 'skills', label: 'Skills 技能', short: '技能' },
+  { id: 'env', label: 'Environment 环境', short: '环境' },
+  { id: 'functions', label: 'Functions 功能', short: '功能' },
+  { id: 'logic', label: '功能逻辑', short: '逻辑' },
 ]
 const moduleIds = new Set(modules.map((item) => item.id))
 const visibleModules = computed(() => modules)
@@ -60,11 +61,12 @@ function readRoute() {
 
 const route = readRoute()
 const current = ref(route.menu)
+// 助手整屏时右侧不留页面留白，左侧导航照样是窄栏。
+const agentMode = computed(() => current.value === 'agent')
 const openSkillId = ref(route.skillId)
 const pickedSkillId = ref(route.skillId)
 const plant = ref(route.plant)
 const functionRoute = ref(route.functionRoute || emptyFunctionRoute())
-const functionsOpen = ref(current.value === 'functions')
 const functionsLoaded = ref(current.value === 'functions')
 
 function remember() {
@@ -81,7 +83,6 @@ function updateFunctionRoute(next) {
 
 function openPlant(id) {
   functionsLoaded.value = true
-  functionsOpen.value = true
   const changed = plant.value !== id
   plant.value = id
   if (changed) functionRoute.value = emptyFunctionRoute()
@@ -91,11 +92,11 @@ function openPlant(id) {
 
 function openModule(id) {
   if (id !== 'functions') {
+    if (id === 'agent') capturePage()
     current.value = id
     return
   }
-  functionsOpen.value = !functionsOpen.value
-  if (functionsOpen.value && current.value !== 'functions') openPlant(plant.value)
+  openPlant(plant.value)
 }
 
 const actionName = {
@@ -126,6 +127,7 @@ const factories = [
   { id: 'shuma', label: '数码', match: (env) => env.id.startsWith('shuma-') },
   { id: 'guangyuan-mes', label: '光元MES', match: (env) => env.id.startsWith('guangyuan-mes-') },
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
+  { id: 'mexico', label: '墨西哥', match: (env) => env.id.startsWith('mexico-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
 const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'tasks')
@@ -154,16 +156,10 @@ const skillHtml = computed(() => {
   return DOMPurify.sanitize(marked.parse(markdownBody(skillDoc.value.text)))
 })
 
-const skillOrder = [
-  'dev', 'ops',
-  'mes-db', 'sql-query-safety', 'mes-meta-query',
-  'ops-metadata-survey', 'ops-query-metadata-survey', 'ops-static-txn-survey', 'ops-mobile-txn-survey',
-  'dev-create-table', 'dev-kanban-echart', 'dev-api-interface', 'dev-label-mrt', 'dev-utils-toolkit', 'dev-frontend-design',
-]
-
 function sortSkillIds(ids) {
-  const rank = new Map(skillOrder.map((id, index) => [id, index]))
-  return [...ids].sort((a, b) => (rank.get(a) ?? 100) - (rank.get(b) ?? 100) || a.localeCompare(b))
+  const skills = board.value?.skills || []
+  const rank = new Map(skills.map((skill, index) => [skill.id, index]))
+  return [...ids].sort((a, b) => (rank.get(a) ?? 999) - (rank.get(b) ?? 999) || a.localeCompare(b))
 }
 
 const skillTies = computed(() => {
@@ -222,7 +218,11 @@ function onSheetClick(event) {
   openSkill({ id: file[1] })
 }
 
-function aiPageContext() {
+// 助手整屏后看不到别的页面，这里记住进助手前在看的那一页，提问时一起带上。
+const lastPage = ref({ title: '', url: '', text: '' })
+
+function capturePage() {
+  if (current.value === 'agent') return
   const functionsContext = current.value === 'functions' ? functionsPage.value?.getAiContext() : null
   let pageTitle = functionsContext?.title || title.value
   if (current.value === 'skills' && skillDoc.value) {
@@ -239,10 +239,16 @@ function aiPageContext() {
       functionsContext?.code ? `\n当前 SQL 全文：\n${functionsContext.code.slice(0, 9000)}` : '',
     ].filter(Boolean).join('\n\n')
   }
-  return {
+  lastPage.value = {
     title: pageTitle.trim().slice(0, 300),
     url: window.location.pathname + window.location.search,
     text: text.slice(0, 16000),
+  }
+}
+
+function aiPageContext() {
+  return {
+    ...lastPage.value,
     selection: (window.getSelection()?.toString() || '').trim().slice(0, 4000),
   }
 }
@@ -292,8 +298,19 @@ async function leave() {
   error.value = ''
 }
 
+// 任一接口返回 401：统一退回登录页，不再靠整页刷新。
+// 助手对话状态挂在模块级，重新登录后还能接着看；后台那一轮不会被掐。
+function onUnauthorized() {
+  if (auth.value !== 'in') return
+  auth.value = 'out'
+  loginUser.value = ''
+  loginRole.value = ''
+  board.value = null
+}
+
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener(AUTH_EVENT, onUnauthorized)
   try {
     const response = await fetch('/api/session')
     const data = response.ok ? await response.json() : {}
@@ -315,34 +332,21 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener(AUTH_EVENT, onUnauthorized)
 })
 </script>
 
 <template>
   <LoginView v-if="auth !== 'in'" :checking="auth === 'checking'" @success="enter" />
-  <SuperAgentView v-else-if="current === 'agent'" @leave="openModule('workbench')" />
   <div v-else class="shell">
     <aside class="side">
       <p class="mark">OrBit</p>
       <nav>
         <template v-for="(item, index) in visibleModules" :key="item.id">
-          <button type="button" :class="{ on: current === item.id }" @click="openModule(item.id)">
+          <button type="button" :class="{ on: current === item.id }" :title="item.label" @click="openModule(item.id)">
             <span class="no">{{ index + 1 }}</span>
-            <span>{{ item.label }}</span>
+            <span class="short">{{ item.short }}</span>
           </button>
-          <template v-if="item.id === 'functions' && functionsOpen">
-            <button
-              v-for="(child, childIndex) in functionPlants"
-              :key="child.id"
-              type="button"
-              class="sub"
-              :class="{ on: current === 'functions' && plant === child.id }"
-              @click="openPlant(child.id)"
-            >
-              <span class="no">{{ index + 1 }}.{{ childIndex + 1 }}</span>
-              <span>{{ child.label }}</span>
-            </button>
-          </template>
         </template>
       </nav>
       <div class="who">
@@ -353,112 +357,113 @@ onUnmounted(() => {
       </div>
     </aside>
 
-    <main class="desk" :class="{ fill: wide, reading: current === 'skills' && skillDoc }">
-      <header v-if="!wide" class="top"><h1>{{ title }}</h1></header>
+    <main class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc, spread: current === 'skills' && !skillDoc }">
+      <header v-if="!wide && !agentMode" class="top"><h1>{{ title }}</h1></header>
 
-      <FunctionsView
-        v-if="functionsLoaded"
-        v-show="current === 'functions'"
-        ref="functionsPage"
-        :active="current === 'functions'"
-        :plant="plant"
-        :initial-route="functionRoute"
-        @route-change="updateFunctionRoute"
-      />
+      <SuperAgentView v-if="current === 'agent'" :get-context="aiPageContext" @leave="openModule('workbench')" />
 
-      <p v-if="current !== 'functions' && error" class="banner">{{ error }}</p>
-      <p v-else-if="current !== 'functions' && !board" class="banner">正在读取…</p>
-
-      <MemoryGraphView v-else-if="current === 'logic'" />
-
-      <template v-else-if="current === 'layout'">
-        <ul class="rows">
-          <li v-for="item in board.layout" :key="item.path">
-            <strong>{{ item.label }}</strong>
-            <code>{{ item.path }}</code>
-          </li>
-        </ul>
-      </template>
-
-      <TasksView v-else-if="current === 'tasks'" />
-
-      <template v-else-if="current === 'skills'">
-        <template v-if="skillDoc">
-          <div class="reader-bar">
-            <button type="button" class="back" @click="closeSkill">返回</button>
-            <code>{{ skillDoc.path }}</code>
-          </div>
-          <div v-if="skillTies.reads.length || skillTies.readBy.length" class="reader-ties">
-            <p v-if="skillTies.reads.length">
-              <span>先读</span>
-              <button
-                v-for="id in skillTies.reads"
-                :key="id"
-                type="button"
-                class="jump"
-                @click="openSkill({ id })"
-              >{{ id }}</button>
-            </p>
-            <p v-if="skillTies.readBy.length">
-              <span>会读它</span>
-              <button
-                v-for="id in skillTies.readBy"
-                :key="id"
-                type="button"
-                class="jump"
-                @click="openSkill({ id })"
-              >{{ id }}</button>
-            </p>
-          </div>
-          <article class="sheet" v-html="skillHtml" @click="onSheetClick"></article>
-        </template>
-        <SkillsMap
-          v-else
-          :skills="board.skills"
-          :picked="pickedSkillId"
-          :error="skillDocError"
-          @pick="pickedSkillId = $event"
-          @open="openSkill"
+      <template v-else>
+        <FunctionsView
+          v-if="functionsLoaded"
+          v-show="current === 'functions'"
+          ref="functionsPage"
+          :active="current === 'functions'"
+          :plant="plant"
+          :initial-route="functionRoute"
+          @route-change="updateFunctionRoute"
+          @plant-change="openPlant"
         />
-      </template>
 
-      <template v-else-if="showPlaces">
-        <div class="places">
-          <article v-for="factory in grouped" :key="factory.id" class="card factory" :class="factory.id">
-            <header><h3>{{ factory.label }}</h3></header>
-            <div class="stages">
-              <section v-for="env in factory.items" :key="env.id" :class="env.kind">
-                <div class="copy">
-                  <h4>{{ stageLabel(env) }}</h4>
-                  <p class="ip">{{ env.host }}</p>
-                  <p class="where">{{ env.machine }} {{ env.database }}</p>
-                  <p v-if="env.account || env.port" class="acct">
-                    <span v-if="env.account"><em>账号</em><code>{{ env.account }}</code></span>
-                    <span v-if="env.port"><em>端口</em><code>{{ env.port }}</code></span>
-                  </p>
-                </div>
-                <ul class="acts">
-                  <li v-for="action in actions" :key="action" :class="{ yes: allowed(env, action) }">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path v-if="action === 'query'" d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14" />
-                      <path v-else-if="action === 'procedure'" d="M8 6c-2.2 1.4-2.2 3-2.2 6s0 4.6 2.2 6M16 6c2.2 1.4 2.2 3 2.2 6s0 4.6-2.2 6" />
-                      <path v-else d="M8 6.2v11.6L18 12 8 6.2z" />
-                    </svg>
-                    <span>{{ actionName[action] }}</span>
-                    <i />
-                  </li>
-                </ul>
-              </section>
+        <p v-if="current !== 'functions' && error" class="banner">{{ error }}</p>
+        <p v-else-if="current !== 'functions' && !board" class="banner">正在读取…</p>
+
+        <MemoryGraphView v-else-if="current === 'logic'" />
+
+        <template v-else-if="current === 'layout'">
+          <ul class="rows">
+            <li v-for="item in board.layout" :key="item.path">
+              <strong>{{ item.label }}</strong>
+              <code>{{ item.path }}</code>
+            </li>
+          </ul>
+        </template>
+
+        <TasksView v-else-if="current === 'tasks'" />
+
+        <template v-else-if="current === 'skills'">
+          <template v-if="skillDoc">
+            <div class="reader-bar">
+              <button type="button" class="back" @click="closeSkill">返回</button>
+              <code>{{ skillDoc.path }}</code>
             </div>
-          </article>
-        </div>
+            <div v-if="skillTies.reads.length || skillTies.readBy.length" class="reader-ties">
+              <p v-if="skillTies.reads.length">
+                <span>先读</span>
+                <button
+                  v-for="id in skillTies.reads"
+                  :key="id"
+                  type="button"
+                  class="jump"
+                  @click="openSkill({ id })"
+                >{{ id }}</button>
+              </p>
+              <p v-if="skillTies.readBy.length">
+                <span>会读它</span>
+                <button
+                  v-for="id in skillTies.readBy"
+                  :key="id"
+                  type="button"
+                  class="jump"
+                  @click="openSkill({ id })"
+                >{{ id }}</button>
+              </p>
+            </div>
+            <article class="sheet" v-html="skillHtml" @click="onSheetClick"></article>
+          </template>
+          <SkillsMap
+            v-else
+            :skills="board.skills"
+            :picked="pickedSkillId"
+            :error="skillDocError"
+            @pick="pickedSkillId = $event"
+            @open="openSkill"
+          />
+        </template>
+
+        <template v-else-if="showPlaces">
+          <div class="places">
+            <article v-for="factory in grouped" :key="factory.id" class="card factory" :class="factory.id">
+              <header><h3>{{ factory.label }}</h3></header>
+              <div class="stages">
+                <section v-for="env in factory.items" :key="env.id" :class="env.kind">
+                  <div class="copy">
+                    <h4>{{ stageLabel(env) }}</h4>
+                    <p class="ip">{{ env.host }}</p>
+                    <p class="where">{{ env.machine }} {{ env.database }}</p>
+                    <p v-if="env.account || env.port" class="acct">
+                      <span v-if="env.account"><em>账号</em><code>{{ env.account }}</code></span>
+                      <span v-if="env.port"><em>端口</em><code>{{ env.port }}</code></span>
+                    </p>
+                  </div>
+                  <ul class="acts">
+                    <li v-for="action in actions" :key="action" :class="{ yes: allowed(env, action) }">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path v-if="action === 'query'" d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14" />
+                        <path v-else-if="action === 'procedure'" d="M8 6c-2.2 1.4-2.2 3-2.2 6s0 4.6 2.2 6M16 6c2.2 1.4 2.2 3 2.2 6s0 4.6-2.2 6" />
+                        <path v-else d="M8 6.2v11.6L18 12 8 6.2z" />
+                      </svg>
+                      <span>{{ actionName[action] }}</span>
+                      <i />
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+          </div>
+        </template>
       </template>
     </main>
-    <AiAssistant
-      v-if="loginRole === 'admin' && current !== 'agent'"
-      :get-context="aiPageContext"
-      :server-configured="!!board?.agent?.ready"
-    />
+    <AiAssistant v-if="current !== 'agent'" @open-agent="openModule('agent')" />
   </div>
 </template>
 

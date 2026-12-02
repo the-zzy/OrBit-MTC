@@ -14,19 +14,19 @@ button {
   border: 0;
   border-radius: 2px;
   background: transparent;
-  color: #3d342b;
+  color: var(--t-3d342b);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
 }
 
 button.on {
-  background: #f4efe4;
-  color: #3d342b;
+  background: var(--s-f4efe4);
+  color: var(--t-3d342b);
 }
 
 button:focus-visible {
-  outline: 2px solid #3d342b;
+  outline: 2px solid var(--b-3d342b);
   outline-offset: 2px;
 }
 
@@ -40,23 +40,23 @@ button:focus-visible {
 .kinds button {
   width: auto;
   padding: 4px 10px;
-  border: 1px solid #d4c6b4;
-  background: #f4efe4;
-  color: #3d342b;
+  border: 1px solid var(--b-d4c6b4);
+  background: var(--s-f4efe4);
+  color: var(--t-3d342b);
 }
 
 .kinds button span {
-  color: #8a7b6a;
+  color: var(--t-8a7b6a);
   font-variant-numeric: tabular-nums;
 }
 
 .kinds button.on {
-  background: #3d342b;
-  border-color: #3d342b;
-  color: #f4efe4;
+  background: var(--s-3d342b);
+  border-color: var(--b-3d342b);
+  color: var(--t-f4efe4);
 }
 
-.kinds button.on span { color: #e4d9c4; }
+.kinds button.on span { color: var(--t-e4d9c4); }
 
 .kinds .pull-area {
   margin-left: auto;
@@ -67,10 +67,10 @@ button:focus-visible {
 
 .kinds .pull-note {
   font-size: 13px;
-  color: #6f6256;
+  color: var(--t-6f6256);
 }
 
-.kinds .pull-note.bad { color: #a24a3f; }
+.kinds .pull-note.bad { color: var(--t-a24a3f); }
 
 .kinds button:disabled {
   opacity: 0.6;
@@ -87,14 +87,14 @@ button:focus-visible {
   min-height: 0;
   overflow: auto;
   padding: 8px 18px 28px;
-  background: #f4efe4;
-  border: 1px solid #d4c6b4;
+  background: var(--s-f4efe4);
+  border: 1px solid var(--b-d4c6b4);
 }
 
 .fn-read h2 {
   margin: 22px 0 8px;
   font-size: 18px;
-  color: #3d342b;
+  color: var(--t-3d342b);
 }
 
 .fn-read h3 {
@@ -104,7 +104,7 @@ button:focus-visible {
 
 .fn-read .meta {
   margin: 0 0 8px;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-family: Consolas, "Cascadia Mono", monospace;
   font-size: 13px;
 }
@@ -118,13 +118,13 @@ button:focus-visible {
 .fn-read th,
 .fn-read td {
   padding: 8px 12px;
-  border-bottom: 1px solid #e4d9c8;
+  border-bottom: 1px solid var(--b-e4d9c8);
   text-align: left;
   vertical-align: top;
 }
 
 .fn-read th {
-  background: #e4d9c4;
+  background: var(--s-e4d9c4);
   font-weight: 650;
 }
 
@@ -148,8 +148,8 @@ button:focus-visible {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: #f4efe4;
-  border-right: 1px solid #d4c6b4;
+  background: var(--s-f4efe4);
+  border-right: 1px solid var(--b-d4c6b4);
 }
 
 .value-list-nav header {
@@ -158,8 +158,8 @@ button:focus-visible {
   justify-content: space-between;
   gap: 10px;
   padding: 8px 12px;
-  background: #e4d9c4;
-  border-bottom: 1px solid #d4c6b4;
+  background: var(--s-e4d9c4);
+  border-bottom: 1px solid var(--b-d4c6b4);
 }
 
 .value-list-body {
@@ -177,20 +177,20 @@ button:focus-visible {
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  border: 1px solid #e4d9c8;
-  background: #faf6ed;
+  border: 1px solid var(--b-e4d9c8);
+  background: var(--s-faf6ed);
   cursor: pointer;
 }
 
-.value-list-item:hover { border-color: #cbbda6; }
+.value-list-item:hover { border-color: var(--b-cbbda6); }
 
 .value-list-item.on {
-  border-color: #3d342b;
-  background: #efe6d6;
+  border-color: var(--b-3d342b);
+  background: var(--s-efe6d6);
 }
 
 .value-list-item:focus-visible {
-  outline: 2px solid #3d342b;
+  outline: 2px solid var(--b-3d342b);
   outline-offset: -2px;
 }
 
@@ -203,20 +203,20 @@ button:focus-visible {
 
 .value-list-title code {
   min-width: 0;
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 12px;
   word-break: break-all;
 }
 
 .value-list-title .copied {
-  color: #4a6b3d;
+  color: var(--t-4a6b3d);
   font-size: 11px;
   white-space: nowrap;
 }
 
 .value-list-fields {
-  color: #8a7b6a;
+  color: var(--t-8a7b6a);
   font-size: 11px;
 }
 
@@ -243,7 +243,7 @@ button:focus-visible {
   max-width: calc(100% - 240px);
   display: flex;
   flex-direction: column;
-  background: #f4efe4;
+  background: var(--s-f4efe4);
 }
 
 .design-pane.grow {
@@ -256,18 +256,18 @@ button:focus-visible {
   align-items: baseline;
   gap: 8px;
   padding: 8px 12px;
-  background: #e4d9c4;
-  border-bottom: 1px solid #d4c6b4;
+  background: var(--s-e4d9c4);
+  border-bottom: 1px solid var(--b-d4c6b4);
 }
 
 .pane-name {
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-size: 13px;
   font-weight: 650;
 }
 
 .design-pane header code {
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 12px;
 }
 
@@ -283,7 +283,7 @@ button:focus-visible {
 }
 
 .design-pane header code.pane-proc:hover {
-  color: #3d342b;
+  color: var(--t-3d342b);
   text-decoration: underline;
 }
 
@@ -294,10 +294,10 @@ button:focus-visible {
   width: auto;
   padding: 1px 6px;
   font-size: 11px;
-  background: #f4efe4;
-  border: 1px solid #d4c6b4;
+  background: var(--s-f4efe4);
+  border: 1px solid var(--b-d4c6b4);
   border-radius: 2px;
-  color: #6f6256;
+  color: var(--t-6f6256);
   opacity: 0;
   transition: opacity 0.12s;
 }
@@ -307,7 +307,7 @@ button:focus-visible {
 .copy-btn:focus-visible { opacity: 1; }
 
 .design-pane header .copied {
-  color: #4a6b3d;
+  color: var(--t-4a6b3d);
   font-size: 12px;
 }
 
@@ -321,8 +321,8 @@ button:focus-visible {
 
 .field-group {
   margin-bottom: 14px;
-  border: 1px solid #e4d9c8;
-  background: #faf6ed;
+  border: 1px solid var(--b-e4d9c8);
+  background: var(--s-faf6ed);
 }
 
 .group-head {
@@ -331,8 +331,8 @@ button:focus-visible {
   justify-content: space-between;
   gap: 10px;
   padding: 4px 8px;
-  background: #efe6d6;
-  border-bottom: 1px solid #e4d9c8;
+  background: var(--s-efe6d6);
+  border-bottom: 1px solid var(--b-e4d9c8);
 }
 
 .group-toggle {
@@ -356,21 +356,21 @@ button:focus-visible {
   flex: none;
   width: 14px;
   height: 14px;
-  border: 1px solid #8a7c6b;
-  background: #fffdf8;
-  color: #3d342b;
+  border: 1px solid var(--b-8a7c6b);
+  background: var(--s-fffdf8);
+  color: var(--t-3d342b);
   font-size: 13px;
   line-height: 1;
 }
 
 .group-name {
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-size: 13px;
   font-weight: 650;
 }
 
 .group-meta {
-  color: #8a7c6b;
+  color: var(--t-8a7c6b);
   font-size: 12px;
 }
 
@@ -382,7 +382,7 @@ button:focus-visible {
 
 .method-separator {
   grid-column: 1 / -1;
-  border-top: 1px dashed #ddd0bb;
+  border-top: 1px dashed var(--b-ddd0bb);
 }
 
 .method-button {
@@ -394,10 +394,10 @@ button:focus-visible {
   gap: 3px;
   width: 100%;
   padding: 6px 8px;
-  border: 1px solid #c7b89f;
+  border: 1px solid var(--b-c7b89f);
   border-radius: 3px;
-  background: #f6efe2;
-  color: #3d342b;
+  background: var(--s-f6efe2);
+  color: var(--t-3d342b);
   font: inherit;
   font-size: 12px;
   text-align: center;
@@ -427,7 +427,7 @@ button:focus-visible {
 .method-name > .copy-btn { flex: none; }
 
 .method-button em {
-  color: #8a7b6a;
+  color: var(--t-8a7b6a);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 11px;
   font-style: normal;
@@ -436,7 +436,7 @@ button:focus-visible {
 
 .method-proc {
   max-width: 100%;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 11px;
 }
 
@@ -447,17 +447,17 @@ button:focus-visible {
 }
 
 .method-proc .copied {
-  color: #4a6b3d;
+  color: var(--t-4a6b3d);
   font-size: 11px;
 }
 
 .method-button:hover,
 .method-button.on {
-  border-color: #a8946f;
-  background: #efe4cf;
+  border-color: var(--b-a8946f);
+  background: var(--s-efe4cf);
 }
 
-.method-button.on { border-color: #3d342b; }
+.method-button.on { border-color: var(--b-3d342b); }
 
 .field {
   display: flex;
@@ -474,7 +474,7 @@ button:focus-visible {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-size: 14px;
   font-weight: 650;
 }
@@ -491,28 +491,28 @@ button:focus-visible {
 .field-label > .field-list { flex: none; }
 
 .field-label em {
-  color: #8a7b6a;
+  color: var(--t-8a7b6a);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 11px;
   font-weight: 400;
   font-style: normal;
 }
 
-.field-label.is-required { color: #3f7a34; }
-.field-label.is-required em { color: #6f9a63; }
+.field-label.is-required { color: var(--t-3f7a34); }
+.field-label.is-required em { color: var(--t-6f9a63); }
 
 .field-label .lines {
-  color: #8a7c6b;
+  color: var(--t-8a7c6b);
   font-style: normal;
   font-size: 11px;
 }
 
 .field-tag {
   padding: 0 5px;
-  border: 1px solid #cbbda6;
+  border: 1px solid var(--b-cbbda6);
   border-radius: 2px;
-  background: #efe6d6;
-  color: #6f6256;
+  background: var(--s-efe6d6);
+  color: var(--t-6f6256);
   font: inherit;
   font-size: 10px;
   font-style: normal;
@@ -523,12 +523,12 @@ button:focus-visible {
 .field-tag.copyable { cursor: pointer; }
 
 .field-tag.copyable:hover {
-  border-color: #8a7c6b;
-  color: #3d342b;
+  border-color: var(--b-8a7c6b);
+  color: var(--t-3d342b);
 }
 
 .field-list-name {
-  color: #4a6b3d;
+  color: var(--t-4a6b3d);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 11px;
   font-weight: 400;
@@ -537,12 +537,12 @@ button:focus-visible {
 }
 
 .field-list-name:hover {
-  color: #3d342b;
+  color: var(--t-3d342b);
   text-decoration: underline;
 }
 
 .field-list .copied {
-  color: #4a6b3d;
+  color: var(--t-4a6b3d);
   font-size: 11px;
   font-weight: 400;
 }
@@ -555,9 +555,9 @@ button:focus-visible {
   transform: translateX(-50%);
   margin: 0;
   padding: 7px 16px;
-  border: 1px solid #d4c6b4;
-  background: #faf6ed;
-  color: #3d342b;
+  border: 1px solid var(--b-d4c6b4);
+  background: var(--s-faf6ed);
+  color: var(--t-3d342b);
   font-size: 13px;
   line-height: 1.4;
   white-space: nowrap;
@@ -569,10 +569,10 @@ button:focus-visible {
   box-sizing: border-box;
   width: 100%;
   padding: 5px 8px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--b-d8cbb8);
   border-radius: 3px;
-  background: #f2ebdf;
-  color: #6f6256;
+  background: var(--s-f2ebdf);
+  color: var(--t-6f6256);
   font: inherit;
   font-size: 12px;
 }
@@ -589,8 +589,8 @@ button:focus-visible {
 .design-grid th,
 .design-grid td {
   padding: 6px 10px;
-  border-right: 1px solid #e4d9c8;
-  border-bottom: 1px solid #e4d9c8;
+  border-right: 1px solid var(--b-e4d9c8);
+  border-bottom: 1px solid var(--b-e4d9c8);
   text-align: left;
   white-space: nowrap;
 }
@@ -599,7 +599,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #efe6d6;
+  background: var(--s-efe6d6);
   font-weight: 650;
 }
 
@@ -608,7 +608,7 @@ button:focus-visible {
 .design-grid th .th-name {
   display: block;
   margin-top: 2px;
-  color: #8a7b6a;
+  color: var(--t-8a7b6a);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 11px;
   font-weight: 400;
@@ -619,14 +619,14 @@ button:focus-visible {
 .divider {
   flex: none;
   width: 6px;
-  background: #ddd2c0;
-  border-left: 1px solid #d4c6b4;
-  border-right: 1px solid #d4c6b4;
+  background: var(--s-ddd2c0);
+  border-left: 1px solid var(--b-d4c6b4);
+  border-right: 1px solid var(--b-d4c6b4);
   cursor: col-resize;
   touch-action: none;
 }
 
-.divider:hover { background: #d4c6b4; }
+.divider:hover { background: var(--s-d4c6b4); }
 
 :global(body.col-resizing) {
   cursor: col-resize;
@@ -641,7 +641,7 @@ button:focus-visible {
 
 .empty {
   margin: 16px 12px;
-  color: #6f6256;
+  color: var(--t-6f6256);
 }
 
 h1 {
@@ -649,7 +649,7 @@ h1 {
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #3d342b;
+  color: var(--t-3d342b);
 }
 
 .reader-bar {
@@ -671,8 +671,8 @@ h1 {
 button.back {
   width: auto;
   padding: 6px 10px;
-  background: #f4efe4;
-  border: 1px solid #d4c6b4;
+  background: var(--s-f4efe4);
+  border: 1px solid var(--b-d4c6b4);
 }
 
 .fn-ident {
@@ -685,13 +685,13 @@ button.back {
 .fn-ident code {
   padding: 2px 6px;
   border-radius: 2px;
-  background: #e4d9c4;
-  color: #3d342b;
+  background: var(--s-e4d9c4);
+  color: var(--t-3d342b);
   font-size: 12px;
 }
 
 .fn-ident span {
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
@@ -711,27 +711,27 @@ button.object-path {
   border: 0;
   border-radius: 2px;
   background: transparent;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 14px;
 }
 
-button.object-path:hover { background: #efe6d6; }
+button.object-path:hover { background: var(--s-efe6d6); }
 
 button.object-path.on {
-  background: #3d342b;
-  color: #f4efe4;
+  background: var(--s-3d342b);
+  color: var(--t-f4efe4);
 }
 
 .object-path .sep {
   margin: 0 6px;
-  color: #a99b88;
+  color: var(--t-a99b88);
 }
 
-.object-path.on .sep { color: #cbbda8; }
+.object-path.on .sep { color: var(--t-cbbda8); }
 
 .db, code {
   font-family: Consolas, "Cascadia Mono", monospace;
   font-size: 14px;
 }
 
-.banner { color: #6f6256; }
+.banner { color: var(--t-6f6256); }

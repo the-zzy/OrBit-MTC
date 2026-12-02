@@ -30,6 +30,18 @@
 
 同步后按「包装数 = 配载数 > 0」自动置 `IsManualFinish=1`。同柜订单 `JB2026110914-1`、`JB2026102609-1` 也会一起满足完成条件；其余未完成订单数量仍不等，不受影响。
 
+## 配载差异子页
+
+挂在散件订单 `KDOrderInfo`（`MTD1000000LI`）下，不新建插件。打开一张订单后，`KDOrderLoadDiffTreeView` 用 `@I_ParentPKId` 取这张单。包装数不等于配载数时按货柜行显示；两边相等时列表是空的。不写保存和删除。
+
+脚本在 `proc/`。元对象由同名表 `KDOrderLoadDiff` 走 `SysObjectDoMethod` 生成，字段组 `KDOrderLoadDiff Default Group`。2026-11-27 已挂到基板正式，元对象 `MTD1000002F3`，父级散件订单 `MTD1000000LI`。
+
+## 定时任务（每天 02:00）
+
+编排：`基板_CKD订单配载同步_2612020135.bson`（`configId = ESB_FLOW_261202001`，2026-12-02 领的平台流水号）。调用已有 `KDOrderManualSyncDoMethod`。导入前只需把 SQL 节点的「指定数据源」从 `000037` 改成基板正式。说明见 `变更说明.md`。
+
+收尾（导入 → 改数据源 → 启用 → 验证）见 [完成步骤.md](完成步骤.md)。
+
 ## 部署工具
 
 ```text

@@ -13,6 +13,8 @@ description: >-
 
 > 只查不改 → 读 `mes-meta-query`。
 > 改已有元对象 / 改过程 → 先读本技能 + `stored-procedure-rules`。
+> 标准元（列表 + 保存，`Plugin Standard.dll`，字段在 `SysMetadataField`）→ `dev-standard-metadata`。本技能的插入列名可以借，`IsFullReadOnly=1` 和 `SOB1000000TO` 不能借。
+> PDA → `dev-mobile-txn`。PC 采集页 → `dev-static-txn`。
 
 ## 参照对象
 
@@ -90,7 +92,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 
 ## 挂到界面上（两种，别混）
 
-**A. 菜单挂载（PC 端菜单树）** —— 查询元走这条路：
+**A. 菜单挂载（PC 端菜单树）** —— 查询元走这条路。插件行和菜单的列、取号、幂等在 `dev-plugin`，下面只留菜单这四列：
 
 ```sql
 INSERT INTO dbo.SysMenu (MenuId, MenuGroupId, PlugInId, MenuSequence)
@@ -102,7 +104,7 @@ VALUES (@MenuId, '<目标菜单组 MenuGroupId>', '<插件 PluginId>', '<顺序�
 - 常见组（基板 MES）：`J.WareHouse`（TV 基板仓库）、`B.Inquiry`（通用查询）、`01.SMT`（SMT 上料）。
 
 **B. PC 端页签挂载（移动事务用）** —— 走 `SysParameter` 的 `[MOBILETXN:xxx]` 参数组，
-**不是** `SysMenu`。见 `dev-static-txn` / 各事务交付说明。
+**不是** `SysMenu`。见 `dev-mobile-txn`。普通插件行见 `dev-plugin`。
 
 ## 交付物清单
 

@@ -42,16 +42,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   -Env {MCP名} -Action plugin -Key {插件命令}
 ```
 
-只记得中文名时用 `-Action search`。
+**插件查找只查标准插件**（`SysPlugIn`），排查不需要 OrDroid 插件。**查不到就是没有**：返回 `found=false` 就直接回「库里没有这个插件」，不要再用 `%关键词%` 去各张表扩展搜。只记得中文名、用户主动要找功能时才用 `-Action search`。
 
 `PluginFileName` 与类型的对应只在 `mes-meta-query` 技能「先定对象类型」维护，这里不重复。拿到类型后按下表落到梳理技能：
 
-| 类型 | survey 路径 | 没有旧稿时读 |
-|---|---|---|
-| 标准元对象 | `tasks/{MCP名}/flow/{MetadataName}/survey.md` | `.claude/skills/ops-metadata-survey/SKILL.md` |
-| 查询元对象 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-query-metadata-survey/SKILL.md` |
-| 静态事务 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-static-txn-survey/SKILL.md` |
-| 移动事务 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-mobile-txn-survey/SKILL.md` |
+| 类型 | survey 路径 | 运维（没有旧稿时读） | 开发（要新建或改时转 `/dev`） |
+|---|---|---|---|
+| 标准元对象 | `tasks/{MCP名}/flow/{MetadataName}/survey.md` | `.claude/skills/ops-metadata-survey/SKILL.md` | `.claude/skills/dev-standard-metadata/SKILL.md` |
+| 查询元对象 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-query-metadata-survey/SKILL.md` | `.claude/skills/dev-report-metadata/SKILL.md` |
+| 静态事务对象 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-static-txn-survey/SKILL.md` | `.claude/skills/dev-static-txn/SKILL.md` |
+| 移动事务对象 | `tasks/{MCP名}/flow/{PluginCommand}/survey.md` | `.claude/skills/ops-mobile-txn-survey/SKILL.md` | `.claude/skills/dev-mobile-txn/SKILL.md` |
+
+本技能只走「运维」那一列。开发列给用户要改对象时指过去，不在这里读、也不在这里做。
 
 对不上这四类就停，不要硬套。`Plugin Workflow.dll` 没有对应梳理技能，直接说明。
 

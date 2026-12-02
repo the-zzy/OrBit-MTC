@@ -32,6 +32,9 @@ ALTER PROCEDURE [dbo].[PDA_SMTKittingAudit]
     @MachineNumber NVARCHAR(50) = '' ,
     @MachineModel NVARCHAR(50) = '' ,
     @Operator NVARCHAR(100) = '' ,
+    @Capacity NVARCHAR(20) = '' ,                -- 产能/小时（页面回填字段）
+    @SMTMountName NVARCHAR(100) = '' ,           -- 站位表名称（页面回填字段）
+    @KittingMachineNumber NVARCHAR(50) = '' ,    -- 隐藏字段：本次核对的机台号（页面机台号清空后靠它）
     @Command VARCHAR(10) = 'SCAN'
 AS
 BEGIN
@@ -43,7 +46,6 @@ BEGIN
 
         DECLARE @BeginTime DATETIME = GETDATE();
         DECLARE @SMTMountId NVARCHAR(12) = '';
-        DECLARE @SMTMountName NVARCHAR(50) = '';
         DECLARE @SMTMountType NVARCHAR(20) = '';
         DECLARE @WorkcenterId NVARCHAR(12) = '';
         DECLARE @WorkcenterName NVARCHAR(50) = '';
@@ -66,6 +68,11 @@ BEGIN
         --    界面/扫码可能给 "S08 01"（空格），库里是 "S08_01"（下划线）
         --    不统一就一条都对不上，会误判成"全部未扫描"
         SET @MachineNumber = REPLACE(REPLACE(@MachineNumber, ' ', '_'), '-', '_');
+        SET @KittingMachineNumber = UPPER(LTRIM(RTRIM(@KittingMachineNumber)));
+        SET @KittingMachineNumber = REPLACE(REPLACE(@KittingMachineNumber, ' ', '_'), '-', '_');
+        -- 产能/小时、站位表名称一律由服务端现算，不信页面上的残留值
+        SET @Capacity = '';
+        SET @SMTMountName = '';
 
         ------------------------------------------------------------
         -- 0. 按钮 → 命令
@@ -80,6 +87,11 @@ BEGIN
         ELSE IF ISNULL(@Command, '') = ''
             SET @Command = 'SCAN';
 
+        -- ⚠️ 页面上的机台号在比对完成后已被清空（需求：回车比对完就清框），
+        --    点 OK 时改用隐藏字段 KittingMachineNumber（服务端比对时写进去的）。
+        IF @Command = 'OK' AND ISNULL(@KittingMachineNumber, '') <> ''
+            SET @MachineNumber = @KittingMachineNumber;
+
         ------------------------------------------------------------
         -- 0. 命令与入参校验
         ------------------------------------------------------------
@@ -89,7 +101,8 @@ BEGIN
             RETURN -1;
         END;
 
-        IF ISNULL(@MachineNumber, '') = ''
+        -- 点 OK 时机台号可能已被清空（走隐藏字段兜底），这里不拦
+        IF ISNULL(@MachineNumber, '') = '' AND @Command <> 'OK'
         BEGIN
             SET @I_ReturnMessage = N'ServerMessage:请扫描机台号!';
             RETURN -1;
@@ -197,6 +210,18 @@ BEGIN
             DECLARE @OkAbnormalCount INT = 0;
             DECLARE @OkReleaseStatus INT = 0;
 
+            -- 兜底机台号：页面机台号已清空、隐藏字段也没取到时，
+            -- 用本工单+面别最近一次核对记录上的机台号
+            IF ISNULL(@MachineNumber, '') = ''
+            BEGIN
+                SELECT TOP 1 @MachineNumber = R.MachineNumber
+                FROM    dbo.SMTKittingRelease R WITH ( NOLOCK )
+                WHERE   R.MOId = @MOId
+                AND     R.Side = @Side
+                AND     R.IsCancel = 0
+                ORDER BY R.ModifyDate DESC;
+            END;
+
             SELECT TOP 1
                     @OkReleaseId = R.SMTKittingReleaseId,
                     @OkAbnormalCount = R.AbnormalCount,
@@ -260,17 +285,28 @@ BEGIN
             AND     ShiftDate = @ShiftDate
             AND     ClosureStatus = 1;
 
-            SELECT  @MOName             AS MOName,
-                    @Side               AS Side,
-                    @MachineNumber      AS MachineNumber,
-                    0                   AS SlotTotal,
-                    0                   AS SlotOK,
-                    0                   AS AbnormalCount,
-                    0                   AS SlotDataIssue,
-                    0                   AS ReplaceCount,
-                    N'已放行'            AS KittingResult;
+            -- 站位表名称：OK 分支不重查料站表，从放行状态行上的 SMTMountId 反查
+            IF ISNULL(@SMTMountName, '') = ''
+                SELECT TOP 1 @SMTMountName = SM.SMTMountName
+                FROM    dbo.SMTMount SM WITH ( NOLOCK )
+                WHERE   SM.SMTMountId = ( SELECT TOP 1 R.SMTMountId
+                                          FROM    dbo.SMTKittingRelease R WITH ( NOLOCK )
+                                          WHERE   R.SMTKittingReleaseId = @OkReleaseId );
 
-            SET @I_ReturnMessage = N'ServerMessage:已点 OK，该机台全部放行。';
+            SELECT  @MOName                        AS MOName,
+                    @Side                          AS Side,
+                    N''                            AS MachineNumber,        -- 机台号输入框保持清空
+                    @MachineNumber                 AS KittingMachineNumber, -- 机台号存隐藏字段，点 OK / 异常清单靠它
+                    @SMTMountName                  AS SMTMountName,
+                    0                              AS SlotTotal,
+                    0                              AS SlotOK,
+                    0                              AS AbnormalCount,
+                    0                              AS SlotDataIssue,
+                    0                              AS ReplaceCount,
+                    N'已放行'                       AS KittingResult;
+
+            SET @I_ReturnMessage = N'ServerMessage:已点 OK，' + ISNULL(@ProductName, '')
+                                + N' + ' + @MOName + N' + ' + @MachineNumber + N'，全部放行。';
             RETURN 0;
         END;
 
@@ -339,6 +375,16 @@ BEGIN
                                 + N'] 对应的料站表，请检查!';
             RETURN -1;
         END;
+
+        ------------------------------------------------------------
+        -- 3.5 产能/小时（口径照旧「SMT 套料检查」：产品 + 面别 + 机型前两位）
+        ------------------------------------------------------------
+        SELECT TOP 1 @Capacity = CAST(ISNULL(C.StandardCapacity, 0) AS NVARCHAR(20))
+        FROM    dbo.SMTCapacity C WITH ( NOLOCK )
+        WHERE   C.ProductId = @ProductId
+        AND     C.Side = @Side
+        AND     LEFT(C.WorkCenterModel, 2) = LEFT(@MachineModel, 2)
+        ORDER BY C.SMTCapacityId;
 
         ------------------------------------------------------------
         -- 4. 取贴片表站位
@@ -620,25 +666,34 @@ BEGIN
         ------------------------------------------------------------
         -- 9. 结果集 2：界面字段（表头）
         --    只回页面上的字段。多余的列客户端没控件接，会被静默丢掉。
-        --    ⚠️ 机台号回传**归一化后**的值（"S08 01" → "S08_01"），
-        --       这样页面显示的跟库里一致，下次扫别的机台也不会串。
+        --    ⚠️ 机台号回传**空串**：需求是"回车比对完就清空机台号输入框"，
+        --       真正的机台号另存隐藏字段 KittingMachineNumber（点 OK / 异常清单靠它）。
         ------------------------------------------------------------
-        SELECT  @MOName             AS MOName,
-                @Side               AS Side,
-                @MachineNumber      AS MachineNumber,
-                @SlotTotal          AS SlotTotal,
-                @SlotOK             AS SlotOK,
-                @AbnormalCount      AS AbnormalCount,
-                @SlotDataIssue      AS SlotDataIssue,
-                @SlotReplace        AS ReplaceCount,
+        SELECT  @MOName                        AS MOName,
+                @Side                          AS Side,
+                N''                            AS MachineNumber,        -- 清空机台号输入框
+                @MachineNumber                 AS KittingMachineNumber, -- 机台号存隐藏字段
+                @SMTMountName                  AS SMTMountName,
+                @Capacity                      AS Capacity,
+                @SlotTotal                     AS SlotTotal,
+                @SlotOK                        AS SlotOK,
+                @AbnormalCount                 AS AbnormalCount,
+                @SlotDataIssue                 AS SlotDataIssue,
+                @SlotReplace                   AS ReplaceCount,
                 CASE WHEN @AbnormalCount > 0 THEN N'不通过' ELSE N'通过' END AS KittingResult;
 
+        -- 结论消息带上「料号 + 工单号 + 机器编码」，品质一眼看得出是哪块板子
         SET @I_ReturnMessage = CASE
                                     WHEN @AbnormalCount > 0
-                                        THEN N'ServerMessage:比对完成，异常 ' + CAST(@AbnormalCount AS NVARCHAR(10)) + N' 处，未通过。'
+                                        THEN N'ServerMessage:套料比对完成，异常 ' + CAST(@AbnormalCount AS NVARCHAR(10))
+                                           + N' 处，未通过：' + ISNULL(@ProductName, '') + N' + ' + @MOName
+                                           + N' + ' + @MachineNumber + N'。'
                                     WHEN @SlotReplace > 0
-                                        THEN N'ServerMessage:比对完成，全部正常（其中替代料 ' + CAST(@SlotReplace AS NVARCHAR(10)) + N' 个），请确认后点 OK。'
-                                    ELSE N'ServerMessage:比对完成，全部正常，请确认后点 OK。'
+                                        THEN N'ServerMessage:套料比对完成，全部正常（其中替代料 ' + CAST(@SlotReplace AS NVARCHAR(10))
+                                           + N' 个），' + ISNULL(@ProductName, '') + N' + ' + @MOName
+                                           + N' + ' + @MachineNumber + N'，请确认后点 OK。'
+                                    ELSE N'ServerMessage:套料比对完成，全部正常，' + ISNULL(@ProductName, '') + N' + '
+                                           + @MOName + N' + ' + @MachineNumber + N'，请确认后点 OK。'
                                END;
 
         DROP TABLE #KitItem;

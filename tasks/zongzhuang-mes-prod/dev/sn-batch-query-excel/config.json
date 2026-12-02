@@ -1,0 +1,31 @@
+{
+  "sites": [
+    {
+      "name": "深圳",
+      "env": "zongzhuang-mes-prod",
+      "enabled": true,
+      "collect_items": ["解码板"],
+      "note": "总装 MES 正式 OrBitXIZC @ 172.16.8.31；采集项叫「解码板」，采集值带 /工单号-序号 后缀"
+    },
+    {
+      "name": "越南",
+      "env": "vietnam-mes-prod",
+      "enabled": true,
+      "collect_items": ["一体板（解码板与电源板）"],
+      "note": "越南 TV 正式 OrBitXIZC @ 10.254.2.39（实例 VNS2037，账号 zhuozheny）；采集项叫「一体板（解码板与电源板）」，采集值无后缀"
+    },
+    {
+      "name": "墨西哥",
+      "env": "mexico-mes-prod",
+      "enabled": true,
+      "collect_items": ["解码板"],
+      "note": "墨西哥 MES 正式 TV @ 10.250.9.38；采集项叫「解码板」，采集值带 /工单号-序号 后缀"
+    }
+  ],
+  "collect_items": ["解码板"],
+  "match_mode": "both",
+  "pick": "earliest",
+  "sn_column_candidates": ["SN", "sn", "Sn", "条码", "序列号", "SerialNo", "解码板SN", "主板SN"],
+  "output_columns": ["订单号", "订单数量", "生产线体", "生产时间", "命中站点", "查询状态"],
+  "batch_size": 300
+}

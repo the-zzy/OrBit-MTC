@@ -20,8 +20,224 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-02T11:03:50+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "AgingCabinetLoadMaintStats",
+          "groups": [
+            {
+              "id": "MFG1000002X7",
+              "sequence": "01",
+              "name": "AgingCabinetLoadMaintStats Default Group",
+              "text": "",
+              "columns": 1,
+              "height": 300,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000001YJ",
+                  "sequence": "01",
+                  "name": "AssetNum",
+                  "text": "设备资产条码",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001YK",
+                  "sequence": "02",
+                  "name": "LoadCode",
+                  "text": "负载编码",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001YL",
+                  "sequence": "03",
+                  "name": "DateFrom",
+                  "text": "开始日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001YM",
+                  "sequence": "04",
+                  "name": "DateTo",
+                  "text": "结束日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM10000036Q",
+                  "sequence": "05",
+                  "name": "MaintSummary",
+                  "text": "汇总查询",
+                  "sql": "Query_AgingCabinetLoadMaintStatsDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "AssetNum,LoadCode,DateFrom,DateTo",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "AssetNum",
+                      "text": "设备资产条码"
+                    },
+                    {
+                      "name": "Descriptionx",
+                      "text": "资产描述"
+                    },
+                    {
+                      "name": "RepairCount",
+                      "text": "当前维修次数"
+                    },
+                    {
+                      "name": "ScrapCount",
+                      "text": ""
+                    },
+                    {
+                      "name": "ReplaceCount",
+                      "text": "替代料"
+                    },
+                    {
+                      "name": "LoadCode",
+                      "text": "负载编码"
+                    },
+                    {
+                      "name": "LoadSeq",
+                      "text": "序号"
+                    },
+                    {
+                      "name": "OpType",
+                      "text": "出/入"
+                    },
+                    {
+                      "name": "ScrapReason",
+                      "text": "不良原因"
+                    },
+                    {
+                      "name": "Operator",
+                      "text": "操作员"
+                    },
+                    {
+                      "name": "PersonName",
+                      "text": "检验员名称"
+                    },
+                    {
+                      "name": "OpTime",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Query_AgingCabinetLoadMaintStatsDoMethod.sql"
+                },
+                {
+                  "id": "SMM10000036R",
+                  "sequence": "10",
+                  "name": "MaintDetail",
+                  "text": "明细查询",
+                  "sql": "Query_AgingCabinetLoadMaintStatsDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "AssetNum,LoadCode,DateFrom,DateTo",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "AssetNum",
+                      "text": "设备资产条码"
+                    },
+                    {
+                      "name": "Descriptionx",
+                      "text": "资产描述"
+                    },
+                    {
+                      "name": "RepairCount",
+                      "text": "当前维修次数"
+                    },
+                    {
+                      "name": "ScrapCount",
+                      "text": ""
+                    },
+                    {
+                      "name": "ReplaceCount",
+                      "text": "替代料"
+                    },
+                    {
+                      "name": "LoadCode",
+                      "text": "负载编码"
+                    },
+                    {
+                      "name": "LoadSeq",
+                      "text": "序号"
+                    },
+                    {
+                      "name": "OpType",
+                      "text": "出/入"
+                    },
+                    {
+                      "name": "ScrapReason",
+                      "text": "不良原因"
+                    },
+                    {
+                      "name": "Operator",
+                      "text": "操作员"
+                    },
+                    {
+                      "name": "PersonName",
+                      "text": "检验员名称"
+                    },
+                    {
+                      "name": "OpTime",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Query_AgingCabinetLoadMaintStatsDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
-  ],
-  "missing": true
+  ]
 }

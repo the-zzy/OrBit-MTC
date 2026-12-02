@@ -16,8 +16,73 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "SysUserGroup",
+        "columns": [
+          {
+            "name": "UserGroupId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "用户组ID"
+          },
+          {
+            "name": "UserGroupName",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户组名称"
+          },
+          {
+            "name": "UserGroupDescription",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户组描述"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "ApplicationId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "应用系统ID"
+          },
+          {
+            "name": "IsActivity",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否激活"
+          },
+          {
+            "name": "Protected",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否保护"
+          },
+          {
+            "name": "IsHidden",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "隐藏吗?"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,7 +106,9 @@
           "file": "SysUserGroupDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "table": "2026-12-02T15:20:46+08:00"
+      }
     },
     {
       "id": "MTD10000006X",
@@ -121,8 +188,57 @@
       "sequence": "2",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "SysMenuOD",
+        "columns": [
+          {
+            "name": "SysMenuODId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "MenuGroupId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "菜单组ID"
+          },
+          {
+            "name": "OrDroidPluginId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "MenuSequence",
+            "type": "char(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "顺序"
+          },
+          {
+            "name": "AccessList",
+            "type": "varbinary(5000)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "权限字串: (0)-完全控制, '-'号可支持排除定义"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -146,7 +262,138 @@
           "file": "SysMenuODDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "table": "2026-12-02T15:20:51+08:00",
+        "style": "2026-12-02T15:20:54+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "SysMenuODTreeView",
+          "columns": [
+            {
+              "name": "SysMenuODId",
+              "text": ""
+            },
+            {
+              "name": "MenuSequence",
+              "text": "顺序"
+            },
+            {
+              "name": "OrDroidPluginCommand",
+              "text": "插件命令"
+            },
+            {
+              "name": "OrDroidPluginName",
+              "text": "插件名称"
+            },
+            {
+              "name": "OrDroidPluginDescription",
+              "text": "插件描述"
+            },
+            {
+              "name": "OrDroidPluginFileName",
+              "text": "插件文件名"
+            },
+            {
+              "name": "ReportURL",
+              "text": "报表地址"
+            }
+          ]
+        },
+        "main": {
+          "name": "SysMenuOD",
+          "groups": [
+            {
+              "id": "MFG1000002I3",
+              "sequence": "01",
+              "name": "SysMenuOD Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 400,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CCT",
+                  "sequence": "",
+                  "name": "OrDroidPluginCommand",
+                  "text": "插件命令",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "OrDroidPlugin_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CCV",
+                  "sequence": "",
+                  "name": "OrDroidPluginName",
+                  "text": "插件名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CCU",
+                  "sequence": "",
+                  "name": "OrDroidPluginId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CCS",
+                  "sequence": "",
+                  "name": "MenuSequence",
+                  "text": "顺序",
+                  "type": "char(2)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CCR",
+                  "sequence": "",
+                  "name": "AccessList",
+                  "text": "权限字串: (0)-完全控制, '-'号可支持排除定义",
+                  "type": "varbinary(5000)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "MTD100000072",
@@ -219,5 +466,5 @@
       "pulled": {}
     }
   ],
-  "missing": true
+  "channel": "PC"
 }

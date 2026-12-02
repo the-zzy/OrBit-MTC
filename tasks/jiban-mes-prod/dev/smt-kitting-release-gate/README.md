@@ -15,6 +15,7 @@
 | 3 | 把门禁插进 `PDA_SMTCheckMLotInput` / `Input2` | ✅ 已在测试库改造并实测拦截生效（正式库待授权） |
 | 4 | 移动对象与 ABNOR 界面配置 | ✅ 两处挂载都已在测试库装好 |
 | 5 | MES 报表 + 企业微信推送 | ✅ 报表三层 + 推送过程已装测试库（推送开关默认关，等群 Key） |
+| 6 | 新插件 `SMTK`（核对 + 撤销核对两个页签） | ✅ 测试库已验证并发正式库（2026-12-01）；普通插件 + OrDroid 插件都已装 |
 
 ## 一键部署（按功能分）
 
@@ -40,6 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-pr
 | `Core` | 门禁配置项 + 5 个新过程（核对/OK/清单/门禁/推送） | `Table` |
 | `Gate` | **改造 2 个上料过程**（插入门禁块）—— 改的是在线过程，最敏感 | `Core` |
 | `UI` | 移动事务对象 + PDA/PC 两处挂载（ID 按目标库实时生成） | `Core` |
+| `Plugin` | 新插件 `SMTK` + 撤销核对页面（移动事务 `SMTKittingCancel`） | `Core` `UI` |
 | `Report` | 3 个报表取数过程 + 查询元对象（3 个页签） | `Table` |
 | `Push` | 推送配置项（群机器人 Key 等） | `Core` |
 
@@ -55,11 +57,71 @@ powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-
 
 # 演练
 powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-prod -Feature Gate -DryRun
+
+# 回滚新插件 SMTK + 撤销核对页面（核对页签放回旧组「上料缺漏查询PDA」）
+powershell -NoProfile -ExecutionPolicy Bypass -File rollback.ps1 -Env jiban-mes-test -Feature Plugin
 ```
 
 回滚件是 `proc/PDA_SMTCheckMLotInput.rollback.sql`、`proc/PDA_SMTCheckMLotInput2.rollback.sql`（改造前的原始定义，已加 DROP 头，可重复执行）。
 
 > 不回滚门禁时的应急手段：把 `SysParameter` 的 `SMTKittingGateEnabled` 改成 `0`，门禁立即完全放行，不用动过程。
+
+---
+
+## 一·补、新插件 `SMTK` 与「撤销核对」（2026-12-01）
+
+**需求**：把 SMT 套料核对（新）从「上料缺漏查询PDA」插件里独立出来，发到**新插件**（普通插件 + OrDroid 插件），并加一个**撤销功能**。
+
+### PC 端：普通插件 `SMTK`
+
+| 项 | 值（正式库） |
+|---|---|
+| 插件 | `SysPlugIn` `SPI10000034L`，命令 `SMTK`，名称「（新）SMT套料核对」 |
+| 类型 | `PluginType='5'`（移动事务），`PluginFileName='PluginMESMobile.dll'` |
+| 绑定 | `PluginParameter='[MOBILETXN:SMT套料核对]'`（页签组名） |
+| 页签 1 | `SMTKittingAudit`（核对，seq `1`）—— 由旧组 `[MOBILETXN:上料缺漏查询PDA]` **迁过来**，旧行已删 |
+| 页签 2 | `SMTKittingCancel`（撤销核对，seq `2`）—— 本次新增 |
+
+> 旧插件 `SMTML`「上料缺漏查询PDA」保留（它还有 17 个别的页面），只是把核对页签移走。
+
+### PDA 端：OrDroid 插件由脚本调平台过程生成
+
+`config/Plugin.insert.sql.tpl` 的 H 段**直接调平台过程** `CreateOrDriodPluginDoMethod`（客户端「Create OrDriod Plugin」按钮背后的同一个过程），传 `@I_PKid = 新插件的 PluginId`：
+
+- 过程自己从 `SysPlugIn` 取命令/名称/页签组 → 插 `OrDroidPlugin`（命令原样抄 `SMTK`）→ 按页签组顺序插 `OrDroid_MobileObject` 页面映射 → 插一条 `SysText`；
+- 脚本侧用 `NOT EXISTS (OrDroidPlugin WHERE Command='SMTK')` 兜底，已存在就跳过（过程本身也会拒绝重复生成）；
+- **不用手写 `INSERT INTO dbo.OrDroidPlugin`**，也不需要现场点按钮。
+
+正式库结果：`OD0100000039` / `SMTK` / 「（新）SMT套料核对」，页面 seq `01`=核对、`02`=撤销核对。
+
+### 撤销核对（新的移动事务对象）
+
+| 项 | 值（正式库） |
+|---|---|
+| 移动事务 | `MBO100000197` / `SMTKittingCancel` / 「（新）SMT套料核对撤销」 |
+| 方法 | `MBOM000001QI` / `KittingCancel` / `IsHidden=0` |
+| 过程 | `PDA_SMTKittingCancel`（新） |
+| 页面字段 | 工单号 `MOName`、操作员 `Operator`、面别 `Side`、机器编号 `MachineNumber`、撤销原因 `CancelReason`、撤销结果 `CancelResult`（只读） |
+
+**口径**：作废当前「工单 + 机台 + 面别」这条**未作废**的核对状态行（`SMTKittingRelease.IsCancel=1`）及其异常明细（`SMTKittingReleaseItem.IsCancel=1`），历史行不删；同时：
+
+- 写一条流水：`ConfirmSource='EMP_CANCEL'`、`ResultStatus=4`（已撤销）、`ConfirmOperator=操作员`、`Remark=撤销本次核对：<原因>（原结论 NG/OK/待点OK）`；
+- 同班次未闭环的 NG 行置为已闭环（报表里不再挂着）；
+- 撤销后门禁查不到有效状态行 → 按「未纳管」放行，品质可以重新扫一次核对；
+- 没有可撤销的记录时直接报错，不做任何写入。
+
+### 实测（测试库 2026-12-01）
+
+| 场景 | 结果 |
+|---|---|
+| 造 NG 状态行 + 2 条异常明细 → 撤销 | 状态行 `IsCancel=1`、明细未作废行 0、流水 `EMP_CANCEL/4` ✔ |
+| 重复撤销 | 报「没有可撤销的核对记录」✔ |
+| 撤销前换正常站位 X2 | **拦截**「该机台套料未通过（异常 1 处）…当前站位 [X2] 不在异常清单内」✔ |
+| 撤销后换正常站位 X2 | **放行**（未纳管）✔ |
+
+正式库同套脚本已发，`verify.py` 两库均 **65/65 通过**（含 OrDroid 插件 4 项）。
+
+> ⚠️ 撤销没有单独的权限码，走的是移动事务/方法的 `AccessCode`（与核对页面同一个，品质权限码仍待客户提供）。
 
 ---
 

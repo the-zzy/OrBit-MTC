@@ -2,6 +2,8 @@
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { highlightShell } from '../utils/shellHighlight'
+import { deliverablesOf, isPreviewable } from '../utils/deliverables'
 
 const props = defineProps({
   message: { type: Object, required: true },
@@ -18,6 +20,9 @@ const opened = ref({})
 const grown = ref({})
 const zoom = ref(null)
 const zoomClose = ref(null)
+const preview = ref(null)
+const zipping = ref(false)
+const zipError = ref('')
 let summaryTimer = 0
 const QUIET_NAMES = new Set(['Read', 'Bash', 'Edit', 'MultiEdit', 'Write'])
 const PREVIEW_LINES = 3
@@ -54,6 +59,11 @@ function extraLines(text) {
   return Math.max(0, textLines(text).length - PREVIEW_LINES)
 }
 
+// Bash 命令按关键字着色。原样插入的是我们自己的 span，尖括号已在分词器里转义。
+function bashHtml(text) {
+  return highlightShell(text)
+}
+
 function closeZoom() {
   zoom.value = null
 }
@@ -66,7 +76,60 @@ async function openZoom(item) {
 }
 
 function onZoomKey(event) {
-  if (event.key === 'Escape') closeZoom()
+  if (event.key !== 'Escape') return
+  if (preview.value) closePreview()
+  else closeZoom()
+}
+
+const deliverables = computed(() => deliverablesOf(props.message))
+
+function fileUrl(path) {
+  return `/api/files?path=${encodeURIComponent(path)}`
+}
+
+async function openPreview(item) {
+  if (!item) return
+  preview.value = { ...item, text: '', loading: true, error: '' }
+  try {
+    const response = await fetch(fileUrl(item.path))
+    if (!response.ok) throw new Error(response.status === 404 ? '文件不在了' : '读不到文件')
+    const text = await response.text()
+    if (preview.value?.path !== item.path) return
+    preview.value.text = text.length > 200000 ? `${text.slice(0, 200000)}\n…（只显示前 20 万字）` : text
+  } catch (err) {
+    if (preview.value?.path === item.path) preview.value.error = err instanceof Error ? err.message : '读不到文件'
+  } finally {
+    if (preview.value?.path === item.path) preview.value.loading = false
+  }
+}
+
+function closePreview() {
+  preview.value = null
+}
+
+async function downloadAll() {
+  if (zipping.value) return
+  zipping.value = true
+  zipError.value = ''
+  try {
+    const response = await fetch('/api/files/zip', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paths: deliverables.value.map((item) => item.path) }),
+    })
+    if (!response.ok) throw new Error('打包失败')
+    const blob = await response.blob()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `orbit-${Date.now()}.zip`
+    link.click()
+    URL.revokeObjectURL(url)
+  } catch (err) {
+    zipError.value = err instanceof Error ? err.message : '打包失败'
+  } finally {
+    zipping.value = false
+  }
 }
 
 function onSummaryClick(event, item) {
@@ -82,7 +145,7 @@ function onSummaryClick(event, item) {
   }, 220)
 }
 
-watch(zoom, (item) => {
+watch(() => zoom.value || preview.value, (item) => {
   if (item) window.addEventListener('keydown', onZoomKey)
   else window.removeEventListener('keydown', onZoomKey)
 })
@@ -307,6 +370,29 @@ function cell(value) {
 }
 
 const meta = computed(() => props.message.meta)
+
+// token 一律按 M（百万）单位显示，三位有效数字。
+// 长对话里缓存命中会堆到几千万，原始数字又长又占地方。
+function tokens(usage) {
+  if (!usage || typeof usage !== 'object') return ''
+  const input = Number(usage.input_tokens || 0)
+  const output = Number(usage.output_tokens || 0)
+  const cacheRead = Number(usage.cache_read_input_tokens || 0)
+  const cacheWrite = Number(usage.cache_creation_input_tokens || 0)
+  const total = input + output + cacheRead + cacheWrite
+  if (!total) return ''
+  const scaled = total / 1000000
+  const text = scaled >= 1 ? scaled.toFixed(2) : scaled.toPrecision(3)
+  return `${text}M`
+}
+
+function money(cost) {
+  if (!cost || typeof cost !== 'object') return ''
+  const amount = Number(cost.total || 0)
+  if (!amount) return ''
+  const text = amount < 0.01 ? amount.toFixed(6) : amount.toFixed(4)
+  return `¥${text}`
+}
 </script>
 
 <template>
@@ -328,6 +414,8 @@ const meta = computed(() => props.message.meta)
 
       <div v-else-if="item.kind === 'text' && spokenText(item.text)" class="markdown" v-html="markdown(item.text)"></div>
 
+      <p v-else-if="item.kind === 'notice'" class="notice-line">{{ item.text }}</p>
+
       <details v-else-if="toolVisible(item)" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open ?? (toolKind(item) === 'edit' || toolKind(item) === 'write' || toolKind(item) === 'bash' || toolKind(item) === 'query')">
         <summary @click="onSummaryClick($event, item)">
           <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -346,19 +434,23 @@ const meta = computed(() => props.message.meta)
         <div v-if="toolKind(item) === 'bash'" class="tool-body io" @dblclick="openZoom(item)">
           <div class="io-part">
             <div class="io-label">IN</div>
-            <pre class="bash-in">{{ clipText((item.input || {}).command, grownOpen(index + ':in')) }}</pre>
-            <button v-if="extraLines((item.input || {}).command)" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
-              {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines((item.input || {}).command)} 行` }}
-            </button>
+            <div class="io-content">
+              <pre class="bash-in" v-html="bashHtml(clipText((item.input || {}).command, grownOpen(index + ':in')))"></pre>
+              <button v-if="extraLines((item.input || {}).command)" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
+                {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines((item.input || {}).command)} 行` }}
+              </button>
+            </div>
           </div>
           <div class="io-part">
             <div class="io-label">OUT</div>
-            <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
-            <p v-else-if="item.running" class="hint">正在执行…</p>
-            <p v-else class="hint">没有输出。</p>
-            <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
-              {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
-            </button>
+            <div class="io-content">
+              <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
+              <p v-else-if="item.running" class="hint">正在执行…</p>
+              <p v-else class="hint">没有输出。</p>
+              <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+                {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -380,39 +472,43 @@ const meta = computed(() => props.message.meta)
         <div v-else-if="toolKind(item) === 'query'" class="tool-body io" @dblclick="openZoom(item)">
           <div class="io-part">
             <div class="io-label">IN</div>
-            <pre class="sql">{{ clipText(querySql(item), grownOpen(index + ':in')) || '（没有 SQL）' }}</pre>
-            <button v-if="extraLines(querySql(item))" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
-              {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines(querySql(item))} 行` }}
-            </button>
+            <div class="io-content">
+              <pre class="sql">{{ clipText(querySql(item), grownOpen(index + ':in')) || '（没有 SQL）' }}</pre>
+              <button v-if="extraLines(querySql(item))" type="button" class="more" @click.stop="toggleGrown(index + ':in')" @dblclick.stop>
+                {{ grownOpen(index + ':in') ? '收起' : `还有 ${extraLines(querySql(item))} 行` }}
+              </button>
+            </div>
           </div>
           <div class="io-part">
             <div class="io-label">OUT</div>
-            <template v-if="parseQuery(item)">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr><th v-for="column in parseQuery(item).columns" :key="column">{{ column }}</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(row, r) in shownQueryRows(item, index)" :key="r">
-                      <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="hint">共 {{ parseQuery(item).rows.length }} 行<span v-if="parseQuery(item).source"> · {{ parseQuery(item).source }}</span></p>
-              <button v-if="parseQuery(item).rows.length > PREVIEW_LINES" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
-                {{ grownOpen(index + ':out') ? '收起' : `还有 ${parseQuery(item).rows.length - PREVIEW_LINES} 行` }}
-              </button>
-            </template>
-            <template v-else>
-              <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
-              <p v-else-if="item.running" class="hint">正在查询…</p>
-              <p v-else class="hint">没有输出。</p>
-              <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
-                {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
-              </button>
-            </template>
+            <div class="io-content">
+              <template v-if="parseQuery(item)">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th v-for="column in parseQuery(item).columns" :key="column">{{ column }}</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(row, r) in shownQueryRows(item, index)" :key="r">
+                        <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="hint">共 {{ parseQuery(item).rows.length }} 行<span v-if="parseQuery(item).source"> · {{ parseQuery(item).source }}</span></p>
+                <button v-if="parseQuery(item).rows.length > PREVIEW_LINES" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+                  {{ grownOpen(index + ':out') ? '收起' : `还有 ${parseQuery(item).rows.length - PREVIEW_LINES} 行` }}
+                </button>
+              </template>
+              <template v-else>
+                <pre v-if="item.result">{{ clipText(item.result, grownOpen(index + ':out')) }}</pre>
+                <p v-else-if="item.running" class="hint">正在查询…</p>
+                <p v-else class="hint">没有输出。</p>
+                <button v-if="item.result && extraLines(item.result)" type="button" class="more" @click.stop="toggleGrown(index + ':out')" @dblclick.stop>
+                  {{ grownOpen(index + ':out') ? '收起' : `还有 ${extraLines(item.result)} 行` }}
+                </button>
+              </template>
+            </div>
           </div>
         </div>
 
@@ -427,6 +523,24 @@ const meta = computed(() => props.message.meta)
       </details>
     </template>
 
+    <div v-if="deliverables.length" class="deliv">
+      <div class="deliv-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6l2 2h8v10H4z" /></svg>
+        <strong>核心文件</strong>
+        <span class="deliv-count">{{ deliverables.length }} 个</span>
+        <button type="button" class="deliv-zip" :disabled="zipping" @click="downloadAll">
+          {{ zipping ? '打包中…' : '打包下载' }}
+        </button>
+      </div>
+      <div v-for="item in deliverables" :key="item.path" class="deliv-row">
+        <span class="deliv-name" :title="item.path">{{ item.name }}</span>
+        <span class="deliv-dir">{{ item.dir }}</span>
+        <button v-if="isPreviewable(item.name)" type="button" class="deliv-act" @click="openPreview(item)">预览</button>
+        <a class="deliv-act" :href="fileUrl(item.path)" :download="item.name">下载</a>
+      </div>
+      <p v-if="zipError" class="deliv-error">{{ zipError }}</p>
+    </div>
+
     <Teleport to="body">
       <div v-if="zoom" class="zoom-back" @mousedown.self="closeZoom">
         <div class="zoom-panel" role="dialog" aria-modal="true" :aria-label="zoom.name || '全部内容'">
@@ -439,12 +553,16 @@ const meta = computed(() => props.message.meta)
             <div v-if="toolKind(zoom) === 'bash'" class="tool-body io flat">
               <div class="io-part">
                 <div class="io-label">IN</div>
-                <pre class="bash-in">{{ (zoom.input || {}).command }}</pre>
+                <div class="io-content">
+                  <pre class="bash-in" v-html="bashHtml((zoom.input || {}).command)"></pre>
+                </div>
               </div>
               <div class="io-part">
                 <div class="io-label">OUT</div>
-                <pre v-if="zoom.result">{{ zoom.result }}</pre>
-                <p v-else class="hint">没有输出。</p>
+                <div class="io-content">
+                  <pre v-if="zoom.result">{{ zoom.result }}</pre>
+                  <p v-else class="hint">没有输出。</p>
+                </div>
               </div>
             </div>
             <div v-else-if="toolKind(zoom) === 'edit' || toolKind(zoom) === 'write'" class="tool-body split flat">
@@ -460,24 +578,28 @@ const meta = computed(() => props.message.meta)
             <div v-else-if="toolKind(zoom) === 'query'" class="tool-body io flat">
               <div class="io-part">
                 <div class="io-label">IN</div>
-                <pre class="sql">{{ querySql(zoom) || '（没有 SQL）' }}</pre>
+                <div class="io-content">
+                  <pre class="sql">{{ querySql(zoom) || '（没有 SQL）' }}</pre>
+                </div>
               </div>
               <div class="io-part">
                 <div class="io-label">OUT</div>
-                <div v-if="parseQuery(zoom)" class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr><th v-for="column in parseQuery(zoom).columns" :key="column">{{ column }}</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="(row, r) in parseQuery(zoom).rows" :key="r">
-                        <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div class="io-content">
+                  <div v-if="parseQuery(zoom)" class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th v-for="column in parseQuery(zoom).columns" :key="column">{{ column }}</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(row, r) in parseQuery(zoom).rows" :key="r">
+                          <td v-for="(cellValue, c) in row" :key="c">{{ cell(cellValue) }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <pre v-else-if="zoom.result">{{ zoom.result }}</pre>
+                  <p v-else class="hint">没有输出。</p>
                 </div>
-                <pre v-else-if="zoom.result">{{ zoom.result }}</pre>
-                <p v-else class="hint">没有输出。</p>
               </div>
             </div>
             <div v-else class="tool-body flat">
@@ -489,36 +611,147 @@ const meta = computed(() => props.message.meta)
       </div>
     </Teleport>
 
+    <Teleport to="body">
+      <div v-if="preview" class="zoom-back" @mousedown.self="closePreview">
+        <div class="zoom-panel" role="dialog" aria-modal="true" :aria-label="preview.name">
+          <div class="zoom-bar">
+            <strong>{{ preview.name }}</strong>
+            <span>{{ preview.path }}</span>
+            <a class="deliv-act" :href="fileUrl(preview.path)" :download="preview.name">下载</a>
+            <button type="button" class="zoom-close" @click="closePreview">关闭</button>
+          </div>
+          <div class="zoom-body">
+            <p v-if="preview.loading" class="hint">读取中…</p>
+            <p v-else-if="preview.error" class="hint">{{ preview.error }}</p>
+            <pre v-else class="file-preview">{{ preview.text || '（空文件）' }}</pre>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
     <p v-if="message.error" class="tool-error">{{ message.error }}</p>
+    <details v-if="message.stderr" class="tool-stderr">
+      <summary>进程 stderr</summary>
+      <pre>{{ message.stderr }}</pre>
+    </details>
     <p v-if="meta && !quiet" class="tool-meta">
       {{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s
-      <span v-if="meta.costUsd"> · ${{ Number(meta.costUsd).toFixed(4) }}</span>
+      <span v-if="money(meta.cost)" :title="'按 ' + (meta.cost.basis || '') + ' 折算'"> · {{ money(meta.cost) }}</span>
+      <span v-if="tokens(meta.usage)"> · {{ tokens(meta.usage) }}</span>
+      <span v-if="meta.traceId" class="trace-id" :title="'trace ' + meta.traceId"> · trace {{ meta.traceId.slice(0, 8) }}</span>
+      <span v-if="meta.exitCode" class="tool-error-code"> · 退出码 {{ meta.exitCode }}</span>
     </p>
   </div>
 </template>
 
 <style scoped>
 .transcript { display: flex; flex-direction: column; gap: 8px; }
-.transcript :deep(.markdown) { font-size: 13.5px; line-height: 1.65; }
+.transcript :deep(.markdown) { font-size: 13px; line-height: 1.55; }
 
-.thought { border-left: 2px solid #cfc4b2; padding: 2px 0 2px 10px; }
-.thought.live { border-left-color: #7d9a84; }
+/* markdown 里的标题、表格、列表都走浏览器默认值的话，h2 会到 1.5em，
+   整段回复的标题比正文大一大截。这里统一压到正文的档次上。 */
+.markdown :deep(h1),
+.markdown :deep(h2),
+.markdown :deep(h3),
+.markdown :deep(h4) {
+  margin: 10px 0 4px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--t-3d342b);
+}
+.markdown :deep(h1) { font-size: 14.5px; }
+.markdown :deep(h2) { font-size: 13.5px; }
+.markdown :deep(h3) { font-size: 13px; }
+.markdown :deep(h4) { font-size: 12.5px; }
+.markdown :deep(h1:first-child),
+.markdown :deep(h2:first-child),
+.markdown :deep(h3:first-child) { margin-top: 0; }
+
+.markdown :deep(p) { margin: 4px 0; }
+.markdown :deep(ul),
+.markdown :deep(ol) { margin: 4px 0; padding-left: 20px; }
+.markdown :deep(li) { margin: 1px 0; }
+.markdown :deep(li > p) { margin: 1px 0; }
+.markdown :deep(blockquote) {
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--b-cfc4b2);
+  color: var(--t-6f6256);
+}
+.markdown :deep(code) {
+  padding: 1px 5px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 4px;
+  background: var(--s-f4efe5);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.markdown :deep(pre) {
+  margin: 6px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 6px;
+  background: var(--s-f4efe5);
+  overflow: auto;
+}
+.markdown :deep(pre code) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 11.5px;
+}
+.markdown :deep(a) { color: var(--t-6ba4ee); }
+.markdown :deep(table) {
+  margin: 6px 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.markdown :deep(th),
+.markdown :deep(td) {
+  padding: 4px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  text-align: left;
+}
+.markdown :deep(th) {
+  background: var(--s-efe8db);
+  color: var(--t-3f5748);
+  font-weight: 650;
+  text-align: center;
+}
+.markdown :deep(hr) { margin: 12px 0; border: 0; border-top: 1px solid var(--b-e3d9c6); }
+
+/* 正文主体留卡片底色，思考条和结尾句共用浅底色带，形成上中下三块 */
+.markdown :deep(p:last-of-type) {
+  margin: 3px 0 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--s-f1ede2);
+}
+
+.thought {
+  padding: 5px 10px;
+  border-left: 2px solid var(--b-cfc4b2);
+  border-radius: 8px;
+  background: var(--s-f1ede2);
+}
+.thought.live { border-left-color: var(--b-7d9a84); }
 .thought-bar {
   display: flex; align-items: center; gap: 7px;
-  padding: 0; border: 0; background: none; color: #8a7f71;
+  padding: 0; border: 0; background: none; color: var(--t-8a7f71);
   font: inherit; font-size: 12px; cursor: pointer;
 }
 .chev {
   width: 0; height: 0;
   border-top: 3.5px solid transparent;
   border-bottom: 3.5px solid transparent;
-  border-left: 5px solid #b3a795;
+  border-left: 5px solid var(--b-b3a795);
   transition: transform 0.18s ease;
 }
 .thought.open .chev { transform: rotate(90deg); }
-.thought-dot { background: #b3a795; }
+.thought-dot { background: var(--s-b3a795); }
 .thought.live .thought-dot {
-  background: #496552;
+  background: var(--s-496552);
   animation: thought-pulse 1.1s ease-in-out infinite;
 }
 .thought-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
@@ -526,11 +759,11 @@ const meta = computed(() => props.message.meta)
 .thought-clip { min-height: 0; overflow: hidden; }
 .thought-text {
   margin: 6px 0 2px; max-height: 140px; overflow: auto;
-  color: #8a7f71; font-size: 12.5px; line-height: 1.65; font-style: italic; white-space: pre-wrap;
+  color: var(--t-8a7f71); font-size: 12.5px; line-height: 1.65; font-style: italic; white-space: pre-wrap;
 }
 .caret {
   display: inline-block; width: 6px; height: 0.95em; margin-left: 2px;
-  background: #7d9a84; vertical-align: text-bottom; animation: thought-blink 1s steps(1) infinite;
+  background: var(--s-7d9a84); vertical-align: text-bottom; animation: thought-blink 1s steps(1) infinite;
 }
 @keyframes thought-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -542,86 +775,199 @@ const meta = computed(() => props.message.meta)
 }
 
 .tool {
-  border: 1px solid #ded4c4; border-radius: 9px; overflow: hidden; background: #f8f4ea;
+  border: 1px solid var(--b-ded4c4); border-radius: 9px; overflow: hidden; background: var(--s-f8f4ea);
 }
-.tool.failed { border-color: #d3a49e; }
+.tool.failed { border-color: var(--b-d3a49e); }
 .tool summary {
   display: flex; align-items: center; gap: 8px;
-  padding: 7px 10px; background: #f1ebe0; cursor: pointer; list-style: none;
+  padding: 7px 10px; background: var(--s-f1ebe0); cursor: pointer; list-style: none;
 }
 .tool summary::-webkit-details-marker { display: none; }
-.tool-icon { width: 14px; height: 14px; flex: none; fill: none; stroke: #7d7264; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool-title { flex: none; color: #3f5748; font-size: 12.5px; font-weight: 650; }
+.tool-icon { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--t-7d7264); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tool-title { flex: none; color: var(--t-3f5748); font-size: 12.5px; font-weight: 650; }
 .tool-summary {
-  flex: 1; min-width: 0; overflow: hidden; color: #8a7f71; font-size: 11.5px;
+  flex: 1; min-width: 0; overflow: hidden; color: var(--t-8a7f71); font-size: 11.5px;
   font-family: ui-monospace, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap;
 }
-.tool-state { flex: none; color: #8a7f71; font-size: 11px; }
-.tool-state.bad { color: #a3423a; }
-.tool-body { border-top: 1px solid #ded4c4; cursor: zoom-in; }
+.tool-state { flex: none; color: var(--t-8a7f71); font-size: 11px; }
+.tool-state.bad { color: var(--t-a3423a); }
+.tool-body { border-top: 1px solid var(--b-ded4c4); cursor: zoom-in; }
 .tool-body.flat { cursor: auto; border-top: 0; }
 
 .tool-body pre {
   margin: 0; padding: 9px 11px; max-height: 260px; overflow: auto;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word; color: #3f3a33;
+  white-space: pre-wrap; word-break: break-word; color: var(--t-3f3a33);
 }
-.tool-body pre.sql { background: #f4efe5; }
+.tool-body pre.sql { background: var(--s-f4efe5); }
 
-.io-part + .io-part { border-top: 1px solid #e0d6c6; }
+.io-part {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+}
+.io-part + .io-part { border-top: 1px solid var(--b-e0d6c6); }
 .io-label {
-  padding: 6px 11px 0;
-  color: #6d6458;
-  font-size: 11px;
+  padding: 11px 10px 0 12px;
+  border-right: 1px solid var(--b-e0d6c6);
+  color: var(--t-6d6458);
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
+.io-content { min-width: 0; }
 .bash-in {
-  background: #2f3330;
-  color: #e8e4da;
+  background: var(--s-2f3330);
+  color: var(--t-e8e4da);
 }
+/* 命令块底色固定是深色，配色不跟主题翻转，直接写死一套高对比颜色。 */
+.sh-cmd { color: #7fd6a3; font-weight: 600; }
+.sh-kw { color: #6ba4ee; }
+.sh-str { color: #d9a441; }
+.sh-var { color: #c58af9; }
+.sh-op { color: #9aa4aa; font-weight: 600; }
+.sh-flag { color: #e8e4da; }
+.sh-comment { color: #7d7a74; font-style: italic; }
 .more {
   display: block;
   width: 100%;
   padding: 4px 11px 6px;
   border: 0;
   background: transparent;
-  color: #6d6458;
+  color: var(--t-6d6458);
   font: inherit;
   font-size: 11.5px;
   text-align: left;
   cursor: pointer;
 }
-.more:hover { color: #3f5748; }
+.more:hover { color: var(--t-3f5748); }
 
 .split.tall { max-height: 360px; overflow: auto; }
 .split-head, .split-row { display: grid; grid-template-columns: 1fr 1fr; }
 .split-head {
   position: sticky; top: 0; z-index: 1;
-  background: #efe8db; color: #5c5347; font-size: 11px; font-weight: 650;
+  background: var(--s-efe8db); color: var(--t-5c5347); font-size: 11px; font-weight: 650;
 }
 .split-head span { padding: 4px 8px; }
-.split-head span + span, .split-cell + .split-cell { border-left: 1px solid #e0d6c6; }
+.split-head span + span, .split-cell + .split-cell { border-left: 1px solid var(--b-e0d6c6); }
 .split-cell {
   padding: 1px 8px; min-width: 0;
   font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
-  white-space: pre-wrap; word-break: break-word; color: #3f3a33;
+  white-space: pre-wrap; word-break: break-word; color: var(--t-3f3a33);
 }
-.split-cell.del { background: #f6d4ce; color: #8d2f28; text-decoration: line-through; }
-.split-cell.add { background: #d5efd2; color: #1d6a32; }
-.split-cell.gap { color: #a49a8c; font-style: italic; }
-.split-cell.pad { background: #f7f3eb; }
+.split-cell.del { background: var(--s-f6d4ce); color: var(--t-8d2f28); text-decoration: line-through; }
+.split-cell.add { background: var(--s-d5efd2); color: var(--t-1d6a32); }
+.split-cell.gap { color: var(--t-a49a8c); font-style: italic; }
+.split-cell.pad { background: var(--s-f7f3eb); }
 
 .table-wrap { max-height: 280px; overflow: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-th, td { padding: 5px 9px; border-bottom: 1px solid #e8e0d2; text-align: left; white-space: nowrap; }
-th { position: sticky; top: 0; background: #efe8db; color: #5c5347; font-weight: 600; }
-td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
+th, td { padding: 5px 9px; border-bottom: 1px solid var(--b-e8e0d2); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--s-efe8db); color: var(--t-5c5347); font-weight: 600; }
+td { font-family: ui-monospace, Consolas, monospace; color: var(--t-3f3a33); }
 
-.hint { margin: 8px 11px; color: #8a7f71; font-size: 11.5px; }
-.tool-meta { margin: 2px 0 0; color: #8a7f71; font-size: 11px; }
-.tool-error { margin: 0; color: #a33; font-size: 12px; }
+.hint { margin: 8px 11px; color: var(--t-8a7f71); font-size: 11.5px; }
+.tool-meta { margin: 2px 0 0; color: var(--t-8a7f71); font-size: 11px; }
+.trace-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.notice-line { margin: 2px 0; padding: 5px 9px; border-left: 2px solid var(--b-c8a45c); background: var(--s-f7f1e2); color: var(--t-6f6256); font-size: 12px; }
+.tool-error-code { color: var(--t-a4453c); }
+.tool-stderr { margin: 4px 0 0; font-size: 11px; color: var(--t-8a7f71); }
+.tool-stderr summary { cursor: pointer; }
+.tool-stderr pre { margin: 4px 0 0; padding: 6px 8px; background: var(--s-f6f1e8); border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
+.tool-error { margin: 0; color: var(--t-aa3333); font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.deliv {
+  border: 1px solid var(--b-ded4c4);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--s-f8f4ea);
+}
+.deliv-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  background: var(--s-f1ebe0);
+  border-bottom: 1px solid var(--b-ded4c4);
+}
+.deliv-head svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: var(--t-7d9a84);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.deliv-head strong { color: var(--t-3f5748); font-size: 12.5px; font-weight: 650; }
+.deliv-count { color: var(--t-8a7f71); font-size: 11px; }
+.deliv-zip {
+  margin-left: auto;
+  padding: 2px 9px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 999px;
+  background: var(--s-fdfaf3);
+  color: var(--t-496552);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.deliv-zip:hover:not(:disabled) { border-color: var(--b-496552); background: var(--s-e2ecdf); }
+.deliv-zip:disabled { color: var(--t-b3a795); cursor: default; }
+.deliv-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--b-e8e0d2);
+}
+.deliv-head + .deliv-row { border-top: 0; }
+.deliv-name {
+  max-width: 45%;
+  overflow: hidden;
+  color: var(--t-3d342b);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deliv-dir {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--t-8a7f71);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deliv-act {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 999px;
+  background: var(--s-fdfaf3);
+  color: var(--t-496552);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.deliv-act:hover { border-color: var(--b-496552); background: var(--s-e2ecdf); }
+.deliv-error { margin: 4px 10px 8px; color: var(--t-a3423a); font-size: 11.5px; }
+.file-preview {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--t-3f3a33);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
 .zoom-back {
   position: fixed;
@@ -631,7 +977,7 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   align-items: center;
   justify-content: center;
   padding: 28px 18px;
-  background: rgba(47, 42, 36, 0.46);
+  background: rgba(var(--shadow-rgb), 0.46);
 }
 .zoom-panel {
   display: flex;
@@ -639,25 +985,25 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   width: min(960px, 100%);
   max-height: min(86vh, 900px);
   overflow: hidden;
-  background: #f8f4ea;
-  border: 1px solid #ded4c4;
+  background: var(--s-f8f4ea);
+  border: 1px solid var(--b-ded4c4);
   border-radius: 12px;
-  box-shadow: 0 18px 50px rgba(47, 42, 36, 0.28);
+  box-shadow: 0 18px 50px rgba(var(--shadow-rgb), 0.28);
 }
 .zoom-bar {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: #f1ebe0;
-  border-bottom: 1px solid #ded4c4;
+  background: var(--s-f1ebe0);
+  border-bottom: 1px solid var(--b-ded4c4);
 }
-.zoom-bar strong { flex: none; color: #3f5748; font-size: 13px; }
+.zoom-bar strong { flex: none; color: var(--t-3f5748); font-size: 13px; }
 .zoom-bar span {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: #8a7f71;
+  color: var(--t-8a7f71);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
   text-overflow: ellipsis;
@@ -668,12 +1014,12 @@ td { font-family: ui-monospace, Consolas, monospace; color: #3f3a33; }
   padding: 4px 8px;
   border: 0;
   background: transparent;
-  color: #5c5347;
+  color: var(--t-5c5347);
   font: inherit;
   font-size: 12.5px;
   cursor: pointer;
 }
-.zoom-close:hover { color: #3f5748; }
+.zoom-close:hover { color: var(--t-3f5748); }
 .zoom-body { min-height: 0; overflow: auto; }
 .zoom-body .tool-body pre,
 .zoom-body .table-wrap,

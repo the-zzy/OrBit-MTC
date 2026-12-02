@@ -8,162 +8,54 @@ const props = defineProps({
 })
 const emit = defineEmits(['open', 'pick'])
 
-const ORDER = {
-  entry: ['dev', 'ops'],
-  base: ['mes-db', 'sql-query-safety', 'mes-meta-query'],
-  survey: ['ops-metadata-survey', 'ops-query-metadata-survey', 'ops-static-txn-survey', 'ops-mobile-txn-survey'],
-  work: ['dev-create-table', 'dev-kanban-echart', 'dev-api-interface', 'dev-label-mrt', 'dev-utils-toolkit', 'dev-frontend-design'],
-}
-const LANE_LABEL = {
-  entry: '入口',
-  base: '定库',
-  survey: '梳理',
-  work: '接着做',
-}
-
-function sortLane(list, key) {
-  const rank = new Map(ORDER[key].map((id, index) => [id, index]))
-  return [...list].sort((a, b) => (rank.get(a.id) ?? 100) - (rank.get(b.id) ?? 100) || a.id.localeCompare(b.id))
+const LANES = [
+  { key: 1, label: '入口', step: '1', hint: '用户敲 /dev 或 /ops 进这里，只做调度' },
+  { key: 2, label: '先读', step: '2', hint: '定库和安全判定，两边都要先读' },
+  { key: 3, label: '接着做', step: '3', hint: '具体干活的技能' },
+]
+const GROUP_LABEL = {
+  dev: 'dev 下的',
+  ops: 'ops 下的',
+  shared: '通用的',
 }
 
 const model = computed(() => {
   const skills = props.skills || []
   const byId = new Map(skills.map((skill) => [skill.id, skill]))
-  const readsOf = (skill) => (skill?.reads || []).filter((id) => byId.has(id))
-  // 点名达到 6 份的是入口。dev、ops 目前落在这里。
-  const entries = skills.filter((skill) => readsOf(skill).length >= 6)
-  const entryIds = new Set(entries.map((skill) => skill.id))
-  const foundation = new Set()
-  const color = new Map()
-
-  function walk(id, stack) {
-    color.set(id, 1)
-    stack.push(id)
-    for (const next of readsOf(byId.get(id))) {
-      if (entryIds.has(next)) continue
-      if (color.get(next) === 1) {
-        const at = stack.indexOf(next)
-        for (const item of stack.slice(at)) foundation.add(item)
-      } else if (!color.has(next)) walk(next, stack)
-    }
-    stack.pop()
-    color.set(id, 2)
-  }
-
-  for (const skill of skills) {
-    if (!entryIds.has(skill.id) && !color.has(skill.id)) walk(skill.id, [])
-  }
-
-  const base = []
-  const survey = []
-  const work = []
-  const lane = new Map()
-  for (const skill of entries) lane.set(skill.id, 'entry')
-  for (const skill of skills) {
-    if (entryIds.has(skill.id)) continue
-    if (foundation.has(skill.id)) {
-      base.push(skill)
-      lane.set(skill.id, 'base')
-    } else if (skill.id.endsWith('-survey')) {
-      survey.push(skill)
-      lane.set(skill.id, 'survey')
-    } else {
-      work.push(skill)
-      lane.set(skill.id, 'work')
-    }
-  }
-
-  const lanes = {
-    entry: sortLane(entries, 'entry'),
-    base: sortLane(base, 'base'),
-    survey: sortLane(survey, 'survey'),
-    work: sortLane(work, 'work'),
-  }
-  const rank = new Map()
-  for (const key of ['entry', 'base', 'survey', 'work']) {
-    for (const skill of lanes[key]) rank.set(skill.id, rank.size)
-  }
-
-  const edges = []
+  const lanes = LANES.map((lane) => ({ ...lane, groups: [] }))
   const incoming = new Map(skills.map((skill) => [skill.id, []]))
+
   for (const skill of skills) {
-    for (const to of readsOf(skill)) {
-      edges.push({ from: skill.id, to })
+    const lane = lanes.find((item) => item.key === (skill.layer ?? 3)) || lanes[2]
+    let group = lane.groups.find((item) => item.key === skill.group)
+    if (!group) {
+      group = { key: skill.group, label: GROUP_LABEL[skill.group] || '', skills: [] }
+      lane.groups.push(group)
+    }
+    group.skills.push(skill)
+  }
+
+  for (const skill of skills) {
+    for (const to of skill.reads || []) {
+      if (!byId.has(to)) continue
       incoming.get(to).push(skill.id)
     }
   }
 
-  return { ...lanes, edges, incoming, entryIds, foundation, byId, lane, rank }
+  return { byId, lanes, incoming }
 })
 
-const columns = computed(() => [
-  { key: 'entry', label: '入口', skills: model.value.entry },
-  { key: 'base', label: '先读', skills: model.value.base },
-  { key: 'survey', label: '梳理', skills: model.value.survey },
-  { key: 'work', label: '接着做', skills: model.value.work },
-])
-
-const pickedSkill = computed(() => model.value.byId.get(props.picked) || null)
-
-const neighborhood = computed(() => {
-  if (!props.picked) return new Set()
-  const next = new Set([props.picked])
-  for (const edge of model.value.edges) {
-    if (edge.from === props.picked) next.add(edge.to)
-    if (edge.to === props.picked) next.add(edge.from)
-  }
-  return next
+const detail = computed(() => {
+  const id = props.picked
+  if (!id) return null
+  const skill = model.value.byId.get(id)
+  if (!skill) return null
+  const reads = (skill.reads || []).filter((to) => model.value.byId.has(to))
+  return { skill, reads, readBy: model.value.incoming.get(id) || [] }
 })
-
-function isExtra(edge) {
-  if (model.value.entryIds.has(edge.from) || model.value.entryIds.has(edge.to)) return false
-  if (model.value.foundation.has(edge.to)) return false
-  return true
-}
-
-function extraReads(skill) {
-  return (skill.reads || []).filter((id) => model.value.byId.has(id) && isExtra({ from: skill.id, to: id }))
-}
-
-const citations = computed(() => {
-  const groups = new Map()
-  for (const edge of model.value.edges) {
-    if (!isExtra(edge)) continue
-    if (!groups.has(edge.from)) groups.set(edge.from, [])
-    groups.get(edge.from).push(edge.to)
-  }
-  return [...groups.entries()]
-    .sort((a, b) => (model.value.rank.get(a[0]) ?? 999) - (model.value.rank.get(b[0]) ?? 999))
-    .map(([from, tos]) => ({ from, tos }))
-})
-
-function groupIds(ids) {
-  const buckets = ['entry', 'base', 'survey', 'work']
-    .map((lane) => ({
-      label: LANE_LABEL[lane],
-      ids: ids.filter((id) => model.value.lane.get(id) === lane),
-    }))
-    .filter((bucket) => bucket.ids.length)
-  if (buckets.length <= 1 || ids.length <= 4) return [{ label: '', ids }]
-  return buckets
-}
-
-const readGroups = computed(() => groupIds(pickedSkill.value?.reads || []))
-const readByGroups = computed(() => {
-  if (!pickedSkill.value) return []
-  const ids = [...(model.value.incoming.get(pickedSkill.value.id) || [])]
-  ids.sort((a, b) => (model.value.rank.get(a) ?? 999) - (model.value.rank.get(b) ?? 999))
-  return groupIds(ids)
-})
-const readByEmpty = computed(() => !readByGroups.value.some((group) => group.ids.length))
 
 function stationClass(id) {
-  if (!props.picked) return {}
-  return {
-    on: props.picked === id,
-    near: neighborhood.value.has(id) && props.picked !== id,
-    dim: !neighborhood.value.has(id),
-  }
+  return { on: props.picked === id }
 }
 
 function onStation(skill, event) {
@@ -173,10 +65,6 @@ function onStation(skill, event) {
     return
   }
   emit('pick', skill.id)
-}
-
-function onColumnsClick(event) {
-  if (!event.target.closest('button')) emit('pick', '')
 }
 
 function onKey(event) {
@@ -192,83 +80,86 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
     <p v-if="error" class="banner">{{ error }}</p>
     <p v-else-if="!skills.length" class="banner">还没有技能。</p>
 
-    <div v-else class="frame">
-      <div class="columns" @click="onColumnsClick">
-        <section v-for="column in columns" :key="column.key" class="lane">
-          <h2>{{ column.label }}</h2>
-          <button
-            v-for="skill in column.skills"
-            :key="skill.id"
-            type="button"
-            class="station"
-            :class="stationClass(skill.id)"
-            :aria-pressed="picked === skill.id"
-            @click="onStation(skill, $event)"
-            @dblclick.stop="emit('open', skill)"
-          >
-            <span class="sid">{{ skill.name }}</span>
-            <span v-if="extraReads(skill).length" class="ties">先读 {{ extraReads(skill).join('、') }}</span>
-          </button>
-        </section>
-      </div>
+    <div v-else class="layers">
+      <section v-for="lane in model.lanes" :key="lane.key" class="layer">
+        <header class="layer-head">
+          <span class="step">{{ lane.step }}</span>
+          <div class="head-text">
+            <h2>{{ lane.label }}</h2>
+            <p class="hint">{{ lane.hint }}</p>
+          </div>
+        </header>
 
-      <footer class="band">
-        <template v-if="pickedSkill">
-          <div class="band-top">
-            <div>
-              <h2 class="picked-name">{{ pickedSkill.name }}</h2>
-              <p v-if="pickedSkill.description" class="desc">{{ pickedSkill.description }}</p>
-            </div>
-            <button type="button" class="open" @click="emit('open', pickedSkill)">打开</button>
+        <div v-for="group in lane.groups" :key="group.key" class="group">
+          <p v-if="group.label" class="group-label">{{ group.label }}</p>
+          <div class="cards">
+            <button
+              v-for="skill in group.skills"
+              :key="skill.id"
+              type="button"
+              class="station"
+              :class="stationClass(skill.id)"
+              :aria-pressed="props.picked === skill.id"
+              @click="onStation(skill, $event)"
+              @dblclick.stop="emit('open', skill)"
+            >
+              <span class="sid">{{ skill.title || skill.name }}</span>
+              <span class="tid">{{ skill.id }}</span>
+            </button>
           </div>
-          <div class="pair" :class="{ stack: readGroups.length > 1 || readByGroups.length > 1 }">
-            <div>
-              <h3>先读</h3>
-              <p v-if="!(pickedSkill.reads || []).length" class="none">不引用其他技能</p>
-              <div v-else class="groups" :class="{ spread: readGroups.length > 1 }">
-                <div v-for="(group, index) in readGroups" :key="group.label || index">
-                  <p v-if="group.label" class="group-label">{{ group.label }}</p>
-                  <p class="names">
-                    <button
-                      v-for="id in group.ids"
-                      :key="id"
-                      type="button"
-                      class="linkish"
-                      @click="emit('pick', id)"
-                    >{{ id }}</button>
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>会读它</h3>
-              <p v-if="readByEmpty" class="none">没有其他技能引用它</p>
-              <div v-else class="groups" :class="{ spread: readByGroups.length > 1 }">
-                <div v-for="(group, index) in readByGroups" :key="`by-${group.label || index}`">
-                  <p v-if="group.label" class="group-label">{{ group.label }}</p>
-                  <p class="names">
-                    <button
-                      v-for="id in group.ids"
-                      :key="id"
-                      type="button"
-                      class="linkish"
-                      @click="emit('pick', id)"
-                    >{{ id }}</button>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </template>
-        <template v-else>
-          <h2 class="band-title">谁先读谁</h2>
-          <p class="lead">入口点名下一份。先读的三份互相引用，用来定库。右边分成梳理和接着做。</p>
-          <p v-for="item in citations" :key="item.from" class="cite">
-            <button type="button" class="linkish" @click="emit('pick', item.from)">{{ item.from }}</button>{{ ' 会先读 ' }}<template v-for="(to, index) in item.tos" :key="to"><button type="button" class="linkish" @click="emit('pick', to)">{{ to }}</button><template v-if="index < item.tos.length - 1">、</template></template>
-          </p>
-        </template>
-      </footer>
+        </div>
+      </section>
     </div>
+
+    <footer class="band">
+      <template v-if="detail">
+        <div class="band-top">
+          <div>
+            <h2 class="picked-name">{{ detail.skill.title || detail.skill.name }}</h2>
+            <p class="tid-line">{{ detail.skill.id }}</p>
+            <p v-if="detail.skill.description" class="desc">{{ detail.skill.description }}</p>
+          </div>
+          <button type="button" class="open" @click="emit('open', detail.skill)">打开</button>
+        </div>
+        <div class="pair">
+          <div>
+            <h3>它先读</h3>
+            <p v-if="!detail.reads.length" class="none">不引用其他技能</p>
+            <p v-else class="names">
+              <button
+                v-for="id in detail.reads"
+                :key="id"
+                type="button"
+                class="linkish"
+                @click="emit('pick', id)"
+              >{{ id }}</button>
+            </p>
+          </div>
+          <div>
+            <h3>谁先读它</h3>
+            <p v-if="!detail.readBy.length" class="none">没有其他技能引用它</p>
+            <p v-else class="names">
+              <button
+                v-for="id in detail.readBy"
+                :key="id"
+                type="button"
+                class="linkish"
+                @click="emit('pick', id)"
+              >{{ id }}</button>
+            </p>
+          </div>
+        </div>
+      </template>
+
+      <template v-else>
+        <h2 class="band-title">三层怎么走</h2>
+        <p class="lead">
+          第一层 <code>dev</code> 和 <code>ops</code> 是入口，只做调度。第二层
+          <code>mes-db</code> 定库、<code>sql-query-safety</code> 判安全，两边都要先读。第三层才是具体干活的技能。
+          点任意一张卡片看它的关系，再点一次打开全文。
+        </p>
+      </template>
+    </footer>
   </section>
 </template>
 
@@ -277,36 +168,77 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: 18px;
 }
 
-.frame {
+.layers {
   display: flex;
   flex-direction: column;
-  background: #f4efe4;
-  border: 1px solid #d4c6b4;
+  gap: 18px;
 }
 
-.columns {
-  display: grid;
-  grid-template-columns: minmax(132px, 0.72fr) minmax(196px, 1fr) minmax(210px, 1.08fr) minmax(228px, 1.22fr);
+.layer {
+  background: var(--s-f4efe4);
+  border: 1px solid var(--b-d4c6b4);
+  padding: 16px 18px 18px;
 }
 
-.lane {
-  padding: 16px 16px 18px;
-}
-
-.lane + .lane { border-left: 1px solid #e4d9c8; }
-
-.lane h2 {
-  display: inline-block;
+.layer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 14px;
-  padding: 4px 12px;
-  border-radius: 8px;
-  background: #e4d9c4;
-  color: #3d342b;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--s-3d342b);
+  color: var(--t-f4efe4);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.head-text {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.layer-head h2 {
+  margin: 0;
+  color: var(--t-3d342b);
   font-size: 15px;
   font-weight: 650;
-  line-height: 1.3;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--t-6f6256);
+}
+
+.group + .group { margin-top: 14px; }
+
+.group-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--t-8a7b6a);
+  letter-spacing: 0.02em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px 14px;
 }
 
 button.station {
@@ -315,79 +247,79 @@ button.station {
   align-items: flex-start;
   gap: 2px;
   width: 100%;
-  margin: 0 0 4px;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  color: #3d342b;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--b-e4d9c8);
+  border-radius: 4px;
+  background: var(--s-fbf7ee);
+  color: var(--t-3d342b);
   text-align: left;
   white-space: normal;
 }
 
-button.station:hover { background: #efe6d6; }
-button.station.on { background: #3d342b; color: #f4efe4; }
-button.station.on:hover { background: #2c261f; }
-button.station.near { background: #e4d9c4; }
-button.station.near:hover { background: #ddd2bc; }
-button.station.dim { color: #6f6256; }
-button.station.dim:hover { background: transparent; }
+button.station:hover {
+  border-color: var(--b-a9b8a5);
+  background: var(--s-efe6d6);
+}
+
+button.station.on {
+  border-color: var(--s-3d342b);
+  background: var(--s-3d342b);
+  color: var(--t-f4efe4);
+}
 
 .sid {
-  font-family: "Cascadia Mono", Consolas, monospace;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
-.ties {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #6f6256;
+.tid {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  color: var(--t-8a7b6a);
+  letter-spacing: -0.02em;
 }
 
-button.station.on .ties { color: #e7e0d2; }
+button.station.on .tid { color: var(--t-d8cfbe); }
 
 .band {
-  flex: none;
-  border-top: 1px solid #e4d9c8;
+  position: relative;
+  border: 1px solid var(--b-d4c6b4);
+  background: var(--s-f4efe4);
   padding: 16px 18px 18px;
 }
 
 .band-title,
 .picked-name {
   margin: 0;
-  color: #3d342b;
-}
-
-.band-title {
+  color: var(--t-3d342b);
   font-size: 18px;
   font-weight: 650;
 }
 
-.picked-name {
+.tid-line {
+  margin: 4px 0 0;
   font-family: "Cascadia Mono", Consolas, monospace;
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-size: 12px;
+  color: var(--t-6f6256);
 }
 
 .lead,
 .desc {
   margin: 8px 0 0;
-  max-width: 72ch;
+  max-width: 78ch;
   font-size: 14px;
   line-height: 1.55;
-  color: #3d342b;
+  color: var(--t-3d342b);
 }
 
-.cite {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #3d342b;
+.lead code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  background: var(--s-e9e0cf);
+  padding: 1px 5px;
+  border-radius: 3px;
 }
 
 .band-top {
@@ -404,29 +336,17 @@ button.station.on .ties { color: #e7e0d2; }
   margin-top: 14px;
 }
 
-.pair.stack { grid-template-columns: 1fr; }
-
 .band h3 {
   margin: 0 0 6px;
   font-size: 13px;
   font-weight: 650;
-  color: #6f6256;
+  color: var(--t-6f6256);
 }
 
 .none {
   margin: 0;
-  color: #6f6256;
+  color: var(--t-6f6256);
   font-size: 13px;
-}
-
-.groups { display: flex; flex-direction: column; gap: 10px; }
-.groups.spread { flex-direction: row; flex-wrap: wrap; gap: 12px 28px; }
-.groups.spread > div { min-width: 140px; }
-
-.group-label {
-  margin: 0 0 4px;
-  font-size: 12px;
-  color: #6f6256;
 }
 
 .names {
@@ -441,10 +361,10 @@ button.linkish {
   width: auto;
   padding: 0 0 1px;
   border: 0;
-  border-bottom: 1px solid #8a7b6a;
+  border-bottom: 1px solid var(--b-8a7b6a);
   border-radius: 0;
   background: transparent;
-  color: #3d342b;
+  color: var(--t-3d342b);
   font-family: "Cascadia Mono", Consolas, monospace;
   font-size: 13px;
   white-space: nowrap;
@@ -457,22 +377,14 @@ button.open {
   padding: 7px 14px;
   border: 0;
   border-radius: 2px;
-  background: #3d342b;
-  color: #f4efe4;
+  background: var(--s-3d342b);
+  color: var(--t-f4efe4);
 }
 
-button.open:hover { background: #2c261f; }
+button.open:hover { background: var(--s-2c261f); }
 
 @media (max-width: 860px) {
-  .skill-map { overflow: auto; }
-  .frame { flex: none; overflow: visible; }
-  .columns { grid-template-columns: 1fr; }
-  .lane { overflow: visible; }
-  .lane + .lane { border-left: 0; border-top: 1px solid #e4d9c8; }
+  .cards { grid-template-columns: 1fr; }
   .pair { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  button.station { transition: none; }
 }
 </style>

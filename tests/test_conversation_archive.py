@@ -79,7 +79,7 @@ class ConversationArchiveTests(unittest.TestCase):
         response = self.client.post(f"/api/agent/conversations/{CONVERSATION_ID}/unarchive")
         self.assertEqual(response.status_code, 404)
 
-    def test_deleting_an_archived_conversation_clears_the_index(self):
+    def test_deleting_a_conversation_removes_the_file_and_index(self):
         write_conversation(self.conversations)
         self.client.post(f"/api/agent/conversations/{CONVERSATION_ID}/archive")
 
@@ -89,8 +89,10 @@ class ConversationArchiveTests(unittest.TestCase):
         listed = self.client.get("/api/agent/conversations").json()
         self.assertEqual(listed["conversations"], [])
         self.assertEqual(listed["archived"], [])
+        # 真删：留档文件和归档索引里的条目一起清掉。
+        self.assertFalse((self.conversations / f"{CONVERSATION_ID}.jsonl").exists())
         index = json.loads((self.conversations / "archive-index.json").read_text(encoding="utf-8"))
-        self.assertEqual(index, {})
+        self.assertNotIn(CONVERSATION_ID, index)
 
     def test_unknown_conversation_cannot_be_archived(self):
         response = self.client.post("/api/agent/conversations/conv-missing-1/archive")

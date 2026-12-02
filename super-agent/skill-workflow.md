@@ -43,15 +43,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
   -Env {MCP名} -Action plugin -Key {插件命令}
 ```
 
-看 `PluginFileName`，不按命令名猜。只记得中文名用 `-Action search`。对应关系以 `.claude/skills/mes-meta-query/SKILL.md`「先定对象类型」为准，下表只是地图。
+看 `PluginFileName`，不按命令名猜。对应关系以 `.claude/skills/mes-meta-query/SKILL.md`「先定对象类型」为准，下表只是地图。
 
-| PluginFileName | 类型 | 下一步 skill |
-|---|---|---|
-| `Plugin Standard.dll` | 标准元对象 | `ops-metadata-survey` |
-| `Plugin Query.dll` | 查询元对象 | `ops-query-metadata-survey` |
-| `PluginMESStaticTxn.dll` | 静态事务 | `ops-static-txn-survey` |
-| `PluginMESMobile.dll` | 移动事务 | `ops-mobile-txn-survey` |
-| `Plugin Workflow.dll` | 工作流对象 | 无对应梳理技能，停并说明 |
+**插件查找只有标准插件这一条路**：
+
+- 只查标准插件 `SysPlugIn`。标准插件占绝大多数，排查不需要 OrDroid 插件，别顺手把 `OrDroidPlugin` 也拉一遍。
+- **查不到就是没有**：返回 `found=false` 就直接回「库里没有这个插件」，不要改写成 `%关键词%` 去各张表扩展搜一遍（`SysPlugIn`、`SysMetadata`、`MobileObject`、`MESTxnObject`、`SysObject`、存储过程……）。扩展搜是用户只记得中文名、主动要「找功能」时的事，用 `-Action search`。
+- PDA 端功能走 `-Action mobile -Key 命令`；`OrDroidPlugin` 只在开发 PDA 页面时才直接查。
+
+| PluginFileName | 类型 | 运维 | 开发 |
+|---|---|---|---|
+| `Plugin Standard.dll` | 标准元对象 | `ops-metadata-survey` | `dev-standard-metadata` |
+| `Plugin Query.dll` | 查询元对象 | `ops-query-metadata-survey` | `dev-report-metadata` |
+| `PluginMESStaticTxn.dll` | 静态事务对象 | `ops-static-txn-survey` | `dev-static-txn` |
+| `PluginMESMobile.dll` | 移动事务对象 | `ops-mobile-txn-survey` | `dev-mobile-txn` |
+| `Plugin Workflow.dll` | 工作流对象 | 无对应技能，停并说明 | 无对应技能，停并说明 |
 
 **不清楚就问**：插件命令、元对象名、界面名一个都没有，或 `PluginFileName` 对不上四类 → 停下问用户，不硬套。
 
@@ -196,12 +202,12 @@ flowchart TD
   DEVS --> DEVP2["按意图点名 dev-* → 交付写<br/>tasks/{库}/{类别}/{功能}/<br/>+ tasks/README.md 加一行"]
 ```
 
-## 依赖图（工作台 Skills 页的边，实测）
+## 依赖图（技能之间的点名）
 
 ```text
 dev       → mes-db sql-query-safety mes-meta-query dev-create-table ops-*-survey(4)
             dev-kanban-echart dev-api-interface dev-label-mrt dev-utils-toolkit dev-frontend-design
-            dev-static-txn
+            dev-static-txn dev-report-metadata dev-standard-metadata dev-mobile-txn dev-plugin
 ops       → mes-db sql-query-safety mes-meta-query ops-*-survey(4)
 mes-db    → mes-meta-query sql-query-safety
 sql-query-safety → mes-db
@@ -213,6 +219,13 @@ dev-api-interface → dev-kanban-echart output-path-convention stored-procedure-
 dev-label-mrt     → mes-db ops-query-metadata-survey dev-create-table
 dev-static-txn    → mes-db sql-query-safety mes-meta-query ops-static-txn-survey
                     dev-create-table stored-procedure-rules output-path-convention
+dev-report-metadata → mes-db stored-procedure-rules output-path-convention ops-query-metadata-survey
+dev-standard-metadata → mes-db dev-create-table dev-report-metadata stored-procedure-rules
+                       ops-metadata-survey output-path-convention
+dev-mobile-txn    → mes-db dev-static-txn dev-report-metadata stored-procedure-rules
+                    ops-mobile-txn-survey output-path-convention dev-plugin
+dev-plugin        → mes-db mes-meta-query dev-standard-metadata dev-report-metadata
+                    dev-static-txn dev-mobile-txn output-path-convention
 ```
 
 `mes-db` / `sql-query-safety` / `mes-meta-query` 互相引用成环，工作台把这三份归为「先读」层；入口的判据是点名达到 6 份以上，所以 `dev` 和 `ops` 落在「入口」列。
