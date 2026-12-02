@@ -15,6 +15,8 @@
 - 字面量类型/排序规则与列一致，防 `CONVERT_IMPLICIT` 让索引失效。
 - 客户端超时 ≠ 服务端取消。超时后不要立即重试，先确认上一条已结束。
 - 测试库 ≠ 快库：测试库同样可能几百万行、缺索引。回归验证别拿全量扫描当"快速回归"；超过 2 分钟没结果就停下来看计划，不要等满超时。
+- **CTE/子查询不豁免**：P0 表放进 `WITH` 或 `EXISTS` 子查询，照样按 P0 处理。
+- **大排序撑 tempdb**：P0/P1 表上的 `ORDER BY`、`GROUP BY`、`DISTINCT`、`NOT EXISTS`/`NOT IN` 半连接、窗口函数都会申请排序/哈希工作区，溢出写 tempdb。tempdb 是实例级共享，撑满会拖垮同实例所有库（含正式库）。排序前先 `TOP N` 试跑或 `COUNT(*)` 确认量级；见到 1105 或突然变慢立刻停，别重试。
 - `OPENQUERY` 取数：远端每列唯一别名、先聚合再取明细、过滤写进远端 SQL、中文别名不进本地 `ORDER BY`/JOIN。
 - 正式库先 `SET SHOWPLAN_XML ON` 看估计计划，确认 Index Seek 再真跑；结构一致时先去测试库验证。
 - **结果瘦身**：MCP `query` 单次返回控制在 30 行内，只 SELECT 用得上的列；架构表（`sys.objects`/`sys.sql_modules`/`INFORMATION_SCHEMA.COLUMNS`）宽输出必须加 `TOP N` + `ORDER BY`；脚本输出重定向到文件再筛，详情见技能的"第七条"。
@@ -32,6 +34,7 @@
 | 多语句 / 写操作 / 非 SELECT | 一条 SELECT、要 SELECT、别用 query 跑过程 |
 | 保留字当别名或 CTE 名 | `AS File`、`WITH plan` 这类会报 `Incorrect syntax near the keyword` |
 | P0 表裸查、P1/P2 无过滤、裸 TOP、前导通配符 | 按 `.claude/rules/sql-query-safety.md` 的分级 |
+| P0 表上的全量排序（`ORDER BY`/`GROUP BY`/`DISTINCT` 且无 `TOP`） | 提示排序会溢出 tempdb，拖垮同实例 |
 
 - 表结构从库里取一次就缓存到 `var/schema/{env}/{schema}.{table}.json`（12 小时），所以第一次查某张表会多一次元数据查询，之后不再连库。
 - 解析不了的情况（CTE、派生表、库连不上）一律放行，不误伤。

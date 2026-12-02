@@ -19,6 +19,8 @@ def database(source="jiban-mes-test", tools=("query", "procedure", "execute")):
     instance.catalog = {"HOST": "db.example", "DB": "OrBit"}
     instance.secrets = {"DB_USER": "user", "DB_PASSWORD": "password"}
     instance.tools = set(tools)
+    # __init__ 里会算这个描述串；用 __new__ 造实例时也得补上。
+    instance.scope = f"{source}（{instance.catalog['DB']} @ db.example，test库）"
     return instance
 
 
@@ -123,10 +125,17 @@ class ConnectionTests(unittest.TestCase):
         self.assertTrue(connection.closed)
 
     def test_only_catalog_allowed_tools_are_registered(self):
+        # query 是一组：只读三件套一起注册。
         server = create_server(database(tools=("query",)))
-        self.assertEqual(set(server._tool_manager._tools), {"query"})
+        self.assertEqual(set(server._tool_manager._tools), {"query", "list_tables", "describe_table"})
         server = create_server(database(tools=("query", "procedure", "execute")))
-        self.assertEqual(set(server._tool_manager._tools), {"query", "procedure", "execute"})
+        self.assertEqual(
+            set(server._tool_manager._tools),
+            {"query", "list_tables", "describe_table", "procedure", "execute"},
+        )
+        # 没在目录里开通的，一个都不给。
+        server = create_server(database(tools=("procedure",)))
+        self.assertEqual(set(server._tool_manager._tools), {"procedure"})
 
 
 if __name__ == "__main__":

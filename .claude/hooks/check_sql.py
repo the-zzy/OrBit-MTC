@@ -7,7 +7,7 @@
 - 5 次语法/对象不存在。
 
 这里在 `mcp__*__query` 执行前拦一次：
-1. 静态红线：多语句、写操作、聚合套子查询、前导通配符、裸 TOP、P0 表裸查。
+1. 静态红线：多语句、写操作、聚合套子查询、前导通配符、裸 TOP、P0 表裸查、P0 表全量排序。
 2. 列名核对：先把 SQL 里引用的表结构取出来（本地缓存优先），把疑似列名的标识符
    和真实列名比对，对不上就报「这个表没有 X 列，真实列有 …」，并给相近列名建议。
 
@@ -631,6 +631,18 @@ def main() -> int:
             )
         if re.search(r"(?is)\bselect\s+\*", clean):
             return fail(f"P0 表禁止 SELECT *：{', '.join(p0_hit)}。只取用得上的列。")
+        # P0 表上的全量排序/聚合会申请大工作区，溢出写 tempdb（实例级共享，拖垮同实例）
+        top_present = re.search(r"(?is)\bselect\s+(?:distinct\s+)?top\b", clean)
+        eq_filter = re.search(r"(?<![<>!])=(?!=)", where)
+        sorts = re.search(r"(?is)\b(order\s+by|group\s+by|distinct)\b", clean)
+        if sorts and not top_present and not eq_filter:
+            return fail(
+                f"P0 表 {', '.join(p0_hit)} 上有排序/聚合（{sorts.group(0).upper()}），"
+                "既没有 TOP 限行，也没有等值过滤：\n"
+                "排序/哈希工作区会溢出写 tempdb，tempdb 是实例级共享，"
+                "撑满会拖垮同实例所有库（含正式库）。\n"
+                "改法：加 `TOP N`、补主键/唯一索引等值条件，或向用户取得逐条授权。"
+            )
 
     infos = {}
     for schema, table, _ in refs:

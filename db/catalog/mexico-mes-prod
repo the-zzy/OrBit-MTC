@@ -1,8 +1,9 @@
 ORDER=9
 STAGE=prod
 LABEL='墨西哥 MES 正式'
-HOST=172.16.9.244
-MACHINE=W2K16-TPL
-DB=OrBitXIZC
-TOOLS=mexico-mes-prod-query
-CAUTION='墨西哥正式生产库。只读查询，不能看过程正文，不能执行过程。'
+HOST=10.250.9.38
+MACHINE=MX9037
+DB=TV
+TOOLS=mexico-mes-prod-query,mexico-mes-prod-procedure,mexico-mes-prod-describe_table,mexico-mes-prod-list_tables
+CAUTION='墨西哥正式生产库。库里同时有 Mexico 车间（工厂 FAC1000000U9）和 TV3F/TV4F/TV5F/TVNPI（工厂 FAC10000000L）；报表现数过程是 dbo.QMS_GetLineMatReturnData_B。登录账号有 sysadmin 权限：只读查询与看过程正文，不执行过程、不写库。'
+NOTE='同一台 172.16.9.244 上另有两个实例：MTCS9241（光元 WMS 正式，见 guangyuan-wms-prod）和 W2K16-TPL（TV 厂区副本，只剩 QMS_GetLineMatReturn 等 2021 年老过程，未接入 MCP）。'

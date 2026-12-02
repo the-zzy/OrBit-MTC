@@ -60,6 +60,14 @@ def main() -> int:
     parser.add_argument("--keys", action="store_true", help="只列变量名")
     parser.add_argument("--get", default="", help="取一个变量的值")
     parser.add_argument("--reveal", action="store_true", help="允许打印敏感变量的值")
+    parser.add_argument(
+        "--clone",
+        action="store_true",
+        help="把 --env 源的凭据复制到新环境名（只换主机/端口），用于新增同账号的库",
+    )
+    parser.add_argument("--as", dest="target", help="新环境名，配合 --clone 使用")
+    parser.add_argument("--host", help="新主机地址，配合 --clone 使用")
+    parser.add_argument("--port", help="新端口，配合 --clone 使用")
     args = parser.parse_args()
 
     try:
@@ -67,6 +75,27 @@ def main() -> int:
     except ValueError as exc:
         sys.stderr.write(str(exc).encode("utf-8"))
         return 2
+
+    if args.clone:
+        if not args.target or not args.host:
+            sys.stderr.write("--clone 要配合 --as（新环境名）和 --host（新主机）".encode("utf-8"))
+            return 2
+        if not values.get("DB_USER") or not values.get("DB_PASSWORD"):
+            sys.stderr.write(f"源环境 {args.env} 里没有 DB_USER / DB_PASSWORD".encode("utf-8"))
+            return 2
+        target = env_path(args.target)
+        if target.exists():
+            sys.stderr.write(f"{args.target} 已经存在，不覆盖".encode("utf-8"))
+            return 2
+        lines = [
+            f"DB_HOST={args.host}",
+            f"DB_PORT={args.port or values.get('DB_PORT') or '1433'}",
+            f"DB_USER={values['DB_USER']}",
+            f"DB_PASSWORD={values['DB_PASSWORD']}",
+        ]
+        target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        sys.stdout.write(f"已写入 {args.target}（账号沿用 {args.env}，密码值不打印）\n")
+        return 0
 
     if not values:
         sys.stderr.write(f"没有 {args.env} 的凭据文件".encode("utf-8"))

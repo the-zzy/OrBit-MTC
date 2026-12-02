@@ -76,7 +76,7 @@ FEATURES = {
          "SELECT CASE WHEN (SELECT COUNT(*) FROM dbo.OrDroid_MobileObject WHERE OrDroidPluginId='OD0100000005') >= 24 "
          "THEN 1 WHEN EXISTS (SELECT 1 FROM dbo.OrDroid_MobileObject O WHERE O.MobileObjectId="
          "(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit')) THEN 1 ELSE 0 END AS C", 1),
-        ("PC 挂载 SysParameter", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:上料缺漏查询PDA]' AND ParameterValue='SMTKittingAudit'", 1),
+        ("PC 挂载 SysParameter（新插件页签组）", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:SMT套料核对]' AND ParameterValue='SMTKittingAudit'", 1),
         ("按钮文案 核对", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingScan' AND Text2=N'核对'", 1),
         ("按钮文案 OK放行", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingOK' AND Text2=N'OK放行'", 1),
         ("按钮文案 异常清单", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='AbnormalList' AND Text2=N'异常清单'", 1),
@@ -94,6 +94,36 @@ FEATURES = {
         ("文案 当前料号", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='LotProductName' AND Text2=N'当前料号'", 1),
         ("文案 产能/小时", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='Capacity' AND Text2=N'产能/小时'", 1),
         ("文案 站位表名称", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTMountName' AND Text2=N'站位表名称'", 1),
+    ],
+    "Plugin": [
+        ("过程 PDA_SMTKittingCancel", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingCancel'", 1),
+        # 普通插件 SMTK：移动事务类（PluginType=5 / PluginMESMobile.dll），绑定新页签组
+        ("插件 SMTK 存在", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand)='SMTK'", 1),
+        ("插件 SMTK 类型 5", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand)='SMTK' AND PluginType='5' AND PluginFileName='PluginMESMobile.dll'", 1),
+        ("插件 SMTK 绑定页签组", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand)='SMTK' AND PluginParameter='[MOBILETXN:SMT套料核对]'", 1),
+        # 页签组里两个页面：核对 + 撤销
+        ("页签组 2 个页签", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:SMT套料核对]'", 2),
+        ("页签 核对", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:SMT套料核对]' AND ParameterValue='SMTKittingAudit'", 1),
+        ("页签 撤销核对", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:SMT套料核对]' AND ParameterValue='SMTKittingCancel'", 1),
+        # 旧组里的核对页签要删掉（否则 PC 端出现重复页签）
+        ("旧组已清掉核对页签",
+         "SELECT CASE WHEN COUNT(*)=0 THEN 1 ELSE 0 END AS C FROM dbo.SysParameter WHERE ParameterName='[MOBILETXN:上料缺漏查询PDA]' AND ParameterValue='SMTKittingAudit'", 1),
+        # 撤销核对移动事务
+        ("移动事务 SMTKittingCancel", "SELECT COUNT(*) AS C FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingCancel'", 1),
+        ("方法 KittingCancel 可见", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingCancel' AND IsHidden=0 AND SQLDoTxn='PDA_SMTKittingCancel'", 1),
+        ("撤销方法传参", "SELECT COUNT(*) AS C FROM dbo.MobileObjectMethod WHERE MobileObjectMethodName='KittingCancel' AND TxnParameter LIKE '%CancelReason%' AND TxnParameter LIKE '%MachineNumber%'", 1),
+        ("撤销页面参数 6 个", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingCancel'", 6),
+        ("撤销结果字段只读", "SELECT COUNT(*) AS C FROM dbo.MobileObjectParameter p JOIN dbo.MobileObject m ON m.MobileObjectId=p.MobileObjectId WHERE m.MobileObjectName='SMTKittingCancel' AND p.MobileObjectParameterName='CancelResult' AND p.IsReadOnly=1", 1),
+        # 文案
+        ("文案 标题 套料核对撤销", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='SMTKittingCancel' AND Text2=N'（新）SMT套料核对撤销'", 1),
+        ("文案 按钮 撤销核对", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='KittingCancel' AND Text2=N'撤销核对'", 1),
+        ("文案 撤销原因", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='CancelReason' AND Text2=N'撤销原因'", 1),
+        ("文案 撤销结果", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner=N'[Public Text]' AND TextModule='CancelResult' AND Text2=N'撤销结果'", 1),
+        # OrDroid 插件：由脚本调 CreateOrDriodPluginDoMethod 生成，命令与 PC 插件一致
+        ("OrDroid 插件 SMTK", "SELECT COUNT(*) AS C FROM dbo.OrDroidPlugin WHERE RTRIM(OrDroidPluginCommand)='SMTK'", 1),
+        ("OrDroid 插件挂 2 个页面", "SELECT COUNT(*) AS C FROM dbo.OrDroid_MobileObject O JOIN dbo.OrDroidPlugin P ON P.OrDroidPluginId=O.OrDroidPluginId WHERE RTRIM(P.OrDroidPluginCommand)='SMTK'", 2),
+        ("OrDroid 挂核对页", "SELECT COUNT(*) AS C FROM dbo.OrDroid_MobileObject O JOIN dbo.OrDroidPlugin P ON P.OrDroidPluginId=O.OrDroidPluginId WHERE RTRIM(P.OrDroidPluginCommand)='SMTK' AND O.MobileObjectId=(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit')", 1),
+        ("OrDroid 挂撤销页", "SELECT COUNT(*) AS C FROM dbo.OrDroid_MobileObject O JOIN dbo.OrDroidPlugin P ON P.OrDroidPluginId=O.OrDroidPluginId WHERE RTRIM(P.OrDroidPluginCommand)='SMTK' AND O.MobileObjectId=(SELECT TOP 1 MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingCancel')", 1),
     ],
     "Report": [
         ("过程 PDA_SMTKittingLogQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingLogQueryDoMethod'", 1),

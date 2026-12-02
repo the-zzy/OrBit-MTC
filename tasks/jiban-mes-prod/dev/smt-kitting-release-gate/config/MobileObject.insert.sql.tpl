@@ -361,20 +361,26 @@ END;
 --    参数值描述 = 页签显示文字
 ------------------------------------------------------------
 IF NOT EXISTS (SELECT 1 FROM dbo.SysParameter
-               WHERE ParameterName = '[MOBILETXN:上料缺漏查询PDA]'
+               WHERE ParameterName = '[MOBILETXN:SMT套料核对]'
                AND   ParameterValue = 'SMTKittingAudit')
 BEGIN
     SET @ParamId = '{{SPR_ID}}';
     INSERT INTO dbo.SysParameter
         (ParameterId, ParameterName, ParameterValue, ParameterValueEx, ParameterDescription, Protected, CreateDate, ModifyDate)
     VALUES
-        (@ParamId, '[MOBILETXN:上料缺漏查询PDA]', 'SMTKittingAudit', '8', N'（新）SMT套料检查', 0, GETDATE(), GETDATE());
+        (@ParamId, '[MOBILETXN:SMT套料核对]', 'SMTKittingAudit', '1', N'（新）SMT套料检查', 0, GETDATE(), GETDATE());
 END;
+
+-- 2026-12-01：核对页签从旧组「上料缺漏查询PDA」迁到新插件 SMTK 的页签组。
+--    旧组那一行要删掉：同一个页面挂两个组，PC 端会出现重复页签。
+--    （第 2 个页签「撤销核对」由 Plugin.insert.sql.tpl 插入。）
+DELETE FROM dbo.SysParameter
+WHERE ParameterName = '[MOBILETXN:上料缺漏查询PDA]' AND ParameterValue = 'SMTKittingAudit';
 ------------------------------------------------------------
 -- 核对
 ------------------------------------------------------------
 SELECT '移动对象' AS Kind, MobileObjectId AS Id, MobileObjectName AS Name, MobileObjectDesc AS [Desc] FROM dbo.MobileObject WHERE MobileObjectName = 'SMTKittingAudit';
 SELECT '方法' AS Kind, MobileObjectMethodId AS Id, MobileObjectMethodName AS Name, SQLDoTxn AS [Proc], RefreshGridParameter AS Grid FROM dbo.MobileObjectMethod WHERE MobileObjectId = @MboId ORDER BY MethodSequence;
 SELECT '挂载(PDA)' AS Kind, OrDroid_MobileObjectId AS Id, OrDroidPluginId AS Plugin, MobileObjectId AS Obj, MobileObjectSequence AS Seq FROM dbo.OrDroid_MobileObject WHERE MobileObjectId = @MboId;
-SELECT '挂载(PC)' AS Kind, ParameterId AS Id, ParameterName AS Grp, ParameterValue AS Obj, ParameterValueEx AS Seq, ParameterDescription AS [Desc] FROM dbo.SysParameter WHERE ParameterName = '[MOBILETXN:上料缺漏查询PDA]' ORDER BY ParameterValueEx;
+SELECT '挂载(PC)' AS Kind, ParameterId AS Id, ParameterName AS Grp, ParameterValue AS Obj, ParameterValueEx AS Seq, ParameterDescription AS [Desc] FROM dbo.SysParameter WHERE ParameterName = '[MOBILETXN:SMT套料核对]' ORDER BY ParameterValueEx;
 GO

@@ -15,7 +15,9 @@ from urllib.parse import urlparse
 from agent import runner
 
 TIMEOUT = 12
-CACHE_TTL = 60
+# 额度不是实时指标：轮询只走缓存，5 分钟才回上游查一次。
+# 用户手动点刷新时传 force=True，才跳过缓存。
+CACHE_TTL = 300
 STDERR_MAX = 4000
 
 # 厂商识别 -> 额度种类。subscription 是订阅包剩余，balance 是账户余额。

@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import AgentMessage from './AgentMessage.vue'
 import PlanCard from './PlanCard.vue'
-import { useAgentChat } from '../composables/useAgentChat'
+import { useAgentChat, MAX_CONVERSATIONS } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
 import { takeAttachments, isTextFile, ACCEPT } from '../utils/chatFiles'
 import { useTheme } from '../composables/useTheme'
@@ -20,7 +20,8 @@ const chat = useAgentChat({
   getContext: () => props.getContext(),
   onPlan: (next) => planState.adopt(next),
 })
-const { messages, sending, error, status, mode, source } = chat
+const { messages, sending, error, status, mode, source, runningCount, isRunning, openStates } = chat
+const maxSlots = MAX_CONVERSATIONS
 
 const conversations = ref([])
 const archived = ref([])
@@ -54,7 +55,15 @@ const isAdminDev = computed(() => mode.value === 'admin')
 const needsLibrary = computed(() => !isAdminDev.value)
 const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
-const visibleList = computed(() => (archivedView.value ? archived.value : conversations.value))
+// 本机开着、还没落盘的对话（第一轮在跑）也要列出来，不然切不回去。
+const localList = computed(() => {
+  const known = new Set(conversations.value.map((item) => item.id))
+  return openStates.value
+    .filter((item) => !known.has(item.id) && item.turns > 0)
+    .map((item) => ({ ...item, local: true, updatedAt: '' }))
+})
+const chatList = computed(() => [...localList.value, ...conversations.value])
+const railList = computed(() => (archivedView.value ? archived.value : chatList.value))
 const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史对话'))
 const modeTabs = computed(() => {
   const available = status.value.modes || []
@@ -153,7 +162,8 @@ function startQuotaPolling() {
   stopQuotaPolling()
   quotaTimer = window.setInterval(() => {
     if (document.hidden) return
-    loadQuota(true)
+    // 轮询走服务端 5 分钟缓存，不每次强制打上游；手动刷新才传 force。
+    loadQuota()
   }, QUOTA_POLL_MS)
 }
 
@@ -169,7 +179,7 @@ function onVisibilityChange() {
     stopQuotaPolling()
     return
   }
-  loadQuota(true)
+  loadQuota()
   startQuotaPolling()
 }
 
@@ -305,6 +315,30 @@ async function restore(id) {
   }
 }
 
+// 删除是真的删掉这份留档，删了找不回来，先问一句。
+async function remove(id) {
+  const item = railList.value.find((one) => one.id === id)
+  const title = item ? item.title : '这段对话'
+  if (!window.confirm(`删除「${title}」？删掉就找不回来了。`)) return
+  try {
+    const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}`, { method: 'DELETE' })
+    if (!response.ok) {
+      let detail = '删除失败'
+      try {
+        const data = await response.json()
+        if (data && data.detail) detail = String(data.detail)
+      } catch (err) {
+        // 不是 JSON 就用默认话
+      }
+      throw new Error(detail)
+    }
+    if (id === activeId.value) startNew()
+    await loadList()
+  } catch (err) {
+    listError.value = err instanceof Error ? err.message : '删除失败'
+  }
+}
+
 function toggleRail() {
   railView.value = archivedView.value ? 'chat' : 'tasks'
 }
@@ -352,6 +386,7 @@ const slashItems = computed(() => {
   }
   if (messages.value.length && activeId.value) {
     items.push({ id: 'archive', group: '对话', label: '归档', note: '把这段对话收进历史任务', run: () => archive(activeId.value) })
+    items.push({ id: 'delete', group: '对话', label: '删除', note: '删掉这段对话，删了找不回来', run: () => remove(activeId.value) })
     items.push({ id: 'export', group: '对话', label: '导出', note: '把这段对话存成 Markdown', run: exportChat })
   }
   for (const tab of modeTabs.value) {
@@ -488,7 +523,11 @@ async function send() {
   attachments.value = []
   // 自己刚发的消息，一定看得到：从底部开始跟。
   await scrollToEnd(true)
-  await chat.send(text, scrollToEnd, shots, docs, pickedModel.value)
+  // 后台那段在流式输出时，别把当前这段的滚动位置拽走。
+  const targetId = chat.conversationId.value
+  await chat.send(text, () => {
+    if (chat.conversationId.value === targetId) scrollToEnd()
+  }, shots, docs, pickedModel.value)
   await scrollToEnd()
 }
 
@@ -569,6 +608,8 @@ onMounted(async () => {
   // 刷新页面后回到上一段对话，别让人以为正在做的事丢了。
   const restored = await chat.restoreSession()
   if (restored) await afterOpen(restored, chat.conversationId.value)
+  // 这段对话可能还有一轮在后台跑（切走时没掐掉），接回去接着看。
+  chat.reattach(chat.conversationId.value)
 })
 </script>
 
@@ -579,10 +620,13 @@ onMounted(async () => {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         新对话
       </button>
+      <p class="rail-slots" :class="{ full: runningCount >= maxSlots }">
+        {{ runningCount ? `${runningCount} 段在跑 · 最多 ${maxSlots} 段` : `同时最多 ${maxSlots} 段` }}
+      </p>
       <p class="rail-title">{{ railTitle }}</p>
       <div class="rail-list">
         <button
-          v-for="item in visibleList"
+          v-for="item in railList"
           :key="item.id"
           type="button"
           class="entry"
@@ -590,8 +634,10 @@ onMounted(async () => {
           @click="open(item.id)"
         >
           <strong>{{ item.title }}</strong>
-          <span class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
-          <span class="entry-acts">
+          <span v-if="item.local" class="entry-meta">本机 · {{ item.turns }} 轮</span>
+          <span v-else class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
+          <span v-if="isRunning(item.id)" class="entry-run"><i />运行中</span>
+          <span v-if="!item.local" class="entry-acts">
             <span
               v-if="!archivedView"
               class="entry-act"
@@ -606,9 +652,15 @@ onMounted(async () => {
               title="放回历史对话"
               @click.stop="restore(item.id)"
             >恢复</span>
+            <span
+              class="entry-act del"
+              role="button"
+              title="删除这段对话"
+              @click.stop="remove(item.id)"
+            >删除</span>
           </span>
         </button>
-        <p v-if="!visibleList.length" class="rail-empty">
+        <p v-if="!railList.length" class="rail-empty">
           {{ archivedView ? '还没有归档的对话。' : '还没有历史对话，发第一句就会存下来。' }}
         </p>
       </div>
@@ -988,6 +1040,36 @@ onMounted(async () => {
 
 .entry-meta { color: var(--t-8a7d6f); font-size: 11px; }
 
+.entry-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--t-3f6a48);
+  font-size: 10.5px;
+}
+
+.entry-run i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--t-3f6a48);
+  animation: run-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes run-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.rail-slots {
+  margin: 6px 4px 2px;
+  color: var(--t-8a7d6f);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rail-slots.full { color: var(--t-8a3b32); }
+
 .entry-acts {
   position: absolute;
   top: 6px;
@@ -1009,6 +1091,8 @@ onMounted(async () => {
 }
 
 .entry-act:hover { border-color: var(--b-a9b8a5); background: var(--s-e2ecdf); color: var(--t-3f6a48); }
+
+.entry-act.del:hover { border-color: var(--b-c9a89c); background: var(--s-f6e6e2); color: var(--t-8a3b32); }
 
 .rail-empty, .rail-error { margin: 6px 4px; color: var(--t-8a7d6f); font-size: 12px; line-height: 1.5; }
 .rail-error { color: var(--t-8a3b32); }

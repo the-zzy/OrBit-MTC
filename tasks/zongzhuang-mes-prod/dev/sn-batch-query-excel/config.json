@@ -1,0 +1,28 @@
+{
+  "sites": [
+    {
+      "name": "深圳",
+      "env": "zongzhuang-mes-prod",
+      "enabled": true,
+      "note": "总装 MES 正式 OrBitXIZC @ 172.16.8.31；线体 Z3xx/SMT/A/D 等，工厂 1000"
+    },
+    {
+      "name": "越南",
+      "env": "zongzhuang-mes-prod",
+      "enabled": false,
+      "note": "待确认：越南是总装库里的独立厂区（用线体/工厂过滤），还是另有一套实例（截图客户端连的是 172.16.8.33）"
+    },
+    {
+      "name": "墨西哥",
+      "env": "mexico-mes-prod",
+      "enabled": true,
+      "note": "墨西哥 MES 正式 TV @ 10.250.9.38；线体 M01/M02…"
+    }
+  ],
+  "collect_items": ["解码板"],
+  "match_mode": "both",
+  "pick": "earliest",
+  "sn_column_candidates": ["SN", "sn", "Sn", "条码", "序列号", "SerialNo", "解码板SN", "主板SN"],
+  "output_columns": ["订单号", "订单数量", "生产线体", "生产时间", "命中站点", "查询状态"],
+  "batch_size": 300
+}

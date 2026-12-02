@@ -19,7 +19,7 @@ param(
     [ValidateSet('jiban-mes-test', 'jiban-mes-prod')]
     [string]$Env,
 
-    [ValidateSet('Gate', 'All')]
+    [ValidateSet('Gate', 'Plugin', 'All')]
     [string]$Feature = 'Gate',
 
     [switch]$DryRun
@@ -33,10 +33,15 @@ $runner = Join-Path $repo 'scripts/proc_sql.ps1'
 
 if (-not (Test-Path $runner)) { throw "runner not found: $runner" }
 
-$steps = @(
+$all = @(
     # 只回滚换料（上门禁的那半边）。上料那份 2026-11-27 已撤销，不再发布。
-    @{ Name = 'proc/PDA_SMTCheckMLotInput2.rollback.sql'; File = 'proc/PDA_SMTCheckMLotInput2.rollback.sql' }
+    @{ Feature = 'Gate';   Name = 'proc/PDA_SMTCheckMLotInput2.rollback.sql'; File = 'proc/PDA_SMTCheckMLotInput2.rollback.sql' },
+    # 回滚新插件 SMTK + 撤销核对页面（核对页签放回旧组）
+    @{ Feature = 'Plugin'; Name = 'config/Plugin.rollback.sql';             File = 'config/Plugin.rollback.sql' }
 )
+
+$steps = if ($Feature -eq 'All') { $all } else { @($all | Where-Object { $_.Feature -eq $Feature }) }
+if ($steps.Count -eq 0) { throw "没有可回滚的步骤：$Feature" }
 
 Write-Host "=== rollback SMT kitting gate -> $Env (feature=$Feature, dryRun=$($DryRun.IsPresent))"
 

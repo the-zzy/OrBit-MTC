@@ -91,6 +91,7 @@ onUnmounted(() => {
             <span v-if="task.type">{{ task.type }}</span>
             <span v-if="task.library">{{ task.library }}</span>
           </p>
+          <p v-if="task.note" class="meta"><span>{{ task.note }}</span></p>
           <p v-if="summary(task.text)" class="note">{{ summary(task.text) }}</p>
         </article>
         <p v-if="!column.items.length" class="empty">暂无</p>

@@ -23,7 +23,7 @@ description: >-
 | 命令列 | `PluginCommand` `char(5)` | `OrDroidPluginCommand` |
 | 文件名列 | `PluginFileName` | `OrDroidPluginFileName` |
 | 挂到界面 | 标准元、查询元走 `SysMenu` | 页面挂在 `OrDroid_MobileObject`，步骤在 `dev-mobile-txn` |
-| 怎么生成 | 脚本插 `SysPlugIn` 一行 | **只能用客户端插件管理页的「Create OrDriod Plugin」按钮**，见 §2 |
+| 怎么生成 | 脚本插 `SysPlugIn` 一行 | 脚本调 `CreateOrDriodPluginDoMethod`（§2.1），或客户端插件管理页的「Create OrDriod Plugin」按钮 |
 
 两边命令各自唯一，不是同一张表。`KDYN`（PC 标准元）和 `CKDYN`（PDA）只差一个字母，查错表会得到空行。
 
@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 | 需求 | 走哪条路 |
 |---|---|
 | 「生成插件」「注册插件」「加个插件入口」 | **默认就是标准插件**：`SysPlugIn` 一行，按 §3 插 |
-| 要 PDA 端的 OrDroid 插件 | **特殊需求**：走客户端插件管理页的按钮，脚本不手写 INSERT |
+| 要 PDA 端的 OrDroid 插件 | **特殊需求**：脚本调平台过程 `CreateOrDriodPluginDoMethod`（见 §2.1），不手写 INSERT |
 
 OrDroid 插件的合法路径：MES 客户端的**插件管理**页（插件命令 `PLUG`，元对象 `SysPlugIn`）上的按钮 **「Create OrDriod Plugin」**，过程 `CreateOrDriodPluginDoMethod`。这个过程一次做完：
 
@@ -74,10 +74,44 @@ OrDroid 插件的合法路径：MES 客户端的**插件管理**页（插件命�
 
 所以：
 
-- 交付脚本里**不出现** `INSERT INTO dbo.OrDroidPlugin`，**没有备用路径**。要 OrDroid 插件，就在 README 里写明「请在客户端插件管理页选中这条插件，点『Create OrDriod Plugin』」，并把要挂的页面（`[MOBILETXN:]` 参数）准备好。
+- 交付脚本里**不出现** `INSERT INTO dbo.OrDroidPlugin`。要 OrDroid 插件，走 §2.1 的过程调用。
 - 生成后用 `-Action mobile -Key 命令` 核对：能取到 `OrDroid_MobileObject` 的页面映射，命令和 PC 插件一致。
 - 只往已有 OrDroid 插件加页面时，不重新生成插件。页面行 `OrDroid_MobileObject`（`OrDroidPluginId`、`MobileObjectId`、`MobileObjectSequence`）和组是否已满，按 `dev-mobile-txn` 做。
 - PC 侧若还要一个普通插件入口，另插一行 `SysPlugIn`，`PluginFileName='PluginMESMobile.dll'`、`PluginType='5'`。这是第二行，不是把 OrDroid 那一行改到 `SysPlugIn`。
+
+### 2.1 脚本生成 OrDroid 插件（不用现场点按钮）
+
+客户端那个「Create OrDriod Plugin」按钮背后就是过程 `CreateOrDriodPluginDoMethod`，
+**脚本可以直接调它**（2026-12-01 在基板正式库验证过：普通插件 + OrDroid 插件一次装完）：
+
+```sql
+DECLARE @Msg NVARCHAR(MAX) = N'';
+DECLARE @Fld NVARCHAR(100) = N'';
+EXEC dbo.CreateOrDriodPluginDoMethod
+        @I_Sender = N'PLUG',
+        @I_ReturnMessage = @Msg OUTPUT,
+        @I_ExceptionFieldName = @Fld OUTPUT,
+        @I_LanguageId = '1',
+        @I_PlugInCommand = 'SMTK',          -- = SysPlugIn.PluginCommand 原样
+        @I_OrBitUserId = '',
+        @I_OrBitUserName = N'Agent',
+        @I_ResourceId = '',
+        @I_ResourceName = N'',
+        @I_PKid = @PlugId,                  -- ← 关键：传新插件自己的 PluginId
+        @I_ParentPKId = '',
+        @I_Parameter = N'[MOBILETXN:组名]';
+```
+
+要点：
+
+1. `@I_PKid` 传**这条插件自己的** `PluginId`。过程靠它去 `SysPlugIn` 取命令/名称/`PluginParameter`；
+   传错会拿别人的插件生成 OrDroid 插件。
+2. 过程自己按 `PluginParameter` 指向的 `SysParameter` 组、按 `ParameterValueEx` 顺序插页面映射 ——
+   所以**先把 `[MOBILETXN:组名]` 的页签行插好，再调这个过程**，页面才挂得全。
+3. 幂等：脚本侧套 `IF NOT EXISTS (SELECT 1 FROM dbo.OrDroidPlugin WHERE RTRIM(OrDroidPluginCommand)='命令')`；
+   过程本身也会拒绝重复生成（返回「已生成，请勿重复生成」）。
+4. 过程会自己插 `OrDroidPlugin` + `OrDroid_MobileObject` + `SysText` 三样，**脚本不要自己插**。
+5. 回滚时脚本可以删干净这三样（页面映射 → `SysText` → `OrDroidPlugin` → `SysPlugIn`）。
 
 ## 3. 普通插件 `SysPlugIn`
 
@@ -141,12 +175,12 @@ VALUES (@MenuId, @MenuGroupId, @PluginId, @MenuSequence);
 | 类型 | `PluginFileName` 和对象技能一致 |
 | 绑定 | 标准元/查询元的 `MetadataId` 指对本元对象；静态事务的 `PluginParameter` 在 `SysParameter` 里有同名行 |
 | 菜单 | 只出现在标准元或查询元上；没有写 `AccessList` |
-| OrDroid | 走按钮生成；脚本里没有 `INSERT INTO dbo.OrDroidPlugin`；`OrDroidPluginCommand` 与 PC 插件的 `PluginCommand` 一致 |
+| OrDroid | 脚本调 `CreateOrDriodPluginDoMethod` 生成（§2.1）；脚本里没有 `INSERT INTO dbo.OrDroidPlugin`；`OrDroidPluginCommand` 与 PC 插件的 `PluginCommand` 一致 |
 
 ## 6. 坑
 
 1. 插件查找只查 `SysPlugIn`，不要顺手把 `OrDroidPlugin` 也拉一遍；查不到直接说没有，别用 `%关键词%` 扩展搜。
-2. 「生成插件」默认生成标准插件；OrDroid 插件是特殊需求，走客户端按钮，脚本里不出现 `INSERT INTO dbo.OrDroidPlugin`。
+2. 「生成插件」默认生成标准插件；OrDroid 插件是特殊需求，脚本调 `CreateOrDriodPluginDoMethod`（§2.1），不出现 `INSERT INTO dbo.OrDroidPlugin`。调过程前**先插好 `[MOBILETXN:组名]` 的页签行**，否则页面挂不全。
 3. 用 `SysPlugIn` 的列插入 `OrDroidPlugin`。
 4. OrDroid 插件另取编码（加前缀、改长度）。编码必须和 PC 插件的 `PluginCommand` 一模一样。
 5. 命令已存在仍再插一行。

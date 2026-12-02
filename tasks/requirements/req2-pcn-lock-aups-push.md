@@ -1,8 +1,8 @@
 ---
 title: 需求2：PCN 锁定批号在总装上线扫描时群推送
-status: 未完成
+status: 已完成（2026-12-02 上线通信正式 tongxin-mes-prod；交付目录 tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/）
 type: 功能优化
-library: 待确认
+library: tongxin-mes-prod
 recorded: 2026-11-23
 derived_from: tasks/jiban-mes-prod/dev/pcn-first-article-lock/
 derived_note: 衍生自「PCN 送还首件开发」——锁定状态源、拦截链路都是那次变更的产物
@@ -10,7 +10,8 @@ derived_note: 衍生自「PCN 送还首件开发」——锁定状态源、拦�
 
 # 需求2：PCN 锁定批号在总装上线扫描时群推送
 
-> 需求池记录，尚未启动。来源：开发需求申请表单截图（2026-11-23 记录）。
+> 需求池记录，**已完成**（2026-12-02 上线通信正式）。来源：开发需求申请表单截图（2026-11-23 记录）。
+> **交付目录**：`tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/`（含 README：落点、取舍、回退、踩坑）
 > **衍生需求**：本需求不新造锁定机制，直接复用「PCN 送还首件开发」已落地的锁定数据与拦截链路。主体见 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/`（基板侧）与 `tasks/tongxin-mes-prod/dev/pcn-first-article-lock/`（通信侧）。
 
 | 字段 | 内容 |
@@ -83,3 +84,38 @@ derived_note: 衍生自「PCN 送还首件开发」——锁定状态源、拦�
 5. **AUPS 三个变体**：AUPS / AUPS2 / AUPS3 都扫，还是只 AUPS？三处都要挂推送就要改三个事务对象的主过程。
 6. **锁定名单口径**：基板 9 条锁定行里 `IsPCNChange=0`（未标记 PCN 变更）也有 —— 推送判据是 `IsLocked=1` 就算，还是要加 `IsPCNChange=1`？
 7. **附件 `PCN.png`** 尚未拿到。
+
+---
+
+## 结清（2026-12-02）
+
+已上线通信正式 `OrBitXICH` @ `192.168.0.246`。交付目录 `tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/`。
+
+### 上面 7 条待确认的最终答案
+
+| # | 原待确认 | 最终做法 |
+|---|---|---|
+| 1 | 库路径 | 走**通信侧本地锁定表** `PCNFirstArticle_Lock`（不需要先修同步 —— 跨厂同步本来就是通的：`PDA_PCNFirstArticleLockManageDoMethod` 用 linked server 直接写镜像表） |
+| 2 | 通信侧补列 | **不用补**。`@` 人员跨库读基板 `PCNFirstArticle.LockPersonNumber`（通信库有到 `172.16.9.111` 的 linked server，实测可读），镜像表只加了一个 `LastPushDate` 防重列 |
+| 3 | 拦截要不要一起做 | 拦截**早已实装**（2026-12-01 上线），本需求只在拦截块里挂推送 |
+| 4 | 推送渠道 | 企业微信群机器人，Key `95f428fd-9be0-44ef-89be-738fa1888221`（用户 2026-12-02 提供），存 `SysParameter.PCNLockPushWXKey` |
+| 5 | AUPS 变体 | AUPS / AUPS2 / Assy UpLineScanX **共用** `Txn_AssyUpLineScanX` ⇒ 改一处覆盖三个。**AUPS3 未覆盖**（它走 `Txn_AssyUpLineScan3`，那俩过程连拦截块都没有） |
+| 6 | 锁定名单口径 | 判据就是 `IsLocked=1`（与拦截块同口径），不额外要求 `IsPCNChange=1` |
+| 7 | 附件 `PCN.png` | 仍未拿到，**不影响功能上线**，只影响需求文档留档 |
+
+### 上线内容
+
+通信正式改了 5 处（详见交付目录 README）：迁移 `API_SendWXGroupMsg`、镜像表加 `LastPushDate`、新增 `PCN_Lock_SendWXPush`、`Txn_AssyUpLineScanX` 拦截块内挂推送、`SysParameter` 加 4 条参数。
+
+### 上线后核查（2026-12-02）
+
+- 上线记录 `DataChainAssembly` 持续自增：12-02 逐小时 09 点 24,249 / 10 点 21,931（发布所在小时）/ 11 点 2,614，发布前后无断档；最新一条 11:06:28
+- 通信与基板 `SqlProcedureIssueLog` 发布后 **0 条**异常
+- 镜像表 36 行，发布后新增 **0 行**（无异常自增）
+- `IsLocked=1` 从 10 降到 8：12-01 晚走 PDA 还首件流程正常解锁（`SendFirstDate`/`ReturnFirstDate` 有记录），**与本次发布无关**
+
+### 遗留
+
+1. **AUPS3 未覆盖** —— 要推送得先给 `Txn_AssyUpLineScan3/4` 补 PCN 拦截块，范围更大。
+2. **推送真实触发路径未验证** —— 12-02 无真实 AUPS 扫到锁定批号（`LastPushDate` 全空），只验证了编译与过程级手工调用。
+3. **群内 @ 是否真高亮** —— 消息已送达，被 @ 的人是不是群成员待现场确认。

@@ -12,6 +12,15 @@ function Write-Log([string]$message) {
     Add-Content -Path $log -Value $line -Encoding UTF8
 }
 
+# Keep one previous copy of each log. Only rotate a file whose owner is stopped,
+# otherwise Windows will refuse to move a file that is still open for writing.
+function Rotate-Log([string]$path, [int]$maxBytes = 5MB) {
+    if (-not (Test-Path -LiteralPath $path)) { return }
+    $item = Get-Item -LiteralPath $path
+    if ($item.Length -lt $maxBytes) { return }
+    Move-Item -LiteralPath $path -Destination "$path.1" -Force
+}
+
 function Test-Listening([int]$port) {
     $client = New-Object System.Net.Sockets.TcpClient
     try {
@@ -188,9 +197,12 @@ function Start-Hidden([string]$commandLine, [string]$workingDirectory, [string]$
     return [OrBit.HiddenStart]::Start($commandLine, $workingDirectory, $stdout, $stderr)
 }
 
+Rotate-Log $log
 Write-Log 'start requested'
 
 if (-not (Test-Listening 8765)) {
+    Rotate-Log (Join-Path $logDir 'api.out.log')
+    Rotate-Log (Join-Path $logDir 'api.err.log')
     $python = Join-Path $root '.venv\Scripts\python.exe'
     if (-not (Test-Path -LiteralPath $python)) {
         Write-Log "missing python: $python"
@@ -205,6 +217,8 @@ if (-not (Test-Listening 8765)) {
 }
 
 if (-not (Test-Listening 3000)) {
+    Rotate-Log (Join-Path $logDir 'page.out.log')
+    Rotate-Log (Join-Path $logDir 'page.err.log')
     $node = Find-Node
     $vite = Join-Path $root 'web\node_modules\vite\bin\vite.js'
     if (-not $node) {

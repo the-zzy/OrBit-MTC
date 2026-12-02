@@ -3,6 +3,27 @@
 > 2026-11-25　目标库 `jiban-mes-prod`（基板正式）　开发库 `jiban-mes-test`
 > 交付目录 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`　详细说明见 `README.md`，设计见 `plan.md`，**测试步骤见 `TEST.md`**
 
+## 2026-12-01：新插件 `SMTK` + 撤销核对（已发正式库）
+
+**需求**：SMT 套料核对（新）发布到新的插件（普通插件 + OrDroid 插件），并开发一个撤销功能。
+
+| 对象 | 正式库 jiban-mes-prod | 测试库 jiban-mes-test |
+|---|---|---|
+| 普通插件 | `SPI10000034L` / `SMTK` / 「（新）SMT套料核对」/ Type=5 / `PluginParameter='[MOBILETXN:SMT套料核对]'` | `SPI10000034A` |
+| 页签组 | `[MOBILETXN:SMT套料核对]`：`SMTKittingAudit`(seq 1, `SPR100000407`) + `SMTKittingCancel`(seq 2, `SPR100000408`) | 同结构 |
+| 旧组迁移 | 核对页签已从 `[MOBILETXN:上料缺漏查询PDA]` 移出（旧行删除） | 同 |
+| 撤销移动事务 | `MBO100000197` / `SMTKittingCancel` / 「（新）SMT套料核对撤销」 | `MBO10000018Z` |
+| 撤销方法 | `MBOM000001QI` / `KittingCancel` → `PDA_SMTKittingCancel` | `MBOM000001Q0` |
+| OrDroid 插件 | ✅ `OD0100000039` / `SMTK` / 「（新）SMT套料核对」（页面 seq01=核对、seq02=撤销），**脚本调平台过程生成**，不用现场点按钮 | 同 |
+
+**撤销口径**：作废「工单 + 机台 + 面别」这条未作废的核对状态行 + 其异常明细（`IsCancel=1`，历史行不删）；写流水 `ConfirmSource='EMP_CANCEL'` / `ResultStatus=4`；同班未闭环 NG 置已闭环；撤销后门禁回到「未纳管」放行，可重新核对；没有可撤销记录时直接报错不写库。
+
+**实测**（测试库）：撤销后状态行/明细作废、流水正确、重复撤销报错；撤销前换正常站位被门禁拦、撤销后放行。
+
+**交付件**：`proc/PDA_SMTKittingCancel.sql`、`config/Plugin.insert.sql.tpl`、`config/Plugin.rollback.sql`；改：`config/MobileObject.insert.sql.tpl`（页签迁移）、`config/gen_config.py`（多模板共享计数器）、`deploy.ps1` / `rollback.ps1`（新增 `Plugin` 分组）、`config/verify.py`（新增 17 项自检）、`proc/PDA_SMTKittingLogQueryDoMethod.sql`（流水报表显示「品质撤销 / 已撤销」）。
+
+> ⚠️ `gen_config.py` 之前是**一个模板一次调用**，多个模板各自从 max+1 算，会算出同一个 ID（SysParameter / SysText / MobileObject 都可能撞车）。现改成一次调用传多个模板、共享计数器，`deploy.ps1` 同步改了。
+
 ## 需求一句话
 
 品质扫一次机台号 → 系统拿 `MOLotOnRecord`（在机）跟料站表 `SMTMountItem` 全量比对 → 一次列出全部异常；有异常即 NG，NG 期间只有异常站位能上料；每班 07:30/18:30 自动清空状态。
@@ -18,6 +39,7 @@
 | 5 | MES 报表 + 企业微信推送 | ✅ 报表三层已建并跑通（测试库）；推送已建，**群 Key 待客户**，开关默认关。**正式库未装** |
 | 5b | 报表菜单挂载 | ⬜ **待定用户组**（元对象已建，没挂 `SysMenu`，挂不上就看不见） |
 | 6 | 正式库部署 | 🟡 **已发布核对功能**（Table+Core+UI，2026-11-25）；门禁改造与报表待发 |
+| 7 | 新插件 `SMTK` + 撤销核对 | ✅ 测试库已验证，**正式库已发**（2026-12-01）；普通插件 + OrDroid 插件都已装 |
 
 ## 正式库现状（jiban-mes-prod，2026-11-25）
 

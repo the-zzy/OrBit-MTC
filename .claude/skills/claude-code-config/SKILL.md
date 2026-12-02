@@ -89,11 +89,14 @@ description: >-
   CLI 自带的 `costUsd` 是按 Anthropic 价目折的，对订阅没意义，只留档不展示。
   改价格只改 `agent/pricing.py` 的三个常量。
 
-## 数据只归档，不删除；按人分开
+## 对话可删，计划只归档；按人分开
 
-- **对话和计划都不删**：`DELETE /api/agent/conversations/{id}` 和 `DELETE /api/agent/plans/{id}`
-  一律 409，页面没有删除按钮。改用归档（对话）或作废（计划：`POST /api/agent/plans/{id}/discard`，
-  留记录但不写进 `tasks/`）。
+- **对话能删**：`DELETE /api/agent/conversations/{id}` 真删 —— 留档文件、附件目录、归档索引一起清掉，
+  删了找不回来，审计留一条 `conversation.delete`。本人能删自己的，管理员能删任何人的，
+  删别人的对普通用户返回 403。页面在历史对话 / 历史任务两栏每条上都有「删除」，删前弹确认。
+- **计划不删**：`DELETE /api/agent/plans/{id}` 一律 409。改用作废
+  （`POST /api/agent/plans/{id}/discard`，留记录但不写进 `tasks/`）。
+- **归档照旧**：对话归档只是收进历史任务，文件还在，能放回来；计划和对话的审计只追加。
 - **审计只追加**：`super-agent/audit.jsonl`，记谁在什么时候归档/放回/新建/改/作废了哪条记录。
   读用 `GET /api/agent/audit`：管理员看全部，普通用户只看自己的。
 - **按人分开**：历史对话只对本人可见，管理员也一样，只看自己的；早期没记账号的对话

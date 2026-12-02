@@ -102,6 +102,13 @@ button.sub.on { color: var(--t-3d342b); }
   overflow: auto;
 }
 
+/* 技能页铺满整栏，不要左右留白。 */
+.desk.spread {
+  width: auto;
+  margin: 0;
+  padding: 36px 28px 64px;
+}
+
 .desk.fill {
   width: auto;
   height: 100vh;
@@ -117,9 +124,17 @@ button.sub.on { color: var(--t-3d342b); }
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+@media (max-width: 1200px) {
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
+  }
 }
 
 .card.factory {
@@ -587,6 +602,7 @@ ul {
   .places {
     grid-template-columns: 1fr;
     grid-template-rows: none;
+    grid-auto-rows: auto;
   }
 
   .factory { min-height: 320px; }

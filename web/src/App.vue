@@ -2,6 +2,7 @@
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
+import { AUTH_EVENT } from './api-guard.js'
 import { functionPlants } from './functionPlants.js'
 import AiAssistant from './AiAssistant.vue'
 import LoginView from './components/LoginView.vue'
@@ -126,6 +127,7 @@ const factories = [
   { id: 'shuma', label: '数码', match: (env) => env.id.startsWith('shuma-') },
   { id: 'guangyuan-mes', label: '光元MES', match: (env) => env.id.startsWith('guangyuan-mes-') },
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
+  { id: 'mexico', label: '墨西哥', match: (env) => env.id.startsWith('mexico-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
 const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'tasks')
@@ -296,8 +298,19 @@ async function leave() {
   error.value = ''
 }
 
+// 任一接口返回 401：统一退回登录页，不再靠整页刷新。
+// 助手对话状态挂在模块级，重新登录后还能接着看；后台那一轮不会被掐。
+function onUnauthorized() {
+  if (auth.value !== 'in') return
+  auth.value = 'out'
+  loginUser.value = ''
+  loginRole.value = ''
+  board.value = null
+}
+
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener(AUTH_EVENT, onUnauthorized)
   try {
     const response = await fetch('/api/session')
     const data = response.ok ? await response.json() : {}
@@ -319,6 +332,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener(AUTH_EVENT, onUnauthorized)
 })
 </script>
 
@@ -343,7 +357,7 @@ onUnmounted(() => {
       </div>
     </aside>
 
-    <main class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc }">
+    <main class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc, spread: current === 'skills' && !skillDoc }">
       <header v-if="!wide && !agentMode" class="top"><h1>{{ title }}</h1></header>
 
       <SuperAgentView v-if="current === 'agent'" :get-context="aiPageContext" @leave="openModule('workbench')" />

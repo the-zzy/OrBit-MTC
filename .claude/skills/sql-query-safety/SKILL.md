@@ -112,6 +112,19 @@ P0 共 13 张，**AI 禁止直查**：`DataChainAssembly`、`DataChain`、`DataC
 4. **脚本输出不进上下文**：重定向到 `var/` 再用 Grep/Read 取片段，或在脚本里只 `print` 汇总行。逐行明细让脚本自己聚合。
 5. **同一条事实只查一次**。同一问题先在测试库跑通再上正式库，不要两套库各查一遍来"对照"——结构一致时正式库只跑已验证的语句。
 
+## 第八条：CTE、派生表、系统表、大排序
+
+1. **CTE/子查询不豁免**。P0 表放进 `WITH` 或 `EXISTS` 子查询，规则照样生效。`WITH x AS (SELECT ... FROM Lot ...)` 仍是直查 P0，不是"我绕开了"。
+
+2. **大排序会撑 tempdb**。P0/P1 表上的 `ORDER BY`、`GROUP BY`、`DISTINCT`、`NOT EXISTS` / `NOT IN` 半连接、窗口函数都会申请排序/哈希工作区；内存不够就溢出写 **tempdb**。tempdb 是**实例级共享**，撑满后同实例所有库（含正式库）一起变慢或报 1105。测试库同样会撑，不要以为测试库可以随便排。
+   - 排序前先 `TOP N` 试跑，或先 `COUNT(*)` 确认量级；
+   - 出现「突然变慢 / 1105 / tempdb 满」立刻停，不要重试，先确认上一条已结束；
+   - 必须全量排序的，先聚合收窄到小表再排，别对 1.4 亿行原表排。
+
+3. **系统表列名也不许猜**。`sys.database_files` 有 `data_space_id`，没有 `database_id`；写系统表查询前用 `query_meta.ps1 -Action schema`，或先 `SELECT TOP 10 name FROM sys.columns WHERE object_id = OBJECT_ID('sys.xxx')` 核一次。
+
+4. **hook 有盲区，别把"没被拦"当"写对了"**。`check_sql.py` 对 `WITH` 开头的语句不做列名核对（CTE 解析太复杂，避免误伤），列名必须自己照 `schema` 抄。显式排序能拦，`NOT EXISTS` 这种隐式排序拦不到，靠本条自觉。
+
 ## 速查
 
 ```text
@@ -123,4 +136,5 @@ P0 共 13 张，**AI 禁止直查**：`DataChainAssembly`、`DataChain`、`DataC
 5. 正式库先看估计计划，再决定跑不跑。
 6. OPENQUERY：列名唯一？先聚合？条件写远端？中文别名没进 ORDER BY？
 7. 结果多少行、多少列？超过 30 行就收窄或落文件。
+8. 有 ORDER BY / GROUP BY / DISTINCT / NOT EXISTS 吗？P0/P1 大表排序会撑 tempdb。
 ```

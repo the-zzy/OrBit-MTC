@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -36,12 +38,23 @@ class BoundaryTest(unittest.TestCase):
         self.conversations.mkdir(parents=True, exist_ok=True)
         self.plans = root / "plans"
         self.plans.mkdir(parents=True, exist_ok=True)
+        # 这些是模块级全局量，别直接改完就走：后面的测试还在同一个进程里跑。
+        self.saved = {
+            "conversations": app_module.AI_CONVERSATIONS,
+            "plans": app_module.agent_plan.PLAN_DIR,
+            "audit": agent_audit.AUDIT_FILE,
+            "login_users": app_module.login_users,
+        }
         app_module.AI_CONVERSATIONS = self.conversations
         app_module.agent_plan.PLAN_DIR = self.plans
         agent_audit.AUDIT_FILE = root / "audit.jsonl"
         app_module.login_users = lambda: dict(USERS)
 
     def tearDown(self) -> None:
+        app_module.AI_CONVERSATIONS = self.saved["conversations"]
+        app_module.agent_plan.PLAN_DIR = self.saved["plans"]
+        agent_audit.AUDIT_FILE = self.saved["audit"]
+        app_module.login_users = self.saved["login_users"]
         self.tmp.cleanup()
 
     # --- 工具 ---------------------------------------------------------
@@ -225,13 +238,32 @@ class BoundaryTest(unittest.TestCase):
     def test_plan_mode_denies_bash_and_secrets(self) -> None:
         tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
         self.assertNotIn("Bash", tools)
-        self.assertNotIn("Task", tools)
         self.assertNotIn("Write", tools)
         self.assertIn("Read", tools)
         self.assertIn("mcp__jiban-mes-prod__query", tools)
         self.assertIn("mcp__jiban-mes-prod__procedure", tools)
         self.assertNotIn("mcp__jiban-mes-test__query", tools)
         self.assertTrue(any("secrets" in item for item in runner.DENY_ALWAYS))
+
+    def test_plan_mode_allows_skill_and_read_only_agents(self) -> None:
+        # 计划档要能调技能、起只读子代理，否则模型只能干瞪眼。
+        tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
+        self.assertIn("Skill", tools)
+        self.assertIn("Task", tools)
+        command = ",".join(runner._command("plan", "", ["jiban-mes-prod"]))
+        # 只读保证靠禁用名单：allowedTools 里的 Task(x) 并不限制类型。
+        self.assertIn("Agent(dev-implementer)", command)
+        self.assertIn("Agent(ops-surveyor)", command)
+        # 会写文件的两件事都不给。
+        self.assertIn("Write", runner.PLAN_DENY)
+        self.assertIn("Edit", runner.PLAN_DENY)
+        self.assertIn("Bash", runner.PLAN_DENY)
+
+    def test_cancel_marks_a_round_and_kills_its_process(self) -> None:
+        # 点了停止要能杀掉子进程，并记住这一轮已被叫停（进程后起也要杀掉）。
+        runner.cancel("trace-cancel-test")
+        self.assertIn("trace-cancel-test", runner._cancelled)
+        runner._cancelled.clear()
 
     def test_admin_mode_can_run_but_never_reads_secrets(self) -> None:
         tools = runner._allowed_tools("admin", ["jiban-mes-prod"])
@@ -252,6 +284,179 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("bypassPermissions", command)
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("--dangerously-skip-permissions", command)
+
+    def test_disconnect_does_not_kill_the_running_turn(self) -> None:
+        # 页面切走、刷新、关掉：SSE 断了，但这一轮要接着跑完。
+        # 之前一断就掐 CLI 进程，切个页面这一轮的活就白干了。
+        client = self.client_for("boss")
+        started = threading.Event()
+        finished = threading.Event()
+        cancelled = []
+
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            started.set()
+            yield {"type": "text", "text": "开工"}
+            # 等主线程把连接掐了，再接着往下跑。
+            time.sleep(0.4)
+            yield {"type": "text", "text": "收工"}
+            yield {"type": "done", "turns": 2, "durationMs": 10, "usage": {}}
+            finished.set()
+
+        original_once = runner._run_once
+        original_cancel = runner.cancel
+
+        def tracking_cancel(trace_id):
+            cancelled.append(trace_id)
+            return original_cancel(trace_id)
+
+        runner._run_once = fake_run_once
+        runner.cancel = tracking_cancel
+        try:
+            with client.stream(
+                "POST",
+                "/api/agent/run",
+                json={
+                    "conversationId": "conv-live-0001",
+                    "prompt": "接着干",
+                    "mode": "dev",
+                    "source": "jiban-mes-prod",
+                },
+            ) as response:
+                self.assertEqual(response.status_code, 200)
+                # 只读第一个事件，然后直接断开连接。
+                for _ in response.iter_lines():
+                    break
+            self.assertTrue(started.wait(timeout=5), "这一轮没有起来")
+            self.assertTrue(finished.wait(timeout=5), "断开连接后这一轮没有跑完")
+            self.assertEqual(cancelled, [], "断开连接把 CLI 进程掐了")
+            # 留档是这一轮跑完后写的，等它落盘。
+            path = self.conversations / "conv-live-0001.jsonl"
+            deadline = time.monotonic() + 5
+            while not path.is_file() and time.monotonic() < deadline:
+                time.sleep(0.05)
+        finally:
+            runner._run_once = original_once
+            runner.cancel = original_cancel
+
+        # 这一轮跑完了：留档里要有。
+        path = self.conversations / "conv-live-0001.jsonl"
+        self.assertTrue(path.is_file(), "这一轮没有写进留档")
+        records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["user"], "接着干")
+
+    def test_page_can_reattach_to_a_running_turn(self) -> None:
+        # 页面刷新后接回正在跑的那一轮：事件接着往下走，不重跑。
+        client = self.client_for("boss")
+        release = threading.Event()
+        emitted = threading.Event()
+
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            yield {"type": "text", "text": "第一句"}
+            emitted.set()
+            release.wait(timeout=5)
+            yield {"type": "text", "text": "第二句"}
+            yield {"type": "done", "turns": 2, "durationMs": 10, "usage": {}}
+
+        original_once = runner._run_once
+        runner._run_once = fake_run_once
+        try:
+            # 第一条连接：读到第一句就断，模拟页面被切走。
+            with client.stream(
+                "POST",
+                "/api/agent/run",
+                json={
+                    "conversationId": "conv-live-0002",
+                    "prompt": "接着干",
+                    "mode": "dev",
+                    "source": "jiban-mes-prod",
+                },
+            ) as response:
+                for _ in response.iter_lines():
+                    break
+            self.assertTrue(emitted.wait(timeout=5), "这一轮没有起来")
+
+            # 第二条连接：接回来看后面发生的事。
+            with client.stream(
+                "GET", "/api/agent/live/conv-live-0002"
+            ) as response:
+                self.assertEqual(response.status_code, 200)
+                seen = []
+                for line in response.iter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    event = json.loads(line[5:].strip())
+                    if event.get("type") == "live_begin":
+                        self.assertEqual(event.get("userText"), "接着干")
+                    if event.get("type") == "text":
+                        seen.append(event.get("text"))
+                    if len(seen) >= 2:
+                        break
+                release.set()
+                self.assertEqual(seen, ["第一句", "第二句"], seen)
+        finally:
+            release.set()
+            runner._run_once = original_once
+
+    def test_same_conversation_cannot_run_two_turns_at_once(self) -> None:
+        # 同一段对话并行两轮会把接力续的上下文搅乱，服务端要挡住。
+        client = self.client_for("boss")
+        app_module.mark_conversation_running("conv-busy-0001", True)
+        try:
+            response = client.post(
+                "/api/agent/run",
+                json={
+                    "conversationId": "conv-busy-0001",
+                    "prompt": "查一下",
+                    "mode": "dev",
+                    "source": "jiban-mes-prod",
+                },
+            )
+        finally:
+            app_module.mark_conversation_running("conv-busy-0001", False)
+        self.assertEqual(response.status_code, 409)
+        self.assertIn("上一回合还没结束", response.json().get("detail", ""))
+
+    def test_three_conversations_run_together_and_the_fourth_waits(self) -> None:
+        # 最多三段并行。第四段要等位置，不能被一把锁全挡住。
+        release = threading.Event()
+        started: list[str] = []
+        results: list[str] = []
+
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            started.append(prompt)
+            release.wait(timeout=5)
+            yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
+
+        original_once = runner._run_once
+        original_wait = runner.LOCK_WAIT_SECONDS
+        runner._run_once = fake_run_once
+        runner.LOCK_WAIT_SECONDS = 0.2
+
+        def run_one(index: int) -> None:
+            try:
+                list(runner.stream(f"p{index}", "plan"))
+                results.append("ok")
+            except runner.AgentError as error:
+                results.append(str(error))
+
+        try:
+            threads = [threading.Thread(target=run_one, args=(index,)) for index in range(4)]
+            for thread in threads:
+                thread.start()
+            deadline = time.monotonic() + 5
+            while len(started) < 3 and time.monotonic() < deadline:
+                time.sleep(0.02)
+            time.sleep(0.6)
+            release.set()
+            for thread in threads:
+                thread.join(timeout=5)
+        finally:
+            runner._run_once = original_once
+            runner.LOCK_WAIT_SECONDS = original_wait
+        self.assertEqual(runner.MAX_CONCURRENT_TURNS, 3)
+        self.assertEqual(len(started), 3)
+        self.assertTrue(any("最多跑 3 段" in item for item in results), results)
 
     # --- 对话与计划的可见性 -------------------------------------------
 
@@ -512,15 +717,42 @@ class BoundaryTest(unittest.TestCase):
         self.assertEqual(pricing.format_money(0.000328), "¥0.000328")
         self.assertEqual(pricing.format_money(1.23456), "¥1.2346")
 
-    # --- 只归档，不删除 -------------------------------------------------
+    # --- 删除历史对话 ---------------------------------------------------
 
-    def test_conversation_cannot_be_deleted(self) -> None:
+    def test_owner_can_delete_own_conversation(self) -> None:
         self.write_conversation("conv-alice-0004", "alice")
         client = self.client_for("alice")
         response = client.delete("/api/agent/conversations/conv-alice-0004")
-        self.assertEqual(response.status_code, 409)
-        self.assertIn("归档", response.json().get("detail", ""))
-        self.assertTrue((self.conversations / "conv-alice-0004.jsonl").is_file())
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.json().get("deleted"))
+        self.assertFalse((self.conversations / "conv-alice-0004.jsonl").is_file())
+
+    def test_cannot_delete_other_peoples_conversation(self) -> None:
+        self.write_conversation("conv-bob-0004", "bob")
+        client = self.client_for("alice")
+        response = client.delete("/api/agent/conversations/conv-bob-0004")
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue((self.conversations / "conv-bob-0004.jsonl").is_file())
+
+    def test_admin_can_delete_any_conversation(self) -> None:
+        self.write_conversation("conv-bob-0005", "bob")
+        client = self.client_for("boss")
+        response = client.delete("/api/agent/conversations/conv-bob-0005")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertFalse((self.conversations / "conv-bob-0005.jsonl").is_file())
+
+    def test_delete_removes_attachments_and_archive_entry(self) -> None:
+        self.write_conversation("conv-alice-0010", "alice")
+        folder = self.conversations / "conv-alice-0010" / "images"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "a.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        client = self.client_for("alice")
+        client.post("/api/agent/conversations/conv-alice-0010/archive")
+        response = client.delete("/api/agent/conversations/conv-alice-0010")
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertFalse((self.conversations / "conv-alice-0010").exists())
+        listing = client.get("/api/agent/conversations").json()
+        self.assertNotIn("conv-alice-0010", [item["id"] for item in listing["archived"]])
 
     def test_plan_cannot_be_deleted_but_can_be_discarded(self) -> None:
         client = self.client_for("alice")
@@ -566,12 +798,13 @@ class BoundaryTest(unittest.TestCase):
         admin_records = admin.get("/api/agent/audit").json()["records"]
         self.assertTrue(any(item["account"] == "alice" for item in admin_records))
 
-    def test_audit_records_denied_delete(self) -> None:
+    def test_audit_records_delete(self) -> None:
         self.write_conversation("conv-alice-0009", "alice")
         client = self.client_for("alice")
         client.delete("/api/agent/conversations/conv-alice-0009")
         records = agent_audit.read(limit=50, account="alice")
-        self.assertEqual(records[0]["action"], "conversation.delete-denied")
+        self.assertEqual(records[0]["action"], "conversation.delete")
+        self.assertEqual(records[0]["target"], "conv-alice-0009")
 
     # --- 提示注入隔离 --------------------------------------------------
 

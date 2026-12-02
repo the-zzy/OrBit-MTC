@@ -2,18 +2,23 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hmac
+import io
+import zipfile
 import importlib.metadata
 import json
+import os
 import platform
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import uuid
-from contextvars import ContextVar
-from datetime import date, datetime, time
+from contextvars import ContextVar, copy_context
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -42,10 +47,16 @@ LIBRARY = ROOT / "library"
 SECRETS = ROOT / "secrets"
 FUNCTION_INDEX_DIR = ROOT / "web" / "src" / "function-data"
 TASK_POOL = ROOT / "tasks" / "requirements"
+TASKS_DIR = ROOT / "tasks"
 TASK_STATUSES = ("未完成", "进行中", "已完成")
 FUNCTION_PULL_STATE = ROOT / "var" / "function-pulls.json"
 AI_CONVERSATIONS = ROOT / "super-agent" / "conversations"
 ACCOUNT_GROUPS = ROOT / "super-agent" / "account-groups.json"
+# 归档对话的保留期（天）。0 或负数表示不自动清理。
+try:
+    CONVERSATION_RETENTION_DAYS = int(os.environ.get("ORBIT_CONVERSATION_RETENTION_DAYS", "90"))
+except ValueError:
+    CONVERSATION_RETENTION_DAYS = 90
 # 技能分层：显式写死，不靠 reads 关系猜。
 # (层, 组, 层内序号) —— 第一层入口、第二层先读、第三层具体技能。
 SKILL_LAYER: dict[str, tuple[int, str, int]] = {
@@ -2740,11 +2751,179 @@ def timeline_append(timeline: list[dict], event: dict) -> None:
                 break
 
 
+def turn_event_summary(step: dict) -> dict:
+    """留档时给失败回合附一条轻量事件摘要，不把整段工具结果再抄一遍。"""
+    kind = str(step.get("kind") or "")
+    item = {"kind": kind}
+    if kind == "tool":
+        item["name"] = step.get("name") or step.get("rawName") or ""
+        item["summary"] = str(step.get("summary") or "")[:200]
+        item["isError"] = bool(step.get("isError"))
+    else:
+        item["text"] = str(step.get("text") or "")[:200]
+    return item
+
+
 def append_conversation(conversation_id: str, record: dict) -> None:
     AI_CONVERSATIONS.mkdir(parents=True, exist_ok=True)
     path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
     with path.open("a", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+# 正在跑的回合按对话记一份。跑这一轮时不能删对话，
+# 不然这一轮收尾时会把留档文件重新写出来。
+_running_conversations: set[str] = set()
+_running_guard = threading.Lock()
+
+
+def mark_conversation_running(conversation_id: str, running: bool) -> None:
+    with _running_guard:
+        if running:
+            _running_conversations.add(conversation_id)
+        else:
+            _running_conversations.discard(conversation_id)
+
+
+def conversation_running(conversation_id: str) -> bool:
+    with _running_guard:
+        return conversation_id in _running_conversations
+
+
+def claim_conversation(conversation_id: str) -> bool:
+    """占住这段对话。已经有人在跑就返回 False。
+
+    检查和登记必须是一步，不然两个请求同时进来都能通过检查。
+    """
+    with _running_guard:
+        if conversation_id in _running_conversations:
+            return False
+        _running_conversations.add(conversation_id)
+        return True
+
+
+# 事件留多少条在内存里。刷新后要靠它接回去，太长的回合只留最近的。
+MAX_LIVE_EVENTS = 5000
+
+
+class LiveTurn:
+    """一段对话当前正在跑的一轮。
+
+    事件留一份在内存里：页面刷新后能接回去，接着看这一轮，
+    不用从头再跑一次。留档文件要等这一轮跑完才写，所以中间这段
+    只有这里有。
+    """
+
+    def __init__(self, conversation_id: str, trace_id: str) -> None:
+        self.conversation_id = conversation_id
+        self.trace_id = trace_id
+        self.account = ""
+        self.user_text = ""
+        self.mode = ""
+        self.source = ""
+        self.session_id = ""
+        self.model = ""
+        self.started_at = datetime.now().astimezone()
+        self.events: list[dict] = []
+        # 已经丢掉的旧事件数。客户端按绝对序号要事件，超出这个数就取不到。
+        self.base = 0
+        self.done = False
+        # 这一轮的留档已经写进对话文件了：再接回来重放会重复显示。
+        self.archived = False
+        # 用户点了停止：这一轮该收手了。
+        self.stop_requested = False
+        # 事件到了就通知接回去的那个连接，不用它轮询。
+        self.condition = threading.Condition()
+
+
+_live_turns: dict[str, LiveTurn] = {}
+_live_guard = threading.Lock()
+
+
+def live_turn_start(conversation_id: str, trace_id: str) -> LiveTurn:
+    turn = LiveTurn(conversation_id, trace_id)
+    with _live_guard:
+        _live_turns[conversation_id] = turn
+        # 跑完的旧回合留半小时就够：这段时间够页面刷新接回去。
+        cutoff = datetime.now().astimezone() - timedelta(minutes=30)
+        for key in [
+            item for item, value in _live_turns.items()
+            if value.done and value.started_at < cutoff
+        ]:
+            _live_turns.pop(key, None)
+    return turn
+
+
+def live_turn_get(conversation_id: str) -> LiveTurn | None:
+    with _live_guard:
+        return _live_turns.get(conversation_id)
+
+
+def live_turn_event(turn: LiveTurn, event: dict) -> None:
+    with turn.condition:
+        turn.events.append(event)
+        if len(turn.events) > MAX_LIVE_EVENTS:
+            drop = len(turn.events) - MAX_LIVE_EVENTS
+            del turn.events[:drop]
+            turn.base += drop
+        turn.condition.notify_all()
+
+
+def live_turn_finish(turn: LiveTurn) -> None:
+    """这一轮跑完了。
+
+    不马上从登记表里摘掉：页面可能正在这一轮结束的瞬间刷新，
+    留着它才能把最后这段接回来。半小时后自动清（见 live_turn_start）。
+    """
+    with turn.condition:
+        turn.done = True
+        turn.condition.notify_all()
+
+
+def live_turn_stop(turn: LiveTurn) -> bool:
+    """用户点了停止：这一轮收手。
+
+    跟「页面断开」分开：断开只是没人看了，进程照跑；
+    停止才是真的要杀掉 CLI。
+    """
+    with turn.condition:
+        if turn.done:
+            return False
+        turn.stop_requested = True
+        turn.condition.notify_all()
+        return True
+
+
+def live_turn_events(turn: LiveTurn, since: int) -> tuple[int, list[dict]]:
+    """取绝对序号 since 之后的事件。返回 (第一条的绝对序号, 事件列表)。"""
+    with turn.condition:
+        start = max(0, min(since - turn.base, len(turn.events)))
+        return turn.base + start, list(turn.events[start:])
+
+
+def _live_wait(turn: LiveTurn, cursor: int, timeout: float = 0.2) -> None:
+    """等新事件。跑在 worker 线程里，不占事件循环。"""
+    with turn.condition:
+        turn.condition.wait_for(
+            lambda: turn.done or (turn.base + len(turn.events)) > cursor,
+            timeout,
+        )
+
+
+async def _live_sse(turn: LiveTurn, cursor: int = 0):
+    """把 live turn 的事件按 SSE 吐出来。
+
+    页面断开不影响这一轮：worker 线程继续跑，事件继续进 live turn，
+    页面回来再接一次就能看到后面的。
+    """
+    while True:
+        base, events = live_turn_events(turn, cursor)
+        cursor = base + len(events)
+        for event in events:
+            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        if turn.done and (turn.base + len(turn.events)) <= cursor:
+            break
+        await asyncio.to_thread(_live_wait, turn, cursor)
 
 
 def read_records(path: Path) -> list[dict]:
@@ -3107,7 +3286,7 @@ def build_turn_record(
 
 
 @app.post("/api/agent/run")
-def agent_run(payload: AgentRunRequest) -> StreamingResponse:
+async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResponse:
     allowed_modes = agent_runner.ADMIN_MODES if is_admin() else agent_runner.ALLOWED_MODES
     if not is_admin() and payload.mode != "plan":
         raise HTTPException(status_code=403, detail="普通用户只能用计划模式")
@@ -3129,6 +3308,11 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
         if payload.source not in allowed_sources:
             detail = "只能选正式环境" if payload.source.endswith("-test") or is_test_source(payload.source) else "只能选基板、总装、光元WMS、光元MES"
             raise HTTPException(status_code=403, detail=detail)
+    # 同一段对话不能同时跑两轮：会话是接力续的，并行会把上下文搅乱。
+    # 上一轮还在后台跑（页面切走了）也算数 —— 接回去看，别再起一轮。
+    busy = live_turn_get(payload.conversation_id)
+    if (busy is not None and not busy.done) or conversation_running(payload.conversation_id):
+        raise HTTPException(status_code=409, detail="这段对话的上一回合还没结束，请等它跑完")
     for item in payload.images:
         decode_chat_image(item.media_type, item.data)
     for item in payload.files:
@@ -3138,6 +3322,8 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
     chosen_model = payload.model.strip()
     if chosen_model and chosen_model not in agent_runner.model_names():
         raise HTTPException(status_code=400, detail="没有这个模型")
+    # 这一轮还在跑的时候，这段对话不给删。标记放在回合里做，
+    # 免得前面任何一步报错留下一个永远删不掉的标记。
     saved_images = save_chat_images(payload.conversation_id, payload.images)
     saved_files = save_chat_files(payload.conversation_id, payload.files)
     sources = [payload.source] if payload.source else list(allowed_sources)
@@ -3213,8 +3399,26 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
     parts.append(note)
     prompt = "\n\n".join(parts)
     trace_id = uuid.uuid4().hex
+    # 线程不继承 contextvars，acting_user() / is_admin() 会读到空值。
+    # 复制一份当前上下文带进去，留档才记得到是谁跑的。
+    turn_context = copy_context()
+    # 这一轮归 live turn 管，不归这个 HTTP 请求管。
+    # 页面断开只是少了个观察者，进程照跑，事件照攒，页面回来接得上。
+    # 占位在这里原子地拿：并发两个请求只能起一个，另一个 409。
+    if not claim_conversation(payload.conversation_id):
+        raise HTTPException(status_code=409, detail="这段对话的上一回合还没结束，请等它跑完")
+    turn = live_turn_start(payload.conversation_id, trace_id)
+    turn.account = acting_user()
+    turn.user_text = payload.prompt.strip()
+    turn.mode = payload.mode
+    turn.source = payload.source
+    turn.model = chosen_model
 
-    def generate():
+    def run_turn():
+        """在后台跑这一轮，事件进 live turn。
+
+        这是同步的：CLI 子进程是阻塞的，跑在 worker 线程里。
+        """
         timeline: list[dict] = []
         meta: dict = {}
         usage: dict = {}
@@ -3223,6 +3427,7 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
         session = payload.session_id
         model = ""
         failed = False
+        cancelled = False
         try:
             for event in agent_runner.stream(prompt, payload.mode, payload.session_id, sources, chosen_model, trace_id):
                 timeline_append(timeline, event)
@@ -3234,6 +3439,7 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
                     usage = event.get("usage") or {}
                     exit_code = event.get("exitCode")
                     stderr = str(event.get("stderr") or "")
+                    cancelled = bool(event.get("cancelled"))
                     event["cost"] = agent_pricing.estimate(usage)
                     meta = {
                         "turns": event.get("turns", 0),
@@ -3241,29 +3447,32 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
                         "costUsd": event.get("costUsd", 0),
                         "usage": usage,
                         "traceId": trace_id,
+                        "cancelled": cancelled,
                         # 折算口径：按 DeepSeek-Flash 高峰价，CLI 自带的 costUsd 只留档。
                         "cost": agent_pricing.estimate(usage),
                     }
+                    if exit_code and not cancelled:
+                        # 失败时把最后几个事件一并留档：光看 stderr 分不清停在哪一步。
+                        meta["lastEvents"] = [turn_event_summary(item) for item in timeline[-5:]]
                 elif event["type"] == "error":
                     failed = True
                     exit_code = event.get("exitCode", exit_code)
                     stderr = str(event.get("stderr") or stderr)
-                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                live_turn_event(turn, event)
         except agent_runner.AgentError as error:
             failed = True
-            event = {"type": "error", "message": str(error)}
-            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            if timeline:
+                meta["lastEvents"] = [turn_event_summary(item) for item in timeline[-5:]]
+            live_turn_event(turn, {"type": "error", "message": str(error)})
         if payload.mode == "plan":
             # 计划模式下把这一轮收回来的东西落成一份计划，交给页面右边编辑。
             spoken = "".join(step.get("text", "") for step in timeline if step.get("kind") == "text")
             if spoken.strip():
                 try:
                     plan = stamp_plan(agent_plan.apply_agent_result(payload.conversation_id, agent_plan.extract_plan(spoken)))
-                    event = {"type": "plan", "plan": plan}
-                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                    live_turn_event(turn, {"type": "plan", "plan": plan})
                 except OSError as error:
-                    event = {"type": "error", "message": f"计划没存上：{error}"}
-                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                    live_turn_event(turn, {"type": "error", "message": f"计划没存上：{error}"})
         if timeline or saved_images or saved_files:
             record = build_turn_record(
                 account=acting_user(),
@@ -3286,6 +3495,7 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
             )
             try:
                 append_conversation(payload.conversation_id, record)
+                turn.archived = True
             except OSError:
                 pass
             agent_audit.write(
@@ -3303,12 +3513,95 @@ def agent_run(payload: AgentRunRequest) -> StreamingResponse:
                     "tokens": (record.get("usage") or {}).get("input_tokens", 0),
                 },
             )
+        live_turn_finish(turn)
+        # 跑位在这一轮真正结束时才放开：页面切走了，这一轮还在后台跑。
+        mark_conversation_running(payload.conversation_id, False)
+
+    # 线程不继承 contextvars，acting_user() / is_admin() 会读到空值。
+    # 复制一份当前上下文带进去，留档才记得到是谁跑的。
+    def pump() -> None:
+        try:
+            run_turn()
+        except Exception:  # noqa: BLE001
+            live_turn_finish(turn)
+        finally:
+            # 无论怎么结束，占位都要还回去，不然这段对话永远发不出下一句。
+            mark_conversation_running(payload.conversation_id, False)
+
+    # 立刻起跑，不等客户端来读。
+    # 这一轮属于 live turn，不属于这个 HTTP 请求：
+    # 请求断了只是少了个观察者，进程照跑，事件照攒。
+    worker = threading.Thread(target=turn_context.run, args=(pump,), name="agent-turn", daemon=True)
+    worker.start()
+
+    async def body():
+        """把这一轮的事件转给页面。
+
+        页面断开（切走、刷新、关掉）不掐 CLI 进程，这一轮在后台接着跑，
+        回来用 /api/agent/live/{id} 接上，看得到后面发生的事。
+        """
+        async for chunk in _live_sse(turn):
+            yield chunk
 
     return StreamingResponse(
-        generate(),
+        body(),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@app.get("/api/agent/live/{conversation_id}")
+async def agent_live(conversation_id: str, since: int = 0) -> StreamingResponse:
+    """接回正在跑的那一轮。
+
+    页面切走、刷新、关掉再回来时用：这一轮还在后台跑，
+    这里把攒下的事件接回去，接着看后面发生的事。
+    """
+    turn = live_turn_get(conversation_id)
+    if turn is None:
+        raise HTTPException(status_code=404, detail="这一轮已经不在跑了")
+    if not conversation_visible([{"account": turn.account}]):
+        raise HTTPException(status_code=404, detail="这一轮已经不在跑了")
+    # 留档里已经有这一轮了：重放会跟文件里的重复，页面自己去读文件。
+    if turn.archived:
+        raise HTTPException(status_code=404, detail="这一轮已经写进留档了")
+
+    async def body():
+        # 先告诉页面这一轮是谁：用户说了什么、用的哪个档位和库。
+        # 页面重连后靠这条把用户那条消息补回来。
+        begin = {
+            "type": "live_begin",
+            "userText": turn.user_text,
+            "mode": turn.mode,
+            "source": turn.source,
+            "model": turn.model,
+            "traceId": turn.trace_id,
+        }
+        yield f"data: {json.dumps(begin, ensure_ascii=False)}\n\n"
+        async for chunk in _live_sse(turn, since):
+            yield chunk
+
+    return StreamingResponse(
+        body(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.post("/api/agent/stop/{conversation_id}")
+def agent_stop(conversation_id: str) -> dict:
+    """停掉正在跑的那一轮。
+
+    页面断开不算停止：切走只是没人看了，这一轮照跑。
+    真正要停，得单独说一声。
+    """
+    turn = live_turn_get(conversation_id)
+    if turn is None:
+        return {"stopped": False}
+    stopped = live_turn_stop(turn)
+    if stopped:
+        agent_runner.cancel(turn.trace_id)
+    return {"stopped": stopped}
 
 
 @app.get("/api/agent/traces/{trace_id}")
@@ -3317,13 +3610,27 @@ def agent_trace(trace_id: str) -> dict:
     trace_id = str(trace_id or "").strip()
     if not trace_id:
         raise HTTPException(status_code=400, detail="没有这个 trace")
-    for path in sorted(AI_CONVERSATIONS.glob("*.jsonl")):
-        for record in read_records(path):
-            if str(record.get("traceId") or "") != trace_id:
-                continue
-            if not conversation_visible([record]):
-                continue
-            return {"conversationId": path.stem, "record": record}
+    # 先按行做子串过滤，命中才 json.loads：对话目录再大也不用整份解析。
+    # 新文件更可能命中，按修改时间从新到旧扫。
+    paths = sorted(AI_CONVERSATIONS.glob("*.jsonl"), key=lambda item: item.stat().st_mtime, reverse=True)
+    for path in paths:
+        try:
+            stream = path.open(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        with stream:
+            for line in stream:
+                if trace_id not in line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(record, dict) or str(record.get("traceId") or "") != trace_id:
+                    continue
+                if not conversation_visible([record]):
+                    continue
+                return {"conversationId": path.stem, "record": record}
     raise HTTPException(status_code=404, detail="没有这个 trace")
 
 
@@ -3331,7 +3638,7 @@ def agent_trace(trace_id: str) -> dict:
 def agent_billing(force: bool = Query(False)) -> dict:
     """厂商额度：MiniMax 订阅额度，DeepSeek 余额。认不出厂商就说认不出。
 
-    前端轮询带 force=1，跳过 60 秒缓存拿实时数。
+    默认走 5 分钟缓存；只有用户手动点刷新才带 force=1 回上游取实时数。
     """
     return agent_billing_module.status(force=force)
 
@@ -3364,6 +3671,60 @@ def write_archive_index(index: dict) -> None:
     archive_index_path().write_text(
         json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
+
+
+def prune_archived_conversations(days: int | None = None) -> dict:
+    """清理过期归档：只动归档区，正在用的对话一条不碰。
+
+    保留期默认 90 天，可用 ORBIT_CONVERSATION_RETENTION_DAYS 调整；
+    设成 0 或负数表示不清理。删之前先写审计，删了就找不回来。
+    """
+    keep_days = CONVERSATION_RETENTION_DAYS if days is None else int(days)
+    if keep_days <= 0:
+        return {"pruned": 0, "skipped": "disabled"}
+    cutoff = datetime.now().astimezone() - timedelta(days=keep_days)
+    index = read_archive_index()
+    removed: list[str] = []
+    for conversation_id, entry in list(index.items()):
+        stamp = archive_stamp(entry)
+        try:
+            archived_at = datetime.fromisoformat(stamp)
+        except ValueError:
+            continue
+        if archived_at.tzinfo is None:
+            archived_at = archived_at.astimezone()
+        if archived_at >= cutoff:
+            continue
+        path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            continue
+        folder = AI_CONVERSATIONS / conversation_id
+        if folder.is_dir():
+            shutil.rmtree(folder, ignore_errors=True)
+        index.pop(conversation_id, None)
+        removed.append(conversation_id)
+        agent_audit.write(
+            "conversation.prune",
+            str((entry or {}).get("account") or "") if isinstance(entry, dict) else "",
+            conversation_id,
+            "",
+            {"archivedAt": stamp, "retentionDays": keep_days},
+        )
+    if removed:
+        write_archive_index(index)
+    return {"pruned": len(removed), "conversations": removed}
+
+
+@app.on_event("startup")
+def prune_on_startup() -> None:
+    try:
+        prune_archived_conversations()
+    except OSError:
+        pass
 
 
 def archive_stamp(value) -> str:
@@ -3468,17 +3829,49 @@ def agent_conversation_image(conversation_id: str, name: str) -> FileResponse:
     return FileResponse(target, media_type=media)
 
 
+def conversation_deletable(records: list[dict]) -> bool:
+    """删除权限：本人能删自己的，管理员能删任何人的。
+
+    和可见性分开：管理员看得到别人的对话，但默认只删自己的，
+    这里放行管理员代删。
+    """
+    if is_admin():
+        return True
+    owner = conversation_owner(records)
+    if not owner:
+        return False
+    return owner in account_group(acting_user())
+
+
 @app.delete("/api/agent/conversations/{conversation_id}")
 def agent_conversation_delete(conversation_id: str) -> dict:
-    """对话不删，只归档。这里拦下来并记一条审计。"""
+    """真删这段对话：留档文件、附件目录、归档索引一起清掉。
+
+    删了就找不回来，审计里留一条谁在什么时候删的。
+    """
     if not CONVERSATION_ID.fullmatch(conversation_id):
         raise HTTPException(status_code=404, detail="没有这个对话")
     path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
     records = read_records(path) if path.is_file() else []
-    if not records or not conversation_visible(records):
+    if not records:
         raise HTTPException(status_code=404, detail="没有这个对话")
-    agent_audit.write("conversation.delete-denied", acting_user(), conversation_id, _role_name())
-    raise HTTPException(status_code=409, detail="对话不能删除，请改用归档")
+    if not conversation_deletable(records):
+        raise HTTPException(status_code=403, detail="只能删自己的对话")
+    if conversation_running(conversation_id):
+        raise HTTPException(status_code=409, detail="这一轮还在跑，跑完再删")
+    index = read_archive_index()
+    if conversation_id in index:
+        index.pop(conversation_id, None)
+        write_archive_index(index)
+    try:
+        path.unlink()
+    except OSError:
+        pass
+    folder = AI_CONVERSATIONS / conversation_id
+    if folder.is_dir():
+        shutil.rmtree(folder, ignore_errors=True)
+    agent_audit.write("conversation.delete", acting_user(), conversation_id, _role_name())
+    return {"ok": True, "deleted": True}
 
 
 @app.post("/api/agent/conversations/{conversation_id}/archive")
@@ -3708,11 +4101,21 @@ def task_pages() -> list[dict]:
     pages = []
     for path in sorted(TASK_POOL.glob("*.md")):
         values, body = task_frontmatter(path.read_text(encoding="utf-8"))
-        status = values.get("status") or TASK_STATUSES[0]
+        raw_status = values.get("status") or ""
+        # 允许 "进行中（2026-12-01；备注）" 这种带说明的写法：括号前是状态，括号里是备注
+        note = ""
+        for opener, closer in (("（", "）"), ("(", ")")):
+            index = raw_status.find(opener)
+            if index >= 0:
+                note = raw_status[index + 1:].rstrip(closer).strip()
+                raw_status = raw_status[:index]
+                break
+        status = raw_status.strip()
         pages.append({
             "id": path.stem,
             "title": values.get("title") or path.stem,
             "status": status if status in TASK_STATUSES else TASK_STATUSES[0],
+            "note": note,
             "type": values.get("type", ""),
             "library": values.get("library", ""),
             "link": values.get("link", ""),
@@ -3731,6 +4134,54 @@ def tasks() -> dict:
         "statuses": list(TASK_STATUSES),
         "counts": {status: sum(page["status"] == status for page in pages) for status in TASK_STATUSES},
     }
+
+
+def deliverable_path(raw: str) -> Path:
+    """只放行 tasks/ 下的交付文件，拒绝任何跳出目录的写法。"""
+    rel = str(raw or "").replace("\\", "/").strip().lstrip("/")
+    target = (ROOT / rel).resolve()
+    base = TASKS_DIR.resolve()
+    if target != base and base not in target.parents:
+        raise HTTPException(status_code=400, detail="只能下载 tasks/ 下的交付物")
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="文件不存在")
+    return target
+
+
+@app.get("/api/files")
+def download_file(path: str = Query(...)) -> FileResponse:
+    target = deliverable_path(path)
+    return FileResponse(target, filename=target.name)
+
+
+class ZipRequest(BaseModel):
+    paths: list[str] = Field(default_factory=list)
+
+
+@app.post("/api/files/zip")
+def download_files_zip(payload: ZipRequest) -> StreamingResponse:
+    targets: list[Path] = []
+    seen: set[str] = set()
+    for raw in payload.paths[:100]:
+        target = deliverable_path(raw)
+        key = str(target)
+        if key in seen:
+            continue
+        seen.add(key)
+        targets.append(target)
+    if not targets:
+        raise HTTPException(status_code=400, detail="没有可下载的文件")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for target in targets:
+            archive.write(target, arcname=str(target.relative_to(ROOT)).replace("\\", "/"))
+    buffer.seek(0)
+    name = f"orbit-{datetime.now():%Y%m%d-%H%M%S}.zip"
+    return StreamingResponse(
+        buffer,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{name}"'},
+    )
 
 
 @app.get("/api/workbench")
