@@ -14,7 +14,7 @@ recorded: 2026-11-23
 - KDYV 插件包装数据与 SKD6 配载装柜出货数据比对
 - KDYN 插件展示完成状态
 - 预警提示：**用户确认不做**（2026-12-01），只保留完成状态判定
-- 定时任务：每天 02:00。编排草稿 `tasks/jiban-mes-prod/dev/kd-order-finish/基板_CKD订单配载同步_2611271722.bson`。平台流水号未领（登录 401），导入前要换 `configId`。
+- 定时任务：每天 02:00。编排 `tasks/jiban-mes-prod/dev/kd-order-finish/基板_CKD订单配载同步_2612020135.bson`，`configId = ESB_FLOW_261202001`（2026-12-02 已领平台流水号，可直接导入）。
 - **收尾步骤**：`tasks/jiban-mes-prod/dev/kd-order-finish/完成步骤.md`（领流水号 → 换 ID → 导入 → 改数据源 → 启用 → 验证 → 改状态）。程序侧已完，剩下的都是平台人工步骤，需求未关闭。
 - 配载差异子页：已挂基板正式散件订单下，元对象 `MTD1000002F3`，`@I_ParentPKId` 为散件订单主键。
 
