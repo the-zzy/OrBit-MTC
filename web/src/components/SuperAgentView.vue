@@ -25,6 +25,8 @@ const maxSlots = MAX_CONVERSATIONS
 
 const conversations = ref([])
 const archived = ref([])
+// 归档或删掉的，本机这份先藏起来：归档完就该马上不见，不等服务器绕一圈。
+const hiddenNow = ref(new Set())
 const railView = ref('chat')
 const listError = ref('')
 const draft = ref('')
@@ -55,14 +57,24 @@ const isAdminDev = computed(() => mode.value === 'admin')
 const needsLibrary = computed(() => !isAdminDev.value)
 const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
+// 归档区里的对话不在历史对话里显示。正在跑的那段还没落盘，
+// 先归到本机这一份，等它跑完再进服务器列表。
+const hiddenIds = computed(() => {
+  const set = new Set(hiddenNow.value)
+  archived.value.forEach((item) => set.add(item.id))
+  return set
+})
 // 本机开着、还没落盘的对话（第一轮在跑）也要列出来，不然切不回去。
 const localList = computed(() => {
   const known = new Set(conversations.value.map((item) => item.id))
   return openStates.value
-    .filter((item) => !known.has(item.id) && item.turns > 0)
+    .filter((item) => !known.has(item.id) && !hiddenIds.value.has(item.id) && (item.turns > 0 || item.sending))
     .map((item) => ({ ...item, local: true, updatedAt: '' }))
 })
-const chatList = computed(() => [...localList.value, ...conversations.value])
+const chatList = computed(() => [
+  ...localList.value,
+  ...conversations.value.filter((item) => !hiddenIds.value.has(item.id)),
+])
 const railList = computed(() => (archivedView.value ? archived.value : chatList.value))
 const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史对话'))
 const modeTabs = computed(() => {
@@ -295,12 +307,16 @@ async function afterOpen(opened, id) {
 
 // 归档只是把这段对话收起来，文件还在，历史任务里能放回来。
 async function archive(id) {
+  // 先藏起来：点了归档就该马上不见，不等服务器绕一圈。
+  hiddenNow.value = new Set([...hiddenNow.value, id])
   try {
     const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}/archive`, { method: 'POST' })
     if (!response.ok) throw new Error('归档失败')
+    chat.forget(id)
     if (id === activeId.value) startNew()
     await loadList()
   } catch (err) {
+    hiddenNow.value = new Set([...hiddenNow.value].filter((one) => one !== id))
     listError.value = err instanceof Error ? err.message : '归档失败'
   }
 }
@@ -309,6 +325,7 @@ async function restore(id) {
   try {
     const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}/unarchive`, { method: 'POST' })
     if (!response.ok) throw new Error('恢复失败')
+    hiddenNow.value = new Set([...hiddenNow.value].filter((one) => one !== id))
     await loadList()
   } catch (err) {
     listError.value = err instanceof Error ? err.message : '恢复失败'
@@ -332,6 +349,8 @@ async function remove(id) {
       }
       throw new Error(detail)
     }
+    chat.forget(id)
+    hiddenNow.value = new Set([...hiddenNow.value, id])
     if (id === activeId.value) startNew()
     await loadList()
   } catch (err) {
@@ -636,7 +655,8 @@ onMounted(async () => {
           <strong>{{ item.title }}</strong>
           <span v-if="item.local" class="entry-meta">本机 · {{ item.turns }} 轮</span>
           <span v-else class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
-          <span v-if="isRunning(item.id)" class="entry-run"><i />运行中</span>
+          <span v-if="item.running || isRunning(item.id)" class="entry-run"><i />运行中</span>
+          <span v-else-if="item.pending" class="entry-run pending"><i />没跑完</span>
           <span v-if="!item.local" class="entry-acts">
             <span
               v-if="!archivedView"
@@ -1054,6 +1074,14 @@ onMounted(async () => {
   border-radius: 50%;
   background: var(--t-3f6a48);
   animation: run-pulse 1.1s ease-in-out infinite;
+}
+
+/* 没跑完：上一轮被服务重启打断了，标出来别让人以为答完了。 */
+.entry-run.pending { color: var(--t-805414); }
+
+.entry-run.pending i {
+  background: var(--t-805414);
+  animation: none;
 }
 
 @keyframes run-pulse {

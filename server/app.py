@@ -2771,6 +2771,51 @@ def append_conversation(conversation_id: str, record: dict) -> None:
         stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def start_turn_record(conversation_id: str, record: dict) -> None:
+    """开跑时先落一条占位留档。
+
+    正式留档等这一轮跑完才写，中间这段在磁盘上是空的：
+    服务一重启、页面一刷新，这段对话就找不回来了。
+    先占个位——标题、用户那句话、账号先记上，跑完再换成正式那条。
+    """
+    append_conversation(conversation_id, record)
+
+
+def finish_turn_record(conversation_id: str, record: dict, trace_id: str) -> None:
+    """这一轮跑完了：把占位那条换成正式留档。"""
+    path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
+    kept: list[str] = []
+    try:
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                # 这一轮开跑时留的占位记录：换成正式的那条。
+                if item.get("running") and str(item.get("traceId") or "") == trace_id:
+                    continue
+                kept.append(json.dumps(item, ensure_ascii=False))
+    except OSError:
+        kept = []
+    kept.append(json.dumps(record, ensure_ascii=False))
+    AI_CONVERSATIONS.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    try:
+        temp.write_text("\n".join(kept) + "\n", encoding="utf-8", newline="\n")
+        temp.replace(path)
+    except OSError:
+        # 换不回去就退回追加，别把这一轮弄丢了。
+        append_conversation(conversation_id, record)
+        try:
+            temp.unlink()
+        except OSError:
+            pass
+
+
 # 正在跑的回合按对话记一份。跑这一轮时不能删对话，
 # 不然这一轮收尾时会把留档文件重新写出来。
 _running_conversations: set[str] = set()
@@ -2788,6 +2833,18 @@ def mark_conversation_running(conversation_id: str, running: bool) -> None:
 def conversation_running(conversation_id: str) -> bool:
     with _running_guard:
         return conversation_id in _running_conversations
+
+
+def conversation_busy(conversation_id: str) -> bool:
+    """这段对话现在还有一轮在跑（留档还没写出来）。
+
+    两处登记：跑位 `_running_conversations` 和 live turn 登记表，
+    任何一处说还在跑就算还在跑。
+    """
+    if conversation_running(conversation_id):
+        return True
+    turn = live_turn_get(conversation_id)
+    return bool(turn and not turn.done)
 
 
 def claim_conversation(conversation_id: str) -> bool:
@@ -3413,6 +3470,25 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
     turn.mode = payload.mode
     turn.source = payload.source
     turn.model = chosen_model
+    # 开跑先落一条占位留档：这段对话立刻进历史列表，
+    # 服务重启、页面刷新都还找得回来（跑完再换成正式那条）。
+    try:
+        start_turn_record(
+            payload.conversation_id,
+            {
+                "timestamp": datetime.now().astimezone().isoformat(timespec="seconds"),
+                "account": acting_user(),
+                "traceId": trace_id,
+                "mode": payload.mode,
+                "source": payload.source,
+                "user": payload.prompt.strip()[:12000],
+                "images": [{"url": item["url"], "mediaType": item["mediaType"]} for item in saved_images],
+                "files": [{"name": item["name"]} for item in saved_files],
+                "running": True,
+            },
+        )
+    except OSError:
+        pass
 
     def run_turn():
         """在后台跑这一轮，事件进 live turn。
@@ -3473,46 +3549,47 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
                     live_turn_event(turn, {"type": "plan", "plan": plan})
                 except OSError as error:
                     live_turn_event(turn, {"type": "error", "message": f"计划没存上：{error}"})
-        if timeline or saved_images or saved_files:
-            record = build_turn_record(
-                account=acting_user(),
-                trace_id=trace_id,
-                mode=payload.mode,
-                source=payload.source,
-                session_id=session,
-                model=model,
-                prompt=prompt,
-                user_text=payload.prompt.strip(),
-                images=[{"url": item["url"], "mediaType": item["mediaType"]} for item in saved_images],
-                files=[{"name": item["name"]} for item in saved_files],
-                timeline=timeline,
-                meta=meta,
-                usage=usage,
-                exit_code=exit_code,
-                stderr=stderr,
-                is_error=failed,
-                quota=quota_snapshot(),
-            )
-            try:
-                append_conversation(payload.conversation_id, record)
-                turn.archived = True
-            except OSError:
-                pass
-            agent_audit.write(
-                "agent.run",
-                acting_user(),
-                payload.conversation_id,
-                _role_name(),
-                {
-                    "traceId": trace_id,
-                    "mode": payload.mode,
-                    "source": payload.source,
-                    "model": model,
-                    "isError": failed,
-                    "exitCode": exit_code,
-                    "tokens": (record.get("usage") or {}).get("input_tokens", 0),
-                },
-            )
+        # 正式留档一定要写：开跑时留的占位记录得换掉，
+        # 不然历史里会永远挂着一条「没跑完」。
+        record = build_turn_record(
+            account=acting_user(),
+            trace_id=trace_id,
+            mode=payload.mode,
+            source=payload.source,
+            session_id=session,
+            model=model,
+            prompt=prompt,
+            user_text=payload.prompt.strip(),
+            images=[{"url": item["url"], "mediaType": item["mediaType"]} for item in saved_images],
+            files=[{"name": item["name"]} for item in saved_files],
+            timeline=timeline,
+            meta=meta,
+            usage=usage,
+            exit_code=exit_code,
+            stderr=stderr,
+            is_error=failed,
+            quota=quota_snapshot(),
+        )
+        try:
+            finish_turn_record(payload.conversation_id, record, trace_id)
+            turn.archived = True
+        except OSError:
+            pass
+        agent_audit.write(
+            "agent.run",
+            acting_user(),
+            payload.conversation_id,
+            _role_name(),
+            {
+                "traceId": trace_id,
+                "mode": payload.mode,
+                "source": payload.source,
+                "model": model,
+                "isError": failed,
+                "exitCode": exit_code,
+                "tokens": (record.get("usage") or {}).get("input_tokens", 0),
+            },
+        )
         live_turn_finish(turn)
         # 跑位在这一轮真正结束时才放开：页面切走了，这一轮还在后台跑。
         mark_conversation_running(payload.conversation_id, False)
@@ -3727,10 +3804,50 @@ def prune_on_startup() -> None:
         pass
 
 
+@app.on_event("startup")
+def kill_leftover_agents() -> None:
+    """服务重启后残留的 CLI 子进程：按 pid 清掉。
+
+    父进程没了，没人收它们的输出，也没人把这一轮写进留档，
+    留着只是白烧额度。清的是工作台自己起的进程，别人的不动。
+    """
+    try:
+        agent_runner.kill_leftovers()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def archive_stamp(value) -> str:
     if isinstance(value, dict):
         return str(value.get("archivedAt") or "")
     return str(value or "")
+
+
+def running_conversation_items() -> tuple[list[dict], set[str]]:
+    """正在跑、还没写进留档的对话。
+
+    留档等这一轮跑完才落盘，中间这段只有内存里有。
+    不补进列表，页面上「正在跑的新对话」就找不着了。
+    """
+    with _live_guard:
+        turns = [turn for turn in _live_turns.values() if not turn.done]
+    items: list[dict] = []
+    ids: set[str] = set()
+    for turn in turns:
+        if not conversation_visible([{"account": turn.account}]):
+            continue
+        ids.add(turn.conversation_id)
+        items.append(
+            {
+                "id": turn.conversation_id,
+                "title": conversation_title(turn.user_text) or "新对话",
+                "updatedAt": turn.started_at.isoformat(timespec="seconds"),
+                "turns": 1,
+                "mode": turn.mode or "",
+                "running": True,
+            }
+        )
+    return items, ids
 
 
 @app.get("/api/agent/conversations")
@@ -3738,6 +3855,7 @@ def agent_conversations() -> dict:
     index = read_archive_index()
     active: list[dict] = []
     archived: list[dict] = []
+    running_items, running_ids = running_conversation_items()
     if AI_CONVERSATIONS.is_dir():
         for path in AI_CONVERSATIONS.glob("*.jsonl"):
             if not CONVERSATION_ID.fullmatch(path.stem):
@@ -3754,11 +3872,25 @@ def agent_conversations() -> dict:
                 "turns": len(records),
                 "mode": last.get("mode", ""),
             }
+            if path.stem in running_ids:
+                item["running"] = True
+            if last.get("running"):
+                # 上一轮没跑完（服务重启过？）：占位记录还留在文件里。
+                item["pending"] = True
             if path.stem in index:
                 item["archivedAt"] = archive_stamp(index.get(path.stem))
                 archived.append(item)
             else:
                 active.append(item)
+    # 正在跑的那一段还没落盘，也要在列表里占个位置。
+    known = {item["id"] for item in active}
+    filed = {item["id"] for item in archived}
+    for item in running_items:
+        if item["id"] in index:
+            if item["id"] not in filed:
+                archived.append({**item, "archivedAt": archive_stamp(index.get(item["id"]))})
+        elif item["id"] not in known:
+            active.append(item)
     active.sort(key=lambda item: item.get("updatedAt", ""), reverse=True)
     archived.sort(key=lambda item: item.get("archivedAt", "") or item.get("updatedAt", ""), reverse=True)
     return {"conversations": active[:200], "archived": archived[:200]}
@@ -3786,6 +3918,9 @@ def agent_conversation(conversation_id: str) -> dict:
                     "timestamp": stamp,
                 }
             )
+        if record.get("running"):
+            # 占位记录：这一轮没跑完，没有助手的回答。
+            continue
         if isinstance(record.get("timeline"), list):
             timeline = record["timeline"]
         elif record.get("assistant"):
@@ -3852,13 +3987,13 @@ def agent_conversation_delete(conversation_id: str) -> dict:
     if not CONVERSATION_ID.fullmatch(conversation_id):
         raise HTTPException(status_code=404, detail="没有这个对话")
     path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
+    if conversation_busy(conversation_id):
+        raise HTTPException(status_code=409, detail="这一轮还在跑，跑完再删")
     records = read_records(path) if path.is_file() else []
     if not records:
         raise HTTPException(status_code=404, detail="没有这个对话")
     if not conversation_deletable(records):
         raise HTTPException(status_code=403, detail="只能删自己的对话")
-    if conversation_running(conversation_id):
-        raise HTTPException(status_code=409, detail="这一轮还在跑，跑完再删")
     index = read_archive_index()
     if conversation_id in index:
         index.pop(conversation_id, None)
@@ -3881,7 +4016,11 @@ def agent_conversation_archive(conversation_id: str) -> dict:
         raise HTTPException(status_code=404, detail="没有这个对话")
     path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
     records = read_records(path) if path.is_file() else []
-    if not records or not conversation_visible(records):
+    # 正在跑的那一段还没落盘，也允许归档：藏起来，跑完还是归档的。
+    running = conversation_busy(conversation_id)
+    if not records and not running:
+        raise HTTPException(status_code=404, detail="没有这个对话")
+    if records and not conversation_visible(records):
         raise HTTPException(status_code=404, detail="没有这个对话")
     index = read_archive_index()
     index[conversation_id] = {
@@ -3900,7 +4039,11 @@ def agent_conversation_unarchive(conversation_id: str) -> dict:
         raise HTTPException(status_code=404, detail="没有这个对话")
     path = AI_CONVERSATIONS / f"{conversation_id}.jsonl"
     records = read_records(path) if path.is_file() else []
-    if not records or not conversation_visible(records):
+    # 正在跑的那一段还没落盘，也允许放回来。
+    running = conversation_busy(conversation_id)
+    if not records and not running:
+        raise HTTPException(status_code=404, detail="没有这个对话")
+    if records and not conversation_visible(records):
         raise HTTPException(status_code=404, detail="没有这个对话")
     index = read_archive_index()
     if conversation_id not in index:

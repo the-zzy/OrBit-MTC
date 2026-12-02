@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import subprocess
 import threading
 import time
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / "secrets" / "llm.env"
 MCP_FILE = ROOT / ".mcp.json"
 VAR = ROOT / "var"
+# 服务重启后残留的 CLI 子进程：pid 记一份在磁盘上。
+# 下次启动时按这份清单清掉，不然它们没人收输出，白烧额度。
+RUN_PIDS_DIR = VAR / "agent-runs"
 
 # 权限档位：只保留三档。
 # 普通用户只有计划；开发和管理员开发只有管理员能用。
@@ -61,8 +65,8 @@ PLAN_DENY_AGENTS = ["Agent(dev-implementer)", "Agent(ops-surveyor)"]
 # 一轮对话的轮次上限。CLI 撞到上限会直接结束，不给模型收尾的机会，
 # 所以提前到 WRAPUP_TURNS 就往对话里递一句收尾指令：CLI 的输入是 stream-json，
 # 跑着的时候还能再喂消息，模型会当场停下手上的活转去收尾。
-MAX_TURNS = 50
-WRAPUP_TURNS = 40
+MAX_TURNS = 60
+WRAPUP_TURNS = 50
 
 
 def _turn_number(name: str, fallback: int) -> int:
@@ -366,6 +370,63 @@ def _terminate(process: subprocess.Popen) -> None:
         pass
 
 
+def _track_pid(trace_id: str, pid: int) -> None:
+    """把这个回合的子进程 pid 记到磁盘上。
+
+    服务被重启时父进程就没了，pid 清单留着，下次启动好按它清残留。
+    """
+    try:
+        RUN_PIDS_DIR.mkdir(parents=True, exist_ok=True)
+        (RUN_PIDS_DIR / f"{pid}.json").write_text(
+            json.dumps({"pid": pid, "traceId": trace_id}), encoding="utf-8"
+        )
+    except OSError:
+        pass
+
+
+def _untrack_pid(pid: int) -> None:
+    try:
+        (RUN_PIDS_DIR / f"{pid}.json").unlink()
+    except OSError:
+        pass
+
+
+def kill_leftovers() -> int:
+    """清掉上一次服务留下的 CLI 子进程。
+
+    父进程没了，没人收它们的输出，也没人把这一轮写进留档，
+    留着只是白烧额度。返回清掉的数量。
+    """
+    if not RUN_PIDS_DIR.is_dir():
+        return 0
+    killed = 0
+    for path in RUN_PIDS_DIR.glob("*.json"):
+        pid = 0
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            pid = int(data.get("pid") or 0)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            pid = 0
+        if pid > 0:
+            try:
+                if os.name == "nt":
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(pid)],
+                        capture_output=True,
+                        timeout=20,
+                    )
+                else:
+                    os.kill(pid, signal.SIGTERM)
+                killed += 1
+            except (OSError, subprocess.SubprocessError, ProcessLookupError):
+                pass
+        try:
+            path.unlink()
+        except OSError:
+            pass
+    return killed
+
+
 def cancel(trace_id: str) -> bool:
     """停掉正在跑的一轮。
 
@@ -501,6 +562,9 @@ def _run_once(
             _active[trace_id] = process
             # 客户端在进程起来之前就走了：这一轮不用再跑。
             already_cancelled = trace_id in _cancelled
+        # pid 记到磁盘上：服务重启后按它清残留。
+        if process.pid:
+            _track_pid(trace_id, process.pid)
         if already_cancelled:
             _terminate(process)
             yield {"type": "notice", "text": "这一轮已经停掉了。", "traceId": trace_id}
@@ -695,5 +759,7 @@ def _run_once(
             if _active.get(trace_id) is process:
                 _active.pop(trace_id, None)
             _cancelled.pop(trace_id, None)
+        if process and process.pid:
+            _untrack_pid(process.pid)
         if process and process.poll() is None:
             _terminate(process)

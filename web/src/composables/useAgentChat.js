@@ -332,6 +332,9 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         throw new Error(body?.detail || `请求失败（${response.status}）`)
       }
       if (!response.body) throw new Error('浏览器不支持流式读取。')
+      // 服务端在起跑时就落了占位留档，这段对话已经在历史列表里了。
+      // 通知外面刷一次列表，别等这一轮跑完才看得到。
+      savedTick.value += 1
       await readEvents(response, (event) => {
         applyEvent(event, reply, state, adopt)
         onEvent?.()
@@ -348,25 +351,25 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     }
   }
 
-  // 接回这段对话正在跑的那一轮。
+  // 接回这段对话正在跑的那一轮。接上了返回 true。
   // 切走页面不掐进程，回来时把攒下的事件接上，接着看。
   async function reattach(target) {
     const state = typeof target === 'string' ? states.get(target) : target
-    if (!state || state.sending || state.attaching) return
+    if (!state || state.sending || state.attaching) return false
     state.attaching = true
     let response
     try {
       response = await fetch(`/api/agent/live/${encodeURIComponent(state.id)}`)
     } catch {
       state.attaching = false
-      return
+      return false
     }
     // 404 = 这一轮已经跑完了（或者已经写进留档），不是还在跑。
     if (!response.ok || !response.body) {
       state.attaching = false
       // 刚跑完就刷新的情况：留档里已经有了，重新读一遍对话。
       if (response.status === 404) await refreshMessages(state)
-      return
+      return false
     }
     let reply = null
     let began = false
@@ -378,6 +381,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         // 服务端先报这一轮是谁：用户说了什么、用的哪个库。
         if (event.type === 'live_begin') {
           state.messages.push({ role: 'user', content: event.userText || '' })
+          if (event.mode) state.mode = event.mode
+          if (event.source !== undefined) state.source = event.source || ''
           reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: event.model || '', traceId: event.traceId || '', stderr: '', exitCode: null })
           state.messages.push(reply)
           began = true
@@ -385,10 +390,11 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         }
         if (reply) applyEvent(event, reply, state, adopt)
       })
-      if (!began) return
+      if (!began) return false
+      return true
     } catch (err) {
       if (err?.name !== 'AbortError') state.error = err instanceof Error ? err.message : '接回这一轮失败。'
-      return
+      return false
     } finally {
       state.controller = null
       state.sending = false
@@ -407,6 +413,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
       const data = await response.json()
       state.messages = data.messages || []
       state.sessionId = data.sessionId || state.sessionId
+      if (data.mode) state.mode = data.mode
+      if (data.source !== undefined) state.source = data.source || ''
     } catch {
       /* 读不到就算了 */
     }
@@ -439,7 +447,9 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   }
 
   // 打开一段对话：手上还开着就直接切，不掐断任何东西，也不用回服务器取。
-  async function openConversation(id) {
+  // quiet=true 用于刷新后恢复上一段：那段可能已经不在了，这时不报错，静悄悄换一段新的。
+  async function openConversation(id, options = {}) {
+    const quiet = !!options.quiet
     const token = ++openSerial
     const local = states.get(id)
     if (local) {
@@ -450,34 +460,75 @@ export function useAgentChat({ getContext, onPlan } = {}) {
       reattach(local)
       return { source: local.source || '', mode: local.mode || '' }
     }
+    let data = null
     try {
       const response = await fetch(`/api/agent/conversations/${encodeURIComponent(id)}`)
-      if (!response.ok) throw new Error('读不到这段对话')
-      const data = await response.json()
-      if (token !== openSerial) return null
-      makeRoom()
-      const state = createState(id, data.mode || defaultMode)
-      state.messages = data.messages || []
-      state.sessionId = data.sessionId || ''
-      state.source = data.source || ''
-      states.set(id, state)
-      activeId.value = id
-      writeSavedSession({ conversationId: id, sessionId: state.sessionId })
-      // 这段对话可能还有一轮在后台跑（切走时没掐掉），接回去接着看。
-      reattach(state)
-      return { source: data.source || '', mode: data.mode || '' }
-    } catch (err) {
-      if (token !== openSerial) return null
-      error.value = err instanceof Error ? err.message : '读不到这段对话'
-      return null
+      if (response.ok) data = await response.json()
+    } catch {
+      data = null
     }
+    if (token !== openSerial) return null
+    // 没有留档：这段可能正跑着（留档要等跑完才写）。接回去接着看。
+    if (!data) return openRunning(id, token, quiet)
+    makeRoom()
+    const state = createState(id, data.mode || defaultMode)
+    state.messages = data.messages || []
+    state.sessionId = data.sessionId || ''
+    state.source = data.source || ''
+    states.set(id, state)
+    activeId.value = id
+    writeSavedSession({ conversationId: id, sessionId: state.sessionId })
+    // 这段对话可能还有一轮在后台跑（切走时没掐掉），接回去接着看。
+    reattach(state)
+    return { source: data.source || '', mode: data.mode || '' }
+  }
+
+  // 这段对话还没写进留档，但正跑着：接回那一轮接着看。
+  // 这一轮可能还要跑很久，别在这儿干等：接上就走，剩下的边跑边看。
+  function openRunning(id, token, quiet = false) {
+    const previous = activeId.value
+    const state = createState(id, defaultMode)
+    makeRoom()
+    states.set(id, state)
+    activeId.value = id
+    writeSavedSession({ conversationId: id, sessionId: '' })
+    reattach(state).then(async (attached) => {
+      if (token !== openSerial) return
+      if (attached) {
+        state.touched = Date.now()
+        return
+      }
+      // 没接上：可能刚跑完，留档已经写进去了，再读一次文件。
+      await refreshMessages(state)
+      if (token !== openSerial) return
+      if (state.messages.length) {
+        state.touched = Date.now()
+        return
+      }
+      states.delete(id)
+      if (activeId.value === id) {
+        activeId.value = previous
+        writeSavedSession({ conversationId: previous, sessionId: states.get(previous)?.sessionId || '' })
+      }
+      // 刷新后恢复的那段已经不在了：静悄悄换回原来那段，别报错吓人。
+      if (!quiet) error.value = '读不到这段对话'
+    })
+    return { source: '', mode: '' }
+  }
+
+  // 把这段从本机手上摘掉：归档或删除后，列表里别再冒出它。
+  // 正在跑的那段不摘，摘了接不回来。
+  function forget(id) {
+    const state = states.get(id)
+    if (!state || state.sending) return
+    states.delete(id)
   }
 
   // 刷新页面后回到上一段对话。
   async function restoreSession() {
     const saved = readSavedSession()
     if (!saved) return null
-    const opened = await openConversation(saved.conversationId)
+    const opened = await openConversation(saved.conversationId, { quiet: true })
     if (!opened) {
       writeSavedSession(null)
       return null
@@ -509,5 +560,6 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     restoreSession,
     reattach,
     refreshMessages,
+    forget,
   }
 }
