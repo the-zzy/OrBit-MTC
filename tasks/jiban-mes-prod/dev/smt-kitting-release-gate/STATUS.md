@@ -3,6 +3,15 @@
 > 2026-11-25　目标库 `jiban-mes-prod`（基板正式）　开发库 `jiban-mes-test`
 > 交付目录 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`　详细说明见 `README.md`，设计见 `plan.md`，**测试步骤见 `TEST.md`**
 
+## 2026-12-02：菜单挂载（正式库，权限发布）
+
+挂到 SMT 上料用户组的 `01.SMT` 菜单组（`SMG1000000W2`），权限字符串 `(0)` 完全控制，和 ABNOR 一致。走 `SysMenuODSaveData` / `SysMenuSaveData`，保留修改历史。
+
+| 端 | 表 | ID | 顺序 | 插件 |
+|---|---|---|---|---|
+| OrDroid | `SysMenuOD` | `SMO10000005Q` | 03 | `OD0100000039` / SMTK |
+| PC | `SysMenu` | `SMU1000005FV` | 27 | `SPI10000034L` / SMTK |
+
 ## 2026-12-01：新插件 `SMTK` + 撤销核对（已发正式库）
 
 **需求**：SMT 套料核对（新）发布到新的插件（普通插件 + OrDroid 插件），并开发一个撤销功能。
