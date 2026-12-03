@@ -1,6 +1,6 @@
 ---
 title: 需求5：套模、工装数量自动补充及申请
-status: 进行中（2026-11-23 数据体检完成，方案待确认；2026-12-01 持续推进）
+status: 进行中（2026-12-03 改动1 已上线正式库：ToolGroupItem 加 NeedQty 数量列 + 三个存储过程 + 元数据字段；核对过程与静态事务页待上线）
 type: 新功能开发
 library: jiban-mes-prod
 recorded: 2026-11-23
@@ -42,7 +42,7 @@ recorded: 2026-11-23
 - 缺口：没有"产品 × 工具类型 → 应备数量"的标准表。近 36 天排产 714 个在产机型与工具数据命中 0。旧表 `toolmodel` 机型口径失效、`Tool_Product` 工具 ID 失效 96%。
 - 触发方式改为**企业微信推送**，不做 OA。
 
-交付物：`tasks/jiban-mes-prod/dev/tooling-auto-replenish/` 下 `data-readiness.md`、`plan-source.md`、`solution.md`、`tools/`（核对脚本，可复跑）。
+交付物：`tasks/jiban-mes-prod/dev/tooling-auto-replenish/` 下 `data-readiness.md`、`plan-source.md`、`solution.md`、`status-2026-12-03.md`（本轮复核结论 + 待拍板清单）、`tools/`（核对脚本，可复跑）。
 
 ## 待确认
 

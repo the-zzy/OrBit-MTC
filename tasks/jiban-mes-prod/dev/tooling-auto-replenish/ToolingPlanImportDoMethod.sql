@@ -1,0 +1,145 @@
+-- 需求5：套模、工装数量自动补充及申请
+-- 过程：ToolingPlanImportDoMethod —— 导入 PMC「DIP-2车间生产计划表」Excel 解析结果到 dbo.DIPPlan
+-- 目标库：基板 MES 正式 jiban-mes-prod
+-- 调用方：静态事务对象 ToolingPrepCheck 的「导入Excel」按钮（客户端拼 EXEC 串，XML 作参数）
+-- 数据结构：客户端 DataSet.GetXml() → <NewDataSet><Table1><PlanDate/><WorkcenterName/><MOName/><ProductName/><ModelName/><PlanQty/></Table1></NewDataSet>
+
+IF OBJECT_ID(N'dbo.ToolingPlanImportDoMethod', N'P') IS NULL
+    EXEC (N'CREATE PROCEDURE dbo.ToolingPlanImportDoMethod AS BEGIN SET NOCOUNT ON; SELECT N'''' AS value; END');
+GO
+
+ALTER PROCEDURE [dbo].[ToolingPlanImportDoMethod]
+    @I_ReturnMessage  NVARCHAR(MAX) = N'' OUTPUT,
+    @I_OrBitUserId    NVARCHAR(12)  = N'',
+    @I_ResourceId     NVARCHAR(12)  = N'',
+    @BatchNo          NVARCHAR(50)  = N'',
+    @SheetName        NVARCHAR(100) = N'',
+    @LineCount        NVARCHAR(50)  = N'',
+    @XMlData          NVARCHAR(MAX) = N''
+AS
+BEGIN
+    BEGIN TRY
+        SET NOCOUNT ON;
+        SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+        SET @I_ReturnMessage = N'';
+
+        IF LTRIM(ISNULL(@XMlData, N'')) = N''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:没有收到 Excel 数据，请先选择文件';
+            RETURN -1;
+        END;
+
+        IF LTRIM(ISNULL(@BatchNo, N'')) = N''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:导入批次号不能为空';
+            RETURN -1;
+        END;
+
+        DECLARE @Rows TABLE
+        (
+            RowNo         INT IDENTITY(1,1),
+            PlanDate      DATE,
+            WorkcenterName NVARCHAR(50),
+            MOName        NVARCHAR(50),
+            ProductName   NVARCHAR(50),
+            ModelName     NVARCHAR(50),
+            PlanQty       DECIMAL(18,4)
+        );
+
+        /* XML → 临时表
+           ⚠️ 不要写 CAST(@XMlData AS XML)：字符串带 <?xml ... encoding="utf-8"?> 声明时
+              SQL Server 直接报 "XML parsing: unable to switch the encoding"。
+              这里用隐式赋值（与 ImportSMTToolDoMethod 写法一致），并先剥掉 XML 声明兜底。 */
+        DECLARE @x XML;
+        SET @x = REPLACE(@XMlData, N'<?xml version="1.0" encoding="utf-8"?>', N'');
+
+        INSERT INTO @Rows (PlanDate, WorkcenterName, MOName, ProductName, ModelName, PlanQty)
+        SELECT
+            TRY_CONVERT(DATE,       n.t.value('(PlanDate)[1]',      'NVARCHAR(50)')),
+            n.t.value('(WorkcenterName)[1]', 'NVARCHAR(50)'),
+            n.t.value('(MOName)[1]',        'NVARCHAR(50)'),
+            n.t.value('(ProductName)[1]',   'NVARCHAR(50)'),
+            n.t.value('(ModelName)[1]',     'NVARCHAR(50)'),
+            TRY_CONVERT(DECIMAL(18,4), n.t.value('(PlanQty)[1]',  'NVARCHAR(50)'))
+        FROM @x.nodes('/NewDataSet/Table1') AS n(t);
+
+        DECLARE @TotalRows INT = (SELECT COUNT(*) FROM @Rows);
+        DECLARE @ValidRows INT = (SELECT COUNT(*) FROM @Rows
+                                  WHERE PlanDate IS NOT NULL
+                                    AND LTRIM(ISNULL(MOName, N'')) <> N''
+                                    AND LTRIM(ISNULL(ProductName, N'')) <> N'');
+
+        IF @ValidRows = 0
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:Excel 里没有可用的计划数据（需要计划日期、工单号、品号）';
+            RETURN -1;
+        END;
+
+        /* 同批次幂等：先清掉该批次旧数据
+           ⚠️ DELETE 的目标表不能带 NOLOCK / READUNCOMMITTED 锁提示，否则 SQL Server 直接报错 */
+        DELETE FROM dbo.DIPPlan
+        WHERE BatchNo = @BatchNo;
+
+        /* 落库：线体只取 DIP 车间（DIV1000000WF），品号按 prdname 关联 */
+        INSERT INTO dbo.DIPPlan
+        (
+            DIPPlanId, PlanDate, WorkcenterId, WorkcenterName, MOName,
+            ProductId, ModelName, PlanQty, PlanSource, BatchNo,
+            CreateUserId, CreateDate, ModifyUserId, ModifyDate, IsCancel
+        )
+        SELECT
+            dbo.Fn_GetObjectPKId(12, N'DIPPlan', NEXT VALUE FOR dbo.DIPPlan_PK),
+            r.PlanDate,
+            ISNULL(w.WorkcenterId, N''),
+            r.WorkcenterName,
+            r.MOName,
+            ISNULL(p.ProductId, N''),
+            r.ModelName,
+            ISNULL(r.PlanQty, 0),
+            N'PMC-Excel',
+            @BatchNo,
+            @I_OrBitUserId,
+            GETDATE(),
+            @I_OrBitUserId,
+            GETDATE(),
+            0
+        FROM @Rows r
+        LEFT JOIN dbo.Workcenter w WITH(NOLOCK)
+               ON w.WorkcenterName = r.WorkcenterName
+              AND w.DivisionId = N'DIV1000000WF'
+        LEFT JOIN dbo.Product p WITH(NOLOCK)
+               ON p.prdname = r.ProductName
+        WHERE r.PlanDate IS NOT NULL
+          AND LTRIM(ISNULL(r.MOName, N'')) <> N''
+          AND LTRIM(ISNULL(r.ProductName, N'')) <> N'';
+
+        DECLARE @Inserted INT = @@ROWCOUNT;
+
+        SET @I_ReturnMessage = N'ServerMessage:导入完成，共读取 ' + CAST(@TotalRows AS NVARCHAR(20))
+                             + N' 行，有效 ' + CAST(@ValidRows AS NVARCHAR(20))
+                             + N' 行，落库 ' + CAST(@Inserted AS NVARCHAR(20)) + N' 行（批次 ' + @BatchNo + N'）';
+
+        RETURN 0;
+    END TRY
+    BEGIN CATCH
+        DECLARE @ErrNum INT = ERROR_NUMBER();
+        DECLARE @ErrLine INT = ERROR_LINE();
+        DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();
+
+        INSERT INTO dbo.SqlProcedureIssueLog
+        (
+            ProcName, IssueType, StepCode, Message,
+            ErrNumber, ErrLine, ErrMessage, OrBitUserId
+        )
+        VALUES
+        (
+            N'ToolingPlanImportDoMethod', N'SQL_EXCEPTION', N'CATCH',
+            N'DIP计划导入异常', @ErrNum, @ErrLine, @ErrMsg, @I_OrBitUserId
+        );
+
+        SET @I_ReturnMessage = N'ServerMessage:' + ERROR_MESSAGE();
+        RETURN -1;
+    END CATCH
+END;
+GO
