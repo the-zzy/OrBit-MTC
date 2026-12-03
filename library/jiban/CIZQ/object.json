@@ -20,8 +20,195 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:44+08:00",
+        "valueList": "2026-12-03T16:51:44+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "CommodityInspectionQuery",
+          "groups": [
+            {
+              "id": "MFG10000010H",
+              "sequence": "01",
+              "name": "QueryGroup",
+              "text": "资产记录查询",
+              "columns": 1,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000000BV",
+                  "sequence": "01",
+                  "name": "SerialNumber",
+                  "text": "流水号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000000BW",
+                  "sequence": "02",
+                  "name": "CommodityInspectionId",
+                  "text": "",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000000BX",
+                  "sequence": "03",
+                  "name": "CommodityInspectionName",
+                  "text": "客户",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "EMRC_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000000BY",
+                  "sequence": "04",
+                  "name": "date",
+                  "text": "维修日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "SerialNumber,CommodityInspectionId,CommodityInspectionName,date"
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000000TY",
+                  "sequence": "01",
+                  "name": "Query",
+                  "text": "查询",
+                  "sql": "CommodityInspectionQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "SerialNumber,CommodityInspectionId,CommodityInspectionName,date",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "CommodityInspectionId",
+                      "text": ""
+                    },
+                    {
+                      "name": "CommodityInspectionName",
+                      "text": "客户"
+                    },
+                    {
+                      "name": "SerialNumber",
+                      "text": "流水号"
+                    },
+                    {
+                      "name": "Models",
+                      "text": "机型"
+                    },
+                    {
+                      "name": "ReturnedMaterialBadnessReason",
+                      "text": "客退不良原因"
+                    },
+                    {
+                      "name": "RealBadnessReason",
+                      "text": "实际不良原因"
+                    },
+                    {
+                      "name": "SwingingBase",
+                      "text": "底座"
+                    },
+                    {
+                      "name": "RemoteControl",
+                      "text": "遥控器"
+                    },
+                    {
+                      "name": "InstructionBook",
+                      "text": "说明书"
+                    },
+                    {
+                      "name": "ActualBadnessReason",
+                      "text": "实际不良原因"
+                    },
+                    {
+                      "name": "ReplaceParts",
+                      "text": "更换部件"
+                    },
+                    {
+                      "name": "TestCount",
+                      "text": "当前测试次数"
+                    },
+                    {
+                      "name": "维修日期",
+                      "text": ""
+                    },
+                    {
+                      "name": "BarCodeSN",
+                      "text": "条码"
+                    },
+                    {
+                      "name": "RepairDate",
+                      "text": "维修日期"
+                    },
+                    {
+                      "name": "BadnessStatus",
+                      "text": "实际不良现象"
+                    },
+                    {
+                      "name": "BadnessReason",
+                      "text": "客退不良现象"
+                    },
+                    {
+                      "name": "PlaceNum",
+                      "text": "位号"
+                    }
+                  ],
+                  "file": "CommodityInspectionQueryDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "EMRC_ViewList",
+          "file": "EMRC_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:51:44+08:00"
+  }
 }

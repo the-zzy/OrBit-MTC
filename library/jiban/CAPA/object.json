@@ -9,7 +9,7 @@
   "metadata": "CapacityQuery",
   "objects": [
     {
-      "id": "CapacityQuery",
+      "id": "MBO100000180",
       "name": "CapacityQuery",
       "text": "查询阻容物料误差",
       "parentId": "",
@@ -21,8 +21,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-11-16T15:11:49+08:00",
-        "valueList": "2026-11-16T15:11:49+08:00"
+        "style": "2026-12-03T16:31:06+08:00",
+        "valueList": "2026-12-03T16:31:06+08:00"
       },
       "style": {
         "tree": {
@@ -579,6 +579,6 @@
   },
   "channel": "PC",
   "pulled": {
-    "mobile": "2026-11-16T15:11:49+08:00"
+    "mobile": "2026-12-03T16:31:06+08:00"
   }
 }

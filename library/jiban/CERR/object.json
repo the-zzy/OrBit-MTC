@@ -20,8 +20,131 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:46:02+08:00",
+        "valueList": "2026-12-03T16:46:02+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "Cleanroom Environment Record",
+          "groups": [
+            {
+              "id": "MFG1000002VX",
+              "sequence": "01",
+              "name": "Cleanroom Environment Record Query Group",
+              "text": "默认组",
+              "columns": 2,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000001YA",
+                  "sequence": "01",
+                  "name": "StartDate",
+                  "text": "开始日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001YB",
+                  "sequence": "02",
+                  "name": "EndDate",
+                  "text": "结束日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM100000367",
+                  "sequence": "01",
+                  "name": "Cleanroom Environment Record Query",
+                  "text": "查询",
+                  "sql": "Query_CleanroomEnvironmentDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "StartDate,EndDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "温度(℃)",
+                      "text": ""
+                    },
+                    {
+                      "name": "湿度(%RH)",
+                      "text": ""
+                    },
+                    {
+                      "name": "露点温度(℃)",
+                      "text": ""
+                    },
+                    {
+                      "name": "压差(Pa)",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥0.3μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥0.5μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥1.0μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥2.5μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥5.0μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "≥10μm颗粒物浓度",
+                      "text": ""
+                    },
+                    {
+                      "name": "CreateTime",
+                      "text": "创建时间"
+                    }
+                  ],
+                  "file": "Query_CleanroomEnvironmentDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:46:01+08:00"
+  }
 }

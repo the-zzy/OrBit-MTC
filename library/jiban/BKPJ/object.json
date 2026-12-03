@@ -16,8 +16,153 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "BackupProject",
+        "columns": [
+          {
+            "name": "BackupProjectId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "SysObjectId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "TableName",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "处理表名称"
+          },
+          {
+            "name": "TableUseDesc",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数据用途描述"
+          },
+          {
+            "name": "BackupProc",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数据处理存储过程"
+          },
+          {
+            "name": "Interval",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "处理频率"
+          },
+          {
+            "name": "ExeRow",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "单据执行数量"
+          },
+          {
+            "name": "IsExe",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否执行"
+          },
+          {
+            "name": "SyncHistory",
+            "type": "int",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否同步到历史库"
+          },
+          {
+            "name": "ExeMode",
+            "type": "nchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数据处理方式"
+          },
+          {
+            "name": "LastExecDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "最后执行日期"
+          },
+          {
+            "name": "ExecServer",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "执行服务器"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "CompressDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "RefField",
+            "type": "varchar(50)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "参照字段"
+          },
+          {
+            "name": "FromTime",
+            "type": "int",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "开始时间"
+          },
+          {
+            "name": "EndTime",
+            "type": "int",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "结束时间"
+          },
+          {
+            "name": "ThirdTableRows",
+            "type": "int",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,8 +186,228 @@
           "file": "BackupProjectDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:31:03+08:00",
+        "valueList": "2026-12-03T16:31:03+08:00",
+        "table": "2026-12-03T16:31:03+08:00",
+        "MainView": "2026-12-03T16:31:03+08:00",
+        "TreeView": "2026-12-03T16:31:04+08:00",
+        "SaveData": "2026-12-03T16:31:04+08:00",
+        "DeleteView": "2026-12-03T16:31:04+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "BackupProjectTreeView",
+          "columns": [
+            {
+              "name": "BackupProjectId",
+              "text": ""
+            },
+            {
+              "name": "TableName",
+              "text": "数据表名"
+            },
+            {
+              "name": "TableUseDesc",
+              "text": "数据库表用途说明"
+            }
+          ]
+        },
+        "main": {
+          "name": "BackupProject",
+          "groups": [
+            {
+              "id": "MFG10000020N",
+              "sequence": "01",
+              "name": "BackupProject Default Group",
+              "text": "备份数据表说明",
+              "columns": 2,
+              "height": 800,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000008YQ",
+                  "sequence": "",
+                  "name": "TableName",
+                  "text": "数据表名",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YR",
+                  "sequence": "",
+                  "name": "TableUseDesc",
+                  "text": "数据库表用途说明",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YS",
+                  "sequence": "",
+                  "name": "BackupProc",
+                  "text": "处理程序",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YT",
+                  "sequence": "",
+                  "name": "Interval",
+                  "text": "时间间隔 （分钟）",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YU",
+                  "sequence": "",
+                  "name": "ExeRow",
+                  "text": "执行行数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YV",
+                  "sequence": "",
+                  "name": "IsExe",
+                  "text": "是否已执行",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YW",
+                  "sequence": "",
+                  "name": "ExeMode",
+                  "text": "处理方式",
+                  "type": "nchar(10)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008Z0",
+                  "sequence": "",
+                  "name": "ExeModeName",
+                  "text": "数据处理方式",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "ExeMode_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YX",
+                  "sequence": "",
+                  "name": "ExecServer",
+                  "text": "执行服务器",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YY",
+                  "sequence": "",
+                  "name": "SysObjectId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008YZ",
+                  "sequence": "",
+                  "name": "LastExecDate",
+                  "text": "最后执行日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "ExeMode_ViewList",
+          "file": "ExeMode_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:31:02+08:00"
+  }
 }

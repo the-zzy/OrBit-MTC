@@ -41,8 +41,184 @@
           "file": "PreDisassemblyInfoCJDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:45+08:00",
+        "valueList": "2026-12-03T16:51:45+08:00",
+        "MainView": "2026-12-03T16:51:45+08:00",
+        "TreeView": "2026-12-03T16:51:45+08:00",
+        "SaveData": "2026-12-03T16:51:45+08:00",
+        "DeleteView": "2026-12-03T16:51:46+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "PreDisassemblyInfoCJTreeView",
+          "columns": [
+            {
+              "name": "PreDisassemblyInfoCJId",
+              "text": ""
+            },
+            {
+              "name": "PersonNumber",
+              "text": "员工号"
+            },
+            {
+              "name": "SOName",
+              "text": "订单号"
+            },
+            {
+              "name": "MOID",
+              "text": "工单号ID"
+            },
+            {
+              "name": "LotSN",
+              "text": "批号"
+            },
+            {
+              "name": "LOTID",
+              "text": "批号ID"
+            },
+            {
+              "name": "BOXSN",
+              "text": "箱号"
+            },
+            {
+              "name": "PalletSN",
+              "text": "栈板号"
+            },
+            {
+              "name": "RemakeQty",
+              "text": "出库数量"
+            },
+            {
+              "name": "PreName",
+              "text": "预置单号"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            },
+            {
+              "name": "IsClose",
+              "text": "是否关闭"
+            }
+          ]
+        },
+        "main": {
+          "name": "PreDisassemblyInfoCJ",
+          "groups": [
+            {
+              "id": "MFG10000022R",
+              "sequence": "01",
+              "name": "PreDisassemblyInfoCJ Default Group",
+              "text": "拆解信息查询",
+              "columns": 1,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000001DQ",
+                  "sequence": "01",
+                  "name": "personnumber",
+                  "text": "员工号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001DR",
+                  "sequence": "02",
+                  "name": "soname",
+                  "text": "订单号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001DS",
+                  "sequence": "03",
+                  "name": "prename",
+                  "text": "预置单号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001DT",
+                  "sequence": "04",
+                  "name": "fromdate",
+                  "text": "开始时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001DU",
+                  "sequence": "05",
+                  "name": "todate",
+                  "text": "截止时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000001Z5",
+                  "sequence": "01",
+                  "name": "QUERY",
+                  "text": "查询",
+                  "sql": "PreDisassemblyQuery103DoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "fromdate,todate,personnumber,soname,prename",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "PreDisassemblyQuery103DoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:51:44+08:00"
+  }
 }

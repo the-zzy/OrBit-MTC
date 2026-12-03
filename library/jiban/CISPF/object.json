@@ -16,8 +16,121 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "CustomerId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "客户Id"
+          },
+          {
+            "name": "CustomerName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户名称"
+          },
+          {
+            "name": "CustomerAbbr",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户简称"
+          },
+          {
+            "name": "CustomerDescription",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户描述"
+          },
+          {
+            "name": "FactoryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工厂代码ID"
+          },
+          {
+            "name": "OrganID",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户PO"
+          },
+          {
+            "name": "ERPID",
+            "type": "nvarchar(30)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "ERP 行ID"
+          },
+          {
+            "name": "ERPDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "ERP 修改日期"
+          },
+          {
+            "name": "DeleteFlag",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "删除标记  X 删除"
+          },
+          {
+            "name": "ModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "MaterialReturn",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "有客供料"
+          },
+          {
+            "name": "CheckRate",
+            "type": "char(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "抽检比例"
+          },
+          {
+            "name": "IsCheck",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否维修机抽检"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,7 +154,136 @@
           "file": "CustomerDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:36+08:00",
+        "valueList": "2026-12-03T16:51:36+08:00",
+        "table": "2026-12-03T16:51:37+08:00",
+        "MainView": "2026-12-03T16:51:37+08:00",
+        "TreeView": "2026-12-03T16:51:37+08:00",
+        "SaveData": "2026-12-03T16:51:37+08:00",
+        "DeleteView": "2026-12-03T16:51:37+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CustomerInspecitionTreeView",
+          "columns": [
+            {
+              "name": "CustomerId",
+              "text": "客户"
+            },
+            {
+              "name": "CustomerName",
+              "text": "客户"
+            },
+            {
+              "name": "CustomerAbbr",
+              "text": "客户名称"
+            },
+            {
+              "name": "CustomerDescription",
+              "text": "客户"
+            },
+            {
+              "name": "repaireqty",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CustomerCommodity",
+          "groups": [
+            {
+              "id": "MFG10000020O",
+              "sequence": "1",
+              "name": "Customer Default Group",
+              "text": "客户默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000008Z3",
+                  "sequence": "",
+                  "name": "CustomerName",
+                  "text": "客户",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008Z5",
+                  "sequence": "",
+                  "name": "CustomerAbbr",
+                  "text": "客户名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008Z4",
+                  "sequence": "",
+                  "name": "CustomerDescription",
+                  "text": "客户",
+                  "type": "nvarchar(100)",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008Z6",
+                  "sequence": "",
+                  "name": "DeleteFlag",
+                  "text": "删除标识",
+                  "type": "char(1)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008Z7",
+                  "sequence": "",
+                  "name": "ERPDate",
+                  "text": "ERP 修改日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000NT",
@@ -51,8 +293,81 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityInspection",
+        "columns": [
+          {
+            "name": "CommodityInspectionId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "商检Id"
+          },
+          {
+            "name": "CommodityInspectionName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户"
+          },
+          {
+            "name": "IsEffectivity",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否有效"
+          },
+          {
+            "name": "CommodityInspectionDescription",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "商检描述"
+          },
+          {
+            "name": "ResourceId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资源Id"
+          },
+          {
+            "name": "UserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户Id"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "CustomerId",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户"
+          }
+        ]
       },
       "procedures": [
         {
@@ -71,7 +386,200 @@
           "file": "CommodityInspectionSaveData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:37+08:00",
+        "valueList": "2026-12-03T16:51:37+08:00",
+        "table": "2026-12-03T16:51:38+08:00",
+        "MainView": "2026-12-03T16:51:38+08:00",
+        "TreeView": "2026-12-03T16:51:38+08:00",
+        "SaveData": "2026-12-03T16:51:38+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityInspectionTreeView",
+          "columns": [
+            {
+              "name": "CommodityInspectionId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionName",
+              "text": "客户"
+            },
+            {
+              "name": "数量",
+              "text": ""
+            },
+            {
+              "name": "CustomerAbbr",
+              "text": "客户名称"
+            },
+            {
+              "name": "IsEffectivity",
+              "text": "是否有效"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityInspection",
+          "groups": [
+            {
+              "id": "MFG1000000RH",
+              "sequence": "01",
+              "name": "CommodityInspection Default Group",
+              "text": "默认组",
+              "columns": 4,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000008ZF",
+                  "sequence": "",
+                  "name": "CommodityInspectionId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005LU",
+                  "sequence": "",
+                  "name": "CommodityInspectionName",
+                  "text": "客户",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005LY",
+                  "sequence": "",
+                  "name": "CommodityInspectionDescription",
+                  "text": "商检描述",
+                  "type": "nvarchar(50)",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005MF",
+                  "sequence": "",
+                  "name": "CreateDate",
+                  "text": "创建时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZG",
+                  "sequence": "",
+                  "name": "CustomerId",
+                  "text": "客户",
+                  "type": "varchar(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZH",
+                  "sequence": "",
+                  "name": "CustomerName",
+                  "text": "客户",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "Customer_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005MG",
+                  "sequence": "",
+                  "name": "CreateName",
+                  "text": "创建用户",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000000RK",
+              "sequence": "02",
+              "name": "Button Event Group",
+              "text": "事件",
+              "columns": 4,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000H1",
+                  "sequence": "01",
+                  "name": "ExportData",
+                  "text": "导出数据",
+                  "sql": "Txn_CommodityInspectionExportDataDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "StartDate,EndDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionExportDataDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "Customer_ViewList",
+          "file": "Customer_ViewList.sql",
+          "missing": false
+        }
+      ]
     },
     {
       "id": "MTD1000000NU",
@@ -81,8 +589,321 @@
       "sequence": "",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityInspectionItem",
+        "columns": [
+          {
+            "name": "CommodityInspectionItemId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "商检明细Id"
+          },
+          {
+            "name": "CommodityInspectionId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "商检Id"
+          },
+          {
+            "name": "CommodityInspectionDate",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "商检时间"
+          },
+          {
+            "name": "Models",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "机型"
+          },
+          {
+            "name": "SerialNumber",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "流水号"
+          },
+          {
+            "name": "ReturnedMaterialBadnessReason",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客退不良原因"
+          },
+          {
+            "name": "RealBadnessReason",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "真实不良原因"
+          },
+          {
+            "name": "IdentifyTheSingle",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "鉴定单"
+          },
+          {
+            "name": "AppearanceProblem",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "外观问题"
+          },
+          {
+            "name": "SwingingBase",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "底座"
+          },
+          {
+            "name": "RemoteControl",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "遥控器"
+          },
+          {
+            "name": "InstructionBook",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "说明书"
+          },
+          {
+            "name": "Remarks",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "ObligateOptions1",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "ObligateOptions2",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "ObligateOptions3",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "CommodityInspectionPerson",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "商检人"
+          },
+          {
+            "name": "ResourceId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资源Id"
+          },
+          {
+            "name": "BatchNumber",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "生成数量"
+          },
+          {
+            "name": "IsOriginal",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否使用原条码"
+          },
+          {
+            "name": "IsAtt",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "UserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户Id"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "SignDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "签名日期"
+          },
+          {
+            "name": "TheDoorDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "上门时间"
+          },
+          {
+            "name": "UseDate",
+            "type": "decimal(18,2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "使用时间"
+          },
+          {
+            "name": "Devision",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门"
+          },
+          {
+            "name": "ScrapType",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "报废类型"
+          },
+          {
+            "name": "ScrapZoone",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "不良区域"
+          },
+          {
+            "name": "DepartName",
+            "type": "nchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门名称"
+          },
+          {
+            "name": "Attechment",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "附件"
+          },
+          {
+            "name": "Pol",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "POL"
+          },
+          {
+            "name": "BackShellng",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "后壳不良"
+          },
+          {
+            "name": "BackBoardng",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "后背板不良"
+          },
+          {
+            "name": "PreBoxng",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "前框不良"
+          },
+          {
+            "name": "ServicesWeb",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "服务网点"
+          },
+          {
+            "name": "modifydate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "IsExcelInsert",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -106,7 +927,693 @@
           "file": "CommodityInspectionItemDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:38+08:00",
+        "valueList": "2026-12-03T16:51:39+08:00",
+        "table": "2026-12-03T16:51:39+08:00",
+        "MainView": "2026-12-03T16:51:39+08:00",
+        "TreeView": "2026-12-03T16:51:39+08:00",
+        "SaveData": "2026-12-03T16:51:39+08:00",
+        "DeleteView": "2026-12-03T16:51:39+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityInspectionItemTreeView",
+          "columns": [
+            {
+              "name": "CommodityInspectionItemId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionDate",
+              "text": "商检时间"
+            },
+            {
+              "name": "Models",
+              "text": "机型"
+            },
+            {
+              "name": "SerialNumber",
+              "text": "流水号"
+            },
+            {
+              "name": "IsOriginal",
+              "text": "是否用原条码包装"
+            },
+            {
+              "name": "ReturnedMaterialBadnessReason",
+              "text": "客退不良原因"
+            },
+            {
+              "name": "RealBadnessReason",
+              "text": "实际不良原因"
+            },
+            {
+              "name": "SwingingBase",
+              "text": "底座"
+            },
+            {
+              "name": "RemoteControl",
+              "text": "遥控器"
+            },
+            {
+              "name": "InstructionBook",
+              "text": "说明书"
+            },
+            {
+              "name": "PersonNumber",
+              "text": "员工号"
+            },
+            {
+              "name": "CommodityInspectionPerson",
+              "text": "商检人"
+            },
+            {
+              "name": "IdentifyTheSingle",
+              "text": "鉴定单"
+            },
+            {
+              "name": "BatchNumber",
+              "text": "生成数量"
+            },
+            {
+              "name": "AppearanceProblem",
+              "text": "外观问题"
+            },
+            {
+              "name": "Remarks",
+              "text": "备注"
+            },
+            {
+              "name": "ObligateOptions1",
+              "text": "预留选项卡"
+            },
+            {
+              "name": "ObligateOptions2",
+              "text": "预留选项卡"
+            },
+            {
+              "name": "ObligateOptions3",
+              "text": "预留选项卡"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityInspectionItem",
+          "groups": [
+            {
+              "id": "MFG1000000RI",
+              "sequence": "01",
+              "name": "CommodityInspectionItem Default Group",
+              "text": "默认组",
+              "columns": 6,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000TT",
+                  "sequence": "01",
+                  "name": "CommodityInspectionInput",
+                  "text": "录入信息",
+                  "sql": "Txn_CommodityInspectionInputDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "IsOriginal,IsAtt,PersonNumber,Models,SerialNumber,ReturnedMaterialBadnessReason,RealBadnessReason,IdentifyTheSingle,AppearanceProblem,SwingingBase,RemoteControl,InstructionBook,BatchNumber,Remarks,ObligateOptions1,ObligateOptions2,ObligateOptions3",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionInputDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000001WO",
+                  "sequence": "02",
+                  "name": "CommodityInspectionadd",
+                  "text": "原因录入",
+                  "sql": "Txn_CommodityInspectionItemEditDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "SerialNumber,BadnessReason,RealBadnessReason,scraptype,scrapzone",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionItemEditDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000TU",
+                  "sequence": "03",
+                  "name": "CommodityInspectionInputRePrint",
+                  "text": "补印",
+                  "sql": "Txn_CommodityInspectionRePrintDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "SerialNumber",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionRePrintDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000TW",
+                  "sequence": "04",
+                  "name": "CommodityInspectionItemEdit",
+                  "text": "客户修改",
+                  "sql": "Txn_CommodityInspectionItemEditDoMethod",
+                  "confirm": true,
+                  "prompt": "警告->客户修改要严格检查",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "CommodityInspectionAId",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionItemEditDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000001WQ",
+                  "sequence": "05",
+                  "name": "FunTvReportExport",
+                  "text": "风行格式输出",
+                  "sql": "txn_CommodityInspectionItemQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "txn_CommodityInspectionItemQueryDoMethod.sql"
+                }
+              ]
+            },
+            {
+              "id": "MFG1000000RJ",
+              "sequence": "02",
+              "name": "Button Event Group",
+              "text": "事件",
+              "columns": 2,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000GX",
+                  "sequence": "01",
+                  "name": "SelectSwingingBase",
+                  "text": "选择底座",
+                  "sql": "Txn_SelectSwingingBaseDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_SelectSwingingBaseDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000GZ",
+                  "sequence": "02",
+                  "name": "SelectRemoteControl",
+                  "text": "选择遥控器",
+                  "sql": "Txn_SelectRemoteControlDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_SelectRemoteControlDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000H0",
+                  "sequence": "03",
+                  "name": "SelectInstructionBook",
+                  "text": "选择说明书",
+                  "sql": "Txn_SelectInstructionBookDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_SelectInstructionBookDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000H3",
+                  "sequence": "04",
+                  "name": "RevocationSwingingBase",
+                  "text": "没有底座",
+                  "sql": "Txn_RevocationSwingingBaseDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_RevocationSwingingBaseDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000H4",
+                  "sequence": "05",
+                  "name": "RevocationRemoteControl",
+                  "text": "没有遥控器",
+                  "sql": "Txn_RevocationRemoteControlDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_RevocationRemoteControlDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000H5",
+                  "sequence": "06",
+                  "name": "RevocationInstructionBook",
+                  "text": "没有说明书",
+                  "sql": "Txn_RevocationInstructionBookDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_RevocationInstructionBookDoMethod.sql"
+                }
+              ]
+            },
+            {
+              "id": "MFG1000000RO",
+              "sequence": "02",
+              "name": "CommodityInspectionItemButton Event Group",
+              "text": "按钮事件组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000K1",
+                  "sequence": "01",
+                  "name": "CommodityInspectionInput",
+                  "text": "录入信息",
+                  "sql": "Txn_CommodityInspectionInputDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "PersonNumber,SerialNumber,ReturnedMaterialBadnessReason,RealBadnessReason,IdentifyTheSingle,AppearanceProblem,SwingingBase,RemoteControl,InstructionBook,BatchNumber,Remarks,ObligateOptions1,ObligateOptions2,ObligateOptions3",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CommodityInspectionInputDoMethod.sql"
+                }
+              ]
+            },
+            {
+              "id": "MFG10000020P",
+              "sequence": "03",
+              "name": "CommodityInspectionItem Group",
+              "text": "明细组",
+              "columns": 9,
+              "height": 400,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000008ZQ",
+                  "sequence": "",
+                  "name": "CommodityInspectionItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZR",
+                  "sequence": "",
+                  "name": "SerialNumber",
+                  "text": "流水号",
+                  "type": "nvarchar(50)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZS",
+                  "sequence": "",
+                  "name": "Models",
+                  "text": "机型",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "CommodityInspectionModels_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZT",
+                  "sequence": "",
+                  "name": "IsOriginal",
+                  "text": "是否用原条码包装",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZU",
+                  "sequence": "",
+                  "name": "BatchNumber",
+                  "text": "生成数量",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZV",
+                  "sequence": "",
+                  "name": "IdentifyTheSingle",
+                  "text": "鉴定单",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZW",
+                  "sequence": "",
+                  "name": "SwingingBase",
+                  "text": "底座",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZX",
+                  "sequence": "",
+                  "name": "RemoteControl",
+                  "text": "遥控器",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZY",
+                  "sequence": "",
+                  "name": "devision",
+                  "text": "部门",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "EMRDevision_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090O",
+                  "sequence": "",
+                  "name": "DepartName",
+                  "text": "部门名称",
+                  "type": "nchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008ZZ",
+                  "sequence": "",
+                  "name": "scraptype",
+                  "text": "报废类型",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000900",
+                  "sequence": "",
+                  "name": "Scrapzoone",
+                  "text": "不良区域",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000901",
+                  "sequence": "",
+                  "name": "attechment",
+                  "text": "附件",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000902",
+                  "sequence": "",
+                  "name": "pol",
+                  "text": "POL",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000903",
+                  "sequence": "",
+                  "name": "backshellng",
+                  "text": "后壳不良",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000904",
+                  "sequence": "",
+                  "name": "backboardng",
+                  "text": "后背板不良",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000905",
+                  "sequence": "",
+                  "name": "preboxng",
+                  "text": "前框不良",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000906",
+                  "sequence": "",
+                  "name": "servicesweb",
+                  "text": "服务网点",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000907",
+                  "sequence": "",
+                  "name": "CommodityInspectionId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090P",
+                  "sequence": "",
+                  "name": "AppearanceProblem",
+                  "text": "外观问题",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090Q",
+                  "sequence": "",
+                  "name": "PersonNumber",
+                  "text": "员工号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000909",
+                  "sequence": "",
+                  "name": "remarks",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "CommodityInspectionModels_ViewList",
+          "file": "CommodityInspectionModels_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "EMRDevision_ViewList",
+          "file": "EMRDevision_ViewList.sql",
+          "missing": false
+        }
+      ]
     },
     {
       "id": "MTD1000000UA",
@@ -116,8 +1623,153 @@
       "sequence": "",
       "depth": 4,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityInspectionItemInfo",
+        "columns": [
+          {
+            "name": "CommodityInspectionItemInfoId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "CommodityInspectionItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "OrderSetItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "订单设置ID"
+          },
+          {
+            "name": "SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SN"
+          },
+          {
+            "name": "CodeContent",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "BT_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Assm_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Assm_MN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "整机MN"
+          },
+          {
+            "name": "ETH_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_CodeContent",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_BT_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_Assm_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_Assm_MN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_ETH_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "CommodityInspectionid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -131,7 +1783,305 @@
           "file": "CommodityInspectionItemInfoTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:40+08:00",
+        "valueList": "2026-12-03T16:51:40+08:00",
+        "table": "2026-12-03T16:51:40+08:00",
+        "MainView": "2026-12-03T16:51:40+08:00",
+        "TreeView": "2026-12-03T16:51:41+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityInspectionItemInfoTreeView",
+          "columns": [
+            {
+              "name": "CommodityInspectionItemInfoId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionItemId",
+              "text": ""
+            },
+            {
+              "name": "SN",
+              "text": "SN"
+            },
+            {
+              "name": "CodeContent",
+              "text": ""
+            },
+            {
+              "name": "BT_MAC",
+              "text": ""
+            },
+            {
+              "name": "Assm_MN",
+              "text": "整机MN"
+            },
+            {
+              "name": "Assm_SN",
+              "text": ""
+            },
+            {
+              "name": "ETH_MAC",
+              "text": ""
+            },
+            {
+              "name": "N_SN",
+              "text": ""
+            },
+            {
+              "name": "N_CodeContent",
+              "text": ""
+            },
+            {
+              "name": "N_BT_MAC",
+              "text": ""
+            },
+            {
+              "name": "N_Assm_MN",
+              "text": ""
+            },
+            {
+              "name": "N_Assm_SN",
+              "text": ""
+            },
+            {
+              "name": "N_ETH_MAC",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityInspectionItemInfo",
+          "groups": [
+            {
+              "id": "MFG10000011Q",
+              "sequence": "01",
+              "name": "CommodityInspectionItemInfo Default Group",
+              "text": "小米生产信息",
+              "columns": 3,
+              "height": 600,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000006VU",
+                  "sequence": "",
+                  "name": "OrderSetItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006VV",
+                  "sequence": "",
+                  "name": "N_Assm_MN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006VW",
+                  "sequence": "",
+                  "name": "BT_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006VX",
+                  "sequence": "",
+                  "name": "Assm_MN",
+                  "text": "整机MN",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006VY",
+                  "sequence": "",
+                  "name": "CodeContent",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006VZ",
+                  "sequence": "",
+                  "name": "N_CodeContent",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W0",
+                  "sequence": "",
+                  "name": "SN",
+                  "text": "SN",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W1",
+                  "sequence": "",
+                  "name": "Assm_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W2",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W3",
+                  "sequence": "",
+                  "name": "N_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W4",
+                  "sequence": "",
+                  "name": "N_Assm_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W5",
+                  "sequence": "",
+                  "name": "N_BT_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W6",
+                  "sequence": "",
+                  "name": "N_ETH_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006W7",
+                  "sequence": "",
+                  "name": "ETH_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000UL",
@@ -141,8 +2091,73 @@
       "sequence": "",
       "depth": 4,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "EMRAssembly",
+        "columns": [
+          {
+            "name": "EMRAssemblyId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "CommodityInspectionItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ItemName",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "采集项名称"
+          },
+          {
+            "name": "OldCollectSN",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "小米组件SN（原）"
+          },
+          {
+            "name": "NewCollectSN",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "小米组件SN（新）"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "RelpDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "更换日期"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -156,7 +2171,191 @@
           "file": "CommodityInspectionItemAssemblyTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:41+08:00",
+        "valueList": "2026-12-03T16:51:41+08:00",
+        "table": "2026-12-03T16:51:41+08:00",
+        "MainView": "2026-12-03T16:51:42+08:00",
+        "TreeView": "2026-12-03T16:51:42+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityInspectionItemAssemblyTreeView",
+          "columns": [
+            {
+              "name": "EMRAssemblyId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionItemId",
+              "text": ""
+            },
+            {
+              "name": "ItemName",
+              "text": "采集项名称"
+            },
+            {
+              "name": "OldCollectSN",
+              "text": "小米组件SN（原）"
+            },
+            {
+              "name": "NewCollectSN",
+              "text": "小米组件SN（新）"
+            },
+            {
+              "name": "IsCancel",
+              "text": "是否失效"
+            },
+            {
+              "name": "RelpDate",
+              "text": "更换日期"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityInspectionItemAssembly",
+          "groups": [
+            {
+              "id": "MFG10000012D",
+              "sequence": "01",
+              "name": "CommodityInspectionItemAssembly",
+              "text": "小米组件列表",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000006XU",
+                  "sequence": "",
+                  "name": "EMRAssemblyId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006XV",
+                  "sequence": "",
+                  "name": "CommodityInspectionItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006XW",
+                  "sequence": "",
+                  "name": "ItemName",
+                  "text": "采集项名称",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006XX",
+                  "sequence": "",
+                  "name": "OldCollectSN",
+                  "text": "小米组件SN（原）",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006XY",
+                  "sequence": "",
+                  "name": "NewCollectSN",
+                  "text": "小米组件SN（新）",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006XZ",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006Y0",
+                  "sequence": "",
+                  "name": "RelpDate",
+                  "text": "更换日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000006Y1",
+                  "sequence": "",
+                  "name": "CreateDate",
+                  "text": "创建时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000001QE",
@@ -166,8 +2365,153 @@
       "sequence": "",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityInspectionItemInfo",
+        "columns": [
+          {
+            "name": "CommodityInspectionItemInfoId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "CommodityInspectionItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "OrderSetItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "订单设置ID"
+          },
+          {
+            "name": "SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SN"
+          },
+          {
+            "name": "CodeContent",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "BT_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Assm_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Assm_MN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "整机MN"
+          },
+          {
+            "name": "ETH_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_CodeContent",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_BT_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_Assm_SN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_Assm_MN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "N_ETH_MAC",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "CommodityInspectionid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -181,8 +2525,309 @@
           "file": "CommodityInspectionItemInfo2TreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:42+08:00",
+        "valueList": "2026-12-03T16:51:42+08:00",
+        "table": "2026-12-03T16:51:43+08:00",
+        "MainView": "2026-12-03T16:51:43+08:00",
+        "TreeView": "2026-12-03T16:51:43+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityInspectionItemInfo2TreeView",
+          "columns": [
+            {
+              "name": "CommodityInspectionItemInfoId",
+              "text": ""
+            },
+            {
+              "name": "CommodityInspectionItemId",
+              "text": ""
+            },
+            {
+              "name": "SN",
+              "text": "SN"
+            },
+            {
+              "name": "CodeContent",
+              "text": ""
+            },
+            {
+              "name": "BT_MAC",
+              "text": ""
+            },
+            {
+              "name": "Assm_MN",
+              "text": "整机MN"
+            },
+            {
+              "name": "Assm_SN",
+              "text": ""
+            },
+            {
+              "name": "ETH_MAC",
+              "text": ""
+            },
+            {
+              "name": "N_SN",
+              "text": ""
+            },
+            {
+              "name": "N_CodeContent",
+              "text": ""
+            },
+            {
+              "name": "N_BT_MAC",
+              "text": ""
+            },
+            {
+              "name": "N_Assm_MN",
+              "text": ""
+            },
+            {
+              "name": "N_Assm_SN",
+              "text": ""
+            },
+            {
+              "name": "N_ETH_MAC",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityInspectionItemInfo2",
+          "groups": [
+            {
+              "id": "MFG10000020R",
+              "sequence": "01",
+              "name": "CommodityInspectionItemInfo Default Group",
+              "text": "小米生产信息",
+              "columns": 3,
+              "height": 600,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF10000090A",
+                  "sequence": "",
+                  "name": "OrderSetItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090B",
+                  "sequence": "",
+                  "name": "N_Assm_MN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090C",
+                  "sequence": "",
+                  "name": "BT_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090D",
+                  "sequence": "",
+                  "name": "Assm_MN",
+                  "text": "整机MN",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090E",
+                  "sequence": "",
+                  "name": "CodeContent",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090F",
+                  "sequence": "",
+                  "name": "N_CodeContent",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090G",
+                  "sequence": "",
+                  "name": "SN",
+                  "text": "SN",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090H",
+                  "sequence": "",
+                  "name": "Assm_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090I",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090J",
+                  "sequence": "",
+                  "name": "N_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090K",
+                  "sequence": "",
+                  "name": "N_Assm_SN",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090L",
+                  "sequence": "",
+                  "name": "N_BT_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090M",
+                  "sequence": "",
+                  "name": "N_ETH_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000090N",
+                  "sequence": "",
+                  "name": "ETH_MAC",
+                  "text": "",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:51:36+08:00"
+  }
 }

@@ -16,8 +16,177 @@
       "sequence": "9",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "Burnlot",
+        "columns": [
+          {
+            "name": "burnlotid",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "lotid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号ID"
+          },
+          {
+            "name": "Lotsn",
+            "type": "nchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号"
+          },
+          {
+            "name": "Productid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "物料编码"
+          },
+          {
+            "name": "Moid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号ID"
+          },
+          {
+            "name": "burnNO",
+            "type": "nvarchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "装车车号"
+          },
+          {
+            "name": "burnNoBK",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "startTime",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "开始时间"
+          },
+          {
+            "name": "endTime",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "结束时间"
+          },
+          {
+            "name": "BurnOperator",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "开始老化操作员"
+          },
+          {
+            "name": "EndOperator",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "结束老化操作员"
+          },
+          {
+            "name": "Workcenterid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "线体"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "CreateUserid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建人ID"
+          },
+          {
+            "name": "CreateOperator",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "操作员"
+          },
+          {
+            "name": "IsCovert",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "入SAP（1-成功，2-失败）"
+          },
+          {
+            "name": "QcResult",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "测试结果"
+          },
+          {
+            "name": "ParentLotid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "."
+          },
+          {
+            "name": "NGReason",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "不良原因"
+          },
+          {
+            "name": "DeviceID",
+            "type": "varchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "设备号"
+          },
+          {
+            "name": "AgingWorkcenterName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -32,7 +201,11 @@
         }
       ],
       "pulled": {
-        "style": "2026-11-20T17:04:52+08:00"
+        "style": "2026-12-03T16:31:05+08:00",
+        "valueList": "2026-12-03T16:31:06+08:00",
+        "table": "2026-12-03T16:31:06+08:00",
+        "MainView": "2026-12-03T16:31:06+08:00",
+        "TreeView": "2026-12-03T16:31:06+08:00"
       },
       "style": {
         "tree": {
@@ -285,7 +458,12 @@
             }
           ]
         }
-      }
+      },
+      "valueLists": []
     }
-  ]
+  ],
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:31:05+08:00"
+  }
 }

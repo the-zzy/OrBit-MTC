@@ -16,8 +16,89 @@
       "sequence": "6",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AGVCallRoute",
+        "columns": [
+          {
+            "name": "AGVCallRouteId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "轨道表ID"
+          },
+          {
+            "name": "AGVCallRouteNo",
+            "type": "varchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "轨道编号"
+          },
+          {
+            "name": "AGVCallRouteDescription",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "描述"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "Siteid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "场所ID"
+          },
+          {
+            "name": "CellHeader1",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架号1"
+          },
+          {
+            "name": "CellHeader2",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架号2"
+          },
+          {
+            "name": "IsLock",
+            "type": "int",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否锁定 0未锁定 1已锁定"
+          },
+          {
+            "name": "LockTime",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "锁定开始时间"
+          },
+          {
+            "name": "CarNo",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "锁定小车编号"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,8 +122,209 @@
           "file": "AGVCallRouteDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:48+08:00",
+        "valueList": "2026-12-03T16:30:48+08:00",
+        "table": "2026-12-03T16:30:48+08:00",
+        "MainView": "2026-12-03T16:30:48+08:00",
+        "TreeView": "2026-12-03T16:30:48+08:00",
+        "SaveData": "2026-12-03T16:30:48+08:00",
+        "DeleteView": "2026-12-03T16:30:48+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "AGVCallRouteTreeView",
+          "columns": [
+            {
+              "name": "AGVCallRouteId",
+              "text": ""
+            },
+            {
+              "name": "AGVCallRouteNo",
+              "text": "AGV路线"
+            },
+            {
+              "name": "AGVCallRouteDescription",
+              "text": "AGV路线"
+            },
+            {
+              "name": "SiteName",
+              "text": "场地"
+            },
+            {
+              "name": "islock",
+              "text": "已锁定"
+            },
+            {
+              "name": "左货架",
+              "text": ""
+            },
+            {
+              "name": "右货架",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "AGVCallRoute",
+          "groups": [
+            {
+              "id": "MFG1000002LR",
+              "sequence": "01",
+              "name": "AGVCallRoute Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000D2O",
+                  "sequence": "",
+                  "name": "AGVCallRouteNo",
+                  "text": "AGV路线",
+                  "type": "varchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D2P",
+                  "sequence": "",
+                  "name": "AGVCallRouteDescription",
+                  "text": "AGV路线",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D2Q",
+                  "sequence": "",
+                  "name": "Siteid",
+                  "text": "场地",
+                  "type": "varchar(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D2R",
+                  "sequence": "",
+                  "name": "SiteName",
+                  "text": "场地",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "Site_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D3J",
+                  "sequence": "",
+                  "name": "CellHeader1",
+                  "text": "左货架",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "CellHead_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D3K",
+                  "sequence": "",
+                  "name": "CellHeader2",
+                  "text": "右货架",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "CellHead2_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D3L",
+                  "sequence": "",
+                  "name": "islock",
+                  "text": "已锁定",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D3M",
+                  "sequence": "",
+                  "name": "locktime",
+                  "text": "锁定时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "Site_ViewList",
+          "file": "Site_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "CellHead_ViewList",
+          "file": "CellHead_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "CellHead2_ViewList",
+          "file": "CellHead2_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:30:47+08:00"
+  }
 }

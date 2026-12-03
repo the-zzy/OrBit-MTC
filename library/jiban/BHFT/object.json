@@ -1,0 +1,4446 @@
+{
+  "plant": "jiban",
+  "source": "jiban-mes-prod",
+  "command": "BHFT",
+  "name": "BHFT数据采集",
+  "application": "MES",
+  "kind": "静态事务对象",
+  "pluginName": "BHFT数据采集",
+  "metadata": "BHFT数据采集",
+  "objects": [
+    {
+      "id": "MTO10000002X",
+      "name": "Data Collect OEE",
+      "text": "OEE数据采集",
+      "parentId": "",
+      "sequence": "1",
+      "depth": 1,
+      "table": {
+        "name": "",
+        "columns": []
+      },
+      "procedures": [],
+      "pulled": {
+        "style": "2026-12-03T16:31:02+08:00",
+        "valueList": "2026-12-03T16:31:02+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "Data Collect OEE",
+          "groups": [
+            {
+              "id": "txn-Data Collect OEE",
+              "sequence": "1",
+              "name": "Data Collect OEE",
+              "text": "OEE数据采集",
+              "columns": 3,
+              "fieldWidth": 200,
+              "fieldSpace": 20,
+              "custom": true,
+              "uiStyle": {
+                "BackColor": "White"
+              },
+              "height": null,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MTP1000000GA",
+                  "sequence": "01",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000GA",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "LotSN",
+                    "DataType": "C",
+                    "ParameterSequence": "01",
+                    "IsValueListUsage": false,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": null,
+                    "UIStyleControl": null,
+                    "DefaultValue": "",
+                    "DefaultChart": "",
+                    "CreateDate": "2016-03-30T15:13:51.470000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000AE",
+                  "sequence": "1",
+                  "name": "OEETitle",
+                  "text": "OEE数据采集",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": true,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Black",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 5
+                  },
+                  "controlStyle": {
+                    "BackColor": "White",
+                    "LocationX": 5,
+                    "LocationY": 22,
+                    "SizeHeight": 3,
+                    "SizeWidth": 640
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000AE",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "OEETitle",
+                    "DataType": "C",
+                    "ParameterSequence": "1 ",
+                    "IsValueListUsage": false,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": true,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Black][Font|微软雅黑, 9pt][LocationX|5][LocationY|5]",
+                    "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|22][SizeHeight|3][SizeWidth|640]",
+                    "DefaultValue": null,
+                    "DefaultChart": null,
+                    "CreateDate": "2012-09-21T15:53:27.860000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000AF",
+                  "sequence": "2",
+                  "name": "EquipmentPic",
+                  "text": "设备图片",
+                  "type": "nvarchar",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "Equpment1.gif",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": true,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Gray",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 30
+                  },
+                  "controlStyle": {
+                    "BackColor": "White",
+                    "LocationX": 5,
+                    "LocationY": 47,
+                    "SizeHeight": 221,
+                    "SizeWidth": 363,
+                    "BorderStyle": "FixedSingle"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000AF",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "EquipmentPic",
+                    "DataType": "C",
+                    "ParameterSequence": "2 ",
+                    "IsValueListUsage": false,
+                    "ControlLine": 2,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": true,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|5][LocationY|30]",
+                    "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|47][SizeHeight|221][SizeWidth|363][BorderStyle|FixedSingle]",
+                    "DefaultValue": "Equpment1.gif",
+                    "DefaultChart": "",
+                    "CreateDate": "2012-09-24T10:32:40.217000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000AX",
+                  "sequence": "3",
+                  "name": "ChartA",
+                  "text": "数值监控图",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "MESTxnChartDemo_ViewListEx",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Gray",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 403,
+                    "LocationY": 28
+                  },
+                  "controlStyle": {
+                    "LocationX": 379,
+                    "LocationY": 52,
+                    "SizeHeight": 165,
+                    "SizeWidth": 367,
+                    "BorderStyle": "None"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000AX",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "ChartA",
+                    "DataType": "C",
+                    "ParameterSequence": "3 ",
+                    "IsValueListUsage": true,
+                    "ControlLine": null,
+                    "ValueList": "MESTxnChartDemo_ViewListEx",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|403][LocationY|28]",
+                    "UIStyleControl": "[LocationX|379][LocationY|52][SizeHeight|165][SizeWidth|367][BorderStyle|None]",
+                    "DefaultValue": "",
+                    "DefaultChart": "P0110",
+                    "CreateDate": "2014-02-17T18:28:19.907000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000AY",
+                  "sequence": "4",
+                  "name": "ChartB",
+                  "text": "流量监控图",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "MESTxnChartDemo_ViewListEx",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Gray",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 393,
+                    "LocationY": 230
+                  },
+                  "controlStyle": {
+                    "LocationX": 380,
+                    "LocationY": 253,
+                    "SizeHeight": 256,
+                    "SizeWidth": 305,
+                    "BorderStyle": "None"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000AY",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "ChartB",
+                    "DataType": "C",
+                    "ParameterSequence": "4 ",
+                    "IsValueListUsage": true,
+                    "ControlLine": null,
+                    "ValueList": "MESTxnChartDemo_ViewListEx",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|393][LocationY|230]",
+                    "UIStyleControl": "[LocationX|380][LocationY|253][SizeHeight|256][SizeWidth|305][BorderStyle|None]",
+                    "DefaultValue": "",
+                    "DefaultChart": "P0105",
+                    "CreateDate": "2014-02-17T18:30:25.507000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000DI",
+                  "sequence": "ZZ",
+                  "name": "444",
+                  "text": "",
+                  "type": "nvarchar",
+                  "lines": 5,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "ControlText",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 750
+                  },
+                  "controlStyle": {
+                    "BackColor": "White",
+                    "LocationX": 5,
+                    "LocationY": 776,
+                    "SizeHeight": 237,
+                    "SizeWidth": 200,
+                    "BorderStyle": "None"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000DI",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "TxnParameterName": "444",
+                    "DataType": "X",
+                    "ParameterSequence": "ZZ",
+                    "IsValueListUsage": false,
+                    "ControlLine": 5,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": 0.0,
+                    "MustValueLessThan": 0.0,
+                    "MustLengthMoreThan": 0,
+                    "MustLengthLessThan": 0,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|ControlText][Font|微软雅黑, 9pt][LocationX|5][LocationY|750]",
+                    "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|776][SizeHeight|237][SizeWidth|200][BorderStyle|None]",
+                    "DefaultValue": "",
+                    "DefaultChart": "",
+                    "CreateDate": "2014-11-17T17:53:04.590000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "MOM10000003E",
+                  "sequence": "0",
+                  "name": "ShowEquipmentPic",
+                  "text": "显示设备图片",
+                  "sql": "Txn_ShowEquipmentPic",
+                  "hidden": true,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {},
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM10000003E",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "ShowEquipmentPic",
+                    "MethodSequence": "0 ",
+                    "SQLDoTxn": "Txn_ShowEquipmentPic",
+                    "TxnParameter": "",
+                    "IsHidden": true,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": "",
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": null,
+                    "IsPreview": false,
+                    "IsShowDataSetWindow": false,
+                    "ButtonPicture": "",
+                    "CreateDate": "2012-09-24T10:37:49.037000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Txn_ShowEquipmentPic.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000032",
+                  "sequence": "1",
+                  "name": "DataCollectOEEMethod1",
+                  "text": "10-设备校验",
+                  "sql": "Txn_ChartDemo",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 519,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000032",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod1",
+                    "MethodSequence": "1 ",
+                    "SQLDoTxn": "Txn_ChartDemo",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "ChartA",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": true,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": false,
+                    "IsShowDataSetWindow": false,
+                    "ButtonPicture": "",
+                    "CreateDate": "2012-09-21T15:55:17.253000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Txn_ChartDemo.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000033",
+                  "sequence": "2",
+                  "name": "DataCollectOEEMethod2",
+                  "text": "20-故障维修",
+                  "sql": "Txn_ChartDemo",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 225,
+                    "LocationY": 519,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000033",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod2",
+                    "MethodSequence": "2 ",
+                    "SQLDoTxn": "Txn_ChartDemo",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "ChartB",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": true,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": false,
+                    "IsShowDataSetWindow": false,
+                    "ButtonPicture": "",
+                    "CreateDate": "2012-09-21T15:55:28.233000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Txn_ChartDemo.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000034",
+                  "sequence": "3",
+                  "name": "DataCollectOEEMethod3",
+                  "text": "30-定期保养",
+                  "sql": "Txn_ChartDemo",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 445,
+                    "LocationY": 519,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000034",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod3",
+                    "MethodSequence": "3 ",
+                    "SQLDoTxn": "Txn_ChartDemo",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": "",
+                    "LabelFileName": "1",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": false,
+                    "IsShowDataSetWindow": false,
+                    "ButtonPicture": "",
+                    "CreateDate": "2012-09-21T15:55:39.553000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Txn_ChartDemo.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000035",
+                  "sequence": "4",
+                  "name": "DataCollectOEEMethod4",
+                  "text": "40-非正常停机",
+                  "sql": "Txn_Henry",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 552,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000035",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod4",
+                    "MethodSequence": "4 ",
+                    "SQLDoTxn": "Txn_Henry",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": "",
+                    "LabelFileName": "FTP10000003F",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": true,
+                    "IsShowDataSetWindow": false,
+                    "ButtonPicture": "",
+                    "CreateDate": "2012-09-21T15:55:55.483000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "Txn_Henry.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000036",
+                  "sequence": "5",
+                  "name": "DataCollectOEEMethod5",
+                  "text": "50-无生产计划",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 225,
+                    "LocationY": 552,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000036",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod5",
+                    "MethodSequence": "5 ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:56:39.930000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000037",
+                  "sequence": "6",
+                  "name": "DataCollectOEEMethod6",
+                  "text": "60-生产计划",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 445,
+                    "LocationY": 552,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000037",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod6",
+                    "MethodSequence": "6 ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:56:51.120000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000038",
+                  "sequence": "7",
+                  "name": "DataCollectOEEMethod7",
+                  "text": "70-待料",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 585,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000038",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod7",
+                    "MethodSequence": "7 ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:57:13.663000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM100000039",
+                  "sequence": "8",
+                  "name": "DataCollectOEEMethod8",
+                  "text": "80-辅材更换",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 225,
+                    "LocationY": 585,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM100000039",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod8",
+                    "MethodSequence": "8 ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:57:33.980000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM10000003A",
+                  "sequence": "9",
+                  "name": "DataCollectOEEMethod9",
+                  "text": "90-正常停机",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 445,
+                    "LocationY": 585,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM10000003A",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethod9",
+                    "MethodSequence": "9 ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:58:38.743000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM10000003B",
+                  "sequence": "A",
+                  "name": "DataCollectOEEMethodA",
+                  "text": "A0-更换型号",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 5,
+                    "LocationY": 618,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM10000003B",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethodA",
+                    "MethodSequence": "A ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T15:59:50.870000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM10000003C",
+                  "sequence": "B",
+                  "name": "DataCollectOEEMethodB",
+                  "text": "B0-正常启动",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 225,
+                    "LocationY": 618,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM10000003C",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethodB",
+                    "MethodSequence": "B ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T16:02:05.757000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                },
+                {
+                  "id": "MOM10000003D",
+                  "sequence": "C",
+                  "name": "DataCollectOEEMethodC",
+                  "text": "B0-非正常启动",
+                  "sql": "",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {
+                    "ImageSizeWidth": 16,
+                    "ImageSizeHeight": 16,
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 445,
+                    "LocationY": 618,
+                    "SizeHeight": 23,
+                    "SizeWidth": 200,
+                    "ForeColor": "ControlText"
+                  },
+                  "columns": [],
+                  "config": {
+                    "MESTxnObjectMethodId": "MOM10000003D",
+                    "MESTxnObjectId": "MTO10000002X",
+                    "MESTxnObjectMethodName": "DataCollectOEEMethodC",
+                    "MethodSequence": "C ",
+                    "SQLDoTxn": "",
+                    "TxnParameter": "",
+                    "IsHidden": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsResetWhenDone": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "IsPlaySound": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "LabelCopies": 1,
+                    "LabelLeftMargin": 0,
+                    "LabelTopMargin": 0,
+                    "LabelFileSP": null,
+                    "LabelFileName": "",
+                    "IsWriteToPort": false,
+                    "PortNumber": "LPT1:",
+                    "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                    "IsPreview": null,
+                    "IsShowDataSetWindow": null,
+                    "ButtonPicture": null,
+                    "CreateDate": "2012-09-21T16:02:25.910000",
+                    "UDialogParameter": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectMethodName",
+                      "text": "事务方法名称"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsResetWhenDone",
+                      "text": "执行成功后是否复位界面?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "LabelCopies",
+                      "text": "标签打印份数"
+                    },
+                    {
+                      "name": "LabelLeftMargin",
+                      "text": "标签左边距"
+                    },
+                    {
+                      "name": "LabelTopMargin",
+                      "text": "标签上边距"
+                    },
+                    {
+                      "name": "LabelFileSP",
+                      "text": "动态标签文件存储过程"
+                    },
+                    {
+                      "name": "LabelFileName",
+                      "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+                    },
+                    {
+                      "name": "IsWriteToPort",
+                      "text": "是否直接从端口输出?"
+                    },
+                    {
+                      "name": "PortNumber",
+                      "text": "端口号"
+                    },
+                    {
+                      "name": "UIStyle",
+                      "text": "布局参数"
+                    },
+                    {
+                      "name": "IsPreview",
+                      "text": "打印前是否预览?"
+                    },
+                    {
+                      "name": "IsShowDataSetWindow",
+                      "text": "是否显示数据集窗体"
+                    },
+                    {
+                      "name": "ButtonPicture",
+                      "text": "按钮图片"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "UDialogParameter",
+                      "text": ""
+                    }
+                  ],
+                  "file": "",
+                  "missing": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "MESTxnChartDemo_ViewListEx",
+          "file": "MESTxnChartDemo_ViewListEx.sql",
+          "missing": false
+        }
+      ]
+    }
+  ],
+  "txn": {
+    "objects": [
+      {
+        "objectId": "MTO10000002X",
+        "objectName": "Data Collect OEE",
+        "sections": {
+          "object": {
+            "table": "MESTxnObject",
+            "columns": [
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectName",
+                "text": "事务对象名称"
+              },
+              {
+                "name": "MESTxnObjectDesc",
+                "text": "事务对象描述"
+              },
+              {
+                "name": "IsActivity",
+                "text": "是否激活"
+              },
+              {
+                "name": "MESTxnObjectType",
+                "text": "事务对象类型"
+              },
+              {
+                "name": "ColumnCount",
+                "text": "列数"
+              },
+              {
+                "name": "FieldWidth",
+                "text": "组内字段宽度"
+              },
+              {
+                "name": "FieldSpace",
+                "text": "组内字段间距"
+              },
+              {
+                "name": "IsThirdDllUsage",
+                "text": "是否使用客户化DLL?"
+              },
+              {
+                "name": "ThirdDllFileName",
+                "text": "客户化DLL文件名"
+              },
+              {
+                "name": "DTxnSubmitParameter",
+                "text": "事务提交存储过程参数"
+              },
+              {
+                "name": "DTxnSubmitTxn",
+                "text": "事务提交存储过程"
+              },
+              {
+                "name": "IsDefaultMESTxn",
+                "text": "是否是MES默认事务?"
+              },
+              {
+                "name": "IsStaticRun",
+                "text": "是否作为静态事务执行?"
+              },
+              {
+                "name": "IsUserUI",
+                "text": "启用自定义界面布局？"
+              },
+              {
+                "name": "IsRunObjectScript",
+                "text": "是否执行对象脚本"
+              },
+              {
+                "name": "UIStyle",
+                "text": "布局参数"
+              },
+              {
+                "name": "BackgroundPicture",
+                "text": "控件容器背景图片"
+              },
+              {
+                "name": "AutoRefreshSec",
+                "text": "对象自动刷新秒数"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "MessageBoxLine",
+                "text": "消息框行高"
+              },
+              {
+                "name": "ObjectScript",
+                "text": ""
+              },
+              {
+                "name": "ScriptImportDll",
+                "text": "脚本引用的DLL(如有多个用,隔开)"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "SOPGroupId",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectName": "Data Collect OEE",
+                "MESTxnObjectDesc": "OEE数据采集",
+                "IsActivity": true,
+                "MESTxnObjectType": "00",
+                "ColumnCount": 3,
+                "FieldWidth": 200,
+                "FieldSpace": 20,
+                "IsThirdDllUsage": false,
+                "ThirdDllFileName": "PluginMESStdDCCust.dll",
+                "DTxnSubmitParameter": null,
+                "DTxnSubmitTxn": null,
+                "IsDefaultMESTxn": false,
+                "IsStaticRun": true,
+                "IsUserUI": true,
+                "IsRunObjectScript": true,
+                "UIStyle": "[BackColor|White]",
+                "BackgroundPicture": "",
+                "AutoRefreshSec": 0,
+                "AccessCode": "",
+                "MessageBoxLine": 0,
+                "ObjectScript": "using System;\r\nusing System.Windows.Forms;\r\nusing System.Collections.Generic;\r\nusing System.Text;\r\nusing System.Data;\r\nusing System.Data.SqlClient;\r\nusing System.Reflection;\r\nusing System.Drawing;\r\nusing System.Configuration;\r\nusing System.Threading;\r\nusing System.Diagnostics;\r\nusing System.Net;\r\nusing System.Drawing.Drawing2D;\r\nusing System.Runtime.InteropServices;\r\nusing System.IO;\r\nusing System.Collections;\r\nusing Microsoft.Win32;\r\nusing System.Xml;\r\nusing OrBitScript;\r\nusing System.IO.Ports;\r\n\r\n/* OrBit-Script脚本\r\n * 作    者：\r\n * 功能描述：\r\n * 版 本 号：\r\n * 发布日期:\r\n * 最后修改:\r\n */ \r\n\r\nnamespace ScriptProj\r\n{\r\n    public class OrBitClass\r\n    {\r\n\t \t//MES事务插件的接口对象，可以通过它访问MES事务对象的所有的公开属性与方法\r\n        public OrBitScript.OrBitAPI Scripter = new OrBitScript.OrBitAPI(); \r\n\t\tprivate Infragistics.Win.UltraWinEditors.UltraTextEditor text=null;  //实例化表格\r\n        \r\n        //脚本第一次加载时的方法\r\n        public void ScriptLoad()\r\n        {\r\n \t\t\ttext=(Infragistics.Win.UltraWinEditors.UltraTextEditor)Scripter.MESTxnPanel.Controls[\"LotSN\"] ;\r\n\t\t\t\r\n            text.Location = new System.Drawing.Point(97, 168);\r\n            text.Name = \"ultraTextEditor1\";\r\n            text.Size = new System.Drawing.Size(100, 21);\r\n            text.TabIndex = 1;\r\n            text.Text = \"ultraTextEditor1\";\r\n            text.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ultraTextEditor1_KeyPress);\r\n\t\t\t\r\n\t\tMessageBox.Show(text.Text);\r\n\t\t\t\r\n        }\r\n\t\t\r\n        //事务对象在关闭时的方法\r\n        public void ScriptUnLoad()\r\n        {\r\n          \r\n\t\t\t//MessageBox.Show(Scripter.MESTxnName);  \r\n        }\r\n\r\n\t    //MES事务   插件Tab页呈现时的方法\r\n        public void TabActive()\r\n        {\r\n        \t//MessageBox.Show(\"TabActive\");      \t\r\n        }\r\n\t\t\r\n\t\tpublic void ultraTextEditor1_KeyPress(object sender, System.Windows.Forms.KeyPressEventArgs e)\r\n\t\t{\r\n\t\t\tMessageBox.Show(text.Text);\r\n\t\t\t\r\n\t\t\treturn;\r\n\t\t}\r\n        \r\n        /// <summary>\r\n        /// 容器中按钮通用触发事件\r\n        /// </summary>\r\n        /// <param name=\"ButtonName\">按钮名</param>\r\n        public void ButtonClick(string ButtonName)\r\n        {\r\n\t\t\t\r\n\t\t\tScripter.SpeechText(\"欢迎来到爱瑞古德交流\"); \r\n\r\n\t\t\t\r\n//\t\t\tScripter.ShowSOP(\"www.orbitmes.com\",\"\",true); \r\n\t\t\t\t\t\t\r\n\t\t\t//Scripter.ShowSOP(\"幻灯片1.png\",\"我是一个中中国\",true); \r\n\t\t\t\r\n\t\t\t\r\n//\t\t\tForm Fm = (Form)Scripter.MESTxnPanel.Parent.Parent.Parent.Parent.Parent.Parent.Parent.Parent.Parent.Parent ;\t\t\t\r\n//\t\t\tFm.Close();\r\n\t\t\t\r\n//\t\t\t//直接退出浏览器\r\n//\t\t\tSendKeys.Send(\"%{F4}\");\r\n//\t\t\tSendKeys.Send(\"%{E}\");\r\n\t\t\t\r\n\t\t\t///Scripter.SetParameterValue(\"EquipmentPic\",\"FTP10000004C\"); \r\n\t\t\t\r\n//\t\t\tScripter.SetParameterValue(\"444\",\"FTP10000004C\"); \r\n//\t\t\t\r\n\t\t//\tScripter.SpeechText(\"欢迎来到怡化电脑交流！\");\r\n//\t\t\tScripter.ShowSOP(\"FTP10000004C\",\"2222\",true); \r\n//\t\t\t\r\n\t\t\t//Scripter.DownloadFile(\"FTP10000002K\",@\"\",ButtonName); \r\n\t\t\t\r\n\t\t\t\r\n//\t\t\tstring ftpID=\"\";\r\n//\t\t\tScripter.UploadFile(out ftpID,\"\",ButtonName);\r\n//\t\t\t\r\n//        \tScripter.SetParameterValue(\"EquipmentPic\",ftpID); \r\n\t\t\t\r\n\t\t\t//Scripter.HideTab(\"Data Collect OEE\",true);\r\n\t\t\t//Scripter.GetOtherScrpiter(\"Lot Hold/Release\");\r\n\t\t\t///MessageBox.Show(Scripter.GetScripter(\"Lot Hold/Release\").GetType().ToString());\r\n\t\t\t\r\n\t\t\t//MessageBox.Show(((OrBitScript.OrBitAPI)Scripter.GetOtherScrpiter(\"Lot Hold/Release\")).MESTxnName);\r\n\t\t\t\r\n\t\t\t//MessageBox.Show(\"asdfasdfasdf\");\r\n\t\t\t\r\n\t\t\t//Scripter.SpeechText(\"大江东去！\");\r\n\t\t\t\r\n\t\t\t//Scripter.OpenWebUrl(\"www.orbitmes.com\"); \r\n\t\t\t//Scripter.SendToStatusBar(\"ddddddddddddddddddddddddd\"); \r\n\t\t\t//MessageBox.Show(\"asdfasdfasd\"); \r\n\t\t\t\r\n\t\t\t\r\n\t\t\t//MessageBox.Show(\"asdfasdfasdf\");\r\n\t\t\t\r\n\t\t\t//if (ButtonName==\"DataCollectOEEMethod3\")\r\n        \t\t//Scripter.SetNoLotScan(true);\r\n        \t\t\r\n        \t\t//if (ButtonName==\"DataCollectOEEMethod4\")\r\n        \t\t//Scripter.SetNoLotScan(false);\r\n\t\t    //to do..\r\n\t\t\t\r\n//\t\t\tInfragistics.Win.UltraWinChart.UltraChart cht = (Infragistics.Win.UltraWinChart.UltraChart)Scripter.MESTxnPanel.Controls[\"ChartA\"];\r\n//\t\t\tcht.ChartType = Infragistics.UltraChart.Shared.Styles.ChartType.LineChart;\r\n\t\t\r\n          \r\n\t\t\t\r\n        }\r\n\r\n    }\r\n\t\r\n\t\r\n    \r\n}",
+                "ScriptImportDll": "",
+                "CreateDate": "2012-09-21T15:52:22.403000",
+                "SOPGroupId": null
+              }
+            ]
+          },
+          "parameters": {
+            "table": "MESTxnObjectParameter",
+            "columns": [
+              {
+                "name": "MESTxnObjectParameterId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "TxnParameterName",
+                "text": "事务参数名称"
+              },
+              {
+                "name": "DataType",
+                "text": "数据类型"
+              },
+              {
+                "name": "ParameterSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "IsValueListUsage",
+                "text": "是否使用值列表?"
+              },
+              {
+                "name": "ControlLine",
+                "text": "字段占用行数"
+              },
+              {
+                "name": "ValueList",
+                "text": "值列表"
+              },
+              {
+                "name": "LinkToValueListParameter",
+                "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+              },
+              {
+                "name": "IsReadOnly",
+                "text": "只读吗?"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "HiddenCondition",
+                "text": "是否按条件隐藏?"
+              },
+              {
+                "name": "IsPicture",
+                "text": "是否是一个图片?"
+              },
+              {
+                "name": "IsSplitLine",
+                "text": "是否是一个分隔线?"
+              },
+              {
+                "name": "IsGrid",
+                "text": "是否启用网格?"
+              },
+              {
+                "name": "IsShowTime",
+                "text": "显示时间吗?"
+              },
+              {
+                "name": "IsOpenFile",
+                "text": "是否打开并上传文件？"
+              },
+              {
+                "name": "IsSaveValueToLocal",
+                "text": "将值保存在注册表吗？"
+              },
+              {
+                "name": "IsMustInput",
+                "text": "必须输入吗？"
+              },
+              {
+                "name": "IsMustBeUpper",
+                "text": "转换为大写吗？"
+              },
+              {
+                "name": "IsValidation",
+                "text": "执行规则检查吗？"
+              },
+              {
+                "name": "MustValueMoreThan",
+                "text": "值必须大于等于"
+              },
+              {
+                "name": "MustValueLessThan",
+                "text": "值必须小于等于"
+              },
+              {
+                "name": "MustLengthMoreThan",
+                "text": "长度必须大于等于"
+              },
+              {
+                "name": "MustLengthLessThan",
+                "text": "长度必须小于等于"
+              },
+              {
+                "name": "MustIncludedChar",
+                "text": "值中必须包含字符"
+              },
+              {
+                "name": "RegularExpression",
+                "text": "正则表达式"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "UIStyleLabel",
+                "text": "标签布局参数"
+              },
+              {
+                "name": "UIStyleControl",
+                "text": "控件布局参数"
+              },
+              {
+                "name": "DefaultValue",
+                "text": "默认值"
+              },
+              {
+                "name": "DefaultChart",
+                "text": "默认分析图表"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": [
+              {
+                "MESTxnObjectParameterId": "MTP1000000AE",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "OEETitle",
+                "DataType": "C",
+                "ParameterSequence": "1 ",
+                "IsValueListUsage": false,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": true,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Black][Font|微软雅黑, 9pt][LocationX|5][LocationY|5]",
+                "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|22][SizeHeight|3][SizeWidth|640]",
+                "DefaultValue": null,
+                "DefaultChart": null,
+                "CreateDate": "2012-09-21T15:53:27.860000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000AF",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "EquipmentPic",
+                "DataType": "C",
+                "ParameterSequence": "2 ",
+                "IsValueListUsage": false,
+                "ControlLine": 2,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": true,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|5][LocationY|30]",
+                "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|47][SizeHeight|221][SizeWidth|363][BorderStyle|FixedSingle]",
+                "DefaultValue": "Equpment1.gif",
+                "DefaultChart": "",
+                "CreateDate": "2012-09-24T10:32:40.217000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000AX",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "ChartA",
+                "DataType": "C",
+                "ParameterSequence": "3 ",
+                "IsValueListUsage": true,
+                "ControlLine": null,
+                "ValueList": "MESTxnChartDemo_ViewListEx",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|403][LocationY|28]",
+                "UIStyleControl": "[LocationX|379][LocationY|52][SizeHeight|165][SizeWidth|367][BorderStyle|None]",
+                "DefaultValue": "",
+                "DefaultChart": "P0110",
+                "CreateDate": "2014-02-17T18:28:19.907000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000AY",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "ChartB",
+                "DataType": "C",
+                "ParameterSequence": "4 ",
+                "IsValueListUsage": true,
+                "ControlLine": null,
+                "ValueList": "MESTxnChartDemo_ViewListEx",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|393][LocationY|230]",
+                "UIStyleControl": "[LocationX|380][LocationY|253][SizeHeight|256][SizeWidth|305][BorderStyle|None]",
+                "DefaultValue": "",
+                "DefaultChart": "P0105",
+                "CreateDate": "2014-02-17T18:30:25.507000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000DI",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "444",
+                "DataType": "X",
+                "ParameterSequence": "ZZ",
+                "IsValueListUsage": false,
+                "ControlLine": 5,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": 0.0,
+                "MustValueLessThan": 0.0,
+                "MustLengthMoreThan": 0,
+                "MustLengthLessThan": 0,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|ControlText][Font|微软雅黑, 9pt][LocationX|5][LocationY|750]",
+                "UIStyleControl": "[BackColor|White][LocationX|5][LocationY|776][SizeHeight|237][SizeWidth|200][BorderStyle|None]",
+                "DefaultValue": "",
+                "DefaultChart": "",
+                "CreateDate": "2014-11-17T17:53:04.590000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000GA",
+                "MESTxnObjectId": "MTO10000002X",
+                "TxnParameterName": "LotSN",
+                "DataType": "C",
+                "ParameterSequence": "01",
+                "IsValueListUsage": false,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": null,
+                "UIStyleControl": null,
+                "DefaultValue": "",
+                "DefaultChart": "",
+                "CreateDate": "2016-03-30T15:13:51.470000"
+              }
+            ]
+          },
+          "methods": {
+            "table": "MESTxnObjectMethod",
+            "columns": [
+              {
+                "name": "MESTxnObjectMethodId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectMethodName",
+                "text": "事务方法名称"
+              },
+              {
+                "name": "MethodSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "SQLDoTxn",
+                "text": "执行事务名"
+              },
+              {
+                "name": "TxnParameter",
+                "text": "事务执行参数"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "RefreshGridParameter",
+                "text": "执行完成后回刷网格参数名"
+              },
+              {
+                "name": "IsBeforeRunningConfirm",
+                "text": "执行前需要提示吗?"
+              },
+              {
+                "name": "IsResetWhenDone",
+                "text": "执行成功后是否复位界面?"
+              },
+              {
+                "name": "IsAutoRunWhenTabActive",
+                "text": "Tab页显示时是否自动执行?"
+              },
+              {
+                "name": "IsPlaySound",
+                "text": "是否播放声音?"
+              },
+              {
+                "name": "PromptMessage",
+                "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "LabelCopies",
+                "text": "标签打印份数"
+              },
+              {
+                "name": "LabelLeftMargin",
+                "text": "标签左边距"
+              },
+              {
+                "name": "LabelTopMargin",
+                "text": "标签上边距"
+              },
+              {
+                "name": "LabelFileSP",
+                "text": "动态标签文件存储过程"
+              },
+              {
+                "name": "LabelFileName",
+                "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+              },
+              {
+                "name": "IsWriteToPort",
+                "text": "是否直接从端口输出?"
+              },
+              {
+                "name": "PortNumber",
+                "text": "端口号"
+              },
+              {
+                "name": "UIStyle",
+                "text": "布局参数"
+              },
+              {
+                "name": "IsPreview",
+                "text": "打印前是否预览?"
+              },
+              {
+                "name": "IsShowDataSetWindow",
+                "text": "是否显示数据集窗体"
+              },
+              {
+                "name": "ButtonPicture",
+                "text": "按钮图片"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "UDialogParameter",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MESTxnObjectMethodId": "MOM100000032",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod1",
+                "MethodSequence": "1 ",
+                "SQLDoTxn": "Txn_ChartDemo",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "ChartA",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": true,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": false,
+                "IsShowDataSetWindow": false,
+                "ButtonPicture": "",
+                "CreateDate": "2012-09-21T15:55:17.253000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000033",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod2",
+                "MethodSequence": "2 ",
+                "SQLDoTxn": "Txn_ChartDemo",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "ChartB",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": true,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": false,
+                "IsShowDataSetWindow": false,
+                "ButtonPicture": "",
+                "CreateDate": "2012-09-21T15:55:28.233000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000034",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod3",
+                "MethodSequence": "3 ",
+                "SQLDoTxn": "Txn_ChartDemo",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": "",
+                "LabelFileName": "1",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|519][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": false,
+                "IsShowDataSetWindow": false,
+                "ButtonPicture": "",
+                "CreateDate": "2012-09-21T15:55:39.553000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000035",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod4",
+                "MethodSequence": "4 ",
+                "SQLDoTxn": "Txn_Henry",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": "",
+                "LabelFileName": "FTP10000003F",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": true,
+                "IsShowDataSetWindow": false,
+                "ButtonPicture": "",
+                "CreateDate": "2012-09-21T15:55:55.483000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000036",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod5",
+                "MethodSequence": "5 ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:56:39.930000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000037",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod6",
+                "MethodSequence": "6 ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|552][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:56:51.120000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000038",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod7",
+                "MethodSequence": "7 ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:57:13.663000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM100000039",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod8",
+                "MethodSequence": "8 ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:57:33.980000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM10000003A",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethod9",
+                "MethodSequence": "9 ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|585][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:58:38.743000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM10000003B",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethodA",
+                "MethodSequence": "A ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T15:59:50.870000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM10000003C",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethodB",
+                "MethodSequence": "B ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|225][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T16:02:05.757000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM10000003D",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "DataCollectOEEMethodC",
+                "MethodSequence": "C ",
+                "SQLDoTxn": "",
+                "TxnParameter": "",
+                "IsHidden": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": null,
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": "[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|445][LocationY|618][SizeHeight|23][SizeWidth|200][ForeColor|ControlText]",
+                "IsPreview": null,
+                "IsShowDataSetWindow": null,
+                "ButtonPicture": null,
+                "CreateDate": "2012-09-21T16:02:25.910000",
+                "UDialogParameter": null
+              },
+              {
+                "MESTxnObjectMethodId": "MOM10000003E",
+                "MESTxnObjectId": "MTO10000002X",
+                "MESTxnObjectMethodName": "ShowEquipmentPic",
+                "MethodSequence": "0 ",
+                "SQLDoTxn": "Txn_ShowEquipmentPic",
+                "TxnParameter": "",
+                "IsHidden": true,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsResetWhenDone": false,
+                "IsAutoRunWhenTabActive": false,
+                "IsPlaySound": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "LabelCopies": 1,
+                "LabelLeftMargin": 0,
+                "LabelTopMargin": 0,
+                "LabelFileSP": "",
+                "LabelFileName": "",
+                "IsWriteToPort": false,
+                "PortNumber": "LPT1:",
+                "UIStyle": null,
+                "IsPreview": false,
+                "IsShowDataSetWindow": false,
+                "ButtonPicture": "",
+                "CreateDate": "2012-09-24T10:37:49.037000",
+                "UDialogParameter": null
+              }
+            ]
+          },
+          "specifications": {
+            "table": "MESTxnObjectSpecification",
+            "columns": [
+              {
+                "name": "MESTxnObjectSpecificationId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "SpecificationId",
+                "text": "规程ID"
+              },
+              {
+                "name": "ModifyDate",
+                "text": "修改日期"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": []
+          }
+        }
+      }
+    ]
+  },
+  "channel": "PC",
+  "pulled": {
+    "txn": "2026-12-03T16:31:02+08:00"
+  }
+}

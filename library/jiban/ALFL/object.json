@@ -16,8 +16,137 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AccessoryIssue",
+        "columns": [
+          {
+            "name": "AccessoryIssueName",
+            "type": "varchar(50)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "发料计划单"
+          },
+          {
+            "name": "IssueFlag",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否已发料"
+          },
+          {
+            "name": "UploadStatus",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "CreateUserId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建人ID"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "UploadDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "上传时间"
+          },
+          {
+            "name": "Siteid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "场地"
+          },
+          {
+            "name": "IsUpload",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否已上传"
+          },
+          {
+            "name": "SAPPickingName",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP回执单"
+          },
+          {
+            "name": "AccessoryIssueId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Remark",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "SiteName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "场地"
+          },
+          {
+            "name": "UploadDesc",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          },
+          {
+            "name": "SAPMessage",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          },
+          {
+            "name": "CustomerId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,7 +170,336 @@
           "file": "AccessoryIssueDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:49+08:00",
+        "valueList": "2026-12-03T16:30:49+08:00",
+        "table": "2026-12-03T16:30:49+08:00",
+        "MainView": "2026-12-03T16:30:49+08:00",
+        "TreeView": "2026-12-03T16:30:49+08:00",
+        "SaveData": "2026-12-03T16:30:49+08:00",
+        "DeleteView": "2026-12-03T16:30:49+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "AccessoryIssueTreeView",
+          "columns": [
+            {
+              "name": "AccessoryIssueId",
+              "text": ""
+            },
+            {
+              "name": "AccessoryIssueName",
+              "text": "发料计划单"
+            },
+            {
+              "name": "MOName",
+              "text": "工单号"
+            },
+            {
+              "name": "SiteName",
+              "text": "场地"
+            },
+            {
+              "name": "UserDescription",
+              "text": "用户名称"
+            },
+            {
+              "name": "CustomerName",
+              "text": "客户"
+            },
+            {
+              "name": "UploadDesc",
+              "text": "SAP返回信息"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            },
+            {
+              "name": "IssueFlag",
+              "text": "是否已发料"
+            },
+            {
+              "name": "IsUpload",
+              "text": "是否已上传"
+            },
+            {
+              "name": "UploadStatus",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "AccessoryIssue",
+          "groups": [
+            {
+              "id": "MFG1000002KE",
+              "sequence": "01",
+              "name": "AccessoryIssue Default Group",
+              "text": "辅料备料单",
+              "columns": 4,
+              "height": 300,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CUT",
+                  "sequence": "",
+                  "name": "AccessoryIssueName",
+                  "text": "发料计划单",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUU",
+                  "sequence": "",
+                  "name": "IssueFlag",
+                  "text": "是否已发料",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUV",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUW",
+                  "sequence": "",
+                  "name": "CreateUserId",
+                  "text": "创建人ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXA",
+                  "sequence": "",
+                  "name": "CustomerName",
+                  "text": "客户",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "AccessoryCustomer_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXB",
+                  "sequence": "",
+                  "name": "CustomerId",
+                  "text": "客户",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV5",
+                  "sequence": "",
+                  "name": "SiteName",
+                  "text": "场地",
+                  "type": "nvarchar(50)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "SiteFUlIAO_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV6",
+                  "sequence": "",
+                  "name": "SiteId",
+                  "text": "场地",
+                  "type": "varchar(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUX",
+                  "sequence": "",
+                  "name": "UploadStatus",
+                  "text": "",
+                  "type": "varchar(10)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUY",
+                  "sequence": "",
+                  "name": "Remark",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CUZ",
+                  "sequence": "",
+                  "name": "SAPPickingName",
+                  "text": "SAP回执单",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV0",
+                  "sequence": "",
+                  "name": "SAPMessage",
+                  "text": "SAP返回信息",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV1",
+                  "sequence": "",
+                  "name": "UploadDesc",
+                  "text": "SAP返回信息",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV2",
+                  "sequence": "",
+                  "name": "UploadDate",
+                  "text": "上传时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV3",
+                  "sequence": "",
+                  "name": "IsUpload",
+                  "text": "是否已上传",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV4",
+                  "sequence": "",
+                  "name": "MOName",
+                  "text": "工单号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "AccessoryCustomer_ViewList",
+          "file": "AccessoryCustomer_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "SiteFUlIAO_ViewList",
+          "file": "SiteFUlIAO_ViewList.sql",
+          "missing": false
+        }
+      ]
     },
     {
       "id": "MTD10000025M",
@@ -51,8 +509,153 @@
       "sequence": "1",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "PickingList",
+        "columns": [
+          {
+            "name": "PickingListId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "主键"
+          },
+          {
+            "name": "PickingListName",
+            "type": "varchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单名称"
+          },
+          {
+            "name": "PickingListSeq",
+            "type": "varchar(3)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "PickingListDescription",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单描述"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "仓库工作中心"
+          },
+          {
+            "name": "ToWorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "发放工作中心"
+          },
+          {
+            "name": "PickingListType",
+            "type": "char(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单类型(00-工单领料单,10-零星领料单, P-屏幕领料单, D-基板领料单,BR 巴西领料单)"
+          },
+          {
+            "name": "PickingListStates",
+            "type": "char(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单状态"
+          },
+          {
+            "name": "IssueDateRequired",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "要求下架完成时间"
+          },
+          {
+            "name": "ApproveUserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "审核用户"
+          },
+          {
+            "name": "ApproveDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "审核日期"
+          },
+          {
+            "name": "ModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "CreateUserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建用户ID"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "Divisionid",
+            "type": "nvarchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门"
+          },
+          {
+            "name": "SAPPickingName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP回执单"
+          },
+          {
+            "name": "SAPMessage",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          },
+          {
+            "name": "iscancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          }
+        ]
       },
       "procedures": [
         {
@@ -66,7 +669,304 @@
           "file": "FuLiaoMatPickingListTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:50+08:00",
+        "valueList": "2026-12-03T16:30:50+08:00",
+        "table": "2026-12-03T16:30:50+08:00",
+        "MainView": "2026-12-03T16:30:50+08:00",
+        "TreeView": "2026-12-03T16:30:50+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "FuLiaoMatPickingListTreeView",
+          "columns": [
+            {
+              "name": "PickingListId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "PickingListName",
+              "text": "发料计划单"
+            },
+            {
+              "name": "PickingListStates",
+              "text": "领料单状态"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            },
+            {
+              "name": "PickingListDescription",
+              "text": "领料单描述"
+            },
+            {
+              "name": "WorkcenterId",
+              "text": "线体"
+            },
+            {
+              "name": "PickingListType",
+              "text": "领料单类型"
+            },
+            {
+              "name": "IssueDateRequired",
+              "text": "计划的领料日期"
+            },
+            {
+              "name": "CreateUserId",
+              "text": "创建人ID"
+            },
+            {
+              "name": "ColorControlId",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "FuLiaoMatPickingList",
+          "groups": [
+            {
+              "id": "MFG1000002KI",
+              "sequence": "01",
+              "name": "BMPickingList Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CW9",
+                  "sequence": "",
+                  "name": "PickingListId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWA",
+                  "sequence": "",
+                  "name": "PickingListName",
+                  "text": "发料计划单",
+                  "type": "varchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWB",
+                  "sequence": "",
+                  "name": "SAPPickingName",
+                  "text": "SAP回执单",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWC",
+                  "sequence": "",
+                  "name": "SAPMessage",
+                  "text": "SAP返回信息",
+                  "type": "nvarchar(500)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWD",
+                  "sequence": "",
+                  "name": "PickingListDescription",
+                  "text": "领料单描述",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWE",
+                  "sequence": "",
+                  "name": "IssueDateRequired",
+                  "text": "计划的领料日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWF",
+                  "sequence": "",
+                  "name": "CreateDate",
+                  "text": "创建时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWG",
+                  "sequence": "",
+                  "name": "ModifyDate",
+                  "text": "修改日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CW5",
+                  "sequence": "",
+                  "name": "MOId",
+                  "text": "工单号ID",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CW6",
+                  "sequence": "",
+                  "name": "MOName",
+                  "text": "工单号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CW7",
+                  "sequence": "",
+                  "name": "MOQtyRequired",
+                  "text": "需求数量",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CW8",
+                  "sequence": "",
+                  "name": "MOQtyDone",
+                  "text": "完工数量",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000002KJ",
+              "sequence": "02",
+              "name": "BMPickingList Button Group",
+              "text": "按钮组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000002PP",
+                  "sequence": "01",
+                  "name": "SAPFuLiangTiJiaODoMethod",
+                  "text": "辅料领料单提交sap",
+                  "sql": "SAPFuLiangTiJiaODoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "SAPFuLiangTiJiaODoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002PQ",
+                  "sequence": "02",
+                  "name": "SyncSapMaterialStock",
+                  "text": "同步SAP库存",
+                  "sql": "SyncSapMaterialStockDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "SyncSapMaterialStockDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025N",
@@ -76,8 +976,233 @@
       "sequence": "2",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "PickingListItem",
+        "columns": [
+          {
+            "name": "PickingListItemId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "主键"
+          },
+          {
+            "name": "PickingListId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单ID"
+          },
+          {
+            "name": "MOSequence",
+            "type": "varchar(20)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单行号"
+          },
+          {
+            "name": "ItemSequence",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "行号"
+          },
+          {
+            "name": "MOId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单ID"
+          },
+          {
+            "name": "MOItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单ItemId"
+          },
+          {
+            "name": "MOItemTaskId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单任务ID"
+          },
+          {
+            "name": "BOMItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "BOM明细ID"
+          },
+          {
+            "name": "ProductId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产品Id"
+          },
+          {
+            "name": "IssueProductId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "使用到那个产品上(替代料的替代对象)"
+          },
+          {
+            "name": "IsAllowReplace",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否允许替换"
+          },
+          {
+            "name": "SpecificationId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "规程ID"
+          },
+          {
+            "name": "QtyRequired",
+            "type": "decimal(18,4)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "需求数"
+          },
+          {
+            "name": "QtyIssued",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "已发数"
+          },
+          {
+            "name": "FactoryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工厂代码ID"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料仓库ID"
+          },
+          {
+            "name": "PickingListUOMId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单位ID"
+          },
+          {
+            "name": "LGORT",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库存地点"
+          },
+          {
+            "name": "DeleteFlag",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "删除标识 X"
+          },
+          {
+            "name": "ModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "MoveToLGORT",
+            "type": "varchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsSelect",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否选择"
+          },
+          {
+            "name": "SapIssuedQty",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "SapMessage",
+            "type": "nchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          },
+          {
+            "name": "iscancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "Trancode",
+            "type": "varchar(5)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "PickinglistStatus",
+            "type": "varchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单状态"
+          }
+        ]
       },
       "procedures": [
         {
@@ -91,7 +1216,339 @@
           "file": "BrazilMatPickingListItemTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:50+08:00",
+        "valueList": "2026-12-03T16:30:50+08:00",
+        "table": "2026-12-03T16:30:51+08:00",
+        "MainView": "2026-12-03T16:30:51+08:00",
+        "TreeView": "2026-12-03T16:30:51+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "BrazilMatPickingListItemTreeView",
+          "columns": [
+            {
+              "name": "PickingListitemId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "moname",
+              "text": "工单号"
+            },
+            {
+              "name": "SOName",
+              "text": "订单号"
+            },
+            {
+              "name": "ProductName",
+              "text": "产品名称"
+            },
+            {
+              "name": "ProductDescription",
+              "text": "料号描述"
+            },
+            {
+              "name": "需求数量",
+              "text": ""
+            },
+            {
+              "name": "QtyIssued",
+              "text": "已发数量"
+            },
+            {
+              "name": "PickingListId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "ProductId",
+              "text": "物料编码"
+            },
+            {
+              "name": "QtyRequired",
+              "text": "需求数量"
+            },
+            {
+              "name": "FactoryName",
+              "text": "工厂"
+            },
+            {
+              "name": "WorkcenterName",
+              "text": "线体"
+            },
+            {
+              "name": "PickingListUOMName",
+              "text": "领料单位"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            },
+            {
+              "name": "ModifyDate",
+              "text": "修改日期"
+            }
+          ]
+        },
+        "main": {
+          "name": "FuLiaoMatPickingListItem",
+          "groups": [
+            {
+              "id": "MFG1000002KK",
+              "sequence": "01",
+              "name": "BMPickingListItem Default Group",
+              "text": "明细默认组",
+              "columns": 3,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CWN",
+                  "sequence": "",
+                  "name": "PickingListId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWK",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWJ",
+                  "sequence": "",
+                  "name": "ProductName",
+                  "text": "产品名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWO",
+                  "sequence": "",
+                  "name": "ProductDescription",
+                  "text": "料号描述",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWP",
+                  "sequence": "",
+                  "name": "QtyRequired",
+                  "text": "需求数量",
+                  "type": "decimal(18,4)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWQ",
+                  "sequence": "",
+                  "name": "QtyIssued",
+                  "text": "已发数量",
+                  "type": "decimal(18,4)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWR",
+                  "sequence": "",
+                  "name": "MOName",
+                  "text": "工单号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWS",
+                  "sequence": "",
+                  "name": "FactoryName",
+                  "text": "工厂",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWT",
+                  "sequence": "",
+                  "name": "WorkcenterName",
+                  "text": "线体",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWU",
+                  "sequence": "",
+                  "name": "PickingListUOMName",
+                  "text": "领料单位",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWV",
+                  "sequence": "",
+                  "name": "CreateDate",
+                  "text": "创建时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWW",
+                  "sequence": "",
+                  "name": "ModifyDate",
+                  "text": "修改日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWH",
+                  "sequence": "",
+                  "name": "工单需求数",
+                  "text": "",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWI",
+                  "sequence": "",
+                  "name": "已发料数",
+                  "text": "",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWL",
+                  "sequence": "",
+                  "name": "MOId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWM",
+                  "sequence": "",
+                  "name": "MOProductId",
+                  "text": "工单料号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025O",
@@ -101,8 +1558,193 @@
       "sequence": "3",
       "depth": 4,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "PickingListItemLot",
+        "columns": [
+          {
+            "name": "PickingListItemLotId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "主键"
+          },
+          {
+            "name": "PickingListItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单ItemId"
+          },
+          {
+            "name": "StockOutName",
+            "type": "nvarchar(15)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出库单号"
+          },
+          {
+            "name": "StockOutDatetime",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出库日期"
+          },
+          {
+            "name": "StockOutUserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出货人"
+          },
+          {
+            "name": "LotId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号Id"
+          },
+          {
+            "name": "LotSN",
+            "type": "nvarchar(40)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号SN"
+          },
+          {
+            "name": "Qty",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数量"
+          },
+          {
+            "name": "UsedQty",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "已使用数量"
+          },
+          {
+            "name": "ProductId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产品ID"
+          },
+          {
+            "name": "IsBack",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsAdjust",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsUse",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否已使用"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "WWId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "StockOutType",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "PickingListType",
+            "type": "varchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单类型"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "线体"
+          },
+          {
+            "name": "LotQty",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批次数量"
+          },
+          {
+            "name": "Operatorname",
+            "type": "nvarchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "姓名"
+          },
+          {
+            "name": "Moid",
+            "type": "nvarchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号ID"
+          },
+          {
+            "name": "CKDPackingBoxID",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "iscancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          }
+        ]
       },
       "procedures": [
         {
@@ -116,7 +1758,267 @@
           "file": "BrazilMatPickingListItemLotTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:51+08:00",
+        "valueList": "2026-12-03T16:30:51+08:00",
+        "table": "2026-12-03T16:30:51+08:00",
+        "MainView": "2026-12-03T16:30:51+08:00",
+        "TreeView": "2026-12-03T16:30:52+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "BrazilMatPickingListItemLotTreeView",
+          "columns": [
+            {
+              "name": "MatIssueNo",
+              "text": "订单号"
+            },
+            {
+              "name": "PickingListId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "PickingListName",
+              "text": "发料计划单"
+            },
+            {
+              "name": "PickingListSeq",
+              "text": ""
+            },
+            {
+              "name": "PickingListDescription",
+              "text": "领料单描述"
+            },
+            {
+              "name": "LotSN",
+              "text": "批号"
+            },
+            {
+              "name": "ProductName",
+              "text": "产品名称"
+            },
+            {
+              "name": "ProductDescription",
+              "text": "料号描述"
+            },
+            {
+              "name": "领料数量",
+              "text": ""
+            },
+            {
+              "name": "已包装数量",
+              "text": ""
+            },
+            {
+              "name": "PickingListItemLotId",
+              "text": ""
+            },
+            {
+              "name": "Operatorname",
+              "text": "姓名"
+            },
+            {
+              "name": "PickingListItemId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "LotId",
+              "text": "批号ID"
+            },
+            {
+              "name": "StockOutName",
+              "text": "出库单号"
+            },
+            {
+              "name": "StockOutUserName",
+              "text": "出货人"
+            },
+            {
+              "name": "StockOutDatetime",
+              "text": "出库日期"
+            },
+            {
+              "name": "SpecificationName",
+              "text": "规程名称"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            }
+          ]
+        },
+        "main": {
+          "name": "FuLiaoMatPickingListItemLot",
+          "groups": [
+            {
+              "id": "MFG1000002KL",
+              "sequence": "01",
+              "name": "BMPickingListItemLot Default Group",
+              "text": "批号清单默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CWX",
+                  "sequence": "",
+                  "name": "PickingListItemLotId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWY",
+                  "sequence": "",
+                  "name": "PickingListItemId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CWZ",
+                  "sequence": "",
+                  "name": "LotId",
+                  "text": "批号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX0",
+                  "sequence": "",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "nvarchar(40)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX1",
+                  "sequence": "",
+                  "name": "Qty",
+                  "text": "需求数量",
+                  "type": "decimal(18,4)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX2",
+                  "sequence": "",
+                  "name": "StockOutName",
+                  "text": "出库单号",
+                  "type": "nvarchar(15)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX3",
+                  "sequence": "",
+                  "name": "StockOutUserName",
+                  "text": "出货人",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX4",
+                  "sequence": "",
+                  "name": "StockOutDatetime",
+                  "text": "出库日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CX5",
+                  "sequence": "",
+                  "name": "CreateDate",
+                  "text": "创建时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000002PR",
+                  "sequence": "01",
+                  "name": "CancelPickinglistlot",
+                  "text": "取消批号",
+                  "sql": "PickinglistitemlotCancelDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "PickinglistitemlotCancelDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025S",
@@ -126,8 +2028,113 @@
       "sequence": "",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "OverPicking",
+        "columns": [
+          {
+            "name": "OverPickingId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "CustomerId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户id"
+          },
+          {
+            "name": "MOId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号"
+          },
+          {
+            "name": "ProductId",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产品id"
+          },
+          {
+            "name": "Qty",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数量"
+          },
+          {
+            "name": "UOMId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "单位"
+          },
+          {
+            "name": "MoveType",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "移动类型"
+          },
+          {
+            "name": "OverPickingDesc",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "超龄描述"
+          },
+          {
+            "name": "LotSN",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号"
+          },
+          {
+            "name": "PickingListName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "领料单明细id"
+          },
+          {
+            "name": "FactoryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工厂"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工作中心"
+          },
+          {
+            "name": "OverPickingStatus",
+            "type": "char(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单超领状态"
+          }
+        ]
       },
       "procedures": [
         {
@@ -141,7 +2148,271 @@
           "file": "OverPickingTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:52+08:00",
+        "valueList": "2026-12-03T16:30:52+08:00",
+        "table": "2026-12-03T16:30:52+08:00",
+        "MainView": "2026-12-03T16:30:52+08:00",
+        "TreeView": "2026-12-03T16:30:52+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "OverPickingTreeView",
+          "columns": [
+            {
+              "name": "OverPickingId",
+              "text": ""
+            },
+            {
+              "name": "CustomerId",
+              "text": "客户"
+            },
+            {
+              "name": "MOId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "ProductId",
+              "text": "物料编码"
+            },
+            {
+              "name": "Qty",
+              "text": "需求数量"
+            },
+            {
+              "name": "UOMId",
+              "text": "单位ID"
+            },
+            {
+              "name": "MoveType",
+              "text": "移动类型"
+            },
+            {
+              "name": "OverPickingDesc",
+              "text": ""
+            },
+            {
+              "name": "LotSN",
+              "text": "批号"
+            },
+            {
+              "name": "PickingListName",
+              "text": "发料计划单"
+            },
+            {
+              "name": "FactoryId",
+              "text": "收货工厂"
+            },
+            {
+              "name": "WorkcenterId",
+              "text": "线体"
+            },
+            {
+              "name": "OverPickingStatus",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "OverPicking",
+          "groups": [
+            {
+              "id": "MFG1000002KP",
+              "sequence": "01",
+              "name": "OverPicking Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CXO",
+                  "sequence": "",
+                  "name": "CustomerId",
+                  "text": "客户",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXP",
+                  "sequence": "",
+                  "name": "MOId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXQ",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXR",
+                  "sequence": "",
+                  "name": "Qty",
+                  "text": "需求数量",
+                  "type": "decimal(18,4)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXS",
+                  "sequence": "",
+                  "name": "UOMId",
+                  "text": "单位ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXT",
+                  "sequence": "",
+                  "name": "OverPickingStatus",
+                  "text": "",
+                  "type": "char(2)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXU",
+                  "sequence": "",
+                  "name": "MoveType",
+                  "text": "移动类型",
+                  "type": "nvarchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXV",
+                  "sequence": "",
+                  "name": "OverPickingDesc",
+                  "text": "",
+                  "type": "nvarchar(500)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXW",
+                  "sequence": "",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXX",
+                  "sequence": "",
+                  "name": "PickingListName",
+                  "text": "发料计划单",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXY",
+                  "sequence": "",
+                  "name": "FactoryId",
+                  "text": "收货工厂",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXZ",
+                  "sequence": "",
+                  "name": "WorkcenterId",
+                  "text": "线体",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025K",
@@ -151,8 +2422,41 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AccessoryIssueItem",
+        "columns": [
+          {
+            "name": "MOId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号ID"
+          },
+          {
+            "name": "AccessoryIssueItemId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "AccessoryIssueId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -176,7 +2480,98 @@
           "file": "AccessoryIssueItemDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:52+08:00",
+        "valueList": "2026-12-03T16:30:53+08:00",
+        "table": "2026-12-03T16:30:53+08:00",
+        "MainView": "2026-12-03T16:30:53+08:00",
+        "TreeView": "2026-12-03T16:30:53+08:00",
+        "SaveData": "2026-12-03T16:30:53+08:00",
+        "DeleteView": "2026-12-03T16:30:53+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "AccessoryIssueItemTreeView",
+          "columns": [
+            {
+              "name": "AccessoryIssueItemId",
+              "text": ""
+            },
+            {
+              "name": "MOId",
+              "text": "工单号ID"
+            },
+            {
+              "name": "MOName",
+              "text": "工单号"
+            }
+          ]
+        },
+        "main": {
+          "name": "AccessoryIssueItem",
+          "groups": [
+            {
+              "id": "MFG1000002KG",
+              "sequence": "01",
+              "name": "AccessoryIssueItem Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CVP",
+                  "sequence": "",
+                  "name": "MOId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVQ",
+                  "sequence": "",
+                  "name": "AccessoryIssueId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVR",
+                  "sequence": "",
+                  "name": "MOName",
+                  "text": "工单号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025J",
@@ -186,8 +2581,169 @@
       "sequence": "",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AccessoryIssueItemLot",
+        "columns": [
+          {
+            "name": "PickingListId",
+            "type": "varchar(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号ID"
+          },
+          {
+            "name": "MOId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工单号ID"
+          },
+          {
+            "name": "ProductId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "物料编码"
+          },
+          {
+            "name": "LGORT",
+            "type": "varchar(20)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库存地点"
+          },
+          {
+            "name": "QtyRequired",
+            "type": "numeric(18,0)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "需求数量"
+          },
+          {
+            "name": "QtyIssue",
+            "type": "numeric(18,0)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效"
+          },
+          {
+            "name": "CheckFlag",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "审核标识"
+          },
+          {
+            "name": "CheckDate",
+            "type": "datetime",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "检测日期"
+          },
+          {
+            "name": "CheckUser",
+            "type": "varchar(20)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "审核人"
+          },
+          {
+            "name": "IsUpload",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否已上传"
+          },
+          {
+            "name": "UploadStatus",
+            "type": "varchar(10)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "UploadDesc",
+            "type": "nvarchar(200)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          },
+          {
+            "name": "UploadDate",
+            "type": "datetime",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "上传时间"
+          },
+          {
+            "name": "CreateUserId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建人ID"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "AccessoryIssueItemLotId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "FactoryId",
+            "type": "varchar(20)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "收货工厂"
+          },
+          {
+            "name": "SAPPickingName",
+            "type": "varchar(50)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP回执单"
+          },
+          {
+            "name": "SAPMessage",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "SAP返回信息"
+          }
+        ]
       },
       "procedures": [
         {
@@ -211,7 +2767,310 @@
           "file": "AccessoryIssueItemLotDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:54+08:00",
+        "valueList": "2026-12-03T16:30:54+08:00",
+        "table": "2026-12-03T16:30:54+08:00",
+        "MainView": "2026-12-03T16:30:54+08:00",
+        "TreeView": "2026-12-03T16:30:54+08:00",
+        "SaveData": "2026-12-03T16:30:54+08:00",
+        "DeleteView": "2026-12-03T16:30:54+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "AccessoryIssueItemLotTreeView",
+          "columns": []
+        },
+        "main": {
+          "name": "AccessoryIssueItemLot",
+          "groups": [
+            {
+              "id": "MFG1000002KF",
+              "sequence": "01",
+              "name": "AccessoryIssueItemLot Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CV7",
+                  "sequence": "",
+                  "name": "PickingListId",
+                  "text": "工单号ID",
+                  "type": "varchar(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV8",
+                  "sequence": "",
+                  "name": "MOId",
+                  "text": "工单号ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CV9",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVA",
+                  "sequence": "",
+                  "name": "LGORT",
+                  "text": "库存地点",
+                  "type": "varchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVB",
+                  "sequence": "",
+                  "name": "QtyRequired",
+                  "text": "需求数量",
+                  "type": "numeric(18,0)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVC",
+                  "sequence": "",
+                  "name": "QtyIssue",
+                  "text": "",
+                  "type": "numeric(18,0)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVD",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVE",
+                  "sequence": "",
+                  "name": "CheckFlag",
+                  "text": "审核标识",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVF",
+                  "sequence": "",
+                  "name": "CheckDate",
+                  "text": "检测日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVG",
+                  "sequence": "",
+                  "name": "CheckUser",
+                  "text": "审核人",
+                  "type": "varchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVH",
+                  "sequence": "",
+                  "name": "IsUpload",
+                  "text": "是否已上传",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVI",
+                  "sequence": "",
+                  "name": "UploadStatus",
+                  "text": "",
+                  "type": "varchar(10)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVJ",
+                  "sequence": "",
+                  "name": "UploadDesc",
+                  "text": "SAP返回信息",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVK",
+                  "sequence": "",
+                  "name": "UploadDate",
+                  "text": "上传时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVL",
+                  "sequence": "",
+                  "name": "CreateUserId",
+                  "text": "创建人ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVM",
+                  "sequence": "",
+                  "name": "FactoryId",
+                  "text": "收货工厂",
+                  "type": "varchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVN",
+                  "sequence": "",
+                  "name": "SAPPickingName",
+                  "text": "SAP回执单",
+                  "type": "varchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CVO",
+                  "sequence": "",
+                  "name": "SAPMessage",
+                  "text": "SAP返回信息",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD10000025P",
@@ -221,8 +3080,113 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "WW_AccessoryDeposit",
+        "columns": [
+          {
+            "name": "WW_AccessoryDepositId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "FactoryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "收货工厂"
+          },
+          {
+            "name": "CustomerId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户"
+          },
+          {
+            "name": "ProductId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "物料编码"
+          },
+          {
+            "name": "ProductName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产品名称"
+          },
+          {
+            "name": "LGORT",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库存地点"
+          },
+          {
+            "name": "QTY",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "需求数量"
+          },
+          {
+            "name": "LastModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ModifyUserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改人ID"
+          },
+          {
+            "name": "CreateDate",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "SiteId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "场地"
+          },
+          {
+            "name": "DivisionId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门"
+          },
+          {
+            "name": "ISonCang",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -236,8 +3200,179 @@
           "file": "WW_AccessoryDepositTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:30:54+08:00",
+        "valueList": "2026-12-03T16:30:55+08:00",
+        "table": "2026-12-03T16:30:55+08:00",
+        "MainView": "2026-12-03T16:30:55+08:00",
+        "TreeView": "2026-12-03T16:30:55+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "WW_AccessoryDepositTreeView",
+          "columns": [
+            {
+              "name": "qty",
+              "text": "需求数量"
+            },
+            {
+              "name": "LastModifyDate",
+              "text": ""
+            },
+            {
+              "name": "LGORT",
+              "text": "库存地点"
+            },
+            {
+              "name": "ProductName",
+              "text": "产品名称"
+            }
+          ]
+        },
+        "main": {
+          "name": "WW_AccessoryDeposit",
+          "groups": [
+            {
+              "id": "MFG1000002KM",
+              "sequence": "01",
+              "name": "WW_AccessoryDeposit Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000CXC",
+                  "sequence": "",
+                  "name": "FactoryId",
+                  "text": "收货工厂",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXD",
+                  "sequence": "",
+                  "name": "CustomerId",
+                  "text": "客户",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXE",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXF",
+                  "sequence": "",
+                  "name": "ProductName",
+                  "text": "产品名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXG",
+                  "sequence": "",
+                  "name": "LGORT",
+                  "text": "库存地点",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXH",
+                  "sequence": "",
+                  "name": "QTY",
+                  "text": "需求数量",
+                  "type": "decimal(18,4)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXI",
+                  "sequence": "",
+                  "name": "LastModifyDate",
+                  "text": "",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CXJ",
+                  "sequence": "",
+                  "name": "ModifyUserId",
+                  "text": "修改人ID",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:30:48+08:00"
+  }
 }

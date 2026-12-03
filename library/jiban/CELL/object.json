@@ -16,8 +16,257 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "Cell",
+        "columns": [
+          {
+            "name": "CellId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "库位ID"
+          },
+          {
+            "name": "CellName",
+            "type": "nvarchar(30)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库位名称"
+          },
+          {
+            "name": "CellDescription",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库位描述"
+          },
+          {
+            "name": "factoryid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "收货工厂"
+          },
+          {
+            "name": "Divisionid",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工作中心ID"
+          },
+          {
+            "name": "IsAllProduct",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否允许存放所有的产品"
+          },
+          {
+            "name": "IsActivity",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "0 使用中 1 未使用 2 未启用"
+          },
+          {
+            "name": "IpAddress",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "IP地址"
+          },
+          {
+            "name": "IsDefault",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "储位性质0-正常货架，1-尾数货架"
+          },
+          {
+            "name": "LightControlItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "IsMobileCell",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否为移动上料车"
+          },
+          {
+            "name": "IsSingleProduct",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否存单产品"
+          },
+          {
+            "name": "WHPerson",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "仓管员"
+          },
+          {
+            "name": "CellHeader",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架号"
+          },
+          {
+            "name": "LocationId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货位编号"
+          },
+          {
+            "name": "CellArea",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架所在区域"
+          },
+          {
+            "name": "CellHight",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货位高度"
+          },
+          {
+            "name": "CellCol",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架第几列(坚）"
+          },
+          {
+            "name": "CellRow",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架第几层（横）"
+          },
+          {
+            "name": "AGVSite",
+            "type": "varchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "轨道节点"
+          },
+          {
+            "name": "AGVAsc",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "AGV正向顺序"
+          },
+          {
+            "name": "AGVDesc",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "AGV反向顺序"
+          },
+          {
+            "name": "IsAGVCell",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否AGV货位 1 是 2 否"
+          },
+          {
+            "name": "AGVCallRouteId",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "仓位所属轨道ID"
+          },
+          {
+            "name": "MaxWeight",
+            "type": "decimal(18,4)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "Lock",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "锁定"
+          },
+          {
+            "name": "Locktime",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "锁定时间"
+          },
+          {
+            "name": "CellType",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "货架分类 用于区分什么类型的物品"
+          },
+          {
+            "name": "IsSpiltBox",
+            "type": "nvarchar(5)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否尾数储位 0 整数，1 尾数"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,7 +290,496 @@
           "file": "CellDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:45:58+08:00",
+        "valueList": "2026-12-03T16:45:58+08:00",
+        "table": "2026-12-03T16:45:58+08:00",
+        "MainView": "2026-12-03T16:45:58+08:00",
+        "TreeView": "2026-12-03T16:45:58+08:00",
+        "SaveData": "2026-12-03T16:45:58+08:00",
+        "DeleteView": "2026-12-03T16:45:59+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CellTreeView",
+          "columns": [
+            {
+              "name": "CellId",
+              "text": ""
+            },
+            {
+              "name": "CellNameMain",
+              "text": "货架编码"
+            },
+            {
+              "name": "CellName",
+              "text": "库位"
+            },
+            {
+              "name": "CellDescription",
+              "text": "库位(货位)描述"
+            },
+            {
+              "name": "DivisionName",
+              "text": "部门"
+            },
+            {
+              "name": "IsSpiltBox",
+              "text": "尾数库位"
+            },
+            {
+              "name": "IsMobileCell",
+              "text": "是否移动料车"
+            },
+            {
+              "name": "LightControlBarCode",
+              "text": "灯控条码"
+            },
+            {
+              "name": "ItemNumber",
+              "text": "灯控编号"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            },
+            {
+              "name": "IsActivity",
+              "text": "是否激活"
+            }
+          ]
+        },
+        "main": {
+          "name": "Cell",
+          "groups": [
+            {
+              "id": "MFG1000000BL",
+              "sequence": "01",
+              "name": "Cell Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 400,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000001K0",
+                  "sequence": "",
+                  "name": "CellName",
+                  "text": "库位",
+                  "type": "nvarchar(30)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000001K1",
+                  "sequence": "",
+                  "name": "CellDescription",
+                  "text": "库位(货位)描述",
+                  "type": "nvarchar(50)",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000001K2",
+                  "sequence": "",
+                  "name": "IsActivity",
+                  "text": "是否激活",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000B1Z",
+                  "sequence": "",
+                  "name": "IsSingleProduct",
+                  "text": "是否存单产品",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CKA",
+                  "sequence": "",
+                  "name": "LightControlId",
+                  "text": "",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000AW3",
+                  "sequence": "",
+                  "name": "LightControlBarCode",
+                  "text": "灯控条码",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "LightControlBarCode_Viewwindow",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CKB",
+                  "sequence": "",
+                  "name": "IPAddress",
+                  "text": "IP地址",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000CKC",
+                  "sequence": "",
+                  "name": "Port",
+                  "text": "端口",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000AYV",
+                  "sequence": "",
+                  "name": "LightControlItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000AYP",
+                  "sequence": "",
+                  "name": "ItemNumber",
+                  "text": "灯控编号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "ItemNumber_Viewwindow",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000C7J",
+                  "sequence": "",
+                  "name": "WHPerson",
+                  "text": "仓管员",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000D7U",
+                  "sequence": "",
+                  "name": "CellType",
+                  "text": "仓库区域",
+                  "type": "varchar(10)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000DCV",
+                  "sequence": "",
+                  "name": "IsSpiltBox",
+                  "text": "尾数库位",
+                  "type": "nvarchar(5)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000001K8",
+                  "sequence": "",
+                  "name": "IsAllProduct",
+                  "text": "存放所有的产品",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000B22",
+                  "sequence": "",
+                  "name": "IsMobileCell",
+                  "text": "是否移动料车",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000B23",
+                  "sequence": "",
+                  "name": "CellNameLeft",
+                  "text": "库位前缀",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000B24",
+                  "sequence": "",
+                  "name": "CellNameMain",
+                  "text": "货架编码",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM10000028E",
+                  "sequence": "01",
+                  "name": "CreateCell",
+                  "text": "创建库位",
+                  "sql": "Cell_CreateCell_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Cell_CreateCell_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002PK",
+                  "sequence": "02",
+                  "name": "CreateAGVCell",
+                  "text": "创建AGV库位",
+                  "sql": "Cell_CreateAGVCell_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                },
+                {
+                  "id": "SMM10000028F",
+                  "sequence": "03",
+                  "name": "AddToWareHouse",
+                  "text": "添加到仓库",
+                  "sql": "Cell_AddToWareHouse_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Cell_AddToWareHouse_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002BW",
+                  "sequence": "04",
+                  "name": "PrintCellName",
+                  "text": "打印车位条码",
+                  "sql": "PrintCellName_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "PrintCellName_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002D6",
+                  "sequence": "05",
+                  "name": "PrintCellNameStable",
+                  "text": "打印货架条码",
+                  "sql": "PrintCellNameStable_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "PrintCellNameStable_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002L0",
+                  "sequence": "06",
+                  "name": "PrintCellNameStable2",
+                  "text": "货架条码20*50",
+                  "sql": "PrintCellNameStable_DoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "PrintCellNameStable_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002LF",
+                  "sequence": "07",
+                  "name": "OutputExcel",
+                  "text": "导出数据",
+                  "sql": "PrintCellNameStable_DoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "PrintCellNameStable_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002RS",
+                  "sequence": "08",
+                  "name": "CellAreaDefine",
+                  "text": "定义储位类别",
+                  "sql": "Cell_CreateAGVCell_DoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "CellArea",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                },
+                {
+                  "id": "SMM1000002SM",
+                  "sequence": "09",
+                  "name": "CellIsSplitBoxDefine",
+                  "text": "定义尾数货位",
+                  "sql": "Cell_CreateAGVCell_DoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "IsSpiltBox",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "LightControlBarCode_Viewwindow",
+          "file": "LightControlBarCode_Viewwindow.sql",
+          "missing": false
+        },
+        {
+          "name": "ItemNumber_Viewwindow",
+          "file": "ItemNumber_Viewwindow.sql",
+          "missing": false
+        }
+      ]
     },
     {
       "id": "MTD1000000CL",
@@ -51,8 +789,33 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "Cell_Product",
+        "columns": [
+          {
+            "name": "Cell_ProductId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "库位产品ID"
+          },
+          {
+            "name": "CellId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "库存ID"
+          },
+          {
+            "name": "ProductId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产品ID"
+          }
+        ]
       },
       "procedures": [
         {
@@ -76,7 +839,125 @@
           "file": "Cell_ProductDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:45:59+08:00",
+        "valueList": "2026-12-03T16:45:59+08:00",
+        "table": "2026-12-03T16:45:59+08:00",
+        "MainView": "2026-12-03T16:45:59+08:00",
+        "TreeView": "2026-12-03T16:45:59+08:00",
+        "SaveData": "2026-12-03T16:45:59+08:00",
+        "DeleteView": "2026-12-03T16:45:59+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "Cell_ProductTreeView",
+          "columns": [
+            {
+              "name": "Cell_ProductId",
+              "text": ""
+            },
+            {
+              "name": "CellId",
+              "text": ""
+            },
+            {
+              "name": "ProductId",
+              "text": "物料编码"
+            },
+            {
+              "name": "ProductName",
+              "text": "产品名称"
+            },
+            {
+              "name": "ProductRevision",
+              "text": "产品版本"
+            },
+            {
+              "name": "ProductDescription",
+              "text": "料号描述"
+            }
+          ]
+        },
+        "main": {
+          "name": "Cell_Product",
+          "groups": [
+            {
+              "id": "MFG1000000BM",
+              "sequence": "01",
+              "name": "Cell_Product Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000EU6",
+                  "sequence": "",
+                  "name": "CellId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000001KA",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000001KB",
+                  "sequence": "",
+                  "name": "ProductName",
+                  "text": "产品名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "Product_ViewWindow",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003UN",
+                  "sequence": "",
+                  "name": "ProductDescription",
+                  "text": "料号描述",
+                  "type": "",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000002DD",
@@ -86,8 +967,49 @@
       "sequence": "0",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CellPlot",
+        "columns": [
+          {
+            "name": "CellPlotID",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "主键ID"
+          },
+          {
+            "name": "CellItemId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "行ID"
+          },
+          {
+            "name": "LotSN",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "拆分条码"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "operator",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "操作员"
+          }
+        ]
       },
       "procedures": [
         {
@@ -111,7 +1033,99 @@
           "file": "CellPlotDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:45:59+08:00",
+        "valueList": "2026-12-03T16:46:00+08:00",
+        "table": "2026-12-03T16:46:00+08:00",
+        "MainView": "2026-12-03T16:46:00+08:00",
+        "TreeView": "2026-12-03T16:46:00+08:00",
+        "SaveData": "2026-12-03T16:46:00+08:00",
+        "DeleteView": "2026-12-03T16:46:00+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CellPlotTreeView",
+          "columns": [
+            {
+              "name": "LOTSN",
+              "text": "批号"
+            },
+            {
+              "name": "LOTQY",
+              "text": ""
+            },
+            {
+              "name": "VENDORABBR",
+              "text": "供应商简称"
+            },
+            {
+              "name": "PRDNAME",
+              "text": "料号"
+            },
+            {
+              "name": "ProductionDateCode",
+              "text": "D/C"
+            },
+            {
+              "name": "CREATEDATE",
+              "text": "创建时间"
+            },
+            {
+              "name": "OPERATOR",
+              "text": "操作员"
+            }
+          ]
+        },
+        "main": {
+          "name": "CellPlot",
+          "groups": [
+            {
+              "id": "MFG1000002UQ",
+              "sequence": "01",
+              "name": "CellPlot Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000EU7",
+                  "sequence": "",
+                  "name": "CellItemId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000EU8",
+                  "sequence": "",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000001WK",
@@ -121,8 +1135,81 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "WorkCenterCell",
+        "columns": [
+          {
+            "name": "WorkCenterCellId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "线体"
+          },
+          {
+            "name": "CellId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "DivisionId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "部门"
+          },
+          {
+            "name": "FactoryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "收货工厂"
+          },
+          {
+            "name": "ModflyUser",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ModflyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "CreateUser",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建人"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -146,8 +1233,112 @@
           "file": "WorkCenterCellDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:46:00+08:00",
+        "valueList": "2026-12-03T16:46:00+08:00",
+        "table": "2026-12-03T16:46:01+08:00",
+        "MainView": "2026-12-03T16:46:01+08:00",
+        "TreeView": "2026-12-03T16:46:01+08:00",
+        "SaveData": "2026-12-03T16:46:01+08:00",
+        "DeleteView": "2026-12-03T16:46:01+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "WorkCenterCellStdTreeView",
+          "columns": [
+            {
+              "name": "WorkCenterCellId",
+              "text": ""
+            },
+            {
+              "name": "WorkcenterId",
+              "text": "线体"
+            },
+            {
+              "name": "WorkcenterName",
+              "text": "线体"
+            },
+            {
+              "name": "WorkcenterDescription",
+              "text": "工作中心"
+            }
+          ]
+        },
+        "main": {
+          "name": "WorkCenterCellSTD",
+          "groups": [
+            {
+              "id": "MFG100000296",
+              "sequence": "01",
+              "name": "WorkCenterCell Default Group",
+              "text": "",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000AOY",
+                  "sequence": "",
+                  "name": "WorkcenterId",
+                  "text": "线体",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000AOZ",
+                  "sequence": "",
+                  "name": "WorkcenterName",
+                  "text": "线体",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "Workcenter_ViewListPK",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000AP0",
+                  "sequence": "",
+                  "name": "WorkcenterDescription",
+                  "text": "工作中心",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "Workcenter_ViewListPK",
+          "file": "Workcenter_ViewListPK.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:45:58+08:00"
+  }
 }

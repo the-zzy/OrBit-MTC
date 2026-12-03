@@ -16,8 +16,121 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "DataChainQuery",
+        "columns": [
+          {
+            "name": "DataChainQueryId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "数据链查询ID"
+          },
+          {
+            "name": "DataChainQueryName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数据链查询名称"
+          },
+          {
+            "name": "IsActivity",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否激活"
+          },
+          {
+            "name": "DataChainQueryDesc",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "数据链查询描述"
+          },
+          {
+            "name": "SummarySQLString",
+            "type": "nvarchar(max)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "概要查询SQL"
+          },
+          {
+            "name": "QuerySQLString",
+            "type": "nvarchar(max)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "主查询SQL"
+          },
+          {
+            "name": "QueryParameterName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "查询参数名称"
+          },
+          {
+            "name": "QueryFieldName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "查询内部字段"
+          },
+          {
+            "name": "LinkFieldName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "与子表关联字段"
+          },
+          {
+            "name": "IsCardView",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否以卡片方式显示记录"
+          },
+          {
+            "name": "IconId",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "图标ID"
+          },
+          {
+            "name": "AccessCode",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "权限码"
+          },
+          {
+            "name": "ParentDataChainQueryId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "父级数据链查询ID"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,8 +154,392 @@
           "file": "DataChainQueryDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:46:02+08:00",
+        "valueList": "2026-12-03T16:46:02+08:00",
+        "table": "2026-12-03T16:46:02+08:00",
+        "MainView": "2026-12-03T16:46:02+08:00",
+        "TreeView": "2026-12-03T16:46:02+08:00",
+        "SaveData": "2026-12-03T16:46:03+08:00",
+        "DeleteView": "2026-12-03T16:46:03+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "DataChainQueryTreeView",
+          "columns": [
+            {
+              "name": "DataChainQueryId",
+              "text": ""
+            },
+            {
+              "name": "DataChainQueryName",
+              "text": "数据链名称"
+            }
+          ]
+        },
+        "main": {
+          "name": "DataChainQuery",
+          "groups": [
+            {
+              "id": "MFG10000007T",
+              "sequence": "01",
+              "name": "DataChainQuery Default Group",
+              "text": "数据链默认组",
+              "columns": 3,
+              "height": 1000,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000000SH",
+                  "sequence": "",
+                  "name": "DataChainQueryName",
+                  "text": "数据链名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000015K",
+                  "sequence": "",
+                  "name": "IsActivity",
+                  "text": "是否激活",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SI",
+                  "sequence": "",
+                  "name": "DataChainQueryDesc",
+                  "text": "数据链描述",
+                  "type": "nvarchar(100)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SK",
+                  "sequence": "",
+                  "name": "O_SQL_QuerySQLString",
+                  "text": "主查询SQL命令",
+                  "type": "",
+                  "lines": 15,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SJ",
+                  "sequence": "",
+                  "name": "O_SQL_SummarySQLString",
+                  "text": "概要查询SQL命令",
+                  "type": "",
+                  "lines": 15,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SL",
+                  "sequence": "",
+                  "name": "QueryParameterName",
+                  "text": "查询参数名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SM",
+                  "sequence": "",
+                  "name": "QueryFieldName",
+                  "text": "参数传递字段名",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SN",
+                  "sequence": "",
+                  "name": "LinkFieldName",
+                  "text": "子数据链连接关联字段",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SO",
+                  "sequence": "",
+                  "name": "IsCardView",
+                  "text": "以卡片方式显示记录？",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SP",
+                  "sequence": "",
+                  "name": "IconId",
+                  "text": "图标ID (1-20)",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SQ",
+                  "sequence": "",
+                  "name": "AccessCode",
+                  "text": "权限控制码",
+                  "type": "char(1)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "SysMenuAccessList_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SR",
+                  "sequence": "",
+                  "name": "ParentDataChainQueryId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SS",
+                  "sequence": "",
+                  "name": "ParentDataChainQueryName",
+                  "text": "父级数据链名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "DataChainParentQuery_ViewList",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG10000007V",
+              "sequence": "02",
+              "name": "DataChainQuery  Multi-language Description",
+              "text": "参数-多语言描述",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000000S9",
+                  "sequence": "",
+                  "name": "Text1",
+                  "text": "英文",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SA",
+                  "sequence": "",
+                  "name": "Text2",
+                  "text": "简体中文",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SB",
+                  "sequence": "",
+                  "name": "Text3",
+                  "text": "繁体中文",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SC",
+                  "sequence": "",
+                  "name": "Text4",
+                  "text": "日本語",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SD",
+                  "sequence": "",
+                  "name": "Text5",
+                  "text": "한국어朝鲜语",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SE",
+                  "sequence": "",
+                  "name": "Text6",
+                  "text": "德语",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SF",
+                  "sequence": "",
+                  "name": "Text7",
+                  "text": "法语",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000000SG",
+                  "sequence": "",
+                  "name": "Text8",
+                  "text": "西班牙语",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "SysMenuAccessList_ViewList",
+          "file": "SysMenuAccessList_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "DataChainParentQuery_ViewList",
+          "file": "DataChainParentQuery_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:46:02+08:00"
+  }
 }

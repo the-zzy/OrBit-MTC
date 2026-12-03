@@ -20,8 +20,116 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:37+08:00",
+        "valueList": "2026-12-03T16:59:37+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "CKDPackingQuery",
+          "groups": [
+            {
+              "id": "MFG10000022K",
+              "sequence": "01",
+              "name": "CKDPackingQueryGroup",
+              "text": "CKD装箱查询",
+              "columns": 2,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "5048162BC91C",
+                  "sequence": "01",
+                  "name": "SOName",
+                  "text": "订单号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "5048162A9585",
+                  "sequence": "02",
+                  "name": "BoxSN",
+                  "text": "箱号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "5048162265D6",
+                  "sequence": "03",
+                  "name": "FromDate",
+                  "text": "开始时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "5048162FE0C6",
+                  "sequence": "04",
+                  "name": "ToDate",
+                  "text": "截止时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000001YU",
+                  "sequence": "01",
+                  "name": "btnQuey",
+                  "text": "查询",
+                  "sql": "CKDPackingQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "MOName,BoxSN,FromDate,ToDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "CKDPackingQueryDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:59:37+08:00"
+  }
 }

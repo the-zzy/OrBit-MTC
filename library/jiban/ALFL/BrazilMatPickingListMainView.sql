@@ -1,0 +1,31 @@
+
+-- =============================================
+-- Author:		<Gavin>
+-- Create date: <03  2 2012 10:18AM>
+-- Description:	为零星领料单创建主视图
+-- Revision: 1.00
+-- Update comment:
+-- Update date:
+-- =============================================
+CREATE  PROCEDURE [dbo].[BrazilMatPickingListMainView] @I_PKId CHAR(12) = ''				--主键
+--以上变量为系统服务固定接口参数，必须在每一个MainView过程中实现.
+AS
+BEGIN
+	-- This Stored Procedure is created by OrBit-MetaObject engine
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+	--执行MainView,注意：以下过程必须根据业务的需求进行调整
+	--如果您不了解MainView过程如何编写，请参考我们提供的示例_SampleProjectMainView
+
+    SELECT  PickingList.PickingListId, PickingList.PickingListName, ISNULL(SAPPickingName, '') SAPPickingName,
+            ISNULL(SAPMessage, '') SAPMessage, PickingList.PickingListDescription, PickingList.IssueDateRequired,
+            PickingList.CreateDate, PickingList.ModifyDate
+    FROM    PickingList
+    WHERE   ( dbo.PickingList.PickingListId = @I_PKId ); 
+			         
+			
+    RETURN 0;
+
+END;
+

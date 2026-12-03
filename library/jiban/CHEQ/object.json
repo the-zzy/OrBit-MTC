@@ -20,8 +20,229 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:46:03+08:00",
+        "valueList": "2026-12-03T16:46:03+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "CheQuery",
+          "groups": [
+            {
+              "id": "MFG100000110",
+              "sequence": "01",
+              "name": "CheQueryGroup",
+              "text": "查询条件",
+              "columns": 1,
+              "height": 600,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000000C8",
+                  "sequence": "01",
+                  "name": "BeginDate",
+                  "text": "开始日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000000C9",
+                  "sequence": "02",
+                  "name": "EndDate",
+                  "text": "结束日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000000UH",
+                  "sequence": "01",
+                  "name": "CreaDateMethod",
+                  "text": "登记日期查询",
+                  "sql": "CheQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "BeginDate,EndDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "NAME",
+                      "text": "任务名称"
+                    },
+                    {
+                      "name": "司机电话",
+                      "text": ""
+                    },
+                    {
+                      "name": "车牌号",
+                      "text": ""
+                    },
+                    {
+                      "name": "状态",
+                      "text": ""
+                    },
+                    {
+                      "name": "登记时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "入厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "离厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "等待时间分钟",
+                      "text": ""
+                    },
+                    {
+                      "name": "装车时间分钟",
+                      "text": ""
+                    }
+                  ],
+                  "file": "CheQueryDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000UI",
+                  "sequence": "02",
+                  "name": "InDateMethod",
+                  "text": "进厂日期查询",
+                  "sql": "CheQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "BeginDate,EndDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "NAME",
+                      "text": "任务名称"
+                    },
+                    {
+                      "name": "司机电话",
+                      "text": ""
+                    },
+                    {
+                      "name": "车牌号",
+                      "text": ""
+                    },
+                    {
+                      "name": "状态",
+                      "text": ""
+                    },
+                    {
+                      "name": "登记时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "入厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "离厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "等待时间分钟",
+                      "text": ""
+                    },
+                    {
+                      "name": "装车时间分钟",
+                      "text": ""
+                    }
+                  ],
+                  "file": "CheQueryDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000UJ",
+                  "sequence": "03",
+                  "name": "OutDateMethod",
+                  "text": "离厂日期查询",
+                  "sql": "CheQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "BeginDate,EndDate",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "NAME",
+                      "text": "任务名称"
+                    },
+                    {
+                      "name": "司机电话",
+                      "text": ""
+                    },
+                    {
+                      "name": "车牌号",
+                      "text": ""
+                    },
+                    {
+                      "name": "状态",
+                      "text": ""
+                    },
+                    {
+                      "name": "登记时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "入厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "离厂时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "等待时间分钟",
+                      "text": ""
+                    },
+                    {
+                      "name": "装车时间分钟",
+                      "text": ""
+                    }
+                  ],
+                  "file": "CheQueryDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:46:03+08:00"
+  }
 }

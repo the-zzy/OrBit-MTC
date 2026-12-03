@@ -1,0 +1,1439 @@
+{
+  "plant": "jiban",
+  "source": "jiban-mes-prod",
+  "command": "BCOS",
+  "name": "Barcodes collect on specification",
+  "application": "MES",
+  "kind": "静态事务对象",
+  "pluginName": "Barcodes collect on specification",
+  "metadata": "Barcodes collect on specification",
+  "objects": [
+    {
+      "id": "MTO100000002",
+      "name": "Barcodes collect on specification",
+      "text": "规程上的条码采集项",
+      "parentId": "",
+      "sequence": "1",
+      "depth": 1,
+      "table": {
+        "name": "",
+        "columns": []
+      },
+      "procedures": [],
+      "pulled": {
+        "style": "2026-12-03T16:31:01+08:00",
+        "valueList": "2026-12-03T16:31:01+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "Barcodes collect on specification",
+          "groups": [
+            {
+              "id": "txn-Barcodes collect on specification",
+              "sequence": "1",
+              "name": "Barcodes collect on specification",
+              "text": "规程上的条码采集项",
+              "columns": 3,
+              "fieldWidth": 200,
+              "fieldSpace": 20,
+              "custom": true,
+              "uiStyle": {
+                "BackColor": "White"
+              },
+              "height": null,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MTP1000000F8",
+                  "sequence": "00",
+                  "name": "BarcodeSubmit",
+                  "text": "用于提交的条码",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Gray",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 14,
+                    "LocationY": 557
+                  },
+                  "controlStyle": {
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 14,
+                    "LocationY": 574,
+                    "SizeHeight": 25,
+                    "SizeWidth": 679,
+                    "ForeColor": "ControlText"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000F8",
+                    "MESTxnObjectId": "MTO100000002",
+                    "TxnParameterName": "BarcodeSubmit",
+                    "DataType": "C",
+                    "ParameterSequence": "00",
+                    "IsValueListUsage": false,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": true,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|14][LocationY|557]",
+                    "UIStyleControl": "[Font|微软雅黑, 9pt][LocationX|14][LocationY|574][SizeHeight|25][SizeWidth|679][ForeColor|ControlText]",
+                    "DefaultValue": "",
+                    "DefaultChart": "",
+                    "CreateDate": "2015-10-04T08:02:26.097000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000F5",
+                  "sequence": "01",
+                  "name": "BarcodeScan",
+                  "text": "钢网条码",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Green",
+                    "Font": "微软雅黑, 14.25pt, style=Bold",
+                    "LocationX": 5,
+                    "LocationY": 5
+                  },
+                  "controlStyle": {
+                    "Font": "微软雅黑, 18pt",
+                    "LocationX": 6,
+                    "LocationY": 75,
+                    "SizeHeight": 42,
+                    "SizeWidth": 541,
+                    "ForeColor": "ControlText"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000F5",
+                    "MESTxnObjectId": "MTO100000002",
+                    "TxnParameterName": "BarcodeScan",
+                    "DataType": "C",
+                    "ParameterSequence": "01",
+                    "IsValueListUsage": false,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": true,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Green][Font|微软雅黑, 14.25pt, style=Bold][LocationX|5][LocationY|5]",
+                    "UIStyleControl": "[Font|微软雅黑, 18pt][LocationX|6][LocationY|75][SizeHeight|42][SizeWidth|541][ForeColor|ControlText]",
+                    "DefaultValue": "",
+                    "DefaultChart": "",
+                    "CreateDate": "2015-10-03T18:27:55.373000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000F6",
+                  "sequence": "02",
+                  "name": "BarcodeGrid",
+                  "text": "Lot信息",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": true,
+                  "picture": false,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "White",
+                    "Font": "微软雅黑, 9pt",
+                    "LocationX": 411,
+                    "LocationY": 4
+                  },
+                  "controlStyle": {
+                    "Font": "微软雅黑, 12pt",
+                    "LocationX": 5,
+                    "LocationY": 127,
+                    "SizeHeight": 422,
+                    "SizeWidth": 665,
+                    "ForeColor": "ControlText"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000F6",
+                    "MESTxnObjectId": "MTO100000002",
+                    "TxnParameterName": "BarcodeGrid",
+                    "DataType": "C",
+                    "ParameterSequence": "02",
+                    "IsValueListUsage": true,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": true,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|White][Font|微软雅黑, 9pt][LocationX|411][LocationY|4]",
+                    "UIStyleControl": "[Font|微软雅黑, 12pt][LocationX|5][LocationY|127][SizeHeight|422][SizeWidth|665][ForeColor|ControlText]",
+                    "DefaultValue": "",
+                    "DefaultChart": "",
+                    "CreateDate": "2015-10-03T18:28:58.003000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                },
+                {
+                  "id": "MTP1000000F7",
+                  "sequence": "03",
+                  "name": "ScanResult",
+                  "text": "扫描结果",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "SCAN.png",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": true,
+                  "labelStyle": {
+                    "BackColor": "White",
+                    "ForeColor": "Black",
+                    "Font": "微软雅黑, 21.75pt",
+                    "LocationX": 5,
+                    "LocationY": 36
+                  },
+                  "controlStyle": {
+                    "BackColor": "White",
+                    "LocationX": 550,
+                    "LocationY": 4,
+                    "SizeHeight": 112,
+                    "SizeWidth": 116,
+                    "BorderStyle": "None"
+                  },
+                  "config": {
+                    "MESTxnObjectParameterId": "MTP1000000F7",
+                    "MESTxnObjectId": "MTO100000002",
+                    "TxnParameterName": "ScanResult",
+                    "DataType": "C",
+                    "ParameterSequence": "03",
+                    "IsValueListUsage": false,
+                    "ControlLine": null,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": true,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsOpenFile": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "IsMustBeUpper": false,
+                    "IsValidation": false,
+                    "MustValueMoreThan": null,
+                    "MustValueLessThan": null,
+                    "MustLengthMoreThan": null,
+                    "MustLengthLessThan": null,
+                    "MustIncludedChar": "",
+                    "RegularExpression": "",
+                    "AccessCode": "",
+                    "UIStyleLabel": "[BackColor|White][ForeColor|Black][Font|微软雅黑, 21.75pt][LocationX|5][LocationY|36]",
+                    "UIStyleControl": "[BackColor|White][LocationX|550][LocationY|4][SizeHeight|112][SizeWidth|116][BorderStyle|None]",
+                    "DefaultValue": "SCAN.png",
+                    "DefaultChart": "",
+                    "CreateDate": "2015-10-03T18:29:58.063000"
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MESTxnObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MESTxnObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "TxnParameterName",
+                      "text": "事务参数名称"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsOpenFile",
+                      "text": "是否打开并上传文件？"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "IsMustBeUpper",
+                      "text": "转换为大写吗？"
+                    },
+                    {
+                      "name": "IsValidation",
+                      "text": "执行规则检查吗？"
+                    },
+                    {
+                      "name": "MustValueMoreThan",
+                      "text": "值必须大于等于"
+                    },
+                    {
+                      "name": "MustValueLessThan",
+                      "text": "值必须小于等于"
+                    },
+                    {
+                      "name": "MustLengthMoreThan",
+                      "text": "长度必须大于等于"
+                    },
+                    {
+                      "name": "MustLengthLessThan",
+                      "text": "长度必须小于等于"
+                    },
+                    {
+                      "name": "MustIncludedChar",
+                      "text": "值中必须包含字符"
+                    },
+                    {
+                      "name": "RegularExpression",
+                      "text": "正则表达式"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "UIStyleLabel",
+                      "text": "标签布局参数"
+                    },
+                    {
+                      "name": "UIStyleControl",
+                      "text": "控件布局参数"
+                    },
+                    {
+                      "name": "DefaultValue",
+                      "text": "默认值"
+                    },
+                    {
+                      "name": "DefaultChart",
+                      "text": "默认分析图表"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    }
+                  ]
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
+    }
+  ],
+  "txn": {
+    "objects": [
+      {
+        "objectId": "MTO100000002",
+        "objectName": "Barcodes collect on specification",
+        "sections": {
+          "object": {
+            "table": "MESTxnObject",
+            "columns": [
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectName",
+                "text": "事务对象名称"
+              },
+              {
+                "name": "MESTxnObjectDesc",
+                "text": "事务对象描述"
+              },
+              {
+                "name": "IsActivity",
+                "text": "是否激活"
+              },
+              {
+                "name": "MESTxnObjectType",
+                "text": "事务对象类型"
+              },
+              {
+                "name": "ColumnCount",
+                "text": "列数"
+              },
+              {
+                "name": "FieldWidth",
+                "text": "组内字段宽度"
+              },
+              {
+                "name": "FieldSpace",
+                "text": "组内字段间距"
+              },
+              {
+                "name": "IsThirdDllUsage",
+                "text": "是否使用客户化DLL?"
+              },
+              {
+                "name": "ThirdDllFileName",
+                "text": "客户化DLL文件名"
+              },
+              {
+                "name": "DTxnSubmitParameter",
+                "text": "事务提交存储过程参数"
+              },
+              {
+                "name": "DTxnSubmitTxn",
+                "text": "事务提交存储过程"
+              },
+              {
+                "name": "IsDefaultMESTxn",
+                "text": "是否是MES默认事务?"
+              },
+              {
+                "name": "IsStaticRun",
+                "text": "是否作为静态事务执行?"
+              },
+              {
+                "name": "IsUserUI",
+                "text": "启用自定义界面布局？"
+              },
+              {
+                "name": "IsRunObjectScript",
+                "text": "是否执行对象脚本"
+              },
+              {
+                "name": "UIStyle",
+                "text": "布局参数"
+              },
+              {
+                "name": "BackgroundPicture",
+                "text": "控件容器背景图片"
+              },
+              {
+                "name": "AutoRefreshSec",
+                "text": "对象自动刷新秒数"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "MessageBoxLine",
+                "text": "消息框行高"
+              },
+              {
+                "name": "ObjectScript",
+                "text": ""
+              },
+              {
+                "name": "ScriptImportDll",
+                "text": "脚本引用的DLL(如有多个用,隔开)"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "SOPGroupId",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MESTxnObjectId": "MTO100000002",
+                "MESTxnObjectName": "Barcodes collect on specification",
+                "MESTxnObjectDesc": "规程上的条码采集项",
+                "IsActivity": true,
+                "MESTxnObjectType": "40",
+                "ColumnCount": 3,
+                "FieldWidth": 200,
+                "FieldSpace": 20,
+                "IsThirdDllUsage": false,
+                "ThirdDllFileName": "",
+                "DTxnSubmitParameter": "BarcodeSubmit",
+                "DTxnSubmitTxn": "Txn_LotBarcodeCollect",
+                "IsDefaultMESTxn": true,
+                "IsStaticRun": false,
+                "IsUserUI": true,
+                "IsRunObjectScript": true,
+                "UIStyle": "[BackColor|White]",
+                "BackgroundPicture": "",
+                "AutoRefreshSec": null,
+                "AccessCode": "",
+                "MessageBoxLine": null,
+                "ObjectScript": "using System;\r\nusing System.Windows.Forms;\r\nusing System.Text;\r\nusing System.Data;\r\nusing System.Reflection;\r\nusing System.Xml;\r\nusing System.Net;\r\nusing System.Net.Sockets;\r\nusing System.IO;\r\nusing System.IO.Ports;\r\nusing System.Collections;\r\nusing Infragistics.Win.UltraWinGrid;\r\nusing Infragistics.Win;\r\nusing System.Drawing;\r\n\r\n/* OrBit-Script脚本\r\n * 作    者：Henry Huang\r\n * 功能描述：为动态事务提供一个无需配置MES事务的快速条码扫描界面\r\n * 版 本 号：V1.0\r\n * 发布日期: 2015-10-3\r\n * 最后修改:\r\n */ \r\nnamespace ScriptProj\r\n{\r\n    public class OrBitClass\r\n    {\r\n\r\n        /// <summary>\r\n        /// MES事务插件接口全局对象，它提供了MES事务对象的所有的接口属性与接口方法\r\n        /// </summary>\r\n\t\t/// \r\n\t\tpublic OrBitScript.OrBitAPI Scripter = new OrBitScript.OrBitAPI(); \r\n\t\t\r\n\t\tpublic string lotId=\"\"; //当前的LotId\r\n\t\tpublic string lotSN=\"\"; //当前的LotSN\r\n\t\tpublic string workflowStepId=\"\"; //当前的workflowStepId\r\n\t\tpublic string specificationId=\"\"; //当前的SpecificationId\r\n\t\tpublic string productId=\"\"; //当前的productId\r\n\t\tpublic string productBarcodeId=\"\";//当前的条码采集项目Id\r\n\t\tInfragistics.Win.UltraWinGrid.UltraGrid uGrid= null; \r\n\t\tInfragistics.Win.UltraWinEditors.UltraTextEditor barcodeScan = null;\r\n\t\t\r\n        \r\n\r\n        /// <summary>\r\n        /// 脚本对象实例化时加载时的方法\r\n        /// </summary>\r\n        public void ScriptLoad()\r\n        {\t\r\n\t\t\t//to do..\r\n\t\t\tuGrid = (Infragistics.Win.UltraWinGrid.UltraGrid)Scripter.MESTxnPanel.Controls[\"BarcodeGrid\"];  \r\n\t\t\tbarcodeScan = (Infragistics.Win.UltraWinEditors.UltraTextEditor)Scripter.MESTxnPanel.Controls[\"BarcodeScan\"]; \r\n\t\t\tScripter.MESTxnPanel.Controls[\"lb_ScanResult\"].Text=\"\";\r\n\t\t\tuGrid.DataSource =null;\r\n\t\t\tScripter.MESTxnPanel.Resize += new System.EventHandler(this.pan_Resize);\r\n\t\t\tuGrid.Height=Scripter.MESTxnPanel.Height-uGrid.Top;\r\n        }\r\n\t    \r\n\t\t/// <summary>\r\n\t\t/// 清单在容器缩放时自动调整高度\r\n\t\t/// </summary>\r\n\t\t/// <param name=\"sender\"></param>\r\n\t\t/// <param name=\"e\"></param>\r\n\t\tprivate void pan_Resize(object sender, EventArgs e)\r\n        {\r\n\t\t\ttry{\r\n\t\t\t    uGrid.Height=Scripter.MESTxnPanel.Height-uGrid.Top;\r\n\t\t\t}catch{}\r\n        }\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 脚本在退出前的询问方法\r\n\t\t/// </summary>\r\n\t\t/// <returns>True则退出，False则取消退出</returns>\r\n        public bool ScriptClosing()\r\n        {\r\n\t\t\t//to do..\r\n\t\t\treturn true;\r\n        }\r\n\t\t\r\n        /// <summary>\r\n        /// MES事务对象在关闭时卸载此脚本对象的方法\r\n        /// </summary>\r\n        public void ScriptUnLoad()\r\n        {\r\n\t\t    //to do..\r\n        }\r\n\r\n\t\t/// <summary>\r\n\t\t/// Winsocket消息接受方法\r\n\t\t/// </summary>\r\n\t\t/// <param name=\"MsgString\">消息的内容</param>\r\n\t\tpublic void WinsocketMessage(string MsgString)\r\n\t\t{\r\n\t\t\t//to do..  \t\r\n\t\t\t\r\n\t\t}\r\n\r\n        /// <summary>\r\n        /// MES事务插件Tab页选中时的脚本对象执行的方法\r\n        /// </summary>\r\n        public void TabActive()\r\n        {\r\n\t\t\tuGrid.Height=Scripter.MESTxnPanel.Height-uGrid.Top;\t\t\t\r\n\t\t\tif (Scripter.MESTxnPanel.Controls[\"lb_ScanResult\"].Text.Trim()==\"\")\r\n\t\t\t{\r\n\t\t\t\tScripter.MESTxnPanel.Controls[\"lb_ScanResult\"].Text=\r\n\t\t\t\t   uGrid.ActiveRow.Cells[\"TxnParameterName\"].Value.ToString();\r\n\t\t\t   \r\n\t\t\t}\t\t\r\n\t\t\t\r\n\t\t\t//to do..\r\n        }\r\n        \r\n        /// <summary>\r\n        /// 容器中按钮触发时的通用检查事件\r\n        /// </summary>\r\n        /// <param name=\"ButtonName\">按钮名</param>\r\n        /// <returns>True表示继续,False表示退回</returns>\r\n        public bool ButtonClickBefore(string ButtonName)\r\n        {\r\n \t\t    //to do..\r\n\t       \treturn true;         \r\n        }\r\n        \r\n        /// <summary>\r\n        /// 容器中按钮通用触发事件\r\n        /// </summary>\r\n        /// <param name=\"ButtonName\">按钮名</param>\r\n        public void ButtonClick(string ButtonName)\r\n        {\r\n\t\t    //to do..\r\n        }\r\n\r\n        /// <summary>\r\n        /// 容器中网格或下拉列表选中某行时的触发事件\r\n        /// </summary>\r\n        /// <param name=\"ParameterName\">对象参数名</param>\r\n        /// <param name=\"CellA\">选中行第一列的值</param>\r\n        /// <param name=\"CellB\">选中行第二列的值</param>\r\n\t    public void RowSelected(string ParameterName, string CellA, string CellB)\r\n        { \r\n\t\t    //to do..  \r\n\t\t\tif (ParameterName==\"BarcodeGrid\")\r\n\t\t\t{\r\n\t\t\t\tScripter.MESTxnPanel.Controls[\"lb_ScanResult\"].Text=uGrid.ActiveRow.Cells[\"TxnParameterName\"].Value.ToString(); \r\n\t\t\t\tScripter.MESTxnPanel.Controls[\"BarcodeScan\"].Text= uGrid.ActiveRow.Cells[\"BarcodeValue\"].Value.ToString(); \r\n\t\t\t\tbarcodeScan.Focus();\r\n\t\t\t\tbarcodeScan.SelectAll(); \r\n\t\t\t}\t\t\t\r\n        }\r\n\r\n\t\t/// <summary>\r\n\t\t/// 容器中可输入控件获取光标焦点后触发的事件\r\n\t\t/// </summary>\r\n\t\t/// <param name=\"ParameterName\">对象参数名</param>\r\n\t\tpublic void ParameterEnter(string ParameterName)\r\n\t\t{\r\n\t\t\t//MessageBox.Show(ParameterName); \r\n\t\t\r\n\t\t}\r\n\r\n        /// <summary>\r\n        /// 容器中可输入控件按回车后触发的事件\r\n        /// </summary>\r\n        /// <param name=\"ParameterName\">对象参数名</param>\r\n        /// <param name=\"ParameterValue\">输入值</param>\r\n        /// <returns>True跳到下一个控件，False表示留在原控件中</returns>\r\n        public bool EnterPressed(string ParameterName, string ParameterValue)\r\n        {\r\n            //to do..\r\n\t\t\t\r\n\t\t\tif (ParameterName==\"BarcodeScan\")\r\n\t\t\t{    //检查扫描进来的条码是否合规。\t\t\t\r\n\t\t\t\tuGrid.ActiveRow.Cells[\"BarcodeValue\"].Value =\"\";\t\r\n\t\t\t\tif (ParameterValue.Trim()!=\"\")\r\n\t\t\t\t{\r\n\t\t\t\t\tif (CheckBarcodeRule(ParameterValue,\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"TxnParameterName\"].Value.ToString(),\t\t\t\t\t\t\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"IsValidationId\"].Value.ToString(),\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"MustLengthMoreThanId\"].Value.ToString(),\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"MustLengthLessThanId\"].Value.ToString(),\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"MustIncludedCharId\"].Value.ToString(),\r\n\t\t\t\t\t\tuGrid.ActiveRow.Cells[\"CheckRuleSPId\"].Value.ToString()\r\n\t\t\t\t\t\t))\r\n\t\t\t\t\t    {\r\n\t\t\t\t\t\t    uGrid.ActiveRow.Cells[\"BarcodeValue\"].Value =ParameterValue;\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\tuGrid.PerformAction(UltraGridAction.NextRow);\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\tScripter.SetParameterValue(\"ScanResult\",\"OKFace.png\"); \r\n\t\t\t\t\t\t\tScripter.PlaySound(\"OK\");\r\n\t\t\t\t\t\t}else\r\n\t\t\t\t\t\t{\r\n\t\t\t\t\t\t\tScripter.SetParameterValue(\"ScanResult\",\"NGFace.png\"); \r\n\t\t\t\t\t\t\tScripter.PlaySound(\"NG\");\r\n\t\t\t\t\t\t}\r\n\t\t\t\t}\t\t\t\t\r\n\t\t\t\t \r\n\t\t\t\tuGrid.UpdateData();\t\t\r\n\t\t\t\t\r\n\t\t\t\tif (checkAllBarcodeValue()==true)\r\n\t\t\t\t{\r\n\t\t\t\t\tScripter.LotMove();\r\n\t\t\t\t\treturn false;\t\r\n\t\t\t\t}\r\n\t\t\t\r\n\t\t\t\tbarcodeScan.Focus();\r\n\t\t\t\tbarcodeScan.SelectAll(); \r\n\t\t\t\t\r\n\t\t\t}\t\t\t\t\t\r\n            return false;\r\n        }\r\n\r\n\t\t/// <summary>\r\n\t\t/// 条码规则检查\r\n\t\t/// </summary>\r\n\t\t/// <param name=\"barcode\"></param>\r\n\t\t/// <param name=\"MustLengthMoreThan\"></param>\r\n\t\t/// <param name=\"MustLengthLessThan\"></param>\r\n\t\t/// <param name=\"MustIncludedChar\"></param>\r\n\t\t/// <returns></returns>\r\n\t\tprivate bool CheckBarcodeRule(string barcode, string TxnParameterName,string IsValidation, \r\n\t\t\tstring MustLengthMoreThan,string MustLengthLessThan,string MustIncludedChar,string CheckRuleSP)\r\n\t\t{\r\n\t\t\tif (barcode.Trim()==\"\") return false;\r\n\t\t\tif (IsValidation.ToUpper() !=\"True\".ToUpper()) return true;\r\n\t\t\tMustIncludedChar=MustIncludedChar.Trim();\r\n\t\t\tint lengthMoreThan=-1;\r\n\t\t\tint lengthLessThan=-1;\r\n\t\t\ttry{ lengthMoreThan=Convert.ToInt16(MustLengthMoreThan);}catch{}\r\n\t\t\ttry{ lengthLessThan=Convert.ToInt16(MustLengthLessThan);}catch{}\r\n\r\n\t\t\tif (lengthMoreThan>-1 && barcode.Length< lengthMoreThan)\r\n\t\t\t{\r\n\t\t\t\tScripter.ShowMessage(\"ServerMessage:[\"+ TxnParameterName+\"],长度必须大于：\"+lengthMoreThan.ToString(),true); \r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\tif (lengthLessThan>-1 && barcode.Length > lengthLessThan)\r\n\t\t\t{\r\n\t\t\t\tScripter.ShowMessage(\"ServerMessage:[\"+ TxnParameterName+\"],长度必须小于：\"+lengthLessThan.ToString(),true); \r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\tif (MustIncludedChar.Trim()!=\"\" && MustIncludedChar.IndexOf(\"*\")==-1 &&\r\n\t\t\t\tbarcode.ToUpper().IndexOf(MustIncludedChar.ToUpper()) == -1)\r\n\t\t\t{\r\n\t\t\t\tScripter.ShowMessage(\"ServerMessage:[\"+ TxnParameterName+\"],条码中必须包含字符：\"+MustIncludedChar,true); \r\n\t\t\t\treturn false;\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t//形如\"ABC*\"表示必须以ABC开头\r\n\t\t\tif (MustIncludedChar.Trim()!=\"\" && MustIncludedChar.Trim().IndexOf(\"*\")>0 )\r\n\t\t\t{\r\n\t\t\t\tstring mustIncludedChar=MustIncludedChar.Replace(\"*\",\"\");\r\n\t\t\t\tif (barcode.Substring(0,mustIncludedChar.Length).ToUpper()!= mustIncludedChar.ToUpper())\r\n\t\t\t\t{\r\n\t\t\t\t\tScripter.ShowMessage(\"ServerMessage:[\"+ TxnParameterName+\"],条码的开始字符必须是：\"+mustIncludedChar,true); \r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t//形如\"OK,NG*\"表示值必须是OK或是NG中间其中之一\r\n\t\t\tif (MustIncludedChar.Trim()!=\"\" && MustIncludedChar.Trim().IndexOf(\",\")>0 )\r\n\t\t\t{\r\n\t\t\t\tstring mustIncludedChar=\",\"+MustIncludedChar.ToUpper()+\",\";\r\n\t\t\t\tif (mustIncludedChar.IndexOf(\",\"+barcode.ToUpper()+\",\")==-1)\r\n\t\t\t\t{\r\n\t\t\t\t\tScripter.ShowMessage(\"ServerMessage:[\"+ TxnParameterName+\"],条码的值必须在：\"+MustIncludedChar +\"中\",true); \r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t//执行自定义的检查规则存储过程\r\n\t\t\tif (CheckRuleSP.Trim() !=\"\")\r\n\t\t\t{\r\n\t\t\t\tstring sql=@\"DECLARE\t@return_value int,\r\n\t\t\t\t\t\t\t@I_ReturnMessage nvarchar(max),\r\n\t\t\t\t\t\t\t@I_ExceptionFieldName nvarchar(100)\r\n\r\n\t\t\t\t\tEXEC\t@return_value = [dbo].[\" + CheckRuleSP.Trim()+ @\"]\r\n\t\t\t\t\t\t\t@I_ReturnMessage = @I_ReturnMessage OUTPUT,\r\n\t\t\t\t\t\t\t@I_ExceptionFieldName = @I_ExceptionFieldName OUTPUT,\r\n\t\t\t\t\t\t\t@I_PlugInCommand = N'\" + Scripter.PlugInCommand + @\"',\r\n\t\t\t\t\t\t\t@I_OrBitUserId = N'\" + Scripter.OrBitUserId + @\"',\r\n\t\t\t\t\t\t\t@I_OrBitUserName = N'\" + Scripter.OrBitUserName + @\"',\r\n\t\t\t\t\t\t\t@I_ResourceId = N'\" + Scripter.ResourceId + @\"',\r\n\t\t\t\t\t\t\t@I_ResourceName = N'\" +Scripter.ResourceName + @\"',\r\n\t\t\t\t\t\t\t@LotId = N'\" + lotId + @\"',\r\n\t\t\t\t\t\t\t@LotSN = N'\" + lotSN + @\"',\r\n\t\t\t\t\t\t\t@ProductId = N'\" + productId + @\"',\r\n\t\t\t\t\t\t\t@WorkflowStepId = N'\" + workflowStepId + @\"',\r\n\t\t\t\t\t\t\t@SpecificationId = N'\" + specificationId +@\"',\r\n\t\t\t\t\t\t\t@MESTxnObjectName = N'\" + Scripter.MESTxnName + @\"',\r\n\t\t\t\t\t\t\t@MESTxnObjectParameterName = N'\" + TxnParameterName + @\"',\r\n\t\t\t\t\t\t\t@BarcodeValue = N'\" + barcode + @\"'\r\n\r\n\t\t\t\t\tSELECT\t@return_value as N'return_value',\r\n\t\t\t\t\t\t\t@I_ReturnMessage as N'I_ReturnMessage'\" ;\r\n\t\t\t\t\r\n\t\t\t\tDataSet ds = Scripter.GetSqlDataSet(sql);\r\n\t\t\t\tstring returnValue=ds.Tables[0].Rows[0][0].ToString().Trim();\r\n\t\t\t\t\r\n\t\t\t\tif (returnValue!=\"0\")\r\n\t\t\t\t{//校验失败\r\n\t\t\t\t\tif (ds.Tables[0].Rows[0][1].ToString().Trim() != \"\")\r\n\t\t\t\t\t\tScripter.ShowMessage(ds.Tables[0].Rows[0][1].ToString().Trim(),true);\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t} \r\n\t\t\t\t\r\n\t\t\t\tif (ds.Tables[0].Rows[0][1].ToString().Trim() != \"\")\r\n\t\t\t\t\t\tScripter.ShowMessage(ds.Tables[0].Rows[0][1].ToString().Trim());\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\t\r\n\t\t\t\r\n\t\t\treturn true;\r\n\t\t}\r\n\t\t\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 检查该网格中是否所有的条码均已扫描成功\r\n\t\t/// </summary>\r\n\t\t/// <returns></returns>\r\n\t\tprivate bool checkAllBarcodeValue()\r\n\t\t{\r\n\t\t      foreach (UltraGridRow aRow in uGrid.Rows)  \r\n\t            { \r\n\t\t\t\t\tif (aRow.Cells[\"BarcodeValue\"].Value.ToString().Trim()==\"\")\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\treturn false;\r\n\t\t\t\t\t}\r\n\t\t\t\t} \r\n\t\t\t\treturn true;\t\t\r\n\t\t}\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 确认当前批号Id是否处于MoveIn待入站的状态\r\n\t\t/// </summary>\r\n\t\t/// <param name=\"lotId\"></param>\r\n\t\t/// <param name=\"SpecificationId\"></param>\r\n\t\t/// <returns></returns>\r\n\t\tprivate string IsMoveIn(string lotId,string SpecificationId)\r\n\t\t{\r\n\t\t\t\tDataSet ds = new DataSet();\r\n                string sql = \"SELECT 1 \" +\r\n                            \"FROM         dbo.Specification_MESTxnObject \" +\r\n                            \"WHERE     (SpecificationId = '\" + SpecificationId + \"') AND (IsMoveInTxn = 1)\";\r\n\r\n                ds = Scripter.GetSqlDataSet(sql);\r\n\r\n                if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)\r\n                {\r\n                    return \"0\";\r\n                }\r\n\t\t\t\t\r\n\t\t\t\tsql = \"select 1 from lot  where LotId='\" + lotId + \"' and IsMoveIn = 0\";\r\n\t\t\t\tds = Scripter.GetSqlDataSet(sql);\r\n\t\t\t\tif (ds != null && ds.Tables.Count != 0 && ds.Tables[0].Rows.Count == 0)\r\n                {\r\n                    return \"1\";\r\n                }\r\n\t\t\t\t\r\n                return \"0\";\r\n\t\t}\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 动态事务批号传送前触发的事件\r\n\t\t/// </summary>\r\n\t\t/// <returns>True允许执行Move，False终止</returns>\r\n\t\tpublic bool LotMoveBefore(string LotId)\r\n\t\t{\r\n\t\t\tScripter.SetParameterValue(\"BarcodeSubmit\",\"\");\r\n\t\t\tif (uGrid.Rows.Count >0)\r\n\t\t\t{   //在批号提交前,将合格的条码放入到提交变量中.\r\n\t\t\t\tfor (int i=0;i< uGrid.Rows.Count; i++)\r\n\t\t\t\t{\r\n\t\t\t\t\tuGrid.Rows[i].Selected =false;\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t   string barcodeSubmit=\"\";\r\n\t\t\t\tfor (int i=0;i< uGrid.Rows.Count; i++)\r\n\t\t\t\t{\r\n\t\t\t\t\tif (uGrid.Rows[i].Cells[\"BarcodeValue\"].Value.ToString().Trim()!=\"\")\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tbarcodeSubmit=barcodeSubmit+uGrid.Rows[i].Cells[\"MESTxnObjectParameterId\"].Value.ToString().Trim()+\":\" +\r\n\t\t\t\t\t\t\t\t\t\tuGrid.Rows[i].Cells[\"BarcodeValue\"].Value.ToString().Trim()+\"|\";\r\n\t\t\t\t\t\tScripter.SetParameterValue(\"BarcodeSubmit\",barcodeSubmit); \r\n\t\t\t\t\t}else\r\n\t\t\t\t\t{\r\n\t\t\t\t\t\tuGrid.Rows[i].Selected =true;\r\n\t\t\t\t\t\tuGrid.Rows[i].Activated=true;\r\n\t\t\t\t\t\tbarcodeScan.Focus();\r\n\t\t\t\t\t\tbarcodeScan.SelectAll();\r\n\t\t\t\t\t\treturn false;\r\n\t\t\t\t\t}\t\t\t\t\r\n\t\t\t\t}\t\t\t\t\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\treturn true;\r\n\t\t}\t\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 批号扫描成功后触发的事件\r\n\t\t/// </summary>\r\n\t\tpublic void LotSNScanned(string LotSN)\r\n\t\t{\r\n\t\t\t//当批号扫入时，获取本规程上的条码采集项目\r\n\t\t\t//初始化一些重要变量\r\n\t\t\tlotSN=LotSN;\r\n\t\t\tuGrid.DataSource =null;\r\n\t\t\tworkflowStepId=Scripter.GetWorkflowStepId();\r\n\t\t\tlotId = Scripter.GetLotId();\r\n\t\t\tproductId=Scripter.GetSqlDataSet(\"select ProductId  from lot where LotId='\" \r\n\t\t\t+ lotId + \"'\").Tables[0].Rows[0][0].ToString();\r\n\t\t\tproductBarcodeId=Scripter.GetSqlDataSet(\"select productBarcodeId  from Product where ProductId='\" \r\n\t\t\t+ productId + \"'\").Tables[0].Rows[0][0].ToString();\r\n\t\t\t\r\n\t\t\tspecificationId= Scripter.GetSqlDataSet(\"select SpecificationId  from WorkflowStep where WorkflowStepId='\" \r\n\t\t\t+ workflowStepId + \"'\").Tables[0].Rows[0][0].ToString();  \r\n\t\t\t\r\n\t\t\t//获取此规程上的条码数据采集清单\r\n\t\t\tDataSet ds =  new DataSet(); \r\n\t\t\tstring sql=\"\";\r\n\t\t\t\r\n\t\t\tif (productBarcodeId != null && productBarcodeId.Trim() != \"\")\r\n\t\t\t{ //取得绑定在产品采集项上的条码采集项\r\n\t\t      sql=@\"SELECT dbo.ProductBarcodeDC.MESTxnObjectParameterId, \r\n\t\t\t\t                dbo.MESTxnObjectParameter.TxnParameterName + ' (' + dbo.SysText.Text2 + ')' AS TxnParameterName, \r\n\t\t\t\t                '' AS BarcodeValue,\r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.IsValidation as IsValidationId,\r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.MustLengthMoreThan as MustLengthMoreThanId, \r\n\t\t\t\t                dbo.MESTxnObjectParameter.MustLengthLessThan as MustLengthLessThanId , \r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.MustIncludedChar as MustIncludedCharId,\r\n\t\t\t\t\t\t\t\tdbo.ProductBarcodeDC.CheckRuleSP as CheckRuleSPId\r\n\t\t\t\tFROM      dbo.ProductBarcodeDC INNER JOIN\r\n\t\t\t\t                dbo.MESTxnObjectParameter ON \r\n\t\t\t\t                dbo.ProductBarcodeDC.MESTxnObjectParameterId = dbo.MESTxnObjectParameter.MESTxnObjectParameterId LEFT OUTER\r\n\t\t\t\t                 JOIN\r\n\t\t\t\t                dbo.SysText ON dbo.MESTxnObjectParameter.TxnParameterName = dbo.SysText.TextModule\r\n\t\t\t\tWHERE   dbo.MESTxnObjectParameter.DataType = 'C' and dbo.ProductBarcodeDC.ProductBarcodeId ='\" + productBarcodeId + \r\n\t\t\t\t\t\t\t@\"' and dbo.ProductBarcodeDC.SpecificationId='\" +specificationId + @\"'\r\n\t\t\t\t\t\t\tand dbo.ProductBarcodeDC.IsMoveInDC='\" + IsMoveIn(lotId,specificationId)+ @\"' \r\n\t\t\t\tORDER BY dbo.ProductBarcodeDC.ScanSequence\";\r\n\r\n\t\t\t}else\r\n\t\t\t{    //取得绑定在规程上的快速条码扫描项\r\n\t\t\t   sql=@\"SELECT dbo.ProductBarcodeDC.MESTxnObjectParameterId, \r\n\t\t\t\t                dbo.MESTxnObjectParameter.TxnParameterName + ' (' + dbo.SysText.Text2 + ')' AS TxnParameterName, \r\n\t\t\t\t                '' AS BarcodeValue,\r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.IsValidation as IsValidationId,\r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.MustLengthMoreThan as MustLengthMoreThanId, \r\n\t\t\t\t                dbo.MESTxnObjectParameter.MustLengthLessThan as MustLengthLessThanId , \r\n\t\t\t\t\t\t\t\tdbo.MESTxnObjectParameter.MustIncludedChar as MustIncludedCharId,\r\n\t\t\t\t\t\t\t\tdbo.ProductBarcodeDC.CheckRuleSP as CheckRuleSPId\r\n\t\t\t\tFROM      dbo.ProductBarcodeDC INNER JOIN\r\n\t\t\t\t                dbo.MESTxnObjectParameter ON \r\n\t\t\t\t                dbo.ProductBarcodeDC.MESTxnObjectParameterId = dbo.MESTxnObjectParameter.MESTxnObjectParameterId LEFT OUTER\r\n\t\t\t\t                 JOIN\r\n\t\t\t\t                dbo.SysText ON dbo.MESTxnObjectParameter.TxnParameterName = dbo.SysText.TextModule\r\n\t\t\t\tWHERE   dbo.MESTxnObjectParameter.DataType = 'C' and dbo.ProductBarcodeDC.ProductBarcodeId IS NULL \r\n\t\t\t\t\t\tand dbo.ProductBarcodeDC.SpecificationId='\" +specificationId + @\"'\r\n\t\t\t\t\t\tand dbo.ProductBarcodeDC.IsMoveInDC='\" + IsMoveIn(lotId,specificationId)+ @\"' \r\n\t\t\t\tORDER BY dbo.ProductBarcodeDC.ScanSequence\";\r\n\t\t\t}\r\n\t\t\t\r\n\t\t\tds =Scripter.GetSqlDataSet(sql);\r\n\t\t\r\n\t\t\t//设定网格的一些参数\r\n\t\t\tScripter.SetParameterDataSet(\"BarcodeGrid\", ds);\t\r\n\t\t\t\r\n\t\t\tif (uGrid.Rows.Count>0)\r\n\t\t\t{\t\t\t\t\r\n\t\t\t\tScripter.HideTab(\"Barcodes collect on specification\",false); //如有数据采集项，则将此tab页自动打开\r\n\t\t\t\tuGrid.DisplayLayout.Override.RowSelectors = Infragistics.Win.DefaultableBoolean.True; \r\n                uGrid.DisplayLayout.Override.RowSelectorNumberStyle = Infragistics.Win.UltraWinGrid.RowSelectorNumberStyle.VisibleIndex;\r\n\t\t\t\tuGrid.DisplayLayout.Bands[0].Columns[\"TxnParameterName\"].Width =(uGrid.Width/2)-50;\t\r\n\t\t\t\tuGrid.DisplayLayout.Bands[0].Columns[\"BarcodeValue\"].CellAppearance.ForeColor = Color.Blue; \r\n\t\t\t\tScripter.MESTxnPanel.Controls[\"lb_ScanResult\"].ForeColor = Color.Blue; \r\n\t\t\t\tuGrid.Rows[0].Selected =true;\r\n\t\t\t\tuGrid.Rows[0].Activated =true;\r\n\t\t\t}else\r\n\t\t\t{\r\n\t\t\t    Scripter.HideTab(\"Barcodes collect on specification\",true); //如无数据采集项，则将此tab页自动关闭\r\n\t\t\t} \t\t\t\t\r\n\r\n\r\n\t\t\t//to do..\r\n\t\t}\r\n\t\t\r\n\t\t/// <summary>\r\n\t\t/// 动态事务批号传送后触发的事件\r\n\t\t/// </summary>\r\n\t\tpublic void LotMoved(string LotId)\r\n\t\t{\r\n\t\t\tuGrid.DataSource =null;\r\n\t\t}\r\n\t\t\r\n        /// <summary>\r\n\t\t/// 复位按钮触发的事件\r\n\t\t/// </summary>\r\n\t\tpublic void LotReset()\r\n\t\t{\r\n\t\t\tuGrid.DataSource =null;\r\n\t\t}\t\r\n\t\t\r\n    }\r\n}",
+                "ScriptImportDll": "",
+                "CreateDate": "2015-10-03T18:23:16.580000",
+                "SOPGroupId": null
+              }
+            ]
+          },
+          "parameters": {
+            "table": "MESTxnObjectParameter",
+            "columns": [
+              {
+                "name": "MESTxnObjectParameterId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "TxnParameterName",
+                "text": "事务参数名称"
+              },
+              {
+                "name": "DataType",
+                "text": "数据类型"
+              },
+              {
+                "name": "ParameterSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "IsValueListUsage",
+                "text": "是否使用值列表?"
+              },
+              {
+                "name": "ControlLine",
+                "text": "字段占用行数"
+              },
+              {
+                "name": "ValueList",
+                "text": "值列表"
+              },
+              {
+                "name": "LinkToValueListParameter",
+                "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+              },
+              {
+                "name": "IsReadOnly",
+                "text": "只读吗?"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "HiddenCondition",
+                "text": "是否按条件隐藏?"
+              },
+              {
+                "name": "IsPicture",
+                "text": "是否是一个图片?"
+              },
+              {
+                "name": "IsSplitLine",
+                "text": "是否是一个分隔线?"
+              },
+              {
+                "name": "IsGrid",
+                "text": "是否启用网格?"
+              },
+              {
+                "name": "IsShowTime",
+                "text": "显示时间吗?"
+              },
+              {
+                "name": "IsOpenFile",
+                "text": "是否打开并上传文件？"
+              },
+              {
+                "name": "IsSaveValueToLocal",
+                "text": "将值保存在注册表吗？"
+              },
+              {
+                "name": "IsMustInput",
+                "text": "必须输入吗？"
+              },
+              {
+                "name": "IsMustBeUpper",
+                "text": "转换为大写吗？"
+              },
+              {
+                "name": "IsValidation",
+                "text": "执行规则检查吗？"
+              },
+              {
+                "name": "MustValueMoreThan",
+                "text": "值必须大于等于"
+              },
+              {
+                "name": "MustValueLessThan",
+                "text": "值必须小于等于"
+              },
+              {
+                "name": "MustLengthMoreThan",
+                "text": "长度必须大于等于"
+              },
+              {
+                "name": "MustLengthLessThan",
+                "text": "长度必须小于等于"
+              },
+              {
+                "name": "MustIncludedChar",
+                "text": "值中必须包含字符"
+              },
+              {
+                "name": "RegularExpression",
+                "text": "正则表达式"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "UIStyleLabel",
+                "text": "标签布局参数"
+              },
+              {
+                "name": "UIStyleControl",
+                "text": "控件布局参数"
+              },
+              {
+                "name": "DefaultValue",
+                "text": "默认值"
+              },
+              {
+                "name": "DefaultChart",
+                "text": "默认分析图表"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": [
+              {
+                "MESTxnObjectParameterId": "MTP1000000F5",
+                "MESTxnObjectId": "MTO100000002",
+                "TxnParameterName": "BarcodeScan",
+                "DataType": "C",
+                "ParameterSequence": "01",
+                "IsValueListUsage": false,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": true,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Green][Font|微软雅黑, 14.25pt, style=Bold][LocationX|5][LocationY|5]",
+                "UIStyleControl": "[Font|微软雅黑, 18pt][LocationX|6][LocationY|75][SizeHeight|42][SizeWidth|541][ForeColor|ControlText]",
+                "DefaultValue": "",
+                "DefaultChart": "",
+                "CreateDate": "2015-10-03T18:27:55.373000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000F6",
+                "MESTxnObjectId": "MTO100000002",
+                "TxnParameterName": "BarcodeGrid",
+                "DataType": "C",
+                "ParameterSequence": "02",
+                "IsValueListUsage": true,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": true,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|White][Font|微软雅黑, 9pt][LocationX|411][LocationY|4]",
+                "UIStyleControl": "[Font|微软雅黑, 12pt][LocationX|5][LocationY|127][SizeHeight|422][SizeWidth|665][ForeColor|ControlText]",
+                "DefaultValue": "",
+                "DefaultChart": "",
+                "CreateDate": "2015-10-03T18:28:58.003000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000F7",
+                "MESTxnObjectId": "MTO100000002",
+                "TxnParameterName": "ScanResult",
+                "DataType": "C",
+                "ParameterSequence": "03",
+                "IsValueListUsage": false,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": true,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Black][Font|微软雅黑, 21.75pt][LocationX|5][LocationY|36]",
+                "UIStyleControl": "[BackColor|White][LocationX|550][LocationY|4][SizeHeight|112][SizeWidth|116][BorderStyle|None]",
+                "DefaultValue": "SCAN.png",
+                "DefaultChart": "",
+                "CreateDate": "2015-10-03T18:29:58.063000"
+              },
+              {
+                "MESTxnObjectParameterId": "MTP1000000F8",
+                "MESTxnObjectId": "MTO100000002",
+                "TxnParameterName": "BarcodeSubmit",
+                "DataType": "C",
+                "ParameterSequence": "00",
+                "IsValueListUsage": false,
+                "ControlLine": null,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": true,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsOpenFile": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "IsMustBeUpper": false,
+                "IsValidation": false,
+                "MustValueMoreThan": null,
+                "MustValueLessThan": null,
+                "MustLengthMoreThan": null,
+                "MustLengthLessThan": null,
+                "MustIncludedChar": "",
+                "RegularExpression": "",
+                "AccessCode": "",
+                "UIStyleLabel": "[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|14][LocationY|557]",
+                "UIStyleControl": "[Font|微软雅黑, 9pt][LocationX|14][LocationY|574][SizeHeight|25][SizeWidth|679][ForeColor|ControlText]",
+                "DefaultValue": "",
+                "DefaultChart": "",
+                "CreateDate": "2015-10-04T08:02:26.097000"
+              }
+            ]
+          },
+          "methods": {
+            "table": "MESTxnObjectMethod",
+            "columns": [
+              {
+                "name": "MESTxnObjectMethodId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectMethodName",
+                "text": "事务方法名称"
+              },
+              {
+                "name": "MethodSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "SQLDoTxn",
+                "text": "执行事务名"
+              },
+              {
+                "name": "TxnParameter",
+                "text": "事务执行参数"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "RefreshGridParameter",
+                "text": "执行完成后回刷网格参数名"
+              },
+              {
+                "name": "IsBeforeRunningConfirm",
+                "text": "执行前需要提示吗?"
+              },
+              {
+                "name": "IsResetWhenDone",
+                "text": "执行成功后是否复位界面?"
+              },
+              {
+                "name": "IsAutoRunWhenTabActive",
+                "text": "Tab页显示时是否自动执行?"
+              },
+              {
+                "name": "IsPlaySound",
+                "text": "是否播放声音?"
+              },
+              {
+                "name": "PromptMessage",
+                "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "LabelCopies",
+                "text": "标签打印份数"
+              },
+              {
+                "name": "LabelLeftMargin",
+                "text": "标签左边距"
+              },
+              {
+                "name": "LabelTopMargin",
+                "text": "标签上边距"
+              },
+              {
+                "name": "LabelFileSP",
+                "text": "动态标签文件存储过程"
+              },
+              {
+                "name": "LabelFileName",
+                "text": "标签/报表文件名(*.LAB,*.RPT, *.MRZ)"
+              },
+              {
+                "name": "IsWriteToPort",
+                "text": "是否直接从端口输出?"
+              },
+              {
+                "name": "PortNumber",
+                "text": "端口号"
+              },
+              {
+                "name": "UIStyle",
+                "text": "布局参数"
+              },
+              {
+                "name": "IsPreview",
+                "text": "打印前是否预览?"
+              },
+              {
+                "name": "IsShowDataSetWindow",
+                "text": "是否显示数据集窗体"
+              },
+              {
+                "name": "ButtonPicture",
+                "text": "按钮图片"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "UDialogParameter",
+                "text": ""
+              }
+            ],
+            "rows": []
+          },
+          "specifications": {
+            "table": "MESTxnObjectSpecification",
+            "columns": [
+              {
+                "name": "MESTxnObjectSpecificationId",
+                "text": ""
+              },
+              {
+                "name": "MESTxnObjectId",
+                "text": ""
+              },
+              {
+                "name": "SpecificationId",
+                "text": "规程ID"
+              },
+              {
+                "name": "ModifyDate",
+                "text": "修改日期"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": []
+          }
+        }
+      }
+    ]
+  },
+  "channel": "PC",
+  "pulled": {
+    "txn": "2026-12-03T16:31:01+08:00"
+  }
+}

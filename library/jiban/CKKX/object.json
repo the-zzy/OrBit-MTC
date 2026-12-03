@@ -16,8 +16,225 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CheckOutOfTheBox",
+        "columns": [
+          {
+            "name": "CheckOutOfTheBoxId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "开箱检查验收单"
+          },
+          {
+            "name": "SourceType",
+            "type": "nvarchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "源单类型"
+          },
+          {
+            "name": "PurchaseOrderId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "采购单"
+          },
+          {
+            "name": "VendorNM",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "供应商"
+          },
+          {
+            "name": "CheckOutOfTheBoxSN",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "流水号"
+          },
+          {
+            "name": "attachment",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "文件附件"
+          },
+          {
+            "name": "CheckOutOfEquipmentId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "设备编码ID"
+          },
+          {
+            "name": "Manufacturer",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "生产厂家"
+          },
+          {
+            "name": "ManufacturingNumber",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "制造编号"
+          },
+          {
+            "name": "DateOfProduction",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出厂日期"
+          },
+          {
+            "name": "MainSpec",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "主要规格"
+          },
+          {
+            "name": "FactoryDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "进厂日期"
+          },
+          {
+            "name": "OpeningDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "开箱日期"
+          },
+          {
+            "name": "CheckSection1",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "受检部份1"
+          },
+          {
+            "name": "CheckSectionRemark1",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "CheckSection2",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "设备名称型号和规格"
+          },
+          {
+            "name": "CheckSectionRemark2",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "CheckSection3",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "按装箱单清点附机、附件"
+          },
+          {
+            "name": "CheckSectionRemark3",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "CheckSection4",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备件、工卡具齐全情况"
+          },
+          {
+            "name": "CheckSectionRemark4",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "CheckSection5",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "检查主机、附机、附件,工卡具有无损坏、锈蚀"
+          },
+          {
+            "name": "CheckSectionRemark5",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "备注"
+          },
+          {
+            "name": "DataName",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "技术资料名称"
+          },
+          {
+            "name": "Conclusion",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "结论"
+          },
+          {
+            "name": "Status",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "0为封存"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,7 +258,558 @@
           "file": "CheckOutOfTheBoxDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:35+08:00",
+        "valueList": "2026-12-03T16:59:36+08:00",
+        "table": "2026-12-03T16:59:36+08:00",
+        "MainView": "2026-12-03T16:59:36+08:00",
+        "TreeView": "2026-12-03T16:59:36+08:00",
+        "SaveData": "2026-12-03T16:59:36+08:00",
+        "DeleteView": "2026-12-03T16:59:36+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CheckOutOfTheBoxTreeView",
+          "columns": [
+            {
+              "name": "CheckOutOfTheBoxId",
+              "text": ""
+            },
+            {
+              "name": "CheckOutOfTheBoxSN",
+              "text": "检验单据号(自动)"
+            },
+            {
+              "name": "EquipmentCode",
+              "text": "设备代码"
+            },
+            {
+              "name": "EquipmentName",
+              "text": "设备名称"
+            },
+            {
+              "name": "采购单号",
+              "text": ""
+            },
+            {
+              "name": "EquipmentTypeNM",
+              "text": "型号"
+            },
+            {
+              "name": "ManufacturingNumber",
+              "text": "出厂编号"
+            }
+          ]
+        },
+        "main": {
+          "name": "CheckOutOfTheBox",
+          "groups": [
+            {
+              "id": "MFG1000000GD",
+              "sequence": "00",
+              "name": "CheckOutOfTheBox Default Group",
+              "text": "检验填写",
+              "columns": 3,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000002ZV",
+                  "sequence": "",
+                  "name": "PurchaseOrderId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000002ZW",
+                  "sequence": "",
+                  "name": "CheckOutOfTheBoxSN",
+                  "text": "检验单据号(自动)",
+                  "type": "nvarchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003A1",
+                  "sequence": "",
+                  "name": "SourceType",
+                  "text": "源单类型",
+                  "type": "nvarchar(10)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "[ViewList_SourceType]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030G",
+                  "sequence": "",
+                  "name": "PurchaseOrderNO1",
+                  "text": "采购单号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "GetPurchaseOrder_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000358",
+                  "sequence": "",
+                  "name": "EquipmentCode",
+                  "text": "设备代码",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "EquipmentCode_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000002ZX",
+                  "sequence": "",
+                  "name": "EquipmentName",
+                  "text": "设备名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000357",
+                  "sequence": "",
+                  "name": "EquipmentTypeNM",
+                  "text": "型号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000002ZZ",
+                  "sequence": "",
+                  "name": "Manufacturer",
+                  "text": "制造商",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003A2",
+                  "sequence": "",
+                  "name": "vendorNM",
+                  "text": "供应商",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000300",
+                  "sequence": "",
+                  "name": "ManufacturingNumber",
+                  "text": "出厂编号",
+                  "type": "nvarchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000301",
+                  "sequence": "",
+                  "name": "DateOfProduction",
+                  "text": "出厂日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000303",
+                  "sequence": "",
+                  "name": "FactoryDate",
+                  "text": "到场日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000304",
+                  "sequence": "",
+                  "name": "OpeningDate",
+                  "text": "开箱时间",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000313",
+                  "sequence": "",
+                  "name": "attachment",
+                  "text": "签字后的照片上传",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000356",
+                  "sequence": "",
+                  "name": "CheckOutOfEquipmentId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003A4",
+                  "sequence": "",
+                  "name": "PurchaseOrderDetailId",
+                  "text": "",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000000GE",
+              "sequence": "01",
+              "name": "CheckGroup",
+              "text": "受检部份",
+              "columns": 2,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF10000030R",
+                  "sequence": "",
+                  "name": "CheckSection1",
+                  "text": "箱号、箱数及包装情况",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "[viewlist_Answer_1]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030S",
+                  "sequence": "",
+                  "name": "CheckSectionRemark1",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030T",
+                  "sequence": "",
+                  "name": "CheckSection2",
+                  "text": "设备名称型号和规格",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "[viewlist_Answer_1]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030U",
+                  "sequence": "",
+                  "name": "CheckSectionRemark2",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030V",
+                  "sequence": "",
+                  "name": "CheckSection3",
+                  "text": "按装箱单清点附机、附件",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "[viewlist_Answer_1]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030W",
+                  "sequence": "",
+                  "name": "CheckSectionRemark3",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030X",
+                  "sequence": "",
+                  "name": "CheckSection4",
+                  "text": "备件、工卡具齐全情况",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "[viewlist_Answer_1]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030Y",
+                  "sequence": "",
+                  "name": "CheckSectionRemark4",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000030Z",
+                  "sequence": "",
+                  "name": "CheckSection5",
+                  "text": "检查主机、附机、附件,工卡具有无损坏、锈蚀",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "[viewlist_Answer_1]",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000310",
+                  "sequence": "",
+                  "name": "CheckSectionRemark5",
+                  "text": "备注",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000311",
+                  "sequence": "",
+                  "name": "DataName",
+                  "text": "技术资料名称",
+                  "type": "nvarchar(500)",
+                  "lines": 2,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000316",
+                  "sequence": "",
+                  "name": "Conclusion",
+                  "text": "结论",
+                  "type": "nvarchar(500)",
+                  "lines": 5,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000000GF",
+              "sequence": "02",
+              "name": "ButtonGroup",
+              "text": "按键组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM100000078",
+                  "sequence": "00",
+                  "name": "PrintCheckBoxOrder",
+                  "text": "打印验货单",
+                  "sql": "PrintCheckBoxOrderDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": true,
+                  "columns": [],
+                  "file": "PrintCheckBoxOrderDoMethod.sql"
+                },
+                {
+                  "id": "SMM100000079",
+                  "sequence": "01",
+                  "name": "CloseOrder",
+                  "text": "关闭单据",
+                  "sql": "CloseOrderDoMethod",
+                  "confirm": true,
+                  "prompt": "封存后的单据不可以修改!",
+                  "refreshTree": true,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "CloseOrderDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "GetPurchaseOrder_ViewList",
+          "file": "GetPurchaseOrder_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "[viewlist_Answer_1]",
+          "file": "",
+          "missing": true
+        }
+      ]
     },
     {
       "id": "MTD1000000FU",
@@ -51,8 +819,41 @@
       "sequence": "",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CheckOutOfTheBoxDetail",
+        "columns": [
+          {
+            "name": "CheckOutOfTheBoxDetailId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "CheckOutOfTheBoxId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "FileAttr",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "文件名称"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -76,8 +877,72 @@
           "file": "CheckOutOfTheBoxDetailDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:36+08:00",
+        "valueList": "2026-12-03T16:59:36+08:00",
+        "table": "2026-12-03T16:59:36+08:00",
+        "MainView": "2026-12-03T16:59:36+08:00",
+        "TreeView": "2026-12-03T16:59:36+08:00",
+        "SaveData": "2026-12-03T16:59:37+08:00",
+        "DeleteView": "2026-12-03T16:59:37+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CheckOutOfTheBoxDetailTreeView",
+          "columns": [
+            {
+              "name": "CheckOutOfTheBoxDetailId",
+              "text": ""
+            },
+            {
+              "name": "CheckOutOfTheBoxId",
+              "text": ""
+            },
+            {
+              "name": "文件名称",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CheckOutOfTheBoxDetail",
+          "groups": [
+            {
+              "id": "MFG1000000GG",
+              "sequence": "01",
+              "name": "CheckOutOfTheBoxDetail Default Group",
+              "text": "上传",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF100000315",
+                  "sequence": "",
+                  "name": "FileAttr",
+                  "text": "文件名称",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:59:35+08:00"
+  }
 }

@@ -16,8 +16,161 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AcceptanceList",
+        "columns": [
+          {
+            "name": "AcceptanceListId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "AcceptanceListNO",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "验收单号"
+          },
+          {
+            "name": "PurchaseOrderId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "采购单编号"
+          },
+          {
+            "name": "AcceptanceEquipentId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "InstallationLocation",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "安装地点"
+          },
+          {
+            "name": "InstallationDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "安装时间"
+          },
+          {
+            "name": "Recipient",
+            "type": "nvarchar(30)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "接收人"
+          },
+          {
+            "name": "ContactPhone",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "联系电话"
+          },
+          {
+            "name": "Situation1",
+            "type": "nvarchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "情况"
+          },
+          {
+            "name": "Situation2",
+            "type": "nvarchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "情况"
+          },
+          {
+            "name": "Situation3",
+            "type": "nvarchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "情况"
+          },
+          {
+            "name": "Situation4",
+            "type": "nvarchar(2)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "情况"
+          },
+          {
+            "name": "Orther",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "其它补充"
+          },
+          {
+            "name": "iSClose",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "0为正常，1为封存单据"
+          },
+          {
+            "name": "yangshouFile",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "签字文件"
+          },
+          {
+            "name": "ManufacturingNumber",
+            "type": "nvarchar(30)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出厂编号"
+          },
+          {
+            "name": "YanHuoDanId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "yanshouFinish",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "0没有完成,1-完成  资产注册是需要这个字段"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -42,7 +195,13 @@
         }
       ],
       "pulled": {
-        "style": "2026-11-16T12:21:20+08:00"
+        "style": "2026-12-03T16:30:46+08:00",
+        "valueList": "2026-12-03T16:30:47+08:00",
+        "table": "2026-12-03T16:30:47+08:00",
+        "MainView": "2026-12-03T16:30:47+08:00",
+        "TreeView": "2026-12-03T16:30:47+08:00",
+        "SaveData": "2026-12-03T16:30:47+08:00",
+        "DeleteView": "2026-12-03T16:30:47+08:00"
       },
       "style": {
         "tree": {
@@ -462,7 +621,28 @@
             }
           ]
         }
-      }
+      },
+      "valueLists": [
+        {
+          "name": "GetAcceptanceList_ViewList",
+          "file": "GetAcceptanceList_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "YanHuoDan_ViewList",
+          "file": "YanHuoDan_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "[viewlist_Answer]",
+          "file": "",
+          "missing": true
+        }
+      ]
     }
-  ]
+  ],
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:30:46+08:00"
+  }
 }

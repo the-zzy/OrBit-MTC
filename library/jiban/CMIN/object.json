@@ -16,8 +16,217 @@
       "sequence": "1",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CustomerInspection",
+        "columns": [
+          {
+            "name": "CustomerInspectionId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "客验Id"
+          },
+          {
+            "name": "FactoryName",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "工厂代码"
+          },
+          {
+            "name": "SiteId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "场地ID"
+          },
+          {
+            "name": "InStorageDate",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "入库日期（凌晨三点开始）"
+          },
+          {
+            "name": "CustomerName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客户"
+          },
+          {
+            "name": "ProductName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "品号"
+          },
+          {
+            "name": "ProductDescription",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "品号描述"
+          },
+          {
+            "name": "SOName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "销售订单号"
+          },
+          {
+            "name": "SaleQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "订单数量"
+          },
+          {
+            "name": "FirstInStorageTime",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "首次入库时间"
+          },
+          {
+            "name": "StatementDate",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "结单日期"
+          },
+          {
+            "name": "IntradayInStorageQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "当日入库数"
+          },
+          {
+            "name": "AccumulatedInStorageQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "累计入库数"
+          },
+          {
+            "name": "IntradayAWQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "当日调仓数"
+          },
+          {
+            "name": "AccumulatedAWQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "累计调仓数"
+          },
+          {
+            "name": "IntradayOutStorageQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "当日出库数"
+          },
+          {
+            "name": "AccumulatedOutStorageQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "累计出库数"
+          },
+          {
+            "name": "AllowDeliveringQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "发货数"
+          },
+          {
+            "name": "DetectedQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "待检数量"
+          },
+          {
+            "name": "BadnessQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "不良数"
+          },
+          {
+            "name": "NotInStorageQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "未入库数"
+          },
+          {
+            "name": "InStoragePlace",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "入库存放地点"
+          },
+          {
+            "name": "InStorageOperator",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "入库人员"
+          },
+          {
+            "name": "AffirmResult",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "确认结果"
+          },
+          {
+            "name": "ModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          }
+        ]
       },
       "procedures": [
         {
@@ -31,7 +240,382 @@
           "file": "CustomerInspectionTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:41+08:00",
+        "valueList": "2026-12-03T16:59:41+08:00",
+        "table": "2026-12-03T16:59:41+08:00",
+        "MainView": "2026-12-03T16:59:41+08:00",
+        "TreeView": "2026-12-03T16:59:41+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CustomerInspectionTreeView",
+          "columns": [
+            {
+              "name": "CustomerInspectionId",
+              "text": ""
+            },
+            {
+              "name": "InStorageDate",
+              "text": "入库日期"
+            },
+            {
+              "name": "SOName",
+              "text": "订单号"
+            },
+            {
+              "name": "AffirmResult",
+              "text": "确认结果"
+            },
+            {
+              "name": "DetectedQty",
+              "text": "待检数"
+            },
+            {
+              "name": "InStoragePlace",
+              "text": "存放地点"
+            },
+            {
+              "name": "ColorControlId",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CustomerInspection",
+          "groups": [
+            {
+              "id": "MFG1000000UD",
+              "sequence": "01",
+              "name": "CustomerInspection Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000005XT",
+                  "sequence": "",
+                  "name": "CustomerName",
+                  "text": "客户",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XU",
+                  "sequence": "",
+                  "name": "ProductName",
+                  "text": "产品名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XV",
+                  "sequence": "",
+                  "name": "ProductDescription",
+                  "text": "料号描述",
+                  "type": "nvarchar(500)",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XW",
+                  "sequence": "",
+                  "name": "SOName",
+                  "text": "订单号",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XX",
+                  "sequence": "",
+                  "name": "SaleQty",
+                  "text": "订单数量",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XY",
+                  "sequence": "",
+                  "name": "FirstInStorageTime",
+                  "text": "首次入库时间",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XZ",
+                  "sequence": "",
+                  "name": "StatementDate",
+                  "text": "完工入库日期",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y0",
+                  "sequence": "",
+                  "name": "IntradayInStorageQty",
+                  "text": "当日入库",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y1",
+                  "sequence": "",
+                  "name": "AccumulatedInStorageQty",
+                  "text": "累计入库数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y2",
+                  "sequence": "",
+                  "name": "IntradayAWQty",
+                  "text": "当天调仓数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y3",
+                  "sequence": "",
+                  "name": "AccumulatedAWQty",
+                  "text": "累计调仓数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y4",
+                  "sequence": "",
+                  "name": "IntradayOutStorageQty",
+                  "text": "当日出库数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y5",
+                  "sequence": "",
+                  "name": "AccumulatedOutStorageQty",
+                  "text": "累计出库数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y6",
+                  "sequence": "",
+                  "name": "AllowDeliveringQty",
+                  "text": "可发货数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y7",
+                  "sequence": "",
+                  "name": "DetectedQty",
+                  "text": "待检数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y8",
+                  "sequence": "",
+                  "name": "NotInStorageQty",
+                  "text": "未入库数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YA",
+                  "sequence": "",
+                  "name": "InStorageOperator",
+                  "text": "仓管员",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YB",
+                  "sequence": "",
+                  "name": "BadnessQty",
+                  "text": "不良数",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XR",
+                  "sequence": "",
+                  "name": "FactoryName",
+                  "text": "工厂",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005XS",
+                  "sequence": "",
+                  "name": "InStorageDate",
+                  "text": "入库日期",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005Y9",
+                  "sequence": "",
+                  "name": "InStoragePlace",
+                  "text": "存放地点",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000PP",
@@ -41,8 +625,105 @@
       "sequence": "2",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CustomerInspectionItem",
+        "columns": [
+          {
+            "name": "CustomerInspectionItemId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "仓库客验栈板明细Id"
+          },
+          {
+            "name": "CustomerInspectionId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客验Id"
+          },
+          {
+            "name": "WorkcenterId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "线体"
+          },
+          {
+            "name": "PalletSN",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "栈板号"
+          },
+          {
+            "name": "CurrentQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "本次数量"
+          },
+          {
+            "name": "IsSelect",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否选择"
+          },
+          {
+            "name": "JudgementResult",
+            "type": "char(1)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "判定结果 0 待确认  1 OK 2 NG"
+          },
+          {
+            "name": "JudgementDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "判定日期"
+          },
+          {
+            "name": "JudgementOperator",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "判定人员"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          },
+          {
+            "name": "ReworkQty",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "重新工作数量"
+          }
+        ]
       },
       "procedures": [
         {
@@ -56,7 +737,357 @@
           "file": "CustomerInspectionItemTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:41+08:00",
+        "valueList": "2026-12-03T16:59:42+08:00",
+        "table": "2026-12-03T16:59:42+08:00",
+        "MainView": "2026-12-03T16:59:42+08:00",
+        "TreeView": "2026-12-03T16:59:42+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CustomerInspectionItemTreeView",
+          "columns": [
+            {
+              "name": "CustomerInspectionItemId",
+              "text": ""
+            },
+            {
+              "name": "CustomerInspectionId",
+              "text": ""
+            },
+            {
+              "name": "IsSelect",
+              "text": "是否选择"
+            },
+            {
+              "name": "WorkcenterName",
+              "text": "线体"
+            },
+            {
+              "name": "PalletSN",
+              "text": "栈板号"
+            },
+            {
+              "name": "PalletOffLineDate",
+              "text": "下线时间"
+            },
+            {
+              "name": "CurrentQty",
+              "text": "当次数量"
+            },
+            {
+              "name": "JudgementResult",
+              "text": "判定结果"
+            },
+            {
+              "name": "JudgementDate",
+              "text": "判定日期"
+            },
+            {
+              "name": "JudgementOperator",
+              "text": "判定人员"
+            },
+            {
+              "name": "ColorControlId",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CustomerInspectionItem",
+          "groups": [
+            {
+              "id": "MFG1000000UG",
+              "sequence": "01",
+              "name": "CustomerInspectionItem Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000005YC",
+                  "sequence": "",
+                  "name": "CustomerInspectionId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000638",
+                  "sequence": "",
+                  "name": "DPPalletQty",
+                  "text": "待判定栈板数",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000639",
+                  "sequence": "",
+                  "name": "DPLotQty",
+                  "text": "待判定成品数",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YD",
+                  "sequence": "",
+                  "name": "CurrentQty",
+                  "text": "当次数量",
+                  "type": "int",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YE",
+                  "sequence": "",
+                  "name": "JudgementResult",
+                  "text": "判定结果",
+                  "type": "char(1)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YF",
+                  "sequence": "",
+                  "name": "JudgementDate",
+                  "text": "判定日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YG",
+                  "sequence": "",
+                  "name": "JudgementOperator",
+                  "text": "判定人员",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YH",
+                  "sequence": "",
+                  "name": "IsCancel",
+                  "text": "是否失效",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YI",
+                  "sequence": "",
+                  "name": "IsSelect",
+                  "text": "是否选择",
+                  "type": "bit",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005YJ",
+                  "sequence": "",
+                  "name": "PalletSN",
+                  "text": "栈板号",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000064I",
+                  "sequence": "",
+                  "name": "SelectPalletQty",
+                  "text": "已选中栈板数",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000000UM",
+              "sequence": "02",
+              "name": "Button Event Group",
+              "text": "事件",
+              "columns": 2,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000L3",
+                  "sequence": "01",
+                  "name": "SelectPallSN√",
+                  "text": "选择",
+                  "sql": "Txn_CustomerInspectionSelectPallSNDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CustomerInspectionSelectPallSNDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000L4",
+                  "sequence": "02",
+                  "name": "RevocationPallSN√",
+                  "text": "撤销",
+                  "sql": "Txn_RevocationCustomerInspectionSelectPallSNDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_RevocationCustomerInspectionSelectPallSNDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000L5",
+                  "sequence": "03",
+                  "name": "AffirmOK",
+                  "text": "合格",
+                  "sql": "Txn_CustomerInspectionAffirmDoMethod",
+                  "confirm": false,
+                  "prompt": "如果确认数据量多，需要时间多点，请耐心等待！！！",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "PersonNumber",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000NO",
+                  "sequence": "04",
+                  "name": "AffirmNG",
+                  "text": "不合格",
+                  "sql": "Txn_CustomerInspectionAffirmDoMethod",
+                  "confirm": false,
+                  "prompt": "如果确认数据量多，需要时间多点，请耐心等待！！！",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "PersonNumber",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000000NP",
+                  "sequence": "05",
+                  "name": "AffirmRepeal",
+                  "text": "判定撤销",
+                  "sql": "Txn_CustomerInspectionAffirmDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                },
+                {
+                  "id": "SMM1000001RI",
+                  "sequence": "06",
+                  "name": "Nocheck",
+                  "text": "不校验发料",
+                  "sql": "Txn_CustomerInspectionAffirmDoMethod",
+                  "confirm": false,
+                  "prompt": "如果确认数据量多，需要时间多点，请耐心等待！！！",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "PersonNumber",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000001PH",
@@ -66,8 +1097,57 @@
       "sequence": "3",
       "depth": 3,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "_MyQuery",
+        "columns": [
+          {
+            "name": "_MyQueryId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "Shift",
+            "type": "nchar(100)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "班次"
+          },
+          {
+            "name": "Yield_ProdA",
+            "type": "float",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产出率_产品A"
+          },
+          {
+            "name": "Yield_ProdD",
+            "type": "float",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产出率_产品D"
+          },
+          {
+            "name": "Yield_ProdC",
+            "type": "float",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产出率_产品C"
+          },
+          {
+            "name": "YieldD_ProdD",
+            "type": "float",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "产出率_产品D"
+          }
+        ]
       },
       "procedures": [
         {
@@ -81,7 +1161,100 @@
           "file": "CustomerInspectionLotSNTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:42+08:00",
+        "valueList": "2026-12-03T16:59:43+08:00",
+        "table": "2026-12-03T16:59:43+08:00",
+        "MainView": "2026-12-03T16:59:43+08:00",
+        "TreeView": "2026-12-03T16:59:43+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CustomerInspectionLotSNTreeView",
+          "columns": [
+            {
+              "name": "ShipPalletId",
+              "text": ""
+            },
+            {
+              "name": "LotSN",
+              "text": "批号"
+            },
+            {
+              "name": "SpecificationName",
+              "text": "规程名称"
+            },
+            {
+              "name": "ColorControlId",
+              "text": ""
+            }
+          ]
+        },
+        "main": {
+          "name": "CustomerInspectionLotSN",
+          "groups": [
+            {
+              "id": "MFG1000001Z3",
+              "sequence": "1",
+              "name": "DefaultGP",
+              "text": "栈板批号明细",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000008MH",
+                  "sequence": "",
+                  "name": "ShipPalletId",
+                  "text": "",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008MI",
+                  "sequence": "",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000008MJ",
+                  "sequence": "",
+                  "name": "SpecificationName",
+                  "text": "规程名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000QY",
@@ -91,8 +1264,129 @@
       "sequence": "4",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CustomerInspectionCheckItem",
+        "columns": [
+          {
+            "name": "CustomerInspectionCheckItemId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "客验抽检明细表主键"
+          },
+          {
+            "name": "Customerinspectionitemid",
+            "type": "nchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "CustomerInspectionId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "客验表ID"
+          },
+          {
+            "name": "LotId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号ID"
+          },
+          {
+            "name": "LotSN",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "批号SN"
+          },
+          {
+            "name": "DefectCodeName",
+            "type": "nvarchar(200)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "不良代码"
+          },
+          {
+            "name": "DefectDescription",
+            "type": "nvarchar(500)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "不良描述"
+          },
+          {
+            "name": "Operator",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "检验人ID"
+          },
+          {
+            "name": "CheckDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "检验日期"
+          },
+          {
+            "name": "BorrowOperator",
+            "type": "nchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "扫描人员"
+          },
+          {
+            "name": "BorrowDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ReturnOperator",
+            "type": "nchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ReturnDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否失效 1 是 0 否"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          }
+        ]
       },
       "procedures": [
         {
@@ -106,8 +1400,142 @@
           "file": "CustomerInspectionCheckItemTreeView.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:43+08:00",
+        "valueList": "2026-12-03T16:59:43+08:00",
+        "table": "2026-12-03T16:59:43+08:00",
+        "MainView": "2026-12-03T16:59:43+08:00",
+        "TreeView": "2026-12-03T16:59:44+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CustomerInspectionCheckItemTreeView",
+          "columns": [
+            {
+              "name": "CustomerInspectionCheckItemId",
+              "text": ""
+            },
+            {
+              "name": "LotSN",
+              "text": "批号"
+            },
+            {
+              "name": "DefectCodeName",
+              "text": "缺陷代码"
+            },
+            {
+              "name": "DefectDescription",
+              "text": "缺陷描述"
+            },
+            {
+              "name": "Operator",
+              "text": "操作员"
+            },
+            {
+              "name": "CheckDate",
+              "text": "检测日期"
+            }
+          ]
+        },
+        "main": {
+          "name": "CustomerInspectionCheckItem",
+          "groups": [
+            {
+              "id": "MFG1000000WB",
+              "sequence": "01",
+              "name": "CustomerInspectionCheckItem Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF10000065Y",
+                  "sequence": "",
+                  "name": "LotSN",
+                  "text": "批号",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF10000065Z",
+                  "sequence": "",
+                  "name": "DefectCodeName",
+                  "text": "缺陷代码",
+                  "type": "nvarchar(200)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000660",
+                  "sequence": "",
+                  "name": "DefectDescription",
+                  "text": "缺陷描述",
+                  "type": "nvarchar(500)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000661",
+                  "sequence": "",
+                  "name": "Operator",
+                  "text": "操作员",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF100000662",
+                  "sequence": "",
+                  "name": "CheckDate",
+                  "text": "检测日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:59:41+08:00"
+  }
 }

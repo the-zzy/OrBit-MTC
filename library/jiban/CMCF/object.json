@@ -16,8 +16,57 @@
       "sequence": "1",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityConfigure",
+        "columns": [
+          {
+            "name": "CommodityConfigureId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "商检配置Id"
+          },
+          {
+            "name": "ProgramName",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "程序名称"
+          },
+          {
+            "name": "ResourceId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资源Id"
+          },
+          {
+            "name": "UserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户Id"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          }
+        ]
       },
       "procedures": [
         {
@@ -36,7 +85,79 @@
           "file": "CommodityConfigureSaveData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:38+08:00",
+        "valueList": "2026-12-03T16:59:38+08:00",
+        "table": "2026-12-03T16:59:39+08:00",
+        "MainView": "2026-12-03T16:59:39+08:00",
+        "TreeView": "2026-12-03T16:59:39+08:00",
+        "SaveData": "2026-12-03T16:59:39+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityConfigureTreeView",
+          "columns": [
+            {
+              "name": "CommodityConfigureId",
+              "text": ""
+            },
+            {
+              "name": "ProgramName",
+              "text": "程序名称"
+            },
+            {
+              "name": "ResourceId",
+              "text": "资源ID"
+            },
+            {
+              "name": "UserId",
+              "text": "用户Id"
+            },
+            {
+              "name": "IsCancel",
+              "text": "是否失效"
+            },
+            {
+              "name": "CreateDate",
+              "text": "创建时间"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityConfigure",
+          "groups": [
+            {
+              "id": "MFG1000000RT",
+              "sequence": "01",
+              "name": "CommodityConfigure Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000005N0",
+                  "sequence": "",
+                  "name": "ProgramName",
+                  "text": "程序名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000O3",
@@ -46,8 +167,73 @@
       "sequence": "2",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityConfigureAdOp",
+        "columns": [
+          {
+            "name": "CommodityConfigureAdOpId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "商检增加选项id"
+          },
+          {
+            "name": "CommodityConfigureId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "OptionsName",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "选项名称"
+          },
+          {
+            "name": "OptionsValues",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "选项值"
+          },
+          {
+            "name": "ResourceId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资源Id"
+          },
+          {
+            "name": "UserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户Id"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          }
+        ]
       },
       "procedures": [
         {
@@ -71,7 +257,102 @@
           "file": "CommodityConfigureAdOpDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:39+08:00",
+        "valueList": "2026-12-03T16:59:39+08:00",
+        "table": "2026-12-03T16:59:39+08:00",
+        "MainView": "2026-12-03T16:59:39+08:00",
+        "TreeView": "2026-12-03T16:59:40+08:00",
+        "SaveData": "2026-12-03T16:59:40+08:00",
+        "DeleteView": "2026-12-03T16:59:40+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityConfigureAdOpTreeView",
+          "columns": [
+            {
+              "name": "CommodityConfigureAdOpId",
+              "text": ""
+            },
+            {
+              "name": "CommodityConfigureId",
+              "text": ""
+            },
+            {
+              "name": "OptionsName",
+              "text": "选项名称"
+            },
+            {
+              "name": "OptionsValues",
+              "text": "选项值"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityConfigureAdOp",
+          "groups": [
+            {
+              "id": "MFG1000000RU",
+              "sequence": "01",
+              "name": "CommodityConfigureAdOp Default Group",
+              "text": "默认组",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000005NI",
+                  "sequence": "",
+                  "name": "CommodityConfigureId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005NE",
+                  "sequence": "",
+                  "name": "OptionsName",
+                  "text": "选项名称",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005NJ",
+                  "sequence": "",
+                  "name": "OptionsValues",
+                  "text": "选项值",
+                  "type": "nvarchar(100)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            }
+          ]
+        }
+      },
+      "valueLists": []
     },
     {
       "id": "MTD1000000O4",
@@ -81,8 +362,105 @@
       "sequence": "3",
       "depth": 2,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "CommodityConfigureObOp",
+        "columns": [
+          {
+            "name": "CommodityConfigureObOpId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": "商检预留选项卡Id"
+          },
+          {
+            "name": "CommodityConfigureId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ObligateOptions1",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "RealName1",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "真实名称"
+          },
+          {
+            "name": "ObligateOptions2",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "RealName2",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "真实名称"
+          },
+          {
+            "name": "ObligateOptions3",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "预留选项卡"
+          },
+          {
+            "name": "RealName3",
+            "type": "nvarchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "真实名称"
+          },
+          {
+            "name": "ResourceId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资源Id"
+          },
+          {
+            "name": "UserId",
+            "type": "char(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "用户Id"
+          },
+          {
+            "name": "IsCancel",
+            "type": "bit",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否取消 0 否 1 是"
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建日期"
+          }
+        ]
       },
       "procedures": [
         {
@@ -106,8 +484,211 @@
           "file": "CommodityConfigureObOpDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:40+08:00",
+        "valueList": "2026-12-03T16:59:40+08:00",
+        "table": "2026-12-03T16:59:40+08:00",
+        "MainView": "2026-12-03T16:59:40+08:00",
+        "TreeView": "2026-12-03T16:59:40+08:00",
+        "SaveData": "2026-12-03T16:59:41+08:00",
+        "DeleteView": "2026-12-03T16:59:41+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "CommodityConfigureObOpTreeView",
+          "columns": [
+            {
+              "name": "CommodityConfigureObOpId",
+              "text": ""
+            },
+            {
+              "name": "CommodityConfigureId",
+              "text": ""
+            },
+            {
+              "name": "ObligateOptions1",
+              "text": "预留选项卡"
+            },
+            {
+              "name": "RealName1",
+              "text": "真实名称"
+            },
+            {
+              "name": "ObligateOptions2",
+              "text": "预留选项卡"
+            },
+            {
+              "name": "RealName2",
+              "text": "真实名称"
+            },
+            {
+              "name": "ObligateOptions3",
+              "text": "预留选项卡"
+            },
+            {
+              "name": "RealName3",
+              "text": "真实名称"
+            }
+          ]
+        },
+        "main": {
+          "name": "CommodityConfigureObOp",
+          "groups": [
+            {
+              "id": "MFG1000000RV",
+              "sequence": "01",
+              "name": "CommodityConfigureObOp Default Group",
+              "text": "默认组",
+              "columns": 2,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000005ND",
+                  "sequence": "",
+                  "name": "CommodityConfigureId",
+                  "text": "",
+                  "type": "char(12)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N4",
+                  "sequence": "",
+                  "name": "ObligateOptions1",
+                  "text": "预留选项卡",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N5",
+                  "sequence": "",
+                  "name": "RealName1",
+                  "text": "真实名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N6",
+                  "sequence": "",
+                  "name": "ObligateOptions2",
+                  "text": "预留选项卡",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N7",
+                  "sequence": "",
+                  "name": "RealName2",
+                  "text": "真实名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N8",
+                  "sequence": "",
+                  "name": "ObligateOptions3",
+                  "text": "预留选项卡",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000005N9",
+                  "sequence": "",
+                  "name": "RealName3",
+                  "text": "真实名称",
+                  "type": "nvarchar(50)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": []
+            },
+            {
+              "id": "MFG1000000RW",
+              "sequence": "02",
+              "name": "Button Event Group",
+              "text": "事件",
+              "columns": 3,
+              "height": 200,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [],
+              "methods": [
+                {
+                  "id": "SMM1000000HE",
+                  "sequence": "01",
+                  "name": "UpdateRealName",
+                  "text": "更改列名",
+                  "sql": "Txn_UpdateRealNameDoMethod",
+                  "confirm": true,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "Txn_UpdateRealNameDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:59:38+08:00"
+  }
 }

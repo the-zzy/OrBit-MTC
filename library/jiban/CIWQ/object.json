@@ -20,8 +20,208 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:51:43+08:00",
+        "valueList": "2026-12-03T16:51:44+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "CommodityInspectionWIPQuery",
+          "groups": [
+            {
+              "id": "MFG1000000TO",
+              "sequence": "01",
+              "name": "SerialNumber PCB Default Group",
+              "text": "整机\\PCB查询默认组",
+              "columns": 2,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ10000005N",
+                  "sequence": "00",
+                  "name": "Process",
+                  "text": "工序",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005O",
+                  "sequence": "00",
+                  "name": "SSerialNumber",
+                  "text": "整机条码",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005L",
+                  "sequence": "01",
+                  "name": "DataChainListId",
+                  "text": "数据链列表",
+                  "type": "nvarchar",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "CommodityInspectionWIPQuery_ViewListPK",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005J",
+                  "sequence": "02",
+                  "name": "StartDate",
+                  "text": "开始日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005K",
+                  "sequence": "03",
+                  "name": "EndDate",
+                  "text": "结束日期",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005M",
+                  "sequence": "04",
+                  "name": "SerialNumber",
+                  "text": "流水号",
+                  "type": "nvarchar",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ10000005P",
+                  "sequence": "05",
+                  "name": "PCBBarCodeSN",
+                  "text": "PCB条码",
+                  "type": "nvarchar",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM1000000K6",
+                  "sequence": "01",
+                  "name": "CommodityWIPQuery",
+                  "text": "查询",
+                  "sql": "CommodityInspectionWIPQueryDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": true,
+                  "acceptMainView": true,
+                  "mainViewParameter": "DataChainListId,StartDate,EndDate,SerialNumber,PCBBarCodeSN",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "Process",
+                      "text": "工序"
+                    },
+                    {
+                      "name": "CommodityInspectionName",
+                      "text": "客户"
+                    },
+                    {
+                      "name": "Models",
+                      "text": "机型"
+                    },
+                    {
+                      "name": "SerialNumber",
+                      "text": "流水号"
+                    },
+                    {
+                      "name": "DataChainListId",
+                      "text": "数据链列表"
+                    },
+                    {
+                      "name": "Id",
+                      "text": ""
+                    },
+                    {
+                      "name": "SSerialNumber",
+                      "text": "整机条码"
+                    },
+                    {
+                      "name": "StartDate",
+                      "text": "开始日期"
+                    },
+                    {
+                      "name": "EndDate",
+                      "text": "结束日期"
+                    },
+                    {
+                      "name": "LotWIPQty",
+                      "text": "批号在制数量"
+                    }
+                  ],
+                  "file": "CommodityInspectionWIPQueryDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "CommodityInspectionWIPQuery_ViewListPK",
+          "file": "CommodityInspectionWIPQuery_ViewListPK.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:51:43+08:00"
+  }
 }

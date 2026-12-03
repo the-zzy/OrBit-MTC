@@ -16,8 +16,209 @@
       "sequence": "",
       "depth": 1,
       "table": {
-        "name": "",
-        "columns": []
+        "name": "AssetRegister",
+        "columns": [
+          {
+            "name": "AssetRegisterId",
+            "type": "char(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": true,
+            "description": ""
+          },
+          {
+            "name": "AssetHeadID",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "FactoryID",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "收货工厂"
+          },
+          {
+            "name": "AssetNumber",
+            "type": "varchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "固定资产编号"
+          },
+          {
+            "name": "AssetDescription",
+            "type": "nvarchar(80)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "资产描述"
+          },
+          {
+            "name": "AssetDescription2",
+            "type": "nvarchar(80)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "UOM",
+            "type": "varchar(10)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "计量单位"
+          },
+          {
+            "name": "QTY",
+            "type": "int",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "需求数量"
+          },
+          {
+            "name": "CostCenter",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "成本中心"
+          },
+          {
+            "name": "Roommer",
+            "type": "varchar(12)",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "房间号"
+          },
+          {
+            "name": "CountNumber",
+            "type": "nchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "科目确定"
+          },
+          {
+            "name": "Reasource",
+            "type": "varchar(50)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "ResponsibilityUser",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "负责人"
+          },
+          {
+            "name": "ResponsibilityDepart",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "负责部门"
+          },
+          {
+            "name": "BuyPirce",
+            "type": "float",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "购买价格(元)"
+          },
+          {
+            "name": "BuyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "购买日期"
+          },
+          {
+            "name": "MarkNumber",
+            "type": "nvarchar(20)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "出厂编号"
+          },
+          {
+            "name": "Maker",
+            "type": "nvarchar(100)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "制造厂商"
+          },
+          {
+            "name": "IsFinish",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否结单，1表示结单"
+          },
+          {
+            "name": "IsScrap",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": "是否报废"
+          },
+          {
+            "name": "IsEq",
+            "type": "bit",
+            "nullable": false,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          },
+          {
+            "name": "CreateDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建时间"
+          },
+          {
+            "name": "CreateUserid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "创建人ID"
+          },
+          {
+            "name": "ModifyDate",
+            "type": "datetime",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": "修改日期"
+          },
+          {
+            "name": "ModefyUserid",
+            "type": "varchar(12)",
+            "nullable": true,
+            "identity": false,
+            "primaryKey": false,
+            "description": ""
+          }
+        ]
       },
       "procedures": [
         {
@@ -41,8 +242,339 @@
           "file": "AssetRegisterDeleteData.sql"
         }
       ],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:31:00+08:00",
+        "valueList": "2026-12-03T16:31:00+08:00",
+        "table": "2026-12-03T16:31:00+08:00",
+        "MainView": "2026-12-03T16:31:00+08:00",
+        "TreeView": "2026-12-03T16:31:01+08:00",
+        "SaveData": "2026-12-03T16:31:01+08:00",
+        "DeleteView": "2026-12-03T16:31:01+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "AssetRegisterTreeView",
+          "columns": [
+            {
+              "name": "AssetRegisterId",
+              "text": ""
+            },
+            {
+              "name": "登记卡号",
+              "text": ""
+            },
+            {
+              "name": "单据状态",
+              "text": ""
+            },
+            {
+              "name": "EquipmentCode",
+              "text": "设备代码"
+            },
+            {
+              "name": "EquipmentName",
+              "text": "设备名称"
+            },
+            {
+              "name": "EquipmentSpc",
+              "text": "规格"
+            },
+            {
+              "name": "EquipmentNumber",
+              "text": "设备号"
+            },
+            {
+              "name": "AssetNumber",
+              "text": "固定资产编号"
+            },
+            {
+              "name": "MarkNumber",
+              "text": "出厂编号"
+            },
+            {
+              "name": "ProductId",
+              "text": "物料编码"
+            },
+            {
+              "name": "WorkShopId",
+              "text": "车间ID"
+            },
+            {
+              "name": "ResponsibilityUser",
+              "text": "责任人"
+            },
+            {
+              "name": "userworkshop",
+              "text": "使用单位"
+            },
+            {
+              "name": "Locatioin",
+              "text": "安装位置"
+            }
+          ]
+        },
+        "main": {
+          "name": "AssetRegister",
+          "groups": [
+            {
+              "id": "MFG1000000J4",
+              "sequence": "01",
+              "name": "AssetRegister Default Group",
+              "text": "登记信息",
+              "columns": 3,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MDF1000003O6",
+                  "sequence": "",
+                  "name": "AssetRegisterSN",
+                  "text": "登记单号(自动)",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OK",
+                  "sequence": "",
+                  "name": "EquipmentCode",
+                  "text": "设备代码",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "AssetEquipmentCode_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OL",
+                  "sequence": "",
+                  "name": "EquipmentName",
+                  "text": "设备名称",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OM",
+                  "sequence": "",
+                  "name": "EquipmentSpc",
+                  "text": "规格",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003O9",
+                  "sequence": "",
+                  "name": "EquipmentNumber",
+                  "text": "设备号",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003O7",
+                  "sequence": "",
+                  "name": "AssetNumber",
+                  "text": "固定资产编号",
+                  "type": "varchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OJ",
+                  "sequence": "",
+                  "name": "MarkNumber",
+                  "text": "出厂编号",
+                  "type": "nvarchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003O8",
+                  "sequence": "",
+                  "name": "ProductId",
+                  "text": "物料编码",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OB",
+                  "sequence": "",
+                  "name": "WorkShopId",
+                  "text": "车间ID",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OF",
+                  "sequence": "",
+                  "name": "ResponsibilityUser",
+                  "text": "责任人",
+                  "type": "nvarchar(20)",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OH",
+                  "sequence": "",
+                  "name": "BuyPirce",
+                  "text": "购买价格(元)",
+                  "type": "float",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OI",
+                  "sequence": "",
+                  "name": "BuyDate",
+                  "text": "购买日期",
+                  "type": "datetime",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OG",
+                  "sequence": "",
+                  "name": "userworkshop",
+                  "text": "使用单位",
+                  "type": "",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": true,
+                  "valueListName": "userworkshop_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "MDF1000003OC",
+                  "sequence": "",
+                  "name": "Locatioin",
+                  "text": "安装位置",
+                  "type": "",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM10000008P",
+                  "sequence": "0",
+                  "name": "AssetFinish",
+                  "text": "登记卡完成",
+                  "sql": "AssetFinishDoMethod",
+                  "confirm": true,
+                  "prompt": "完成的单据不能修改!",
+                  "refreshTree": true,
+                  "acceptMainView": false,
+                  "mainViewParameter": "",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [],
+                  "file": "AssetFinishDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "AssetEquipmentCode_ViewList",
+          "file": "AssetEquipmentCode_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "userworkshop_ViewList",
+          "file": "userworkshop_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:31:00+08:00"
+  }
 }

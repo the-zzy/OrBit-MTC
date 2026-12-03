@@ -20,8 +20,217 @@
         "columns": []
       },
       "procedures": [],
-      "pulled": {}
+      "pulled": {
+        "style": "2026-12-03T16:59:38+08:00",
+        "valueList": "2026-12-03T16:59:38+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "ConvertMOAndQCResult",
+          "groups": [
+            {
+              "id": "MFG1000002SY",
+              "sequence": "01",
+              "name": "ConvertMOAndQCResult Default Group",
+              "text": "转单与首件检验结果",
+              "columns": 1,
+              "height": 500,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "SMQ1000001UT",
+                  "sequence": "00",
+                  "name": "SoName",
+                  "text": "订单号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001UO",
+                  "sequence": "01",
+                  "name": "MoName",
+                  "text": "工单号",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001US",
+                  "sequence": "02",
+                  "name": "WorkCenterName",
+                  "text": "线体",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "SMTWorkcenter_ViewList",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001UR",
+                  "sequence": "03",
+                  "name": "side",
+                  "text": "A/B面",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001UP",
+                  "sequence": "05",
+                  "name": "StartTime",
+                  "text": "开始时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                },
+                {
+                  "id": "SMQ1000001UQ",
+                  "sequence": "06",
+                  "name": "EndTime",
+                  "text": "结束时间",
+                  "type": "date",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": ""
+                }
+              ],
+              "methods": [
+                {
+                  "id": "SMM10000030W",
+                  "sequence": "01",
+                  "name": "btnBurnQuery",
+                  "text": "查询",
+                  "sql": "ConvertMOAndQCResultDoMethod",
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": true,
+                  "mainViewParameter": "WorkCenterName,MOName,StartTime,EndTime,side,SoName",
+                  "accessCode": "",
+                  "print": false,
+                  "columns": [
+                    {
+                      "name": "MOId",
+                      "text": "工单号ID"
+                    },
+                    {
+                      "name": "ProductId",
+                      "text": "物料编码"
+                    },
+                    {
+                      "name": "MOName",
+                      "text": "工单号"
+                    },
+                    {
+                      "name": "NewMoId",
+                      "text": ""
+                    },
+                    {
+                      "name": "Side",
+                      "text": "A/B面"
+                    },
+                    {
+                      "name": "WorkCenterName",
+                      "text": "线体"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "WorkCenterId",
+                      "text": "线体"
+                    },
+                    {
+                      "name": "InsResult",
+                      "text": "检验结果"
+                    },
+                    {
+                      "name": "转工单时间",
+                      "text": ""
+                    },
+                    {
+                      "name": "旧工单",
+                      "text": ""
+                    },
+                    {
+                      "name": "旧机型",
+                      "text": ""
+                    },
+                    {
+                      "name": "新订单",
+                      "text": ""
+                    },
+                    {
+                      "name": "转线后机型",
+                      "text": ""
+                    },
+                    {
+                      "name": "转线后工单",
+                      "text": ""
+                    },
+                    {
+                      "name": "对应首件检验单结果",
+                      "text": ""
+                    }
+                  ],
+                  "file": "ConvertMOAndQCResultDoMethod.sql"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "SMTWorkcenter_ViewList",
+          "file": "SMTWorkcenter_ViewList.sql",
+          "missing": false
+        }
+      ]
     }
   ],
-  "missing": true
+  "channel": "PC",
+  "pulled": {
+    "meta": "2026-12-03T16:59:38+08:00"
+  }
 }

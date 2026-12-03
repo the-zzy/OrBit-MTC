@@ -1,0 +1,3115 @@
+{
+  "plant": "jiban",
+  "source": "jiban-mes-prod",
+  "command": "ASOS",
+  "name": "辅料出库",
+  "application": "MES",
+  "kind": "移动事务对象",
+  "pluginName": "辅料出库",
+  "metadata": "辅料出库",
+  "objects": [
+    {
+      "id": "MBO10000015M",
+      "name": "AccessoryOutStorage",
+      "text": "辅料扫描出库",
+      "parentId": "",
+      "sequence": "1",
+      "depth": 1,
+      "table": {
+        "name": "",
+        "columns": []
+      },
+      "procedures": [],
+      "pulled": {
+        "style": "2026-12-03T16:31:00+08:00",
+        "valueList": "2026-12-03T16:31:00+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "AccessoryOutStorage",
+          "groups": [
+            {
+              "id": "txn-AccessoryOutStorage",
+              "sequence": "1",
+              "name": "AccessoryOutStorage",
+              "text": "辅料扫描出库",
+              "columns": 2,
+              "fieldWidth": 105,
+              "fieldSpace": 2,
+              "custom": false,
+              "uiStyle": {},
+              "height": null,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MBOP000003LO",
+                  "sequence": "00",
+                  "name": "AccessoryIssueName",
+                  "text": "发料计划单",
+                  "type": "nvarchar",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "AccessoryIssueName_ViewList",
+                  "valueListFilter": "ProductName",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LO",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "AccessoryIssueName",
+                    "DataType": "C",
+                    "ParameterSequence": "00",
+                    "IsValueListUsage": true,
+                    "ControlLine": 1,
+                    "ValueList": "AccessoryIssueName_ViewList",
+                    "LinkToValueListParameter": "ProductName",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.180000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LR",
+                  "sequence": "01",
+                  "name": "WareHouseName",
+                  "text": "仓库名称",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "WareHouse_ViewListEx",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LR",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "WareHouseName",
+                    "DataType": "C",
+                    "ParameterSequence": "01",
+                    "IsValueListUsage": true,
+                    "ControlLine": 0,
+                    "ValueList": "WareHouse_ViewListEx",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.230000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LT",
+                  "sequence": "02",
+                  "name": "SiteId",
+                  "text": "场地",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LT",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "SiteId",
+                    "DataType": "C",
+                    "ParameterSequence": "02",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": true,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.273000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LU",
+                  "sequence": "03",
+                  "name": "SiteName",
+                  "text": "场地",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LU",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "SiteName",
+                    "DataType": "C",
+                    "ParameterSequence": "03",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.300000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LN",
+                  "sequence": "04",
+                  "name": "Operator",
+                  "text": "操作员",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LN",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "Operator",
+                    "DataType": "C",
+                    "ParameterSequence": "04",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.160000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LM",
+                  "sequence": "14",
+                  "name": "ProductName",
+                  "text": "产品名称",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": true,
+                  "valueListName": "FULiaoProductName_ViewList",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LM",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "ProductName",
+                    "DataType": "C",
+                    "ParameterSequence": "14",
+                    "IsValueListUsage": true,
+                    "ControlLine": 0,
+                    "ValueList": "FULiaoProductName_ViewList",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.133000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LL",
+                  "sequence": "15",
+                  "name": "inputSN",
+                  "text": "输入信息",
+                  "type": "nvarchar",
+                  "lines": 1,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": false,
+                  "required": true,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "[AccessoryOutStorage]",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LL",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "inputSN",
+                    "DataType": "C",
+                    "ParameterSequence": "15",
+                    "IsValueListUsage": false,
+                    "ControlLine": 1,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "[AccessoryOutStorage]",
+                    "IsReadOnly": false,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": true,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.117000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LP",
+                  "sequence": "16",
+                  "name": "MoRequiredQty",
+                  "text": "需求量",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LP",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "MoRequiredQty",
+                    "DataType": "C",
+                    "ParameterSequence": "16",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.197000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LQ",
+                  "sequence": "17",
+                  "name": "MoIssuedQty",
+                  "text": "工单已出库",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LQ",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "MoIssuedQty",
+                    "DataType": "C",
+                    "ParameterSequence": "17",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.213000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LV",
+                  "sequence": "99",
+                  "name": "AccessoryIssueID",
+                  "text": "",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LV",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "AccessoryIssueID",
+                    "DataType": "C",
+                    "ParameterSequence": "99",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": true,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.323000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LS",
+                  "sequence": "ZZ",
+                  "name": "CustName",
+                  "text": "客户名称",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": true,
+                  "readonly": false,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LS",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectParameterName": "CustName",
+                    "DataType": "C",
+                    "ParameterSequence": "ZZ",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": false,
+                    "IsHidden": true,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:56:06.250000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "MBOM000001IS",
+                  "sequence": "01",
+                  "name": "AccessoryOutStorage",
+                  "text": "辅料扫描出库",
+                  "sql": "PDA_AccessoryOutStoragebyMo2",
+                  "hidden": true,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "AccessoryIssueName,InputSN,Operator,WareHouseName,SiteId,ProductName,AccessoryIssueID",
+                  "accessCode": "0",
+                  "print": false,
+                  "uiStyle": {},
+                  "columns": [],
+                  "config": {
+                    "MobileObjectMethodId": "MBOM000001IS",
+                    "MobileObjectId": "MBO10000015M",
+                    "MobileObjectMethodName": "AccessoryOutStorage",
+                    "MethodSequence": "01",
+                    "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                    "TxnParameter": "AccessoryIssueName,InputSN,Operator,WareHouseName,SiteId,ProductName,AccessoryIssueID",
+                    "IsHidden": true,
+                    "IsPlaySound": false,
+                    "RefreshGridParameter": "",
+                    "IsBeforeRunningConfirm": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "PromptMessage": "",
+                    "AccessCode": "0",
+                    "CreateDate": "2022-04-19T09:56:06.093000",
+                    "IsGetGPS": false
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectMethodName",
+                      "text": "移动事务对象方法名"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "IsGetGPS",
+                      "text": ""
+                    }
+                  ],
+                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
+                  "missing": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": [
+        {
+          "name": "AccessoryIssueName_ViewList",
+          "file": "AccessoryIssueName_ViewList.sql",
+          "missing": false
+        },
+        {
+          "name": "WareHouse_ViewListEx",
+          "file": "WareHouse_ViewListEx.sql",
+          "missing": false
+        },
+        {
+          "name": "FULiaoProductName_ViewList",
+          "file": "FULiaoProductName_ViewList.sql",
+          "missing": false
+        }
+      ]
+    },
+    {
+      "id": "MBO10000015N",
+      "name": "AccessoryOutStorageDetailed",
+      "text": "辅料扫描出库明细",
+      "parentId": "",
+      "sequence": "1",
+      "depth": 1,
+      "table": {
+        "name": "",
+        "columns": []
+      },
+      "procedures": [],
+      "pulled": {
+        "style": "2026-12-03T16:31:00+08:00",
+        "valueList": "2026-12-03T16:31:00+08:00"
+      },
+      "style": {
+        "tree": {
+          "name": "",
+          "columns": []
+        },
+        "main": {
+          "name": "AccessoryOutStorageDetailed",
+          "groups": [
+            {
+              "id": "txn-AccessoryOutStorageDetailed",
+              "sequence": "1",
+              "name": "AccessoryOutStorageDetailed",
+              "text": "辅料扫描出库明细",
+              "columns": 3,
+              "fieldWidth": 105,
+              "fieldSpace": 2,
+              "custom": false,
+              "uiStyle": {},
+              "height": null,
+              "collapsed": false,
+              "hidden": false,
+              "fields": [
+                {
+                  "id": "MBOP000003LX",
+                  "sequence": "02",
+                  "name": "AccessoryIssueID",
+                  "text": "",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LX",
+                    "MobileObjectId": "MBO10000015N",
+                    "MobileObjectParameterName": "AccessoryIssueID",
+                    "DataType": "C",
+                    "ParameterSequence": "02",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:58:12.497000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LW",
+                  "sequence": "03",
+                  "name": "ChuKuMingXiList",
+                  "text": "辅料扫描出库明细",
+                  "type": "nvarchar",
+                  "lines": 15,
+                  "multiline": true,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "[AccessoryOutStorageList]",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": true,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LW",
+                    "MobileObjectId": "MBO10000015N",
+                    "MobileObjectParameterName": "ChuKuMingXiList",
+                    "DataType": "C",
+                    "ParameterSequence": "03",
+                    "IsValueListUsage": false,
+                    "ControlLine": 15,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "[AccessoryOutStorageList]",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": true,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:58:12.490000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "id": "MBOP000003LY",
+                  "sequence": "03",
+                  "name": "Siteid",
+                  "text": "场地",
+                  "type": "nvarchar",
+                  "lines": 0,
+                  "multiline": false,
+                  "hidden": false,
+                  "readonly": true,
+                  "required": false,
+                  "valueList": false,
+                  "valueListName": "",
+                  "valueListFilter": "",
+                  "default": "",
+                  "splitLine": false,
+                  "grid": false,
+                  "picture": false,
+                  "labelStyle": {},
+                  "controlStyle": {},
+                  "config": {
+                    "MobileObjectParameterId": "MBOP000003LY",
+                    "MobileObjectId": "MBO10000015N",
+                    "MobileObjectParameterName": "Siteid",
+                    "DataType": "C",
+                    "ParameterSequence": "03",
+                    "IsValueListUsage": false,
+                    "ControlLine": 0,
+                    "ValueList": "",
+                    "LinkToValueListParameter": "",
+                    "IsReadOnly": true,
+                    "IsHidden": false,
+                    "HiddenCondition": "",
+                    "IsPicture": false,
+                    "IsSplitLine": false,
+                    "IsGrid": false,
+                    "IsShowTime": false,
+                    "IsSaveValueToLocal": false,
+                    "IsMustInput": false,
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:58:12.500000",
+                    "DecimalPlace": null
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectParameterId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectParameterName",
+                      "text": "移动事务对象参数名"
+                    },
+                    {
+                      "name": "DataType",
+                      "text": "数据类型"
+                    },
+                    {
+                      "name": "ParameterSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "IsValueListUsage",
+                      "text": "是否使用值列表?"
+                    },
+                    {
+                      "name": "ControlLine",
+                      "text": "字段占用行数"
+                    },
+                    {
+                      "name": "ValueList",
+                      "text": "值列表"
+                    },
+                    {
+                      "name": "LinkToValueListParameter",
+                      "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+                    },
+                    {
+                      "name": "IsReadOnly",
+                      "text": "只读吗?"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "HiddenCondition",
+                      "text": "是否按条件隐藏?"
+                    },
+                    {
+                      "name": "IsPicture",
+                      "text": "是否是一个图片?"
+                    },
+                    {
+                      "name": "IsSplitLine",
+                      "text": "是否是一个分隔线?"
+                    },
+                    {
+                      "name": "IsGrid",
+                      "text": "是否启用网格?"
+                    },
+                    {
+                      "name": "IsShowTime",
+                      "text": "显示时间吗?"
+                    },
+                    {
+                      "name": "IsSaveValueToLocal",
+                      "text": "将值保存在注册表吗？"
+                    },
+                    {
+                      "name": "IsMustInput",
+                      "text": "必须输入吗？"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "DecimalPlace",
+                      "text": ""
+                    }
+                  ]
+                }
+              ],
+              "methods": [
+                {
+                  "id": "MBOM000001IT",
+                  "sequence": "01",
+                  "name": "AccessoryOutStorageList",
+                  "text": "辅料扫描出库",
+                  "sql": "PDA_AccessoryOutStoragebyMo2",
+                  "hidden": true,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "AccessoryOutStorage.AccessoryIssueName,AccessoryOutStorage.Siteid",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {},
+                  "columns": [],
+                  "config": {
+                    "MobileObjectMethodId": "MBOM000001IT",
+                    "MobileObjectId": "MBO10000015N",
+                    "MobileObjectMethodName": "AccessoryOutStorageList",
+                    "MethodSequence": "01",
+                    "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                    "TxnParameter": "AccessoryOutStorage.AccessoryIssueName,AccessoryOutStorage.Siteid",
+                    "IsHidden": true,
+                    "IsPlaySound": false,
+                    "RefreshGridParameter": "ChuKuMingXiList",
+                    "IsBeforeRunningConfirm": false,
+                    "IsAutoRunWhenTabActive": true,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:58:12.460000",
+                    "IsGetGPS": false
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectMethodName",
+                      "text": "移动事务对象方法名"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "IsGetGPS",
+                      "text": ""
+                    }
+                  ],
+                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
+                  "missing": false
+                },
+                {
+                  "id": "MBOM000001IU",
+                  "sequence": "02",
+                  "name": "FixDeposit",
+                  "text": "寄存仓分配",
+                  "sql": "PDA_AccessoryOutStoragebyMo2",
+                  "hidden": false,
+                  "confirm": false,
+                  "prompt": "",
+                  "refreshTree": false,
+                  "acceptMainView": false,
+                  "mainViewParameter": "AccessoryIssueID,Siteid",
+                  "accessCode": "",
+                  "print": false,
+                  "uiStyle": {},
+                  "columns": [],
+                  "config": {
+                    "MobileObjectMethodId": "MBOM000001IU",
+                    "MobileObjectId": "MBO10000015N",
+                    "MobileObjectMethodName": "FixDeposit",
+                    "MethodSequence": "02",
+                    "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                    "TxnParameter": "AccessoryIssueID,Siteid",
+                    "IsHidden": false,
+                    "IsPlaySound": false,
+                    "RefreshGridParameter": "ChuKuMingXiList",
+                    "IsBeforeRunningConfirm": false,
+                    "IsAutoRunWhenTabActive": false,
+                    "PromptMessage": "",
+                    "AccessCode": "",
+                    "CreateDate": "2022-04-19T09:58:12.477000",
+                    "IsGetGPS": false
+                  },
+                  "configColumns": [
+                    {
+                      "name": "MobileObjectMethodId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectId",
+                      "text": ""
+                    },
+                    {
+                      "name": "MobileObjectMethodName",
+                      "text": "移动事务对象方法名"
+                    },
+                    {
+                      "name": "MethodSequence",
+                      "text": "排列顺序"
+                    },
+                    {
+                      "name": "SQLDoTxn",
+                      "text": "执行事务名"
+                    },
+                    {
+                      "name": "TxnParameter",
+                      "text": "事务执行参数"
+                    },
+                    {
+                      "name": "IsHidden",
+                      "text": "隐藏吗?"
+                    },
+                    {
+                      "name": "IsPlaySound",
+                      "text": "是否播放声音?"
+                    },
+                    {
+                      "name": "RefreshGridParameter",
+                      "text": "执行完成后回刷网格参数名"
+                    },
+                    {
+                      "name": "IsBeforeRunningConfirm",
+                      "text": "执行前需要提示吗?"
+                    },
+                    {
+                      "name": "IsAutoRunWhenTabActive",
+                      "text": "Tab页显示时是否自动执行?"
+                    },
+                    {
+                      "name": "PromptMessage",
+                      "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+                    },
+                    {
+                      "name": "AccessCode",
+                      "text": "权限控制码"
+                    },
+                    {
+                      "name": "CreateDate",
+                      "text": "创建时间"
+                    },
+                    {
+                      "name": "IsGetGPS",
+                      "text": ""
+                    }
+                  ],
+                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
+                  "missing": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "valueLists": []
+    }
+  ],
+  "mobile": {
+    "objects": [
+      {
+        "objectId": "MBO10000015M",
+        "objectName": "AccessoryOutStorage",
+        "sections": {
+          "object": {
+            "table": "MobileObject",
+            "columns": [
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectName",
+                "text": "移动事务对象名称"
+              },
+              {
+                "name": "MobileObjectDesc",
+                "text": "移动事务对象描述"
+              },
+              {
+                "name": "IsActivity",
+                "text": "是否激活"
+              },
+              {
+                "name": "ColumnCount",
+                "text": "列数"
+              },
+              {
+                "name": "FieldWidth",
+                "text": "组内字段宽度"
+              },
+              {
+                "name": "FieldSpace",
+                "text": "组内字段间距"
+              },
+              {
+                "name": "MsgCount",
+                "text": "组内消息框行数设定"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectName": "AccessoryOutStorage",
+                "MobileObjectDesc": "辅料扫描出库",
+                "IsActivity": true,
+                "ColumnCount": 2,
+                "FieldWidth": 105,
+                "FieldSpace": 2,
+                "MsgCount": 3,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.053000"
+              }
+            ]
+          },
+          "parameters": {
+            "table": "MobileObjectParameter",
+            "columns": [
+              {
+                "name": "MobileObjectParameterId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectParameterName",
+                "text": "移动事务对象参数名"
+              },
+              {
+                "name": "DataType",
+                "text": "数据类型"
+              },
+              {
+                "name": "ParameterSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "IsValueListUsage",
+                "text": "是否使用值列表?"
+              },
+              {
+                "name": "ControlLine",
+                "text": "字段占用行数"
+              },
+              {
+                "name": "ValueList",
+                "text": "值列表"
+              },
+              {
+                "name": "LinkToValueListParameter",
+                "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+              },
+              {
+                "name": "IsReadOnly",
+                "text": "只读吗?"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "HiddenCondition",
+                "text": "是否按条件隐藏?"
+              },
+              {
+                "name": "IsPicture",
+                "text": "是否是一个图片?"
+              },
+              {
+                "name": "IsSplitLine",
+                "text": "是否是一个分隔线?"
+              },
+              {
+                "name": "IsGrid",
+                "text": "是否启用网格?"
+              },
+              {
+                "name": "IsShowTime",
+                "text": "显示时间吗?"
+              },
+              {
+                "name": "IsSaveValueToLocal",
+                "text": "将值保存在注册表吗？"
+              },
+              {
+                "name": "IsMustInput",
+                "text": "必须输入吗？"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "DecimalPlace",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectParameterId": "MBOP000003LL",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "inputSN",
+                "DataType": "C",
+                "ParameterSequence": "15",
+                "IsValueListUsage": false,
+                "ControlLine": 1,
+                "ValueList": "",
+                "LinkToValueListParameter": "[AccessoryOutStorage]",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": true,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.117000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LM",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "ProductName",
+                "DataType": "C",
+                "ParameterSequence": "14",
+                "IsValueListUsage": true,
+                "ControlLine": 0,
+                "ValueList": "FULiaoProductName_ViewList",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.133000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LN",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "Operator",
+                "DataType": "C",
+                "ParameterSequence": "04",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.160000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LO",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "AccessoryIssueName",
+                "DataType": "C",
+                "ParameterSequence": "00",
+                "IsValueListUsage": true,
+                "ControlLine": 1,
+                "ValueList": "AccessoryIssueName_ViewList",
+                "LinkToValueListParameter": "ProductName",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.180000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LP",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "MoRequiredQty",
+                "DataType": "C",
+                "ParameterSequence": "16",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.197000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LQ",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "MoIssuedQty",
+                "DataType": "C",
+                "ParameterSequence": "17",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.213000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LR",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "WareHouseName",
+                "DataType": "C",
+                "ParameterSequence": "01",
+                "IsValueListUsage": true,
+                "ControlLine": 0,
+                "ValueList": "WareHouse_ViewListEx",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.230000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LS",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "CustName",
+                "DataType": "C",
+                "ParameterSequence": "ZZ",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": false,
+                "IsHidden": true,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.250000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LT",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "SiteId",
+                "DataType": "C",
+                "ParameterSequence": "02",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": true,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.273000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LU",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "SiteName",
+                "DataType": "C",
+                "ParameterSequence": "03",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.300000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LV",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectParameterName": "AccessoryIssueID",
+                "DataType": "C",
+                "ParameterSequence": "99",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": true,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:56:06.323000",
+                "DecimalPlace": null
+              }
+            ]
+          },
+          "methods": {
+            "table": "MobileObjectMethod",
+            "columns": [
+              {
+                "name": "MobileObjectMethodId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectMethodName",
+                "text": "移动事务对象方法名"
+              },
+              {
+                "name": "MethodSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "SQLDoTxn",
+                "text": "执行事务名"
+              },
+              {
+                "name": "TxnParameter",
+                "text": "事务执行参数"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "IsPlaySound",
+                "text": "是否播放声音?"
+              },
+              {
+                "name": "RefreshGridParameter",
+                "text": "执行完成后回刷网格参数名"
+              },
+              {
+                "name": "IsBeforeRunningConfirm",
+                "text": "执行前需要提示吗?"
+              },
+              {
+                "name": "IsAutoRunWhenTabActive",
+                "text": "Tab页显示时是否自动执行?"
+              },
+              {
+                "name": "PromptMessage",
+                "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "IsGetGPS",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectMethodId": "MBOM000001IS",
+                "MobileObjectId": "MBO10000015M",
+                "MobileObjectMethodName": "AccessoryOutStorage",
+                "MethodSequence": "01",
+                "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                "TxnParameter": "AccessoryIssueName,InputSN,Operator,WareHouseName,SiteId,ProductName,AccessoryIssueID",
+                "IsHidden": true,
+                "IsPlaySound": false,
+                "RefreshGridParameter": "",
+                "IsBeforeRunningConfirm": false,
+                "IsAutoRunWhenTabActive": false,
+                "PromptMessage": "",
+                "AccessCode": "0",
+                "CreateDate": "2022-04-19T09:56:06.093000",
+                "IsGetGPS": false
+              }
+            ]
+          },
+          "specifications": {
+            "table": "MobileObjectSpecification",
+            "columns": [
+              {
+                "name": "MobileObjectSpecificationId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "SpecificationId",
+                "text": "规程ID"
+              },
+              {
+                "name": "ModifyDate",
+                "text": "修改日期"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": []
+          }
+        }
+      },
+      {
+        "objectId": "MBO10000015N",
+        "objectName": "AccessoryOutStorageDetailed",
+        "sections": {
+          "object": {
+            "table": "MobileObject",
+            "columns": [
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectName",
+                "text": "移动事务对象名称"
+              },
+              {
+                "name": "MobileObjectDesc",
+                "text": "移动事务对象描述"
+              },
+              {
+                "name": "IsActivity",
+                "text": "是否激活"
+              },
+              {
+                "name": "ColumnCount",
+                "text": "列数"
+              },
+              {
+                "name": "FieldWidth",
+                "text": "组内字段宽度"
+              },
+              {
+                "name": "FieldSpace",
+                "text": "组内字段间距"
+              },
+              {
+                "name": "MsgCount",
+                "text": "组内消息框行数设定"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectName": "AccessoryOutStorageDetailed",
+                "MobileObjectDesc": "辅料扫描出库明细",
+                "IsActivity": true,
+                "ColumnCount": 3,
+                "FieldWidth": 105,
+                "FieldSpace": 2,
+                "MsgCount": 2,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.440000"
+              }
+            ]
+          },
+          "parameters": {
+            "table": "MobileObjectParameter",
+            "columns": [
+              {
+                "name": "MobileObjectParameterId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectParameterName",
+                "text": "移动事务对象参数名"
+              },
+              {
+                "name": "DataType",
+                "text": "数据类型"
+              },
+              {
+                "name": "ParameterSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "IsValueListUsage",
+                "text": "是否使用值列表?"
+              },
+              {
+                "name": "ControlLine",
+                "text": "字段占用行数"
+              },
+              {
+                "name": "ValueList",
+                "text": "值列表"
+              },
+              {
+                "name": "LinkToValueListParameter",
+                "text": "值列表级联参数(多个参数请用,隔开),或是指定一个自动触发的按钮(用\"[]\"来标识)"
+              },
+              {
+                "name": "IsReadOnly",
+                "text": "只读吗?"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "HiddenCondition",
+                "text": "是否按条件隐藏?"
+              },
+              {
+                "name": "IsPicture",
+                "text": "是否是一个图片?"
+              },
+              {
+                "name": "IsSplitLine",
+                "text": "是否是一个分隔线?"
+              },
+              {
+                "name": "IsGrid",
+                "text": "是否启用网格?"
+              },
+              {
+                "name": "IsShowTime",
+                "text": "显示时间吗?"
+              },
+              {
+                "name": "IsSaveValueToLocal",
+                "text": "将值保存在注册表吗？"
+              },
+              {
+                "name": "IsMustInput",
+                "text": "必须输入吗？"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "DecimalPlace",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectParameterId": "MBOP000003LW",
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectParameterName": "ChuKuMingXiList",
+                "DataType": "C",
+                "ParameterSequence": "03",
+                "IsValueListUsage": false,
+                "ControlLine": 15,
+                "ValueList": "",
+                "LinkToValueListParameter": "[AccessoryOutStorageList]",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": true,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.490000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LX",
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectParameterName": "AccessoryIssueID",
+                "DataType": "C",
+                "ParameterSequence": "02",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.497000",
+                "DecimalPlace": null
+              },
+              {
+                "MobileObjectParameterId": "MBOP000003LY",
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectParameterName": "Siteid",
+                "DataType": "C",
+                "ParameterSequence": "03",
+                "IsValueListUsage": false,
+                "ControlLine": 0,
+                "ValueList": "",
+                "LinkToValueListParameter": "",
+                "IsReadOnly": true,
+                "IsHidden": false,
+                "HiddenCondition": "",
+                "IsPicture": false,
+                "IsSplitLine": false,
+                "IsGrid": false,
+                "IsShowTime": false,
+                "IsSaveValueToLocal": false,
+                "IsMustInput": false,
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.500000",
+                "DecimalPlace": null
+              }
+            ]
+          },
+          "methods": {
+            "table": "MobileObjectMethod",
+            "columns": [
+              {
+                "name": "MobileObjectMethodId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectMethodName",
+                "text": "移动事务对象方法名"
+              },
+              {
+                "name": "MethodSequence",
+                "text": "排列顺序"
+              },
+              {
+                "name": "SQLDoTxn",
+                "text": "执行事务名"
+              },
+              {
+                "name": "TxnParameter",
+                "text": "事务执行参数"
+              },
+              {
+                "name": "IsHidden",
+                "text": "隐藏吗?"
+              },
+              {
+                "name": "IsPlaySound",
+                "text": "是否播放声音?"
+              },
+              {
+                "name": "RefreshGridParameter",
+                "text": "执行完成后回刷网格参数名"
+              },
+              {
+                "name": "IsBeforeRunningConfirm",
+                "text": "执行前需要提示吗?"
+              },
+              {
+                "name": "IsAutoRunWhenTabActive",
+                "text": "Tab页显示时是否自动执行?"
+              },
+              {
+                "name": "PromptMessage",
+                "text": "用户自定义的提示信息,如果是后台存储过程请用\"[]\"标识"
+              },
+              {
+                "name": "AccessCode",
+                "text": "权限控制码"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              },
+              {
+                "name": "IsGetGPS",
+                "text": ""
+              }
+            ],
+            "rows": [
+              {
+                "MobileObjectMethodId": "MBOM000001IT",
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectMethodName": "AccessoryOutStorageList",
+                "MethodSequence": "01",
+                "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                "TxnParameter": "AccessoryOutStorage.AccessoryIssueName,AccessoryOutStorage.Siteid",
+                "IsHidden": true,
+                "IsPlaySound": false,
+                "RefreshGridParameter": "ChuKuMingXiList",
+                "IsBeforeRunningConfirm": false,
+                "IsAutoRunWhenTabActive": true,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.460000",
+                "IsGetGPS": false
+              },
+              {
+                "MobileObjectMethodId": "MBOM000001IU",
+                "MobileObjectId": "MBO10000015N",
+                "MobileObjectMethodName": "FixDeposit",
+                "MethodSequence": "02",
+                "SQLDoTxn": "PDA_AccessoryOutStoragebyMo2",
+                "TxnParameter": "AccessoryIssueID,Siteid",
+                "IsHidden": false,
+                "IsPlaySound": false,
+                "RefreshGridParameter": "ChuKuMingXiList",
+                "IsBeforeRunningConfirm": false,
+                "IsAutoRunWhenTabActive": false,
+                "PromptMessage": "",
+                "AccessCode": "",
+                "CreateDate": "2022-04-19T09:58:12.477000",
+                "IsGetGPS": false
+              }
+            ]
+          },
+          "specifications": {
+            "table": "MobileObjectSpecification",
+            "columns": [
+              {
+                "name": "MobileObjectSpecificationId",
+                "text": ""
+              },
+              {
+                "name": "MobileObjectId",
+                "text": ""
+              },
+              {
+                "name": "SpecificationId",
+                "text": "规程ID"
+              },
+              {
+                "name": "ModifyDate",
+                "text": "修改日期"
+              },
+              {
+                "name": "CreateDate",
+                "text": "创建时间"
+              }
+            ],
+            "rows": []
+          }
+        }
+      }
+    ]
+  },
+  "channel": "PC",
+  "pulled": {
+    "mobile": "2026-12-03T16:31:00+08:00"
+  }
+}
