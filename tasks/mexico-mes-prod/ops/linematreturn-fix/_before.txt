@@ -1,0 +1,45 @@
+=== mxverify · 墨西哥【正式】环境核对（只读）===
+  目标主机 : 10.250.9.38（硬编码）
+  目标库   : TV（硬编码）
+  核对文件 : MX06_QMS_GetLineMatReturnData_B_Compare.sql
+
+  防线 3 · 禁用构造 : 通过
+  防线 2 · 写面     : 本文件无写语句
+  防线 3a · EXEC 清单：
+             - QMS_GETLINEMATRETURNDATA_B
+  防线 3a · EXEC    : 通过
+
+  执行中（事务包裹，结束回滚）…… 日志：/e/work/10-Projects/szmtc-tv-prod/support/_exec-log/20261203-115816_MX06_QMS_GetLineMatReturnData_B_Compare.verify.log
+
+楼层|线体|尺寸|类型|2026年06月|2026年07月|2026年08月|2026年09月|2026年10月|2026年11月|2026年12月
+--|--|--|--|--------|--------|--------|--------|--------|--------|--------
+Mexico|M01|40|投入|NULL|NULL|NULL|NULL|455.0000|NULL|NULL
+Mexico|M01|43|制程不良|9.0000|NULL|NULL|NULL|NULL|NULL|NULL
+Mexico|M01|43|制程破屏|15.0000|NULL|NULL|NULL|NULL|NULL|NULL
+Mexico|M01|50|投入|14055.0000|18953.0000|16906.0000|11722.0000|18441.0000|5537.0000|1091.0000
+Mexico|M01|50|来料不良|NULL|NULL|1.0000|2.0000|NULL|NULL|NULL
+Mexico|M01|50|制程不良|26.0000|NULL|15.0000|29.0000|NULL|NULL|NULL
+Mexico|M01|50|制程破屏|NULL|NULL|30.0000|NULL|1.0000|NULL|NULL
+Mexico|M01|50|来料不良率|NULL|NULL|.0059|.0171|NULL|NULL|NULL
+Mexico|M01|50|制程不良率|.1850|NULL|.0887|.2474|NULL|NULL|NULL
+Mexico|M01|50|制程破屏率|NULL|NULL|.1775|NULL|.0054|NULL|NULL
+Mexico|M01|55|投入|NULL|NULL|NULL|3167.0000|NULL|NULL|NULL
+Mexico|M01N|50|投入|NULL|1989.0000|4955.0000|NULL|NULL|219.0000|NULL
+Mexico|M02|50|投入|10397.0000|18297.0000|17648.0000|5237.0000|NULL|NULL|NULL
+Mexico|M02|50|来料不良|NULL|4.0000|10.0000|19.0000|NULL|NULL|NULL
+Mexico|M02|50|制程不良|8.0000|13.0000|31.0000|87.0000|NULL|NULL|NULL
+Mexico|M02|50|制程破屏|NULL|3.0000|20.0000|175.0000|NULL|NULL|NULL
+Mexico|M02|50|来料不良率|NULL|.0219|.0567|.3628|NULL|NULL|NULL
+Mexico|M02|50|制程不良率|.0769|.0710|.1757|1.6613|NULL|NULL|NULL
+Mexico|M02|50|制程破屏率|NULL|.0164|.1133|3.3416|NULL|NULL|NULL
+Mexico|M02|55|投入|4964.0000|NULL|NULL|NULL|NULL|3801.0000|1323.0000
+Mexico|M02|65|投入|NULL|1.0000|NULL|10505.0000|16286.0000|17438.0000|NULL
+Mexico|M02|85|投入|4.0000|NULL|NULL|NULL|NULL|NULL|NULL
+Mexico|M02N|50|投入|NULL|3155.0000|4386.0000|NULL|NULL|NULL|NULL
+Mexico|M02N|50|制程破屏|NULL|NULL|NULL|24.0000|NULL|NULL|NULL
+ReturnMessage
+-------------
+ServerMessage:操作成功
+
+  核对完成（sqlcmd 返回码 0，事务已回滚）
+  日志：/e/work/10-Projects/szmtc-tv-prod/support/_exec-log/20261203-115816_MX06_QMS_GetLineMatReturnData_B_Compare.verify.log
