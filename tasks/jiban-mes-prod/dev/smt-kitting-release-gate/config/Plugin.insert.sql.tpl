@@ -201,6 +201,15 @@ END;
 -- F. 中文文案（SysText.Text2）：页面标题 / 按钮文字 / 字段标题全靠它，缺了就显示英文
 --    2026-11-26 现场手工重建过一次（只填 Text1、Text2 全空）→ 已有的行也要保证 Text2 不空
 ------------------------------------------------------------
+-- F0. 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区整片空白）
+--     TextModule 必须是插件中文名（SysPlugIn.PluginName 原样），不是插件命令 SMTK。
+--     用标准过程 SysTextSaveModuleValue，主键由过程内部生成，不用手写 STX_ID。
+EXEC dbo.SysTextSaveModuleValue
+     @TextModule = N'（新）SMT套料核对',
+     @Text1     = N'New SMT Kitting Check',
+     @Text2     = N'（新）SMT套料核对',
+     @Text3     = N'（新）SMT套料核對';
+
 SET @StxId = ''; SET @StxLabel = N'（新）SMT套料核对撤销';
 SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'SMTKittingCancel';
 IF ISNULL(@StxId, '') = ''

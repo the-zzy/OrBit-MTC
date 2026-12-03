@@ -12,7 +12,7 @@
 | 查询元对象 | `SMTKittingAuditReport`（`ObjectId='SOB1000000TO'`，只读） |
 | 页签（**1 个**，2026-12-03 合并） | 「套料核对记录」—— 三个查询共用同一套条件，没必要分三组 |
 | 查询条件（6 个，共用） | 开始日期、结束日期、班次、机台编号、工单号、核对结论 |
-| 按钮（4 个，全是新增） | 核对流水 → `PDA_SMTKittingLogQueryDoMethod`（参数 BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus）<br>未闭环NG → `PDA_SMTKittingOpenNGQueryDoMethod`（BeginDate,EndDate,MachineNumber,MOName）<br>按班汇总 → `PDA_SMTKittingShiftSummaryQueryDoMethod`（BeginDate,EndDate,ShiftCode,MOName）<br>按班推送 → `PDA_SMTKittingShiftPushDoMethod`（BeginDate,EndDate,ShiftCode；推送开关默认关，群 Key 待客户） |
+| 按钮（3 个，全是新增） | 核对流水 → `PDA_SMTKittingLogQueryDoMethod`（参数 BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus）<br>未闭环NG → `PDA_SMTKittingOpenNGQueryDoMethod`（BeginDate,EndDate,MachineNumber,MOName）<br>按班汇总 → `PDA_SMTKittingShiftSummaryQueryDoMethod`（BeginDate,EndDate,ShiftCode,MOName） |
 | 文案 | 条件标题与页签名写 `SysText`（owner `[Public Text]`，Text2 中文） |
 | 菜单 | `SysMenu` 一行指向插件 `SKRP`，**目标用户组待定**（见第四节候选） |
 
@@ -89,8 +89,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-pr
 - [x] 正式库部署（含菜单挂载），自检 23/23 PASS
 - [x] `config/verify.py` 加自检项（19 项：插件 / 元对象 / 3 页签 / 14 条件 / 4 按钮 / 9 文案 / 菜单行 / 撤销统计列）
 - [x] 第 4 项实测：测试库造 1 条 `EMP_CANCEL` → 流水报表出该行（品质撤销 / 已撤销）；未闭环NG 不含撤销；按班汇总出「撤销次数 / 撤销机台数」
-- [ ] 是否把报表结构收敛成 ACLWB 那种「1 个页签 + 多按钮 + 1 个过程按 `@I_Sender` 分支」（当前是 3 页签 3 过程）
-- [ ] 需求8 其余 3 项未做：
+- [x] 入口形态已定（客户确认「这样就可以了」）：**独立插件 `SKRP`（1 页签 4 按钮）保留** + **QUMR 页签里 1 个按钮**；不动 ACLWB 那种单过程分支写法
+- [x] 换料门禁：2026-12-03 已发正式库，**同日转真拦截**（去掉影子模式）+ **关掉定时撤销管控**（不再每天 07:30/18:30 自动放行，状态有效到人工撤销）；撤销通道 `SMTKittingCancel` 兜底
+- [ ] **正式库重跑最后一批**：`deploy.ps1 -Env jiban-mes-prod -Feature Gate,Plugin -Verify`（`Cancel` 过程在 `Plugin` 分组里，别只发 `Gate`）+ 再跑一次 `config/GateTurnOn.sql` 保险；测试库同样补 `-Feature Plugin`
+- [ ] 需求8 其余项：
   - 第 1 项 ABNOR 里的「SMT制程查询」（`InspectionSMTRecordQuery`）和「基板装车检查」（`DipOQACheckQty`）移走，再把「（新）SMT套料检查」移回 ABNOR —— **去处未定**
   - 第 3 项 关掉 7:30/18:30 班次重置（门禁侧 `PDA_SMTKittingGateCheck` / `PDA_SMTKittingAudit` / `PDA_SMTKittingCancel`）
   - 第 4 项 报表侧已做；门禁侧撤销后状态行一直有效，到人工撤销才失效

@@ -160,6 +160,8 @@ EXEC dbo.CreateOrDriodPluginDoMethod
 
 **发布插件时这一行必须一起写**，否则客户端那一区整片空白。
 2026-12-03 踩过：插件 `SKRP` 建了、元对象做了、菜单也挂了，唯独没插这行，客户端打开插件页翻译区是空的。
+2026-12-03 再踩：`SNBQ` 插件的 `SysText` 里有 `TextModule='SnBatchQuery'`（对象名）那一行，以为写了，
+其实客户端要的是 `TextModule='SN批量查询MES并回填Excel'`（插件名）——**模块名写错，翻译区照样空**。
 
 ```sql
 IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule=N'插件中文名')
@@ -168,8 +170,19 @@ IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextOwner='[Public Text]' AND Tex
 ```
 
 - `TextModule` 填**插件的中文名**（`SysPlugIn.PluginName` 原样），**不是插件命令**（`SKRP`）。
+- ⚠️ **别拿对象名当模块名**：`SnBatchQuery`（对象名）和 `SN批量查询MES并回填Excel`（插件名）是两个模块名，
+  前者那行是页面标题用的，客户端插件页读不到 → 翻译区照样空白。发布后必查：
+  ```sql
+  SELECT p.PluginCommand, p.PluginName, t.Text1, t.Text2, t.Text3
+  FROM dbo.SysPlugIn p LEFT JOIN dbo.SysText t
+    ON t.TextOwner = N'[Public Text]' AND t.TextModule = p.PluginName
+  WHERE RTRIM(p.PluginCommand) = N'你的命令';
+  ```
+  `Text1/Text2/Text3` 三列任一为空 = 没写全。
 - 库里老插件也有只填了 `Text1`、`Text2` 空着的（历史欠账）——新建的三个都要填。
 - `SysTextId` 用 `STX` 前缀（`gen_config.py` 里 `STX_ID` 是 4 位 base36，和别的前缀位数不同，别混）。
+  想省事可以直接调标准过程 `EXEC dbo.SysTextSaveModuleValue @TextModule=..., @Text1=..., @Text2=..., @Text3=...`，
+  它自己按 `TextOwner='[Public Text]'` 幂等插入/更新，主键由 `SysGetObjectPKId` 生成，不用手写 STX_ID、不撞号。
 - 同一份插件脚本里顺手把**查询条件标题、页签名**的 `SysText` 也写了（`TextModule` = 字段名 / 组名），
   缺了界面上的标题就是英文名，见 `dev-report-metadata`。
 

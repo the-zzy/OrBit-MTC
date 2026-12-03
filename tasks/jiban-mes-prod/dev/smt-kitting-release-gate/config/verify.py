@@ -44,6 +44,17 @@ FEATURES = {
          "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTCheckMLotInput2') AND definition LIKE '%PDA_SMTKittingGateCheck%'", 1),
         ("门禁判定过程仍在",
          "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingGateCheck'", 1),
+        # 2026-12-03 客户口径：去掉影子模式、真拦截、不做定时撤销管控
+        ("门禁真拦（影子模式关）",
+         "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingGateShadowMode' AND ParameterValue='0'", 1),
+        ("门禁总开关开",
+         "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingGateEnabled' AND ParameterValue='1'", 1),
+        ("门禁不再按班次自动放行",
+         "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingGateCheck') AND definition LIKE '%不做定时撤销管控%'", 1),
+        ("核对过程不再补班次重置流水",
+         "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingAudit') AND definition LIKE '%不做定时撤销管控%'", 1),
+        ("撤销不限班次",
+         "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingCancel') AND definition LIKE '%不做定时撤销管控%'", 1),
     ],
     "UI": [
         ("移动事务 SMTKittingAudit", "SELECT COUNT(*) AS C FROM dbo.MobileObject WHERE MobileObjectName='SMTKittingAudit'", 1),
@@ -136,12 +147,11 @@ FEATURES = {
         ("报表元对象 SMTKittingAuditReport", "SELECT COUNT(*) AS C FROM dbo.SysMetadata WHERE MetadataName='SMTKittingAuditReport'", 1),
         ("元字段组 1 个（三个查询合并成一组）", "SELECT COUNT(*) AS C FROM dbo.SysMetadataFieldGroup g JOIN dbo.SysMetadata m ON RTRIM(g.MetadataId)=RTRIM(m.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 1),
         ("组名 套料核对记录", "SELECT COUNT(*) AS C FROM dbo.SysMetadataFieldGroup g JOIN dbo.SysMetadata m ON RTRIM(g.MetadataId)=RTRIM(m.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND g.FieldGroupName=N'套料核对记录'", 1),
-        # 按钮 4 个：核对流水 / 未闭环NG / 按班汇总 / 按班推送
-        ("按钮 4 个", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 4),
+        # 按钮 3 个：核对流水 / 未闭环NG / 按班汇总（2026-12-03 客户决定不做推送，按班推送按钮已删）
+        ("按钮 3 个", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 3),
         ("按钮 核对流水", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'核对流水' AND mm.SQLDoMethod='PDA_SMTKittingLogQueryDoMethod'", 1),
         ("按钮 未闭环NG", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'未闭环NG' AND mm.SQLDoMethod='PDA_SMTKittingOpenNGQueryDoMethod'", 1),
         ("按钮 按班汇总", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'按班汇总' AND mm.SQLDoMethod='PDA_SMTKittingShiftSummaryQueryDoMethod'", 1),
-        ("按钮 按班推送", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'按班推送' AND mm.SQLDoMethod='PDA_SMTKittingShiftPushDoMethod'", 1),
         # 查询条件：核对流水 6 个 / 未闭环NG 4 个 / 按班汇总 4 个 = 14
         ("查询条件 6 个（一组一套）", "SELECT COUNT(*) AS C FROM dbo.SysMetadataQuery q JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(q.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 6),
         ("条件 MOName 在这一组里", "SELECT COUNT(*) AS C FROM dbo.SysMetadataQuery q JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(q.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND q.FieldName='MOName'", 1),
@@ -162,11 +172,6 @@ FEATURES = {
         ("QUMR 页签新增 1 个按钮", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='MOLotOnRecordQuery' AND g.FieldGroupName='Query_NestingRecord Group' AND mm.MethodName=N'新套料记录管控查询'", 1),
         ("QUMR 按钮绑的过程正确", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='MOLotOnRecordQuery' AND mm.MethodName=N'新套料记录管控查询' AND mm.SQLDoMethod='Query_SMTKittingAuditDoMethod' AND mm.MainViewParameter='DateFrom,DateTo,MOName'", 1),
         ("QUMR 按钮文案中英文繁", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule=N'新套料记录管控查询' AND ISNULL(Text1,'')<>'' AND ISNULL(Text2,'')<>'' AND ISNULL(Text3,'')<>''", 1),
-    ],
-    "Push": [
-        ("配置 SMTKittingPushEnabled", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingPushEnabled'", 1),
-        ("配置 SMTKittingPushWXKey", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingPushWXKey'", 1),
-        ("配置 SMTKittingPushWorkCodes", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingPushWorkCodes'", 1),
     ],
 }
 

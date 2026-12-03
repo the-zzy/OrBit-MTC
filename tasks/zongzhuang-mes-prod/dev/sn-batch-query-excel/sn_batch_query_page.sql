@@ -747,6 +747,10 @@ EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchTime',         @Text1 = N
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchSite',         @Text1 = N'SnBatchSite',         @Text2 = N'站点';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchStatus',       @Text1 = N'SnBatchStatus',       @Text2 = N'状态';
 
+/* 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区整片空白）
+ * TextModule 必须是插件中文名（SysPlugIn.PluginName 原样），不是插件命令 SNBQ。 */
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SN批量查询MES并回填Excel', @Text1 = N'SN Batch Query MES and Backfill Excel', @Text2 = N'SN批量查询MES并回填Excel', @Text3 = N'SN批量查詢MES並回填Excel';
+
 PRINT N'[Step6] SysText 文案已保存';
 
 /* ============================================================

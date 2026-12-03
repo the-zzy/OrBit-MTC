@@ -173,7 +173,7 @@ BEGIN
         WHERE   L.MOId = @MOId
         AND     L.MachineNumber = @MachineNumber
         AND     L.Side = @Side
-        AND     L.ShiftDate = @ShiftDate
+        -- 2026-12-03：不做定时撤销管控 → 状态行可能跨班存在，轮次编号不再按班次分段
         AND     L.ConfirmSource = 'EMP_CANCEL';
 
         INSERT INTO dbo.SMTKittingReleaseLog
@@ -204,7 +204,7 @@ BEGIN
         WHERE   MOId = @MOId
         AND     MachineNumber = @MachineNumber
         AND     Side = @Side
-        AND     ShiftDate = @ShiftDate
+        -- 2026-12-03：不做定时撤销管控 → 未闭环 NG 可能挂在上一班，统一闭环（不限班次）
         AND     ClosureStatus = 1;
 
         ------------------------------------------------------------

@@ -3,6 +3,32 @@
 > 2026-11-25　目标库 `jiban-mes-prod`（基板正式）　开发库 `jiban-mes-test`
 > 交付目录 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`　详细说明见 `README.md`，设计见 `plan.md`，**测试步骤见 `TEST.md`**
 
+## 2026-12-03：门禁转真拦截 + 关掉定时撤销管控（**代码已改，正式库待重跑最后一批**）
+
+客户口径：「去掉影子模式，真拦截，有撤销功能，不慌」+ 需求8 第 3 项「关闭定时 7:30/18:30 撤销管控（不做）」。
+
+**已完成**
+- 影子模式关掉、总开关打开：`config/GateTurnOn.sql`（幂等）→ 正式库已跑，`SMTKittingGateEnabled=1`、`SMTKittingGateShadowMode=0`（已查库确认）。
+- 关掉定时撤销管控（三个过程）：
+  | 过程 | 原来 | 现在 |
+  |---|---|---|
+  | `PDA_SMTKittingGateCheck` | 状态行时间 < 班次重置点 → 自动放行 | 不再放行，**核对状态一直有效**到品质点 OK 或人工撤销 |
+  | `PDA_SMTKittingAudit` | 旧状态过重置点 → 补一条 `SYS_RESET` 重置流水 | 不再补重置流水 |
+  | `PDA_SMTKittingCancel` | 轮次编号、未闭环 NG 闭环都限本班次 | 不限班次（状态行跨班存在时也能正确撤销并闭环） |
+- 拦截口径（不变，已核对过）：**正常站位（正确换正确）拦**，异常站位放行去修；异常站位放行、其余拦截的判定在 `PDA_SMTKittingGateCheck.sql:132-149`。
+- 人工撤销通道已有：移动事务 `SMTKittingCancel`（`MBO100000197` / 方法 `KittingCancel`）→ 作废状态行 + 写 `EMP_CANCEL` 流水 + 未闭环 NG 置已闭环，撤销后门禁回到「未纳管」放行。
+
+**踩到的三个坑（都已修在脚本里）**
+1. `config/SysParameter.insert.sql` 里 `SMTKittingGateShadowMode` / `SMTKittingGateResetTimes` 的 `ELSE` 分支**每次跑 Core 都把值顶回去**（ShadowMode 被顶回 1 → 真拦截设置被冲掉）。已改成「已存在就不改值」。
+2. 撤销过程 `PDA_SMTKittingCancel` 在 **`Plugin` 分组**里，不在 `Core` → 只发 `Gate` 分组不会带上它。发布要用 **`-Feature Gate,Plugin`**。
+3. `verify.py` 新增 5 项检查（影子模式关 / 总开关开 / 三个过程含「不做定时撤销管控」标记）。
+
+**待办**
+- [ ] 正式库重跑：`deploy.ps1 -Env jiban-mes-prod -Feature Gate,Plugin -Verify` → 再跑一次 `scripts/proc_sql.ps1 -Env jiban-mes-prod -Action put -File config/GateTurnOn.sql`（保险）
+- [ ] 测试库同样补 `-Feature Plugin`（Cancel 过程还没装到测试库）
+- [ ] 文档：需求卡 `req8` 的口径/进展、`REPORT-QUMR.md` 待办清单同步
+
+
 ## 2026-12-03：查询报表 = 独立插件 + 查询元对象（**已发正式库**）
 
 客户口径：查询报表是**全新功能** —— 发布自己的插件（`SKRP`「SMT套料检查报表」）、自己的查询元对象（`SMTKittingAuditReport`），按钮全部新增（核对流水 / 未闭环NG / 按班汇总 / 按班推送）。
@@ -14,6 +40,8 @@
 - **已发库**：测试库 + 正式库 `jiban-mes-prod`（`deploy.ps1 -Feature Report -Verify`），自检 **23/23 PASS**（插件 SKRP、元对象、3 页签、14 条件、4 按钮、9 条文案、菜单行、撤销统计列）。
 - **已实测**（测试库造 1 条 `EMP_CANCEL` 撤销流水）：核对流水 32 行含该撤销记录（显示「品质撤销 / 已撤销」）；未闭环NG 4 行**不含**撤销记录（撤销后回到未纳管）；按班汇总 5 行含新增「撤销次数 / 撤销机台数」。
 - **2026-12-03 追加合并**：三个查询条件本来是同一套，页签从 3 个合并成 **1 个「套料核对记录」**，4 个按钮（核对流水 / 未闭环NG / 按班汇总 / 按班推送）共用 6 个条件，各按钮只取自己过程声明过的参数。迁移脚本 `config/Report_MigrateSingleGroup.sql` 幂等，测试库与正式库都已跑完，自检 0 FAIL。
+- **2026-12-03 换料门禁已发正式库（影子模式）**：`deploy.ps1 -Feature Gate` → `PDA_SMTCheckMLotInput2`（换料）已插门禁调用，`PDA_SMTCheckMLotInput`（上料）保持不插（11-27 决定）。开关 `SMTKittingGateEnabled=0`、`SMTKittingGateShadowMode=1` → **只写流水不拦，现场无感**；观察期统计「真拦会拦多少次、拦在哪些站位」。转真拦前要先填品质权限码 `SMTKittingGateAccessCode`（现为空）。回滚：`rollback.ps1 -Env jiban-mes-prod -Feature Gate`。自检 13/13 PASS。
+- **2026-12-03 企微推送不做**：客户决定不做推送 —— 报表里的「按班推送」按钮已删（正式库实测确认只剩核对流水 / 未闭环NG / 按班汇总 3 个），`deploy.ps1` 的 `Push` 功能分组已撤，测试库与正式库都已重跑、自检 0 FAIL。推送**过程** `PDA_SMTKittingShiftPushDoMethod` 保留（核对过程结束会调它，靠 `SMTKittingPushEnabled=0` 开关关着），以后要做推送打开开关即可。
 - **2026-12-03 QUMR 页签里只加 1 个按钮**：客户端 QUMR「套料/物料核对记录查询」页签里手工加的红框按钮「新套料记录管控查询」**库里没有这一行**（红字=没绑查询）。现已补上（序号 04，绑 `Query_SMTKittingAuditDoMethod` 薄包装过程，条件复用该页签已有的 DateFrom/DateTo/MOName，文案中英繁齐全）。两库已发，自检 0 FAIL；实测不传开始日期会被拦、正常区间出 32 行。
 - **2026-12-03 补插件名中英文**：客户端插件页「插件多语言翻译」区是空的 —— 少了 `SysText`（`TextOwner='[Public Text]'`、`TextModule=插件中文名`）那一行。已补 `Text1='SMT Kitting Audit Report'` / `Text2='SMT套料检查报表'` / `Text3='SMT套料檢查報表'`，模板 5.1 段同时改成 upsert（8 条文案，英文/简中/繁中都填）。两库已发，自检 0 FAIL。**规则已写进 skill**：`dev-plugin` 新增 §3.1 + 验收项，`dev-report-metadata` 自检清单加「界面标题都有中文」。
 - **2026-12-03 开始日期改必填**：三个取数过程不传开始日期直接返回 -1「请先选择开始日期!」，不查数据（不填等于查全量，数据量会爆）；另加跨度上限 1 年（超了报「查询跨度不能超过一年」）。实测：留空 / 起止颠倒 / 超一年 三种情况都被拦下，正常区间正常出数。两库已发，自检 0 FAIL。

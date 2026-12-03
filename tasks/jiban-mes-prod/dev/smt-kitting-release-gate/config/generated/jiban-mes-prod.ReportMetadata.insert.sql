@@ -189,10 +189,10 @@ CREATE TABLE #MtdMethod
 
 INSERT INTO #MtdMethod (Id, GrpName, MethodSequence, MethodName, SQLDoMethod, MainViewParameter)
 VALUES
-    ('SMM100000377', N'套料核对记录', '01', N'核对流水',   N'PDA_SMTKittingLogQueryDoMethod',          N'BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus'),
-    ('SMM100000378', N'套料核对记录', '02', N'未闭环NG',   N'PDA_SMTKittingOpenNGQueryDoMethod',        N'BeginDate,EndDate,MachineNumber,MOName'),
-    ('SMM100000379', N'套料核对记录', '03', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode,MOName'),
-    ('SMM10000037A', N'套料核对记录', '04', N'按班推送',   N'PDA_SMTKittingShiftPushDoMethod',         N'BeginDate,EndDate,ShiftCode');
+    ('SMM10000037C', N'套料核对记录', '01', N'核对流水',   N'PDA_SMTKittingLogQueryDoMethod',          N'BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus'),
+    ('SMM10000037D', N'套料核对记录', '02', N'未闭环NG',   N'PDA_SMTKittingOpenNGQueryDoMethod',        N'BeginDate,EndDate,MachineNumber,MOName'),
+    ('SMM10000037E', N'套料核对记录', '03', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode,MOName');
+-- 注：2026-12-03 客户决定**不做企微推送**，「按班推送」按钮已删（见 Report_MigrateSingleGroup.sql）
 
 DECLARE @j INT = 1;
 DECLARE @m INT = ( SELECT COUNT(*) FROM #MtdMethod );
@@ -266,15 +266,15 @@ CREATE TABLE #Txt
 
 INSERT INTO #Txt (Id, Module, Eng, Simp, Trad)
 VALUES
-    ('STX10000D9OA', N'BeginDate',     N'BeginDate',     N'开始日期', N'開始日期'),
-    ('STX10000D9OB', N'EndDate',       N'EndDate',       N'结束日期', N'結束日期'),
-    ('STX10000D9OC', N'ShiftCode',     N'ShiftCode',     N'班次',     N'班次'),
-    ('STX10000D9OD', N'MachineNumber', N'MachineNumber', N'机台编号', N'機台編號'),
-    ('STX10000D9OE', N'MOName',        N'MOName',        N'工单号',   N'工單號'),
-    ('STX10000D9OF', N'ResultStatus',  N'ResultStatus',  N'核对结论', N'核對結論'),
-    ('STX10000D9OG', N'套料核对记录',  N'SMTKittingAuditRecord', N'套料核对记录', N'套料核對記錄'),
+    ('STX10000D9OJ', N'BeginDate',     N'BeginDate',     N'开始日期', N'開始日期'),
+    ('STX10000D9OK', N'EndDate',       N'EndDate',       N'结束日期', N'結束日期'),
+    ('STX10000D9OL', N'ShiftCode',     N'ShiftCode',     N'班次',     N'班次'),
+    ('STX10000D9OM', N'MachineNumber', N'MachineNumber', N'机台编号', N'機台編號'),
+    ('STX10000D9ON', N'MOName',        N'MOName',        N'工单号',   N'工單號'),
+    ('STX10000D9OO', N'ResultStatus',  N'ResultStatus',  N'核对结论', N'核對結論'),
+    ('STX10000D9OP', N'套料核对记录',  N'SMTKittingAuditRecord', N'套料核对记录', N'套料核對記錄'),
     -- 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区就是空白）
-    ('STX10000D9OH', N'SMT套料检查报表', N'SMT Kitting Audit Report', N'SMT套料检查报表', N'SMT套料檢查報表');
+    ('STX10000D9OQ', N'SMT套料检查报表', N'SMT Kitting Audit Report', N'SMT套料检查报表', N'SMT套料檢查報表');
 
 DECLARE @t INT = 1;
 DECLARE @tn INT = ( SELECT COUNT(*) FROM #Txt );

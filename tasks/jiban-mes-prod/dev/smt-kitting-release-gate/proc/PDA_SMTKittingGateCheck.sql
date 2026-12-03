@@ -114,12 +114,15 @@ BEGIN
         AND     R.IsCancel = 0
         ORDER BY R.ModifyDate DESC;
 
-        -- 未纳管：无状态行 / 班次已过 / 贴片表已换 → 放行
+        -- 未纳管：无状态行 / 贴片表已换 → 放行
         IF ISNULL(@ReleaseId, '') = ''
             RETURN 0;
 
-        IF ISNULL(@ModifyDate, '1900-01-01') < @ResetTime
-            RETURN 0;
+        -- 2026-12-03 客户口径：**不做定时撤销管控**。
+        -- 原来这里按 07:30 / 18:30 班次重置点自动放行（等于每天两次把管控清掉），
+        -- 现在核对状态一直有效，直到品质点 OK（ReleaseStatus=2）或人工撤销（SMTKittingCancel）。
+        -- IF ISNULL(@ModifyDate, '1900-01-01') < @ResetTime
+        --     RETURN 0;
 
         IF ISNULL(@StateSMTMountId, '') <> '' AND ISNULL(@SMTMountId, '') <> ''
         AND @StateSMTMountId <> @SMTMountId

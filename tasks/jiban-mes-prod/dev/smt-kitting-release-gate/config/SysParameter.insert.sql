@@ -37,10 +37,9 @@ END;
 IF NOT EXISTS (SELECT 1 FROM dbo.SysParameter WHERE ParameterName = 'SMTKittingGateShadowMode')
 BEGIN
     INSERT INTO dbo.SysParameter (ParameterId, ParameterName, ParameterDescription, ParameterValue, Protected, CreateDate)
-    VALUES (@Id2, 'SMTKittingGateShadowMode', N'SMT套料门禁影子模式（1=只记录不拦截）', '1', 0, GETDATE());
+    VALUES (@Id2, 'SMTKittingGateShadowMode', N'SMT套料门禁影子模式（1=只记录不拦截；2026-12-03 起客户决定真拦截，值=0）', '1', 0, GETDATE());
 END
-ELSE
-    UPDATE dbo.SysParameter SET ParameterValue = '1', ModifyDate = GETDATE() WHERE ParameterName = 'SMTKittingGateShadowMode';
+-- ⚠️ 已存在就**不改值**（2026-12-03 之前这里会把值顶回 1，把客户的「真拦截」设置冲掉）
 GO
 
 DECLARE @Seq3 BIGINT = (SELECT COUNT(*) + 1 FROM dbo.SysParameter);
@@ -56,10 +55,9 @@ END;
 IF NOT EXISTS (SELECT 1 FROM dbo.SysParameter WHERE ParameterName = 'SMTKittingGateResetTimes')
 BEGIN
     INSERT INTO dbo.SysParameter (ParameterId, ParameterName, ParameterDescription, ParameterValue, Protected, CreateDate)
-    VALUES (@Id3, 'SMTKittingGateResetTimes', N'SMT套料门禁班次重置时点（逗号分隔）', '07:30,18:30', 0, GETDATE());
+    VALUES (@Id3, 'SMTKittingGateResetTimes', N'SMT套料门禁班次重置时点（**2026-12-03 起已停用**：不做定时撤销管控，核对状态有效到人工撤销）', '07:30,18:30', 0, GETDATE());
 END
-ELSE
-    UPDATE dbo.SysParameter SET ParameterValue = '07:30,18:30', ModifyDate = GETDATE() WHERE ParameterName = 'SMTKittingGateResetTimes';
+-- ⚠️ 已存在就**不改值**（这个参数已经没有任何过程在用，留着只作历史记录）
 GO
 
 DECLARE @Seq4 BIGINT = (SELECT COUNT(*) + 1 FROM dbo.SysParameter);

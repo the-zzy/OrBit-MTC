@@ -23,14 +23,24 @@ BEGIN
 END;
 
 -- 保留组：原来是「核对流水」，改名成「套料核对记录」
+-- 目标组：合并后叫「套料核对记录」；没合并过时旧名叫「核对流水」
+DECLARE @NeedMerge BIT = 0;
+
 SET @GrpId = '';
 SELECT TOP 1 @GrpId = g.MetadataFieldGroupId
 FROM dbo.SysMetadataFieldGroup g WITH (NOLOCK)
-WHERE g.MetadataId = @MtdId AND g.FieldGroupName = N'核对流水';
+WHERE g.MetadataId = @MtdId AND g.FieldGroupName = N'套料核对记录';
 IF ISNULL(@GrpId, '') = ''
 BEGIN
-    PRINT N'提示：没有旧组「核对流水」，可能已是合并后的结构，跳过';
-    RETURN;
+    SELECT TOP 1 @GrpId = g.MetadataFieldGroupId
+    FROM dbo.SysMetadataFieldGroup g WITH (NOLOCK)
+    WHERE g.MetadataId = @MtdId AND g.FieldGroupName = N'核对流水';
+    IF ISNULL(@GrpId, '') = ''
+    BEGIN
+        PRINT N'提示：既没有「套料核对记录」也没有「核对流水」，跳过';
+        RETURN;
+    END;
+    SET @NeedMerge = 1;
 END;
 
 SET @Old1 = '';
@@ -75,7 +85,19 @@ UPDATE dbo.SysMetadataMethod SET MethodSequence = '02' WHERE RTRIM(MetadataField
 UPDATE dbo.SysMetadataMethod SET MethodSequence = '03' WHERE RTRIM(MetadataFieldGroupId) = RTRIM(@GrpId) AND MethodName = N'按班汇总';
 UPDATE dbo.SysMetadataMethod SET MethodSequence = '04' WHERE RTRIM(MetadataFieldGroupId) = RTRIM(@GrpId) AND MethodName = N'按班推送';
 
--- 6. 自查
+-- 6. 2026-12-03 客户决定不做企微推送 → 删掉「按班推送」按钮和它的文案
+--    注意：推送**过程** PDA_SMTKittingShiftPushDoMethod 要留着 ——
+--    核对过程 PDA_SMTKittingAudit 结束时会调它（靠 SysParameter 的 SMTKittingPushEnabled 开关控制，默认 0 = 不推）。
+--    开关行也保留，方便以后要推送时打开。
+DELETE FROM dbo.SysMetadataMethod
+WHERE  RTRIM(MetadataFieldGroupId) = RTRIM(@GrpId)
+AND    MethodName = N'按班推送';
+
+DELETE FROM dbo.SysText
+WHERE  TextOwner = '[Public Text]'
+AND    TextModule = N'按班推送';
+
+-- 7. 自查
 SELECT g.MetadataFieldGroupId, g.FieldGroupSequence, g.FieldGroupName,
        (SELECT COUNT(*) FROM dbo.SysMetadataQuery q WHERE RTRIM(q.MetadataFieldGroupId) = RTRIM(g.MetadataFieldGroupId)) AS CondCount,
        (SELECT COUNT(*) FROM dbo.SysMetadataMethod mm WHERE RTRIM(mm.MetadataFieldGroupId) = RTRIM(g.MetadataFieldGroupId)) AS MethodCount

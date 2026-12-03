@@ -562,23 +562,21 @@ BEGIN
         AND     R.IsCancel = 0
         ORDER BY R.ModifyDate DESC;
 
-        -- 旧状态已过班次重置点 → 补一条 SYS_RESET 流水（记录重置前是 NG 还是 OK）
-        IF ISNULL(@OldReleaseId, '') <> '' AND ISNULL(@OldModifyDate, '1900-01-01') < @ResetTime
-        BEGIN
-            INSERT INTO dbo.SMTKittingReleaseLog
-            (
-                MOId, MachineNumber, Side, SMTMountId, ShiftDate, ShiftCode, RoundNo,
-                ConfirmSource, ConfirmOperator, ConfirmTime, ResultStatus, StatusBeforeReset, ClosureStatus,
-                SlotTotal, SlotOK, SlotMiss, SlotMismatch, SlotReplace, SlotDataIssue, AbnormalCount,
-                DurationSec, Remark, CreateDate
-            )
-            VALUES  (
-                @MOId, @MachineNumber, @Side, @OldReleaseId, @ShiftDate, @ShiftCode, 0,
-                'SYS_RESET', 'SYSTEM', GETDATE(), 0, @OldReleaseStatus, 0,
-                @SlotTotal, @SlotOK, @SlotMiss, @SlotMismatch, @SlotReplace, @SlotDataIssue, @AbnormalCount,
-                0, N'班次重置', GETDATE()
-            );
-        END;
+        -- 2026-12-03 客户口径：**不做定时撤销管控** → 不再按 07:30 / 18:30 补「班次重置」流水。
+        -- 核对状态一直有效，直到品质点 OK 或人工撤销（移动事务 SMTKittingCancel）。
+        -- 下面这段保留作历史参考（不再执行）：
+        -- IF ISNULL(@OldReleaseId, '') <> '' AND ISNULL(@OldModifyDate, '1900-01-01') < @ResetTime
+        -- BEGIN
+        --     INSERT INTO dbo.SMTKittingReleaseLog
+        --     ( MOId, MachineNumber, Side, SMTMountId, ShiftDate, ShiftCode, RoundNo,
+        --       ConfirmSource, ConfirmOperator, ConfirmTime, ResultStatus, StatusBeforeReset, ClosureStatus,
+        --       SlotTotal, SlotOK, SlotMiss, SlotMismatch, SlotReplace, SlotDataIssue, AbnormalCount,
+        --       DurationSec, Remark, CreateDate )
+        --     VALUES  ( @MOId, @MachineNumber, @Side, @OldReleaseId, @ShiftDate, @ShiftCode, 0,
+        --       'SYS_RESET', 'SYSTEM', GETDATE(), 0, @OldReleaseStatus, 0,
+        --       @SlotTotal, @SlotOK, @SlotMiss, @SlotMismatch, @SlotReplace, @SlotDataIssue, @AbnormalCount,
+        --       0, N'班次重置', GETDATE() );
+        -- END;
 
         -- 旧状态行作废（历史留在表里，不删）
         IF ISNULL(@OldReleaseId, '') <> ''

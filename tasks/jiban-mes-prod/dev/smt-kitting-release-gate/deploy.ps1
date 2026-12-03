@@ -36,7 +36,7 @@ param(
     [ValidateSet('jiban-mes-test', 'jiban-mes-prod')]
     [string]$Env,
 
-    [ValidateSet('Table', 'Core', 'Gate', 'UI', 'Plugin', 'Report', 'Push', 'All')]
+    [ValidateSet('Table', 'Core', 'Gate', 'UI', 'Plugin', 'Report', 'All')]
     [string[]]$Feature = @(),
 
     [switch]$All,
@@ -126,12 +126,7 @@ $features = [ordered]@{
             'generated:config/ReportInQUMR.insert.sql.tpl:config/generated/$Env.ReportInQUMR.insert.sql'
         )
     }
-    Push = @{
-        DependsOn = @('Core')
-        Steps = @(
-            'literal:config/SysParameter.Push.insert.sql'
-        )
-    }
+    # Push = 企微推送 —— 2026-12-03 客户决定**不做**，功能分组已撤（配置与过程留在库里不动）
 }
 
 # ------------------------------------------------------------------
@@ -150,7 +145,7 @@ if ($List) {
         }
     }
     Write-Host ""
-    Write-Host "执行顺序（依赖在前）: Table -> Core -> Gate/UI/Plugin/Report/Push"
+    Write-Host "执行顺序（依赖在前）: Table -> Core -> Gate/UI/Plugin/Report"
     exit 0
 }
 
@@ -164,7 +159,7 @@ elseif ($Feature.Count -gt 0) {
     $selected = @($Feature)
 }
 else {
-    throw '指定 -Feature <Table|Core|Gate|UI|Plugin|Report|Push|All> 或 -All'
+    throw '指定 -Feature <Table|Core|Gate|UI|Plugin|Report|All> 或 -All'
 }
 
 # 展开依赖

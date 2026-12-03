@@ -453,3 +453,18 @@ csc.exe @build.rsp    # 必须用响应文件，Git Bash 下 /nologo /r: 会被�
 实现只在客户端脚本（`ObjectScript.cs`），服务端不动：新增 `PickExportColumns()` + `OnExportAll/OnExportNone/OnExportInvert/OnExportOk/OnExportCancel` 五个事件处理（老版 C# 编译器不吃 lambda，事件一律挂具名方法）。
 
 离线编译**零错误**；测试库 ObjectScript 已重写（脚本长度随改动增加），`deploy/03_object_script.sql` 已重新生成。
+
+## 插件多语言翻译（2026-12-03 补）
+
+客户端插件管理页底部「插件多语言翻译」区读 `SysText` 里 `TextOwner='[Public Text]'` + `TextModule=插件中文名` 的行。
+本对象原先只有 `TextModule='SnBatchQuery'`（对象名）那一行，客户端读不到 → 翻译区空白。
+
+已补（正式库 `STX10000BA5S`，测试库同步）：
+
+| TextModule | Text1（英文） | Text2（简） | Text3（繁） |
+|---|---|---|---|
+| SN批量查询MES并回填Excel | SN Batch Query MES and Backfill Excel | SN批量查询MES并回填Excel | SN批量查詢MES並回填Excel |
+
+- 修复脚本：`deploy/fix_plugin_multilang.sql`（幂等）
+- 同一条 EXEC 已折进 `sn_batch_query_page.sql` 的 Step 6，重跑部署不会再掉
+- 其它插件的历史欠账清单见 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/config/PLUGIN-MULTILANG-BACKLOG.md`

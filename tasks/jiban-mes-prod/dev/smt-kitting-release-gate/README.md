@@ -43,7 +43,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-pr
 | `UI` | 移动事务对象 + PDA/PC 两处挂载（ID 按目标库实时生成） | `Core` |
 | `Plugin` | 新插件 `SMTK` + 撤销核对页面（移动事务 `SMTKittingCancel`） | `Core` `UI` |
 | `Report` | 3 个报表取数过程 + 查询元对象（3 个页签） | `Table` |
-| `Push` | 推送配置项（群机器人 Key 等） | `Core` |
+| `Push` | **已撤**：2026-12-03 客户决定不做企微推送 | — |
 
 `Core` 里的推送过程跟核对过程是绑的（核对结束会调它推上一班），所以归在 `Core` 而不是 `Push`。
 

@@ -191,8 +191,8 @@ INSERT INTO #MtdMethod (Id, GrpName, MethodSequence, MethodName, SQLDoMethod, Ma
 VALUES
     ('{{SMM_ID1}}', N'套料核对记录', '01', N'核对流水',   N'PDA_SMTKittingLogQueryDoMethod',          N'BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus'),
     ('{{SMM_ID2}}', N'套料核对记录', '02', N'未闭环NG',   N'PDA_SMTKittingOpenNGQueryDoMethod',        N'BeginDate,EndDate,MachineNumber,MOName'),
-    ('{{SMM_ID3}}', N'套料核对记录', '03', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode,MOName'),
-    ('{{SMM_ID4}}', N'套料核对记录', '04', N'按班推送',   N'PDA_SMTKittingShiftPushDoMethod',         N'BeginDate,EndDate,ShiftCode');
+    ('{{SMM_ID3}}', N'套料核对记录', '03', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode,MOName');
+-- 注：2026-12-03 客户决定**不做企微推送**，「按班推送」按钮已删（见 Report_MigrateSingleGroup.sql）
 
 DECLARE @j INT = 1;
 DECLARE @m INT = ( SELECT COUNT(*) FROM #MtdMethod );

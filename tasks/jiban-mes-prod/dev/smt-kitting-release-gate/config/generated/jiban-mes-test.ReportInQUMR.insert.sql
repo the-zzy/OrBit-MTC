@@ -47,7 +47,7 @@ BEGIN
          QuerySummaryField, QueryMargedField, IsShowRowIndex, IsPrintMethod, IsPreview,
          IsShowDataSetWindow, AccessCode, DialogParameter, UDialogParameter, Protected, CreateDate)
     VALUES
-        ('SMM100000379', @GrpId, '04', N'新套料记录管控查询', 'Query_SMTKittingAuditDoMethod',
+        ('SMM10000037D', @GrpId, '04', N'新套料记录管控查询', 'Query_SMTKittingAuditDoMethod',
          'DateFrom,DateTo,MOName', 1, 0, 0,
          '', 0, 0, '', '',
          '', '', 0, 0, 1,
@@ -63,7 +63,7 @@ BEGIN
     INSERT INTO dbo.SysText
         (SysTextId, TextOwner, TextModule, Text1, Text2, Text3, CreateDate, Protected)
     VALUES
-        ('STX10000D9DO', '[Public Text]', N'新套料记录管控查询',
+        ('STX10000D9DX', '[Public Text]', N'新套料记录管控查询',
          N'SMT Kitting Control Query', N'新套料记录管控查询', N'新套料記錄管控查詢', GETDATE(), 0);
 END;
 
