@@ -1,0 +1,65 @@
+{
+  "phase": "video",
+  "status": "PASS",
+  "startedAt": "2026-12-03T14:15:20+0800",
+  "firstFrameAt": "2026-12-03T14:15:20+0800",
+  "firstFrameEpoch": 1796278520.637,
+  "finishedAt": "2026-12-03T14:15:39+0800",
+  "durationMs": 18109,
+  "frames": 146,
+  "fpsTarget": 8,
+  "fpsEffective": 8.06,
+  "width": 1280,
+  "height": 762,
+  "videoPath": "E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\run-empty-order\\recording.mp4",
+  "posterPath": "E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\run-empty-order\\poster.png",
+  "file": "run-empty-order/recording.mp4",
+  "poster": "run-empty-order/poster.png",
+  "bytes": 57346,
+  "captureMethod": "PrintWindow(flags=2)",
+  "window": {
+    "hwnd": 924154,
+    "title": "OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)",
+    "rect": [
+      2040,
+      -77,
+      3496,
+      791
+    ]
+  },
+  "ffmpeg": "E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "stopReason": "max-seconds",
+  "notes": [
+    "前台窗口未变化（录制前=录制后）：hwnd=262994 title='OrBit 工作台 和另外 3 个页面 - 用户配置 1 - Microsoft\\u200b Edge'"
+  ],
+  "logs": [
+    "[14:15:20] 录像开始：out-dir=E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\run-empty-order",
+    "[14:15:20] 前台窗口（录制前）：hwnd=262994 title='OrBit 工作台 和另外 3 个页面 - 用户配置 1 - Microsoft\\u200b Edge'",
+    "[14:15:20] ffmpeg：E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe [imageio-ffmpeg] ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "[14:15:20] 目标窗口：hwnd=924154 title='OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)' rect=[2040, -77, 3496, 791] minimized=False pid=15804",
+    "[14:15:20] 录像裁剪：mode=off left=0.0 top=0.0 right=1.0 bottom=1.0",
+    "[14:15:20] 抓帧线程启动：目标 8fps、max-width=1280、首帧等待 ≤20s",
+    "[14:15:20] 已写 .ready：1280x762 hwnd=924154",
+    "[14:15:22] progress frame=17 instFps=7.94 fail=0 elapsed=2.2s",
+    "[14:15:24] progress frame=33 instFps=8.00 fail=0 elapsed=4.2s",
+    "[14:15:26] progress frame=49 instFps=8.00 fail=0 elapsed=6.2s",
+    "[14:15:28] progress frame=65 instFps=8.00 fail=0 elapsed=8.2s",
+    "[14:15:30] progress frame=81 instFps=7.94 fail=0 elapsed=10.2s",
+    "[14:15:32] progress frame=97 instFps=8.00 fail=0 elapsed=12.2s",
+    "[14:15:34] progress frame=113 instFps=8.00 fail=0 elapsed=14.2s",
+    "[14:15:36] progress frame=129 instFps=8.00 fail=0 elapsed=16.2s",
+    "[14:15:38] 停止抓帧：stopReason=max-seconds",
+    "[14:15:38] 编码：frames=146 真实时长=18.109s -> -framerate 8.062（播放时长≈18.11s）",
+    "[14:15:38] ffmpeg E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe -y -hide_banner -loglevel error -nostdin -framerate 8.062289 -start_number 1 -i E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\run-empty-order\\frames\\f%06d.jpg -vf format=yuv420p -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -color_range tv -movflags +faststart E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\run-empty-order\\recording.mp4",
+    "[14:15:39] 编码完成：recording.mp4 57346 bytes",
+    "[14:15:39] poster：poster.png（来自第 73 帧）",
+    "[14:15:39] 结束：status=PASS stopReason=max-seconds frames=146 durationMs=18109"
+  ],
+  "crop": {
+    "mode": "off",
+    "left": 0.0,
+    "top": 0.0,
+    "right": 1.0,
+    "bottom": 1.0
+  }
+}

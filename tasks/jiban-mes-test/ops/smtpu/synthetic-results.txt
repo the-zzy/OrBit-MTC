@@ -1,0 +1,22 @@
+﻿已将数据库上下文更改为 "tempdb"。
+Scenario|Expected|Actual|ExpectedLog|ActualLog|ExpectedMessage|ActualMessage|Result
+--------|--------|------|-----------|---------|---------------|-------------|------
+KIT-01 disabled|0|0|0|0|||PASS
+KIT-02 blank slot|0|0|0|0|||PASS
+KIT-03 missing order|0|0|0|0|||PASS
+KIT-04 no release row|0|0|0|0|||PASS
+KIT-05 old shift|0|0|0|0|||PASS
+KIT-06 changed mount|0|0|0|0|||PASS
+KIT-07 approved|0|0|0|0|||PASS
+KIT-08 repair slot|0|0|0|0|||PASS
+KIT-09 pending QA|1|1|0|0|等待品质点 OK|该机台套料已核对无异常，等待品质点 OK 放行。当前站位 [111] 暂不允许上料。|PASS
+KIT-10 NG other slot|1|1|0|0|该机台套料未通过|该机台套料未通过（异常 1 处），仅允许处理异常站位。当前站位 [111] 不在异常清单内，请先完成套料核对。|PASS
+KIT-11 shadow|0|0|1|1|||PASS
+PCB-01 B bypass|0|0|0|0|验证通过|ServerMessage:验证通过|PASS
+PCB-02 blank order|-1|-1|0|0|工单号不能为空|ServerMessage:工单号不能为空|PASS
+PCB-03 blank order id|-1|-1|0|0|工单ID不能为空|ServerMessage:工单ID不能为空|PASS
+PCB-04 no B production|0|0|0|0|验证通过|ServerMessage:验证通过|PASS
+PCB-05 no qualified check|-1|-1|0|0|未进行核验|ServerMessage:该工单B面已生产，但未进行核验，请先完成B面核验后再生产A面|PASS
+PCB-06 expired check|-1|-1|0|0|核验已过期|ServerMessage:核验已过期（超过4小时），请重新进行B面核验。上次核验时间：2026-12-03 10:26:46|PASS
+PCB-07 valid check|0|0|0|0|验证通过|ServerMessage:验证通过|PASS
+PCB-08 canceled check|-1|-1|0|0|未进行核验|ServerMessage:该工单B面已生产，但未进行核验，请先完成B面核验后再生产A面|PASS

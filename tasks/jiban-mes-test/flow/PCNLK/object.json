@@ -1,0 +1,16 @@
+{
+  "plant": "jiban",
+  "source": "jiban-mes-test",
+  "command": "PCNLK",
+  "name": "PCN首件锁定管理",
+  "application": "MES",
+  "channel": "PC",
+  "kind": "移动事务对象",
+  "objects": [
+    {
+      "id": "MBO10000018U",
+      "name": "PCNLockManage",
+      "text": "PCN首件锁定管理"
+    }
+  ]
+}

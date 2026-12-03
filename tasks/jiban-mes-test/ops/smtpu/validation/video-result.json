@@ -1,0 +1,67 @@
+{
+  "phase": "video",
+  "status": "PASS",
+  "startedAt": "2026-12-03T13:57:10+0800",
+  "firstFrameAt": "2026-12-03T13:57:10+0800",
+  "firstFrameEpoch": 1796277430.977,
+  "finishedAt": "2026-12-03T13:57:33+0800",
+  "durationMs": 22110,
+  "frames": 170,
+  "fpsTarget": 8,
+  "fpsEffective": 7.69,
+  "width": 1280,
+  "height": 762,
+  "videoPath": "E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\validation\\recording.mp4",
+  "posterPath": "E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\validation\\poster.png",
+  "file": "validation/recording.mp4",
+  "poster": "validation/poster.png",
+  "bytes": 60594,
+  "captureMethod": "PrintWindow(flags=2)",
+  "window": {
+    "hwnd": 924154,
+    "title": "OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)",
+    "rect": [
+      2040,
+      -77,
+      3496,
+      791
+    ]
+  },
+  "ffmpeg": "E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "stopReason": "max-seconds",
+  "notes": [
+    "前台窗口/标题有变化：录制前 hwnd=924154 title='OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)' → 录制后 hwnd=133544 title='企业微信'（本脚本只读前台句柄，不做任何前台/聚焦操作）"
+  ],
+  "logs": [
+    "[13:57:10] 录像开始：out-dir=E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\validation",
+    "[13:57:10] 前台窗口（录制前）：hwnd=924154 title='OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)'",
+    "[13:57:10] ffmpeg：E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe [imageio-ffmpeg] ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "[13:57:10] 目标窗口：hwnd=924154 title='OrBit Browser+ (X86) [MODELING] (SMTPU[MOBILETXN:SMT上料]-SMTPU)' rect=[2040, -77, 3496, 791] minimized=False pid=15804",
+    "[13:57:10] 录像裁剪：mode=off left=0.0 top=0.0 right=1.0 bottom=1.0",
+    "[13:57:10] 抓帧线程启动：目标 8fps、max-width=1280、首帧等待 ≤20s",
+    "[13:57:11] 已写 .ready：1280x762 hwnd=924154",
+    "[13:57:13] progress frame=17 instFps=8.00 fail=0 elapsed=2.2s",
+    "[13:57:15] progress frame=33 instFps=8.00 fail=0 elapsed=4.2s",
+    "[13:57:17] progress frame=49 instFps=7.94 fail=0 elapsed=6.2s",
+    "[13:57:19] progress frame=65 instFps=8.00 fail=0 elapsed=8.2s",
+    "[13:57:21] progress frame=73 instFps=4.00 fail=0 elapsed=10.2s",
+    "[13:57:23] progress frame=89 instFps=8.00 fail=0 elapsed=12.2s",
+    "[13:57:25] progress frame=105 instFps=7.94 fail=0 elapsed=14.2s",
+    "[13:57:27] progress frame=121 instFps=8.00 fail=0 elapsed=16.2s",
+    "[13:57:29] progress frame=137 instFps=8.00 fail=0 elapsed=18.2s",
+    "[13:57:31] progress frame=153 instFps=8.00 fail=0 elapsed=20.2s",
+    "[13:57:33] 停止抓帧：stopReason=max-seconds",
+    "[13:57:33] 编码：frames=170 真实时长=22.110s -> -framerate 7.689（播放时长≈22.11s）",
+    "[13:57:33] ffmpeg E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe -y -hide_banner -loglevel error -nostdin -framerate 7.688829 -start_number 1 -i E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\validation\\frames\\f%06d.jpg -vf format=yuv420p -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -color_range tv -movflags +faststart E:\\OrBitMES\\tasks\\jiban-mes-test\\ops\\smtpu\\validation\\recording.mp4",
+    "[13:57:33] 编码完成：recording.mp4 60594 bytes",
+    "[13:57:33] poster：poster.png（来自第 85 帧）",
+    "[13:57:33] 结束：status=PASS stopReason=max-seconds frames=170 durationMs=22110"
+  ],
+  "crop": {
+    "mode": "off",
+    "left": 0.0,
+    "top": 0.0,
+    "right": 1.0,
+    "bottom": 1.0
+  }
+}

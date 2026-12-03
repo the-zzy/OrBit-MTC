@@ -1,0 +1,20 @@
+{
+  "hwnd": 924154,
+  "title": "OrBit Browser+ (X86) [MODELING]",
+  "width": 1280,
+  "height": 762,
+  "ffmpeg": "E:\\OrBitMES\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "startedAt": "2026-12-03T13:55:37+0800",
+  "firstFrameAt": "",
+  "firstFrameEpoch": 0.0,
+  "pid": 34560,
+  "fps": 8,
+  "crop": {
+    "mode": "off",
+    "left": 0.0,
+    "top": 0.0,
+    "right": 1.0,
+    "bottom": 1.0
+  },
+  "cropPixels": []
+}
