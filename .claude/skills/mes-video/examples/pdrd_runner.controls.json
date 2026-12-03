@@ -1,0 +1,13 @@
+{
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "取消": {"slot": 5, "count": 9}
+  },
+  "输入框": {
+    "采集项名称": {"below": "采集项名称", "type": "ControlType.Edit"},
+    "备注": {"below": "备注", "type": "ControlType.Edit"}
+  },
+  "值列表": {
+    "产品类别": {"below": "产品类别", "type": "ControlType.ComboBox"}
+  }
+}

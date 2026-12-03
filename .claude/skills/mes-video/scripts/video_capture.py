@@ -1448,6 +1448,43 @@ def cmd_record(args) -> int:
     return finish("PASS", reason, 0)
 
 
+def cmd_snapshot(args) -> int:
+    """将已核验测试客户端中的一个窗口保存为 PNG。"""
+    import io
+    import orbit_smoke as smoke
+
+    candidates = [(window, env) for window, env, confidence, stage in smoke.test_windows()
+                  if env == args.env and stage == "test" and confidence == "high"
+                  and (args.main_hwnd is None or window["hwnd"] == args.main_hwnd)]
+    if len(candidates) != 1:
+        print(f"[FAIL] 截图需要唯一可核验的测试主窗，当前匹配 {len(candidates)} 个")
+        return 1
+    client = smoke.Client(*candidates[0])
+    hwnd = args.hwnd or client.hwnd
+    try:
+        client.validate()
+        if hwnd not in smoke.drive._proc_windows(client.pid):
+            raise RuntimeError("截图窗口不属于已核验测试客户端，或当前不可见")
+        previous = _set_thread_dpi_unaware()
+        try:
+            img, _, _ = _grab_window(hwnd)
+        finally:
+            _restore_thread_dpi(previous)
+        out = Path(args.out).resolve()
+        if out.suffix.lower() != ".png":
+            raise ValueError("截图路径必须以 .png 结尾")
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("xb") as f:
+            f.write(buf.getvalue())
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"[FAIL] 截图失败：{error}")
+        return 1
+    print(f"[OK] 截图 {img.width}x{img.height} {out}")
+    return 0
+
+
 # ---------------------------------------------------------------- CLI
 def _build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
@@ -1455,13 +1492,19 @@ def _build_parser() -> argparse.ArgumentParser:
         description="zhuo-e2e-test 录像阶段：后台 PrintWindow 抓帧 + ffmpeg 编码 MP4（不切前台）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    sub = ap.add_subparsers(dest="cmd", required=True, metavar="{probe,record}")
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="{probe,record,snapshot}")
 
     p = sub.add_parser("probe", help="自检：窗口列表 / ffmpeg / PrintWindow 抓帧；输出 JSON")
     p.add_argument("--window-re", default=DEFAULT_WINDOW_RE,
                    help=f"窗口标题正则（默认 {DEFAULT_WINDOW_RE!r}）")
     p.add_argument("--hwnd", type=int, default=None, help="直接指定窗口句柄")
     p.add_argument("--json", action="store_true", help="输出单行 JSON（便于管道/脚本读取）")
+
+    snap = sub.add_parser("snapshot", help="核验测试环境后后台保存 PNG 截图")
+    snap.add_argument("--env", required=True, help="测试环境名称")
+    snap.add_argument("--out", required=True, help="新建 PNG 文件的路径")
+    snap.add_argument("--main-hwnd", type=int, help="多开时指定测试主窗口句柄")
+    snap.add_argument("--hwnd", type=int, help="默认主窗口，也可指定同进程的可见弹窗")
 
     r = sub.add_parser("record", help="后台录一段 MP4（PrintWindow 抓帧，不切前台）")
     r.add_argument("--window-re", default=DEFAULT_WINDOW_RE,
@@ -1501,6 +1544,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _validate_args(args) -> int:
     """参数范围校验：返回 0 通过，否则 2。正则非法同样算用法错。"""
+    if args.cmd == "snapshot":
+        return 0
     try:
         _compile_re(args.window_re)
     except re.error as err:
@@ -1538,6 +1583,8 @@ def main(argv=None) -> int:
         return bad
     if args.cmd == "probe":
         return cmd_probe(args)
+    if args.cmd == "snapshot":
+        return cmd_snapshot(args)
     if getattr(args, "seconds", None) is not None:
         args.max_seconds = float(args.seconds)   # 单开录像：--seconds 是 --max-seconds 的简写
     return cmd_record(args)

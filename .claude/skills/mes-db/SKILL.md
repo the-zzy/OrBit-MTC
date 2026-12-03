@@ -23,7 +23,7 @@ description: >-
 
 ## 执行名
 
-查表是 `query`，看存储过程是 `procedure`，执行存储过程是 `execute`。工具全名是 `mcp__{MCP名}__{动作}`，例如 `mcp__jiban-mes-test__query`。表里没有的动作，这个库就没有那个工具。
+查表是 `query`，看存储过程是 `procedure`，执行存储过程是 `execute`。工具全名是 `mcp__{MCP名}__{动作}`，例如 `mcp__jiban-mes-test__query`。以下列出常用动作，当前注册以 `.mcp.json`、`db/catalog/<MCP名>` 和会话工具清单为准。服务端启动时会为支持 `query` 的库注册 `list_tables` 和 `describe_table`。
 
 | 环境 | MCP | 可用动作 |
 |---|---|---|
@@ -35,6 +35,8 @@ description: >-
 | 光元 MES 正式 | `guangyuan-mes-prod` | `query` |
 | 光元 WMS 正式 | `guangyuan-wms-prod` | `query` `procedure` `execute` |
 | 数码 MES 正式 | `shuma-mes-prod` | `query` |
+| 墨西哥 MES 正式 | `mexico-mes-prod` | `query` `procedure` |
+| 越南 MES 正式 | `vietnam-mes-prod` | `query` `procedure` |
 
 ## 调用
 
@@ -47,6 +49,10 @@ description: >-
 3. 要查另一套库，换 MCP，不在参数里改地址或库名。
 4. 别用其他对话里的库。这个对话查哪套，就只调哪套。
 5. 默认账号是 `AIAssistant`；数码 MES 正式使用 `zhuozy`。凭据在 `secrets/{MCP名}.env`，不读进对话。
+
+工具未出现或报找不到时，按当前客户端的工具清单核对服务器和动作。工具支持按需发现时，先发现该库的工具，再核对服务器是否获批、已启动，以及当前档位是否开放该动作。保留用户选定的目标库。若只是核对元数据，优先使用同库的 `scripts/query_meta.ps1` 对应只读动作。
+
+过程报找不到或参数不匹配时，先用同库的 `procedure` 或 `query_meta.ps1 -Action proc -Key schema.过程名` 核对定义。按实际签名确认参数名、默认值和 OUTPUT 方向，再按本项目的 [MCP 参数规则](../../rules/mcp-execute-params.md) 决定执行方式。遇到超时或断线，先确认原调用是否结束及写入是否已提交，再决定后续动作。
 
 架构表（`SysPlugIn`、`SysMetadata`、`MESTxnObject`、`MobileObject` 等）字段固定，快速查询用 `mes-meta-query` 技能和只读脚本 `scripts/query_meta.ps1`，不经过 MCP。
 

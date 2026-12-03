@@ -1,0 +1,17 @@
+{
+  "日期": {
+    "开始日期": {"below": "开始日期", "type": "ControlType.Edit"},
+    "结束日期": {"below": "结束日期", "type": "ControlType.Edit"}
+  },
+  "输入框": {
+    "订单号": {"below": "订单号", "type": "ControlType.Edit"},
+    "工单号": {"below": "工单号", "type": "ControlType.Edit"},
+    "批号": {"below": "批号", "type": "ControlType.Edit"}
+  },
+  "元对象按钮": {
+    "查询": {"name": "查询", "type": "ControlType.Button"}
+  },
+  "查询结果": {
+    "结果表": {"id": "Data Area", "type": "ControlType.Custom"}
+  }
+}

@@ -1,0 +1,4 @@
+LABEL='我的测试环境'
+STAGE=test
+HOST=192.0.2.10
+DB=ExampleTest

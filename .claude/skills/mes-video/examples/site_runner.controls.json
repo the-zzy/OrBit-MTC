@@ -1,0 +1,13 @@
+{
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "取消": {"slot": 5, "count": 9}
+  },
+  "值列表": {
+    "工厂": {"below": "工厂", "type": "ControlType.ComboBox"}
+  },
+  "布尔": {
+    "是否激活": {"below": "是否激活", "type": "ControlType.CheckBox"},
+    "是否移动料车": {"below": "是否移动料车", "type": "ControlType.CheckBox"}
+  }
+}

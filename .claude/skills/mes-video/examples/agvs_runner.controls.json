@@ -1,0 +1,12 @@
+{
+  "查询结果": {
+    "AGV路线列表": {"id": "Data Area", "type": "ControlType.Custom"}
+  },
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "取消": {"slot": 5, "count": 9}
+  },
+  "值列表": {
+    "场地": {"below": "场地", "type": "ControlType.ComboBox"}
+  }
+}

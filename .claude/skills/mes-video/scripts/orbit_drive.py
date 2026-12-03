@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
+import os
 import re
 import subprocess
 import sys
@@ -650,11 +651,23 @@ def tcp_remote_ips(pid: int) -> list:
     return ips
 
 
+def catalog_directory() -> Path:
+    configured = os.environ.get("ORBIT_MES_CATALOG_DIR")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    for parent in Path(__file__).resolve().parents:
+        catalog = parent / "db" / "catalog"
+        if catalog.is_dir():
+            return catalog
+    return Path(__file__).resolve().parents[1] / "catalog"
+
+
 def catalog_info(env: str) -> dict:
     """读 db/catalog/{env} 的展示字段（不含任何凭据）。"""
-    root = Path(__file__).resolve().parents[4]
-    path = root / "db" / "catalog" / env
-    if not env or not path.is_file():
+    if not env or Path(env).name != env:
+        return {}
+    path = catalog_directory() / env
+    if not path.is_file():
         return {}
     out: dict = {}
     for line in _read_text(path).splitlines():
@@ -667,8 +680,7 @@ def catalog_info(env: str) -> dict:
 
 def catalog_index() -> list:
     """db/catalog/ 下所有环境的 {env,LABEL,STAGE,HOST,DB}。"""
-    root = Path(__file__).resolve().parents[4]
-    d = root / "db" / "catalog"
+    d = catalog_directory()
     out: list = []
     if not d.is_dir():
         return out
@@ -693,11 +705,17 @@ def map_by_status(ip: str, db: str) -> tuple:
     if not ip and not db:
         return "", "low", "状态栏没读到 IP(库名)"
     entries = catalog_index()
+    exact = [entry for entry in entries
+             if entry.get("HOST") == ip and entry.get("DB", "").casefold() == db.casefold()
+             and db]
+    if len(exact) == 1:
+        env = exact[0]["env"]
+        return env, "high", f"状态栏 {ip}({db}) → {env}"
+    if len(exact) > 1:
+        return "", "low", f"状态栏 {ip}({db}) 匹配了多个环境"
     for e in entries:
         if e.get("HOST") == ip:
-            ok = bool(db) and e.get("DB", "").lower() == db.lower()
-            return (e["env"], "high" if ok else "medium",
-                    f"状态栏 {ip}({db}) → {e['env']}" + ("" if ok else "（库名未核对上）"))
+            return e["env"], "medium", f"状态栏 {ip}({db}) → {e['env']}（库名未核对上）"
     for e in entries:
         if db and e.get("DB", "").lower() == db.lower():
             return e["env"], "medium", f"状态栏库名 {db} → {e['env']}（IP {ip} 不在 catalog）"
@@ -985,7 +1003,30 @@ def _filter_box(a: dict) -> dict | None:
     return find_filter_box(a["hwnd"], a["rect"])
 
 
-def _do_filter(a: dict, text: str, foreground: bool = False) -> int:
+def _text_message(hwnd, message, length, buffer):
+    result = ctypes.c_size_t()
+    send = ctypes.windll.user32.SendMessageTimeoutW
+    send.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p,
+                     ctypes.c_uint, ctypes.c_uint, ctypes.POINTER(ctypes.c_size_t)]
+    send.restype = ctypes.c_ssize_t
+    if send(hwnd, message, length, ctypes.byref(buffer), 2, 1000, ctypes.byref(result)):
+        return result.value
+    return None
+
+
+def _set_input_text(hwnd: int, text: str) -> bool:
+    buffer = ctypes.create_unicode_buffer(text)
+    return bool(_text_message(hwnd, win32con.WM_SETTEXT, 0, buffer))
+
+
+def _input_text(hwnd: int) -> str:
+    buffer = ctypes.create_unicode_buffer(512)
+    if _text_message(hwnd, win32con.WM_GETTEXT, len(buffer), buffer) is None:
+        return ""
+    return buffer.value
+
+
+def _do_filter(a: dict, text: str, foreground: bool = False, verify: bool = False) -> int:
     """在左下角查找框输入 text 并回车。"""
     # 刚切页时控件树还没建完，重试几次再放弃
     box = None
@@ -1000,8 +1041,20 @@ def _do_filter(a: dict, text: str, foreground: bool = False) -> int:
     edit = box["hwnd"]
     if not foreground:
         print(f"[drive] 后台输入查找框 {edit} 文本 {text!r}")
-        bg_type(edit, text)
+        if verify:
+            if edit == box["combo"]:
+                print("[drive] 无法确认查找框的编辑控件")
+                return 1
+            win32gui.SendMessage(edit, 0xB1, 0, -1)  # EM_SETSEL：替换整段输入
+            bg_type(edit, text, clear=0)
+        else:
+            bg_type(edit, text)
         time.sleep(0.3)
+        if verify:
+            actual = _input_text(edit) or _input_text(box["combo"])
+            if actual.rstrip() != text.rstrip():
+                print(f"[drive] 查找框回读不符，实际 {actual!r}，停止回车")
+                return 1
         _post_char(edit, 0x0D)
         time.sleep(0.8)
         print(f"[drive] 查找框已输入 {text!r} 并回车")

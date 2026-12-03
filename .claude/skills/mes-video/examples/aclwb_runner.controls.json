@@ -1,0 +1,16 @@
+{
+  "日期": {
+    "开始日期": {"below": "开始日期", "type": "ControlType.Edit"},
+    "结束日期": {"below": "结束日期", "type": "ControlType.Edit"}
+  },
+  "输入框": {
+    "设备资产条码": {"below": "设备资产条码", "type": "ControlType.Edit"},
+    "负载编码": {"below": "负载编码", "type": "ControlType.Edit"}
+  },
+  "元对象按钮": {
+    "汇总查询": {"name": "汇总查询", "type": "ControlType.Button", "feedback": "查询成功"}
+  },
+  "查询结果": {
+    "结果表": {"id": "Data Area", "type": "ControlType.Custom"}
+  }
+}

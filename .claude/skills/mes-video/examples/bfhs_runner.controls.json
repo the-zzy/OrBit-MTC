@@ -1,0 +1,18 @@
+{
+  "查询结果": {
+    "配置列表": {"id": "Data Area", "type": "ControlType.Custom"}
+  },
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "取消": {"slot": 5, "count": 9}
+  },
+  "输入框": {
+    "控制类型": {"below": "控制类型", "type": "ControlType.Edit"},
+    "控制值": {"below": "控制值", "type": "ControlType.Edit"},
+    "老化时间(小时)": {"below": "老化时间(小时)", "type": "ControlType.Edit"},
+    "备注": {"below": "备注", "type": "ControlType.Edit"}
+  },
+  "布尔": {
+    "启动否": {"below": "启动否", "type": "ControlType.CheckBox"}
+  }
+}

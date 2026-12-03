@@ -3,7 +3,7 @@ name: claude-code-config
 description: >-
   管 Claude Code 和 OrBit 工作台自身的配置：CLAUDE.md 记忆文件、.claude/ 目录（settings、skills、agents、rules、hooks、output-styles）、
   .mcp.json 的数据库连接、权限、statusLine、插件。用户要改工作台/助手/Agent 的行为、配置、权限、连接、记忆、技能、
-  钩子、MCP，或问「还有哪些可配置」时用。不管 MES 业务功能，那是 dev / ops 那一支。
+  钩子、MCP，要求根据历史对话报错优化技能，或问「还有哪些可配置」时用。不管 MES 业务功能，那是 dev / ops 那一支。
 ---
 
 # Claude Code 配置
@@ -61,11 +61,16 @@ description: >-
 
 ## 本仓库固定事实
 
-- 八个库一个 MCP 一个：`jiban-mes-test` `jiban-mes-prod` `zongzhuang-mes-test` `zongzhuang-mes-prod`
-  `tongxin-mes-prod` `guangyuan-mes-prod` `guangyuan-wms-prod` `shuma-mes-prod`。
-  全部走 `db/mcp_server.py --source {名字}`，凭据在 `secrets/{名字}.env`。
+- 每个库单独注册一个 MCP。`.mcp.json` 的 `mcpServers` 列注册项，`settings.json` 的 `enabledMcpjsonServers` 列已批准项。注册和批准分别核对。服务走 `db/mcp_server.py --source {名字}`，凭据在 `secrets/{名字}.env`。
 - 库名要改，两处同时改：`.mcp.json` 的 `mcpServers` 和 `settings.json` 的 `enabledMcpjsonServers`。名字对不上就少一个库。
 - `.venv/Scripts/python.exe` 是唯一解释器。系统 `python` 是 WindowsApps 别名桩，退出码 49、无输出。
+
+## 从历史报错改技能
+
+- Claude Code 项目 JSONL 在 `~/.claude/projects/<项目目录>/`，子代理记录也可能在子目录。工作台记录在 `super-agent/conversations/`，按已授权的账号或项目范围读取。逐行解析，按工具调用 ID 关联失败结果，记录工具、错误类别及来源位置。工作台回合失败和工具时间线可能指向同一次问题。
+- 编辑失败先区分参数缺失、锚点找不到和锚点多次命中，按 [Edit 锚点规则](../../rules/edit-anchor.md) 处理。命令退出只给退出码时，查看失败子命令和 stderr。路径找不到时依 [Bash 路径规则](../../rules/bash-pitfalls.md) 核对工作目录和实际文件。读取文件超限时，先定位相关行，再分段读。
+- 服务返回 429 时根据响应中的等待时间或额度恢复时间安排重试。证书错误先核对当前端点、代理和证书信任配置，保持证书验证。用户停止、权限拒绝和 hook 拦截分别记录，按拒绝原因决定是否有可执行的下一步。
+- 只把可复用的预检、恢复步骤或路由写入对应技能。复盘产物保留来源定位与归类，原始提示词、参数和凭据留在原记录中。
 
 ## 工作台自检（改助手/接口后跑）
 

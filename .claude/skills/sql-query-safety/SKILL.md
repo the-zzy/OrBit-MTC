@@ -12,9 +12,9 @@ description: >-
 
 > **自动体检**：`.claude/hooks/check_sql.py` 会在 `mcp__*__query` 执行前拦一次列名错、表不存在、别名没定义、聚合套子查询、保留字别名、P0/P1 大表裸查等问题。被拦下来就按提示改 SQL，别换写法绕过。
 
-## 第一条：一次拿全表结构，再写语句
+## 第一条：复用已核实的表结构，再写语句
 
-写任何业务表 SQL 之前，用一条命令把**列、索引、行数、体积**全部拿到，不要分四次查，也不要凭印象写列名（列名写错会白跑一轮）：
+本项目的数据库版本固定。写业务表 SQL 前，优先复用同一目标库已核实的列和索引，例如 `references/` 的快照或本次会话已查到的结果。结构缺失或实际报错与记录冲突时，再用一条命令核对。行数和体积会随业务数据变化，已有数据不足以判定查询级别时，用同一命令补查：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
@@ -40,8 +40,11 @@ FROM sys.partitions p
 WHERE p.object_id = OBJECT_ID('dbo.表名') AND p.index_id IN (0,1);
 ```
 
-- 有快照的库先读 `references/`，没有快照再现场跑。
 - `sys.dm_db_partition_stats` 需要 `VIEW DATABASE STATE`，普通账号（`AIAssistant`）会报 297，不要用。
+
+遇到 SQL Server 207（列名无效）或 208（对象名无效），先在**当前目标库**核对报错位置对应的对象，再改 SQL。对 JOIN，按别名逐一匹配实际表的列。对 CTE、子查询和视图，核对当前层实际暴露的列名。测试库、正式库及另一工厂的字段清单只能用来定位线索。
+
+用 `schema` 核对时传完整的 `schema.对象名`。若返回空列清单，即使行数和体积都显示 0，仍需确认对象名、架构和元数据可见性。修正后重新核对过滤条件和索引，再重跑原查询。
 
 ## 第二条：分级处置
 
@@ -99,7 +102,7 @@ P0 共 13 张，**AI 禁止直查**：`DataChainAssembly`、`DataChain`、`DataC
 |---|---|
 | 总装 MES 正式（OrBitXIZC） | `references/zongzhuang-mes-prod.md` |
 
-其他库暂无快照，先现场跑第一条的元数据查询，查到的结果可补进 `references/`。
+其他库可复用本次会话已经核实的同库元数据。需要补查时按第一条执行，结果可补进 `references/`。
 
 ## 第七条：结果瘦身
 
@@ -128,7 +131,7 @@ P0 共 13 张，**AI 禁止直查**：`DataChainAssembly`、`DataChain`、`DataC
 ## 速查
 
 ```text
-0. 先跑 -Action schema：列名、索引、行数、体积一次拿全（别分四次查，别猜列名）
+0. 先复用同库已核实的列和索引。缺少结构、实际报错与记录冲突，或规模不足以分级时，用 `-Action schema` 一次补查。
 1. 表有多大？看 schema 的 rowEst / totalMB
 2. 过滤列有索引吗？看 schema 的 indexes，能 seek 吗？
 3. 级别？P0 停下向用户要授权、P1 加条件、P2 走常规。

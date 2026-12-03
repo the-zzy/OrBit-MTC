@@ -1,0 +1,9 @@
+{
+  "输入框": {
+    "扫描条码": {"below": "扫描条码", "type": "ControlType.Pane"}
+  },
+  "事务按钮": {
+    "解锁": {"name": "解锁", "type": "ControlType.Pane"},
+    "设置锁定": {"name": "设置锁定", "type": "ControlType.Pane"}
+  }
+}

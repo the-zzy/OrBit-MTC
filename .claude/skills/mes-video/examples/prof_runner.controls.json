@@ -1,0 +1,18 @@
+{
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "取消": {"slot": 5, "count": 9}
+  },
+  "输入框": {
+    "产品组": {"below": "产品组", "type": "ControlType.Edit"},
+    "产品组简称": {"below": "产品组简称", "type": "ControlType.Edit"},
+    "产品组描述": {"below": "产品组描述", "type": "ControlType.Edit"}
+  },
+  "布尔": {
+    "是否采集D/C": {"below": "是否采集D/C", "type": "ControlType.CheckBox"},
+    "是否采集 LotNO": {"below": "是否采集 LotNO", "type": "ControlType.CheckBox"}
+  },
+  "值列表": {
+    "产品总类": {"below": "产品总类", "type": "ControlType.ComboBox"}
+  }
+}

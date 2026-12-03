@@ -118,7 +118,10 @@ def workspace() -> Path:
         if not p.is_absolute():
             p = SKILL_DIR / p
         return p.resolve()
-    return SKILL_DIR.parents[2].resolve()
+    for parent in SKILL_DIR.parents:
+        if (parent / "db" / "catalog").is_dir():
+            return parent
+    return SKILL_DIR
 
 
 def resolve(path, base: Path | None = None) -> Path:

@@ -1,0 +1,17 @@
+{
+  "输入框": {
+    "流水号": {"below": "流水号", "type": "ControlType.Edit"}
+  },
+  "值列表": {
+    "客户": {"below": "客户", "type": "ControlType.ComboBox"}
+  },
+  "日期": {
+    "维修日期": {"below": "维修日期", "type": "ControlType.Edit"}
+  },
+  "元对象按钮": {
+    "查询": {"name": "查询", "type": "ControlType.Button"}
+  },
+  "查询结果": {
+    "结果表": {"id": "Data Area", "type": "ControlType.Custom"}
+  }
+}

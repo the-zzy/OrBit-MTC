@@ -1,0 +1,10 @@
+{
+  "元对象按钮": {
+    "新增": {"slot": 1, "count": 9},
+    "保存": {"slot": 4, "count": 9}
+  },
+  "输入框": {
+    "企业名称": {"type": "ControlType.Edit", "below": "企业名称"},
+    "企业描述": {"type": "ControlType.Edit", "below": "企业描述"}
+  }
+}

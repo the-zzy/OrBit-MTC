@@ -1,0 +1,8 @@
+{
+  "groupName": "PROF parameter test",
+  "shortName": "PROFTEST",
+  "description": "Product family parameter test",
+  "collectDateCode": true,
+  "collectLotNumber": false,
+  "category": "\u4ea7\u54c1"
+}

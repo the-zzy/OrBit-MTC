@@ -46,17 +46,10 @@ CAPTION_BATCH = 60  # SysText IN 列表一批多少个参数名
 
 
 # ---------------------------------------------------------------- 调 query_meta.ps1
-def repo_root() -> Path:
-    """仓库根：优先工作区，找不到 scripts/query_meta.ps1 就退回技能目录上两级。"""
-    ws = SC.workspace()
-    if (ws / "scripts" / "query_meta.ps1").is_file():
-        return ws
-    return SC.SKILL_DIR.parents[2]
-
-
 def query_meta(env: str, action: str, key: str = "", sql: str = "") -> dict:
     """调 scripts/query_meta.ps1 拿 JSON 结果。失败返回 {"error": ...}。"""
-    script = repo_root() / "scripts" / "query_meta.ps1"
+    workspace = SC.workspace()
+    script = workspace / "scripts" / "query_meta.ps1"
     if not script.is_file():
         return {"error": f"找不到 {script}"}
     cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
@@ -66,7 +59,7 @@ def query_meta(env: str, action: str, key: str = "", sql: str = "") -> dict:
     if sql:
         cmd += ["-Sql", str(sql)]
     try:
-        proc = subprocess.run(cmd, cwd=str(repo_root()), capture_output=True, timeout=180)
+        proc = subprocess.run(cmd, cwd=str(workspace), capture_output=True, timeout=180)
     except Exception as err:  # noqa: BLE001
         return {"error": f"调 query_meta.ps1 失败：{err}"}
     raw = proc.stdout or b""

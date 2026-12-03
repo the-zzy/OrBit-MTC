@@ -147,6 +147,32 @@ EXEC dbo.CreateOrDriodPluginDoMethod
 
 命令占用时停下换命令，不覆盖原行。重复会 `NamingConflicts`。
 
+### 3.1 插件名的中英文（客户端「插件多语言翻译」区）
+
+客户端插件管理页底部那个「插件多语言翻译」区，读的是 `SysText` 里
+**`TextOwner='[Public Text]'` + `TextModule=插件中文名`** 那一行：
+
+| 列 | 填什么 |
+|---|---|
+| `Text1` | 英文名（如 `SMT Kitting Audit Report`） |
+| `Text2` | 简体中文 |
+| `Text3` | 繁体中文 |
+
+**发布插件时这一行必须一起写**，否则客户端那一区整片空白。
+2026-12-03 踩过：插件 `SKRP` 建了、元对象做了、菜单也挂了，唯独没插这行，客户端打开插件页翻译区是空的。
+
+```sql
+IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule=N'插件中文名')
+    INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, Text1, Text2, Text3, CreateDate, Protected)
+    VALUES ('{STX_ID}', '[Public Text]', N'插件中文名', N'English Name', N'插件中文名', N'插件繁體', GETDATE(), 0);
+```
+
+- `TextModule` 填**插件的中文名**（`SysPlugIn.PluginName` 原样），**不是插件命令**（`SKRP`）。
+- 库里老插件也有只填了 `Text1`、`Text2` 空着的（历史欠账）——新建的三个都要填。
+- `SysTextId` 用 `STX` 前缀（`gen_config.py` 里 `STX_ID` 是 4 位 base36，和别的前缀位数不同，别混）。
+- 同一份插件脚本里顺手把**查询条件标题、页签名**的 `SysText` 也写了（`TextModule` = 字段名 / 组名），
+  缺了界面上的标题就是英文名，见 `dev-report-metadata`。
+
 ## 4. 普通插件的菜单
 
 只给标准元和查询元插菜单。静态事务的 `SysMenu.AccessList` 是加密签名，脚本不插，交客户端。移动事务的 PC 页签不走 `SysMenu`。
@@ -175,6 +201,7 @@ VALUES (@MenuId, @MenuGroupId, @PluginId, @MenuSequence);
 | 类型 | `PluginFileName` 和对象技能一致 |
 | 绑定 | 标准元/查询元的 `MetadataId` 指对本元对象；静态事务的 `PluginParameter` 在 `SysParameter` 里有同名行 |
 | 菜单 | 只出现在标准元或查询元上；没有写 `AccessList` |
+| 多语言 | 插件中文名有 `SysText` 行（§3.1），`Text1`/`Text2`/`Text3` 都非空 |
 | OrDroid | 脚本调 `CreateOrDriodPluginDoMethod` 生成（§2.1）；脚本里没有 `INSERT INTO dbo.OrDroidPlugin`；`OrDroidPluginCommand` 与 PC 插件的 `PluginCommand` 一致 |
 
 ## 6. 坑

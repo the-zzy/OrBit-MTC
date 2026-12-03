@@ -1,0 +1,8 @@
+{
+  "groupName": "PROF-TEST-20261203-01",
+  "shortName": "PROF-T01",
+  "description": "Baseboard PROF create verification",
+  "collectDateCode": true,
+  "collectLotNumber": false,
+  "category": "\u4ea7\u54c1"
+}
