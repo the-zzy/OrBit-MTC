@@ -59,6 +59,10 @@ PRINT N'>> 已删 SysParameter 映射';
 DELETE FROM dbo.SysParameter WHERE ParameterName = N'[SN Batch Query Sites]';
 PRINT N'>> 已删 SysParameter 站点清单';
 
+/* 批次大小参数（本次新增） */
+DELETE FROM dbo.SysParameter WHERE ParameterName = N'[SN Batch Query Batch Size]';
+PRINT N'>> 已删 SysParameter 批次大小';
+
 /* ---------- 6. SysText（只删本次新增的） ---------- */
 DELETE FROM dbo.SysText
 WHERE TextOwner = N'[Public Text]'

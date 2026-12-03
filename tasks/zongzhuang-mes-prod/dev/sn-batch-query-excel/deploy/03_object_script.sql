@@ -1,0 +1,760 @@
+﻿-- ============================================================
+-- 03_object_script.sql —— 需求3 SN 批量查询 MES 并回填 Excel
+-- 把 ObjectScript.cs 的内容写进 MESTxnObject.ObjectScript
+--
+-- 生成方式：deploy/build_object_script_sql.py（勿手改，改了脚本请重新生成）
+-- 执行顺序：本文件要在 01/02 之后执行（对象 MESTxnObject 必须已存在）
+-- ============================================================
+
+SET NOCOUNT ON;
+
+IF NOT EXISTS (SELECT 1 FROM dbo.MESTxnObject WITH(NOLOCK)
+               WHERE MESTxnObjectName = N'SnBatchQuery')
+BEGIN
+    RAISERROR(N'对象 SnBatchQuery 不存在，请先执行 02_sn_batch_query_page.sql', 16, 1);
+    RETURN;
+END
+
+UPDATE dbo.MESTxnObject
+SET ObjectScript = N'using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.OleDb;
+using System.IO;
+using System.Text;
+using System.Windows.Forms;
+/* Excel 用别名导入：System.Windows.Forms 也有 Application，直接 using 会歧义 */
+using Excel = Microsoft.Office.Interop.Excel;
+
+namespace ScriptProj
+{
+    /* ============================================================
+     * 需求3：SN 批量查询 MES 并回填 Excel —— 客户端脚本
+     * 对象：SnBatchQuery（静态事务对象，PC 端）
+     * 放到 MESTxnObject.ObjectScript（namespace ScriptProj / class OrBitClass）
+     *
+     * 三个按钮：
+     *   SnBatchSelectExcel  选 Excel → 读 SN 列 → 写参数 SnBatchSnList 等 → 触发 SnBatchRunQuery
+     *   SnBatchRunQuery     走服务端过程 SnBatchQueryDoMethod，结果刷到网格 SnBatchResultList
+     *   SnBatchExportExcel  按网格结果回填原 Excel 右侧新增列，另存 xxx_回填.xlsx（不覆盖原文件）
+     *
+     * 依赖程序集：Microsoft.Office.Interop.Excel.dll
+     * ⚠️ 头部必须以 using 开头：客户端解析脚本取类型名，开头不是 using 会取到空类型名，
+     *    报 ArgumentException「字符串的长度不能为零」。
+     * ============================================================ */
+    public class OrBitClass
+    {
+        /// <summary>
+        /// MES事务插件接口全局对象
+        /// </summary>
+        public OrBitScript.OrBitAPI Scripter = new OrBitScript.OrBitAPI();
+
+        private Infragistics.Win.UltraWinGrid.UltraGrid grid = null;
+
+        /* 导出字段选择窗体的临时句柄 */
+        private Form exportForm = null;
+        private CheckedListBox exportList = null;
+        private List<int> exportPicked = null;
+
+        /* SN 列名候选（按需求表头写法兼容） */
+        private static readonly string[] SnHeaderCandidates =
+            new string[] { "SN", "sn", "Sn", "条码", "序列号", "SerialNo", "解码板SN", "主板SN", "整机SN" };
+
+        /* 结果网格固定列（与服务端结果集一致，全英文） */
+        private const string ColSn = "SnBatchSN";
+        private const string ColOrderNo = "SnBatchOrderNo";
+        private const string ColMOName = "SnBatchMOName";
+        private const string ColOrderQty = "SnBatchOrderQty";
+        private const string ColProductName = "SnBatchProductName";
+        private const string ColLotSN = "SnBatchLotSN";
+        private const string ColLine = "SnBatchLine";
+        private const string ColTime = "SnBatchTime";
+        private const string ColSite = "SnBatchSite";
+        private const string ColStatus = "SnBatchStatus";
+
+        /* 网格显示表头（SysText 翻译后的中文，客户端若用中文建列则按这个匹配） */
+        private const string CapSn = "SN";
+        private const string CapOrderNo = "订单号";
+        private const string CapMOName = "工单号";
+        private const string CapOrderQty = "订单数量";
+        private const string CapProductName = "产品名称";
+        private const string CapLotSN = "批号";
+        private const string CapLine = "生产线体";
+        private const string CapTime = "生产时间";
+        private const string CapSite = "站点";
+        private const string CapStatus = "状态";
+
+        public void ScriptLoad()
+        {
+            try
+            {
+                /* 网格控件名跟网格参数名一致；个别客户端版本用 DataGrid，兜底再试一次 */
+                try
+                {
+                    grid = (Infragistics.Win.UltraWinGrid.UltraGrid)Scripter.MESTxnPanel.Controls["SnBatchResultList"];
+                }
+                catch
+                {
+                    grid = null;
+                }
+
+                if (grid == null)
+                {
+                    grid = (Infragistics.Win.UltraWinGrid.UltraGrid)Scripter.MESTxnPanel.Controls["DataGrid"];
+                }
+
+                if (grid != null)
+                {
+                    /* 网格拉满：跟随面板大小，窗口拉大就跟着长 */
+                    Scripter.MESTxnPanel.Resize += new EventHandler(this.pan_Resize);
+                    FitGrid();
+                }
+            }
+            catch
+            {
+                grid = null;
+            }
+        }
+
+        /// <summary>
+        /// 网格铺满面板剩余空间
+        /// </summary>
+        private void FitGrid()
+        {
+            try
+            {
+                if (grid == null)
+                    return;
+
+                int top = grid.Top;
+                int left = grid.Left;
+                int h = Scripter.MESTxnPanel.Height - top - 5;
+                int w = Scripter.MESTxnPanel.Width - left - 5;
+
+                if (h > 100)
+                    grid.Height = h;
+                if (w > 200)
+                    grid.Width = w;
+            }
+            catch
+            {
+            }
+        }
+
+        /// <summary>
+        /// 面板尺寸变化时重排网格
+        /// </summary>
+        private void pan_Resize(object sender, EventArgs e)
+        {
+            FitGrid();
+        }
+
+        public void ScriptUnLoad()
+        {
+        }
+
+        public bool ScriptClosing()
+        {
+            return true;
+        }
+
+        public void TabActive()
+        {
+        }
+
+        public void WinsocketMessage(string MsgString)
+        {
+        }
+
+        public bool ButtonClickBefore(string ButtonName)
+        {
+            return true;
+        }
+
+        public void ButtonClick(string ButtonName)
+        {
+            try
+            {
+                if (ButtonName == "SnBatchSelectExcel")
+                {
+                    SnBatchSelectExcel();
+                }
+                else if (ButtonName == "SnBatchQueryStart")
+                {
+                    SnBatchQueryStart();
+                }
+                else if (ButtonName == "SnBatchExportExcel")
+                {
+                    SnBatchExportExcel();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, Scripter.PlugInCommand);
+            }
+        }
+
+        /* ============================================================
+         * 选 Excel：读 SN 列，拼成换行分隔的 SN 清单写进隐藏参数 SnList
+         * ============================================================ */
+        private void SnBatchSelectExcel()
+        {
+            OpenFileDialog dlg = new OpenFileDialog();
+            dlg.Filter = "文档(*.xls;*.xlsx)|*.xls;*.xlsx|所有文件(*.*)|*.*";
+            dlg.RestoreDirectory = true;
+
+            if (dlg.ShowDialog() != DialogResult.OK)
+                return;
+            if (String.IsNullOrEmpty(dlg.FileName))
+                return;
+
+            /* 只记路径，不读数据：真正读 Excel 在点【批量查询】的时候 */
+            Scripter.SetParameterValue("SnBatchExcelPath", dlg.FileName);
+
+            Scripter.ShowMessage("已选择文件：" + dlg.FileName + "，点【批量查询】开始查询。", false);
+        }
+
+        /* ============================================================
+         * 批量查询：读 Excel → 分批送服务端暂存 → 一次查询刷网格
+         *
+         * 为什么分批：客户端一次只能带约 200 条 SN（实测 400 条只回 236 行），
+         * 所以每批只送 50 条给服务端暂存（方法 SnBatchStageSN），
+         * 全部送完后用同一个批次令牌调 SnBatchRunQuery，服务端一次取走全部 SN 查询。
+         * ============================================================ */
+        private void SnBatchQueryStart()
+        {
+            string fileUrl = Scripter.GetParameterValue("SnBatchExcelPath");
+            if (String.IsNullOrEmpty(fileUrl))
+            {
+                MessageBox.Show("请先点【选择Excel】选择文件！", Scripter.PlugInCommand);
+                return;
+            }
+            if (!File.Exists(fileUrl))
+            {
+                MessageBox.Show("Excel 文件不存在：" + fileUrl, Scripter.PlugInCommand);
+                return;
+            }
+
+            DataSet ds = ReadExcelData(fileUrl, null);
+            if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count < 1)
+            {
+                MessageBox.Show("Excel 里没有读到数据！", Scripter.PlugInCommand);
+                return;
+            }
+
+            DataTable dt = ds.Tables[0];
+
+            /* 找 SN 列：表头精确匹配 */
+            int snCol = -1;
+            for (int c = 0; c < dt.Columns.Count && snCol < 0; c++)
+            {
+                string head = Convert.ToString(dt.Columns[c].ColumnName).Trim();
+                for (int k = 0; k < SnHeaderCandidates.Length; k++)
+                {
+                    if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                    {
+                        snCol = c;
+                        break;
+                    }
+                }
+            }
+            if (snCol < 0)
+            {
+                MessageBox.Show("Excel 里没有找到 SN 列（表头可用：SN / 条码 / 序列号）！", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* 拼 SN 清单（去重、去空） */
+            List<string> snList = new List<string>();
+            Dictionary<string, bool> seen = new Dictionary<string, bool>();
+            for (int r = 0; r < dt.Rows.Count; r++)
+            {
+                string sn = Convert.ToString(dt.Rows[r][snCol]).Trim();
+                if (sn == "")
+                    continue;
+                if (seen.ContainsKey(sn))
+                    continue;
+                seen.Add(sn, true);
+                snList.Add(sn);
+            }
+
+            if (snList.Count == 0)
+            {
+                MessageBox.Show("Excel 的 SN 列是空的！", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* SN 列号留给导出回填用 */
+            Scripter.SetParameterValue("SnBatchColIndex", snCol.ToString());
+
+            /* 批次令牌：一次查询一个，服务端按它取走暂存的 SN */
+            string token = Guid.NewGuid().ToString("N").Substring(0, 12).ToUpper();
+            Scripter.SetParameterValue("SnBatchRunToken", token);
+
+            Scripter.ShowMessage("共 " + snList.Count + " 个 SN，开始分批查询……", false);
+
+            /* 分批送服务端（每批 50 条，避开客户端参数长度上限） */
+            const int chunkSize = 50;
+            for (int i = 0; i < snList.Count; i += chunkSize)
+            {
+                int n = Math.Min(chunkSize, snList.Count - i);
+
+                StringBuilder sb = new StringBuilder();
+                for (int k = 0; k < n; k++)
+                {
+                    if (k > 0)
+                        sb.Append("\r\n");
+                    sb.Append(snList[i + k]);
+                }
+
+                Scripter.SetParameterValue("SnBatchSnChunk", sb.ToString());
+                Scripter.RunMethod("SnBatchStageSN");
+            }
+
+            /* 全部送完后一次查询，结果刷到网格 SnBatchResultList */
+            Scripter.SetParameterValue("SnBatchRunToken", token);
+            Scripter.RunMethod("SnBatchRunQuery");
+
+            int rows = 0;
+            if (grid != null)
+                rows = grid.Rows.Count;
+
+            Scripter.ShowMessage("查询完成：SN " + snList.Count + " 个，网格 " + rows + " 行。", false);
+        }
+
+        /* ============================================================
+         * 导出回填：把网格结果写回原 Excel 右侧新增列，另存不覆盖
+         * ============================================================ */
+        private void SnBatchExportExcel()
+        {
+            string fileUrl = Scripter.GetParameterValue("SnBatchExcelPath");
+            if (String.IsNullOrEmpty(fileUrl))
+            {
+                MessageBox.Show("请先选择 Excel 文件！", Scripter.PlugInCommand);
+                return;
+            }
+            if (!File.Exists(fileUrl))
+            {
+                MessageBox.Show("原 Excel 文件不存在：" + fileUrl, Scripter.PlugInCommand);
+                return;
+            }
+            if (grid == null || grid.Rows.Count <= 0)
+            {
+                MessageBox.Show("网格没有数据，请先查询！", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* 网格列清单（动态）：固定列 + 各采集项列，列名取网格实际表头 */
+            List<string> colKeys = new List<string>();
+            List<string> colHeaders = new List<string>();
+
+            foreach (Infragistics.Win.UltraWinGrid.UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+            {
+                string key = Convert.ToString(col.Key);
+                string caption = Convert.ToString(col.Header.Caption);
+                if (String.IsNullOrEmpty(key))
+                    continue;
+                colKeys.Add(key);
+                colHeaders.Add(String.IsNullOrEmpty(caption) ? key : caption);
+            }
+
+            if (colKeys.Count == 0)
+            {
+                MessageBox.Show("网格没有列，请先查询！", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* ---------- 导出前选字段：勾选要写到 Excel 的列 ----------
+             * 返回 null = 用户取消；弹窗不可用时退回全选。
+             * 选中的列按网格顺序排列，写到原文件右侧新增列。 */
+            List<int> picked = PickExportColumns(colKeys, colHeaders);
+            if (picked == null)
+            {
+                MessageBox.Show("已取消导出。", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* 被勾选列里「状态」列的位置（没有则 -1，未命中行不写状态） */
+            int statusIdx = -1;
+            for (int k = 0; k < picked.Count; k++)
+            {
+                int ci = picked[k];
+                if (String.Compare(colKeys[ci], ColStatus, StringComparison.OrdinalIgnoreCase) == 0
+                    || String.Compare(colHeaders[ci], CapStatus, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    statusIdx = k;
+                    break;
+                }
+            }
+
+            /* 网格结果 → 字典（SN → 一行），顺序与网格列一致 */
+            Dictionary<string, string[]> map = new Dictionary<string, string[]>();
+            for (int i = 0; i < grid.Rows.Count; i++)
+            {
+                string sn = GetCellText(i, ColSn, CapSn);
+                if (String.IsNullOrEmpty(sn))
+                    continue;
+
+                string[] vals = new string[colKeys.Count];
+                for (int c = 0; c < colKeys.Count; c++)
+                {
+                    vals[c] = GetCellText(i, colKeys[c], colHeaders[c]);
+                }
+                map[sn] = vals;
+            }
+
+            /* SN 列在原文件里的列号（0 基）+ 表头所在行 */
+            int snColIndex = 0;
+            int.TryParse(Scripter.GetParameterValue("SnBatchColIndex"), out snColIndex);
+
+            Excel.Application excel = null;
+            Excel.Workbook book = null;
+            Excel.Worksheet sheet = null;
+            try
+            {
+                excel = new Excel.Application();
+                excel.Visible = false;
+                excel.DisplayAlerts = false;
+
+                /* 只传文件名，其余参数走默认（不用 Missing，客户端编译器认不到） */
+                book = excel.Workbooks.Open(fileUrl);
+                sheet = book.Worksheets[1] as Excel.Worksheet;
+                if (sheet == null)
+                {
+                    MessageBox.Show("Excel 打不开工作表！", Scripter.PlugInCommand);
+                    return;
+                }
+
+                /* 定位 SN 列：从第一行开始找到表头行与列 */
+                int headerRow = 1;
+                int snCol = -1;
+                for (int r = 1; r <= 10 && snCol < 0; r++)
+                {
+                    for (int c = 1; c <= sheet.UsedRange.Columns.Count; c++)
+                    {
+                        string head = Convert.ToString(Cell(sheet, r, c).Text).Trim();
+                        for (int k = 0; k < SnHeaderCandidates.Length; k++)
+                        {
+                            if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                            {
+                                snCol = c;
+                                headerRow = r;
+                                break;
+                            }
+                        }
+                        if (snCol > 0)
+                            break;
+                    }
+                }
+                if (snCol < 0)
+                {
+                    /* 兜底：用选择时记录的列号（0 基 → 1 基） */
+                    snCol = snColIndex + 1;
+                }
+
+                int lastRow = sheet.UsedRange.Row + sheet.UsedRange.Rows.Count - 1;
+                int lastCol = sheet.UsedRange.Column + sheet.UsedRange.Columns.Count - 1;
+
+                /* 右侧按网格实际列追加（固定列 + 各采集项列），表头取网格表头 */
+                int writeCol = lastCol + 1;
+
+                /* 先把回填区整列设成文本格式，再写值：
+                 * 采集值里全是数字的（如 快安卡 2010142773000001、电源适配器 20101427733082400110）
+                 * 不设文本会被 Excel 当数值，显示成 2.01E+15 */
+                for (int c = 0; c < picked.Count; c++)
+                {
+                    int ci = picked[c];
+                    Cell(sheet, headerRow, writeCol + c).EntireColumn.NumberFormat = "@";
+                    Cell(sheet, headerRow + 1, writeCol + c).NumberFormat = "@";
+                }
+
+                for (int c = 0; c < picked.Count; c++)
+                {
+                    Cell(sheet, headerRow, writeCol + c).Value2 = colHeaders[picked[c]];
+                }
+
+                /* 按 SN 回填 */
+                int hit = 0;
+                for (int r = headerRow + 1; r <= lastRow; r++)
+                {
+                    string sn = Convert.ToString(Cell(sheet, r, snCol).Text).Trim();
+                    if (sn == "")
+                        continue;
+                    string[] row;
+                    if (map.TryGetValue(sn, out row))
+                    {
+                        for (int c = 0; c < picked.Count; c++)
+                        {
+                            Cell(sheet, r, writeCol + c).Value2 = row[picked[c]];
+                        }
+                        hit++;
+                    }
+                    else
+                    {
+                        /* 未命中的行：在勾选出来的「状态」列标「未查到」；
+                         * 没勾状态列就不写 */
+                        if (statusIdx >= 0)
+                            Cell(sheet, r, writeCol + statusIdx).Value2 = "未查到";
+                    }
+                }
+
+                /* 另存为 xxx_回填.xlsx，不覆盖原文件
+                 * 文件格式用数字 51（xlOpenXMLWorkbook），不写枚举名：
+                 * 客户端那份 Excel PIA 的 XlFileFormat 没有 xlOpenXMLWorkbook 成员 */
+                string outPath = Path.Combine(Path.GetDirectoryName(fileUrl),
+                                              Path.GetFileNameWithoutExtension(fileUrl) + "_回填.xlsx");
+                book.SaveAs(outPath, 51);
+
+                Scripter.ShowMessage("已导出 " + outPath + "，命中 " + hit + " 条。", false);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, Scripter.PlugInCommand);
+            }
+            finally
+            {
+                if (book != null)
+                {
+                    book.Close(false);
+                    book = null;
+                }
+                if (excel != null)
+                {
+                    excel.Quit();
+                    excel = null;
+                }
+                sheet = null;
+                GC.Collect();
+            }
+        }
+
+        /* ============================================================
+         * 导出字段选择：弹一个可勾选列表，选要写到 Excel 的列
+         *
+         * 返回：列索引列表（按网格列顺序）；null = 用户取消。
+         * 弹窗不可用（宿主不允许自绘窗体）时退回全选，导出不中断。
+         *
+         * 客户端编译器是老版 C#：不用 lambda / var / 对象初始化器，
+         * 事件一律挂具名方法。
+         * ============================================================ */
+        private List<int> PickExportColumns(List<string> colKeys, List<string> colHeaders)
+        {
+            List<int> all = new List<int>();
+            for (int i = 0; i < colKeys.Count; i++)
+                all.Add(i);
+
+            try
+            {
+                exportForm = new Form();
+                exportForm.Text = "选择要导出的字段";
+                exportForm.StartPosition = FormStartPosition.CenterScreen;
+                exportForm.ClientSize = new System.Drawing.Size(430, 430);
+                exportForm.MinimizeBox = false;
+                exportForm.MaximizeBox = false;
+
+                exportList = new CheckedListBox();
+                exportList.Location = new System.Drawing.Point(10, 10);
+                exportList.Size = new System.Drawing.Size(410, 330);
+                exportList.CheckOnClick = true;
+                for (int i = 0; i < colHeaders.Count; i++)
+                    exportList.Items.Add(colHeaders[i]);
+                for (int i = 0; i < colHeaders.Count; i++)
+                    exportList.SetItemChecked(i, true);
+
+                Button btnAll = new Button();
+                btnAll.Text = "全选";
+                btnAll.Location = new System.Drawing.Point(10, 350);
+                btnAll.Size = new System.Drawing.Size(75, 28);
+                btnAll.Click += new EventHandler(this.OnExportAll);
+
+                Button btnNone = new Button();
+                btnNone.Text = "全不选";
+                btnNone.Location = new System.Drawing.Point(92, 350);
+                btnNone.Size = new System.Drawing.Size(75, 28);
+                btnNone.Click += new EventHandler(this.OnExportNone);
+
+                Button btnInv = new Button();
+                btnInv.Text = "反选";
+                btnInv.Location = new System.Drawing.Point(174, 350);
+                btnInv.Size = new System.Drawing.Size(75, 28);
+                btnInv.Click += new EventHandler(this.OnExportInvert);
+
+                Button btnOk = new Button();
+                btnOk.Text = "确定导出";
+                btnOk.Location = new System.Drawing.Point(256, 350);
+                btnOk.Size = new System.Drawing.Size(85, 28);
+                btnOk.Click += new EventHandler(this.OnExportOk);
+
+                Button btnCancel = new Button();
+                btnCancel.Text = "取消";
+                btnCancel.Location = new System.Drawing.Point(348, 350);
+                btnCancel.Size = new System.Drawing.Size(72, 28);
+                btnCancel.Click += new EventHandler(this.OnExportCancel);
+
+                exportForm.Controls.Add(exportList);
+                exportForm.Controls.Add(btnAll);
+                exportForm.Controls.Add(btnNone);
+                exportForm.Controls.Add(btnInv);
+                exportForm.Controls.Add(btnOk);
+                exportForm.Controls.Add(btnCancel);
+
+                exportPicked = null;
+                exportForm.ShowDialog();
+
+                if (exportPicked != null)
+                    return exportPicked;
+
+                return null;   /* 用户取消 */
+            }
+            catch
+            {
+                return all;   /* 弹窗不可用 → 全选导出 */
+            }
+            finally
+            {
+                exportList = null;
+                exportForm = null;
+            }
+        }
+
+        private void OnExportAll(object sender, EventArgs e)
+        {
+            if (exportList == null)
+                return;
+            for (int i = 0; i < exportList.Items.Count; i++)
+                exportList.SetItemChecked(i, true);
+        }
+
+        private void OnExportNone(object sender, EventArgs e)
+        {
+            if (exportList == null)
+                return;
+            for (int i = 0; i < exportList.Items.Count; i++)
+                exportList.SetItemChecked(i, false);
+        }
+
+        private void OnExportInvert(object sender, EventArgs e)
+        {
+            if (exportList == null)
+                return;
+            for (int i = 0; i < exportList.Items.Count; i++)
+                exportList.SetItemChecked(i, !exportList.GetItemChecked(i));
+        }
+
+        private void OnExportOk(object sender, EventArgs e)
+        {
+            if (exportList == null)
+                return;
+
+            List<int> sel = new List<int>();
+            for (int i = 0; i < exportList.Items.Count; i++)
+            {
+                if (exportList.GetItemChecked(i))
+                    sel.Add(i);
+            }
+
+            if (sel.Count == 0)
+            {
+                MessageBox.Show("请至少选择一个导出字段！", Scripter.PlugInCommand);
+                return;
+            }
+
+            exportPicked = sel;
+            if (exportForm != null)
+                exportForm.Close();
+        }
+
+        private void OnExportCancel(object sender, EventArgs e)
+        {
+            exportPicked = null;
+            if (exportForm != null)
+                exportForm.Close();
+        }
+
+        /* ---------- 取单元格 ----------
+         * 客户端那份旧 Excel PIA 的 Cells[r,c] 返回 object，要显式转成 Range 才能取 Text/Value2 */
+        private static Excel.Range Cell(Excel.Worksheet sheet, int row, int col)
+        {
+            return sheet.Cells[row, col] as Excel.Range;
+        }
+
+        /* ---------- 网格取单元格文本 ---------- */
+        private string GetCellText(int rowIndex, string columnKey, string columnCaption)
+        {
+            try
+            {
+                Infragistics.Win.UltraWinGrid.UltraGridRow row = grid.Rows[rowIndex];
+
+                /* UltraGrid 没有 Columns 属性，列一律从 DisplayLayout.Bands[0].Columns 取 */
+                foreach (Infragistics.Win.UltraWinGrid.UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+                {
+                    /* 先按列 Key 匹配（结果集列名，全英文），再按显示表头匹配（SysText 翻译后的中文） */
+                    if (String.Compare(Convert.ToString(col.Key), columnKey, StringComparison.OrdinalIgnoreCase) == 0
+                        || String.Compare(Convert.ToString(col.Header.Caption), columnCaption, StringComparison.OrdinalIgnoreCase) == 0)
+                    {
+                        return Convert.ToString(row.Cells[col].Text).Trim();
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return "";
+        }
+
+        /* ---------- 读 Excel（首个工作表） ---------- */
+        private DataSet ReadExcelData(string fileUrl, string sheetName)
+        {
+            DataSet ds = new DataSet();
+
+            try
+            {
+                string ext = Path.GetExtension(fileUrl).ToLower();
+                string connStr;
+                if (ext == ".xls")
+                {
+                    connStr = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source= " + fileUrl
+                              + ";Extended Properties=''Excel 8.0;HDR=YES;IMEX=1''";
+                }
+                else
+                {
+                    connStr = "Provider=Microsoft.Ace.OLEDB.12.0;Data Source= " + fileUrl
+                              + ";Extended Properties=''Excel 8.0;HDR=YES;IMEX=1''";
+                }
+
+                OleDbConnection connection = new OleDbConnection(connStr);
+                connection.Open();
+
+                System.Data.DataTable schema = connection.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
+                string useSheet = sheetName;
+                if (String.IsNullOrEmpty(useSheet) && schema != null && schema.Rows.Count > 0)
+                {
+                    useSheet = Convert.ToString(schema.Rows[0][schema.Columns["TABLE_NAME"].Ordinal]);
+                }
+                if (!String.IsNullOrEmpty(useSheet))
+                {
+                    useSheet = useSheet.Replace("''", "''''");
+                }
+
+                OleDbDataAdapter adapter = new OleDbDataAdapter("SELECT * FROM [" + useSheet + "]", connection);
+                adapter.Fill(ds, "DataSet");
+                connection.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, Scripter.PlugInCommand);
+            }
+
+            return ds;
+        }
+    }
+}
+'
+WHERE MESTxnObjectName = N'SnBatchQuery';
+
+-- 判据：长度应与 ObjectScript.cs 的字符数一致（约 1.8 万），不能是 27（占位注释）
+SELECT MESTxnObjectName,
+       LEN(ObjectScript) AS ScriptLen,
+       CASE WHEN LEN(ObjectScript) > 1000 THEN N'OK' ELSE N'BAD: 疑似占位符' END AS CheckResult
+FROM dbo.MESTxnObject WITH(NOLOCK)
+WHERE MESTxnObjectName = N'SnBatchQuery';

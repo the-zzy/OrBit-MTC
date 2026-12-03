@@ -91,6 +91,36 @@ BEGIN
 END;
 
 /* ============================================================
+ * Step 1c：SysParameter 批次大小
+ * SN 一次性全拼进 IN / OR 列表会让优化器崩（实测 8623），必须分批。
+ * 缺省 200 条/批，可在 SysParameter 里调（上限 500）。
+ * ============================================================ */
+DECLARE @BatchParamName NVARCHAR(200) = N'[SN Batch Query Batch Size]';
+DECLARE @BatchParamId   NVARCHAR(12);
+
+SELECT @BatchParamId = ParameterId FROM dbo.SysParameter WITH(NOLOCK)
+WHERE ParameterName = @BatchParamName;
+
+IF @BatchParamId IS NULL
+BEGIN
+    EXEC dbo.SysGetObjectPKId @ObjectName = N'SysParameter', @PKID = @BatchParamId OUTPUT;
+
+    INSERT INTO dbo.SysParameter
+        (ParameterId, ParameterName, ParameterDescription, ParameterValue, ParameterValueEx, Protected)
+    VALUES
+        (@BatchParamId, @BatchParamName, N'SN批量查询每批条数（1-500）', N'200', N'', 0);
+
+    PRINT N'[Step1c] SysParameter 批次大小已创建：200';
+END
+ELSE
+BEGIN
+    UPDATE dbo.SysParameter
+    SET    ParameterDescription = N'SN批量查询每批条数（1-500）'
+    WHERE  ParameterId = @BatchParamId;
+    PRINT N'[Step1c] SysParameter 批次大小已存在，描述已对齐（值保持现值）';
+END;
+
+/* ============================================================
  * Step 2：SysPlugIn 插件行
  * ============================================================ */
 IF EXISTS (SELECT 1 FROM dbo.SysPlugIn WITH(NOLOCK) WHERE PluginParameter = @ParameterName)
@@ -318,8 +348,8 @@ BEGIN
          N'', 0, 0, 1, 0, 0, 0,
          0, 0, 0, 0, 0,
          0, 0, N'', N'', N'',
-         N'[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|8][LocationY|60]',
-         N'[Font|微软雅黑, 9pt][LocationX|7][LocationY|85][SizeHeight|400][SizeWidth|900][ForeColor|ControlText]',
+         N'[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|8][LocationY|95]',
+         N'[Font|微软雅黑, 9pt][LocationX|7][LocationY|120][SizeHeight|620][SizeWidth|2000][ForeColor|ControlText]',
          N'', N'', GETDATE());
 
     PRINT N'[Step4.4] 网格 SnBatchResultList 已新增';
@@ -334,8 +364,8 @@ BEGIN
            MustValueLessThan = 0, MustLengthMoreThan = 0, MustLengthLessThan = 0,
            MustIncludedChar = N'', RegularExpression = N'', AccessCode = N'',
            DefaultValue = N'', DefaultChart = N'',
-           UIStyleLabel = N'[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|8][LocationY|60]',
-           UIStyleControl = N'[Font|微软雅黑, 9pt][LocationX|7][LocationY|85][SizeHeight|400][SizeWidth|900][ForeColor|ControlText]'
+           UIStyleLabel = N'[BackColor|White][ForeColor|Gray][Font|微软雅黑, 9pt][LocationX|8][LocationY|95]',
+           UIStyleControl = N'[Font|微软雅黑, 9pt][LocationX|7][LocationY|120][SizeHeight|620][SizeWidth|1600][ForeColor|ControlText]'
     WHERE  MESTxnObjectId = @oid AND TxnParameterName = N'SnBatchResultList';
     PRINT N'[Step4.4] 网格 SnBatchResultList 已存在，定义已对齐';
 END;
@@ -380,6 +410,82 @@ BEGIN
     PRINT N'[Step4.5] 参数 SnColIndex 已存在，定义已对齐';
 END;
 
+/* 4.6 SnChunk：本批 SN（隐藏，客户端分批写入，交给 SnBatchQuery_StageSN） */
+IF NOT EXISTS (SELECT 1 FROM dbo.MESTxnObjectParameter WITH(NOLOCK)
+               WHERE MESTxnObjectId = @oid AND TxnParameterName = N'SnBatchSnChunk')
+BEGIN
+    DECLARE @pid6 CHAR(12);
+    EXEC dbo.SysGetObjectPKId @ObjectName = N'MESTxnObjectParameter', @PKID = @pid6 OUTPUT;
+
+    INSERT INTO dbo.MESTxnObjectParameter
+        (MESTxnObjectParameterId, MESTxnObjectId, TxnParameterName, DataType, ParameterSequence,
+         IsValueListUsage, ControlLine, ValueList, LinkToValueListParameter, IsReadOnly, IsHidden,
+         HiddenCondition, IsPicture, IsSplitLine, IsGrid, IsShowTime, IsOpenFile, IsSaveValueToLocal,
+         IsMustInput, IsMustBeUpper, IsValidation, MustValueMoreThan, MustValueLessThan,
+         MustLengthMoreThan, MustLengthLessThan, MustIncludedChar, RegularExpression, AccessCode,
+         UIStyleLabel, UIStyleControl, DefaultValue, DefaultChart, CreateDate)
+    VALUES
+        (@pid6, @oid, N'SnBatchSnChunk', N'C', N'06',
+         0, 0, N'', N'', 1, 1,
+         N'', 0, 0, 0, 0, 0, 0,
+         0, 0, 0, 0, 0,
+         0, 0, N'', N'', N'',
+         N'', N'', N'', N'', GETDATE());
+
+    PRINT N'[Step4.6] 参数 SnChunk 已新增';
+END
+ELSE
+BEGIN
+    UPDATE dbo.MESTxnObjectParameter
+    SET    DataType = N'C', ParameterSequence = N'06', IsGrid = 0, IsHidden = 1, IsReadOnly = 1,
+           ControlLine = 0, ValueList = N'', LinkToValueListParameter = N'', HiddenCondition = N'',
+           IsPicture = 0, IsSplitLine = 0, IsShowTime = 0, IsOpenFile = 0, IsSaveValueToLocal = 0,
+           IsMustInput = 0, IsMustBeUpper = 0, IsValidation = 0, MustValueMoreThan = 0,
+           MustValueLessThan = 0, MustLengthMoreThan = 0, MustLengthLessThan = 0,
+           MustIncludedChar = N'', RegularExpression = N'', AccessCode = N'',
+           DefaultValue = N'', DefaultChart = N''
+    WHERE  MESTxnObjectId = @oid AND TxnParameterName = N'SnBatchSnChunk';
+    PRINT N'[Step4.6] 参数 SnChunk 已存在，定义已对齐';
+END;
+
+/* 4.7 RunToken：批次令牌（隐藏，客户端每次查询生成一个，服务端按它取走暂存 SN） */
+IF NOT EXISTS (SELECT 1 FROM dbo.MESTxnObjectParameter WITH(NOLOCK)
+               WHERE MESTxnObjectId = @oid AND TxnParameterName = N'SnBatchRunToken')
+BEGIN
+    DECLARE @pid7 CHAR(12);
+    EXEC dbo.SysGetObjectPKId @ObjectName = N'MESTxnObjectParameter', @PKID = @pid7 OUTPUT;
+
+    INSERT INTO dbo.MESTxnObjectParameter
+        (MESTxnObjectParameterId, MESTxnObjectId, TxnParameterName, DataType, ParameterSequence,
+         IsValueListUsage, ControlLine, ValueList, LinkToValueListParameter, IsReadOnly, IsHidden,
+         HiddenCondition, IsPicture, IsSplitLine, IsGrid, IsShowTime, IsOpenFile, IsSaveValueToLocal,
+         IsMustInput, IsMustBeUpper, IsValidation, MustValueMoreThan, MustValueLessThan,
+         MustLengthMoreThan, MustLengthLessThan, MustIncludedChar, RegularExpression, AccessCode,
+         UIStyleLabel, UIStyleControl, DefaultValue, DefaultChart, CreateDate)
+    VALUES
+        (@pid7, @oid, N'SnBatchRunToken', N'C', N'07',
+         0, 0, N'', N'', 1, 1,
+         N'', 0, 0, 0, 0, 0, 0,
+         0, 0, 0, 0, 0,
+         0, 0, N'', N'', N'',
+         N'', N'', N'', N'', GETDATE());
+
+    PRINT N'[Step4.7] 参数 RunToken 已新增';
+END
+ELSE
+BEGIN
+    UPDATE dbo.MESTxnObjectParameter
+    SET    DataType = N'C', ParameterSequence = N'07', IsGrid = 0, IsHidden = 1, IsReadOnly = 1,
+           ControlLine = 0, ValueList = N'', LinkToValueListParameter = N'', HiddenCondition = N'',
+           IsPicture = 0, IsSplitLine = 0, IsShowTime = 0, IsOpenFile = 0, IsSaveValueToLocal = 0,
+           IsMustInput = 0, IsMustBeUpper = 0, IsValidation = 0, MustValueMoreThan = 0,
+           MustValueLessThan = 0, MustLengthMoreThan = 0, MustLengthLessThan = 0,
+           MustIncludedChar = N'', RegularExpression = N'', AccessCode = N'',
+           DefaultValue = N'', DefaultChart = N''
+    WHERE  MESTxnObjectId = @oid AND TxnParameterName = N'SnBatchRunToken';
+    PRINT N'[Step4.7] 参数 RunToken 已存在，定义已对齐';
+END;
+
 /* ============================================================
  * Step 5：MESTxnObjectMethod 方法与按钮（27 列全写）
  * ============================================================ */
@@ -403,7 +509,7 @@ BEGIN
          N'', N'', 0, N'',
          0, 0, 0, 0,
          N'', N'', 1, 0, 0,
-         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]',
+         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]',
          0, 0, N'', GETDATE(), N'');
 
     PRINT N'[Step5.1] 方法 SelectExcel 已新增';
@@ -416,9 +522,84 @@ BEGIN
            IsAutoRunWhenTabActive = 0, IsPlaySound = 0, PromptMessage = N'', AccessCode = N'',
            LabelFileSP = N'', LabelFileName = N'', IsPreview = 0, IsShowDataSetWindow = 0,
            ButtonPicture = N'',
-           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]'
+           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|5][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]'
     WHERE  MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchSelectExcel';
     PRINT N'[Step5.1] 方法 SelectExcel 已存在，定义已对齐';
+END;
+
+/* 5.2a QueryStart：批量查询（可见按钮，逻辑全在客户端脚本：
+ * 读 Excel → 分批送服务端暂存 → 一次查询刷网格） */
+IF NOT EXISTS (SELECT 1 FROM dbo.MESTxnObjectMethod WITH(NOLOCK)
+               WHERE MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchQueryStart')
+BEGIN
+    DECLARE @midq CHAR(12);
+    EXEC dbo.SysGetObjectPKId @ObjectName = N'MESTxnObjectMethod', @PKID = @midq OUTPUT;
+
+    INSERT INTO dbo.MESTxnObjectMethod
+        (MESTxnObjectMethodId, MESTxnObjectId, MESTxnObjectMethodName, MethodSequence,
+         SQLDoTxn, TxnParameter, IsHidden, RefreshGridParameter,
+         IsBeforeRunningConfirm, IsResetWhenDone, IsAutoRunWhenTabActive, IsPlaySound,
+         PromptMessage, AccessCode, LabelCopies, LabelLeftMargin, LabelTopMargin,
+         LabelFileSP, LabelFileName, IsWriteToPort, PortNumber, UIStyle,
+         IsPreview, IsShowDataSetWindow, ButtonPicture, CreateDate, UDialogParameter)
+    VALUES
+        (@midq, @oid, N'SnBatchQueryStart', N'11',
+         N'', N'', 0, N'',
+         0, 0, 0, 0,
+         N'', N'', 1, 0, 0,
+         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|135][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]',
+         0, 0, N'', GETDATE(), N'');
+
+    PRINT N'[Step5.2a] 方法 QueryStart 已新增';
+END
+ELSE
+BEGIN
+    UPDATE dbo.MESTxnObjectMethod
+    SET    MethodSequence = N'11', SQLDoTxn = N'', TxnParameter = N'', IsHidden = 0,
+           RefreshGridParameter = N'', IsBeforeRunningConfirm = 0, IsResetWhenDone = 0,
+           IsAutoRunWhenTabActive = 0, IsPlaySound = 0, PromptMessage = N'', AccessCode = N'',
+           LabelFileSP = N'', LabelFileName = N'', IsWriteToPort = 0, PortNumber = N'LPT1:',
+           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|135][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]',
+           IsPreview = 0, IsShowDataSetWindow = 0, ButtonPicture = N''
+    WHERE  MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchQueryStart';
+    PRINT N'[Step5.2a] 方法 QueryStart 已存在，定义已对齐';
+END;
+
+/* 5.2b StageSN：暂存一批 SN（隐藏方法，客户端脚本按批调用） */
+IF NOT EXISTS (SELECT 1 FROM dbo.MESTxnObjectMethod WITH(NOLOCK)
+               WHERE MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchStageSN')
+BEGIN
+    DECLARE @mids CHAR(12);
+    EXEC dbo.SysGetObjectPKId @ObjectName = N'MESTxnObjectMethod', @PKID = @mids OUTPUT;
+
+    INSERT INTO dbo.MESTxnObjectMethod
+        (MESTxnObjectMethodId, MESTxnObjectId, MESTxnObjectMethodName, MethodSequence,
+         SQLDoTxn, TxnParameter, IsHidden, RefreshGridParameter,
+         IsBeforeRunningConfirm, IsResetWhenDone, IsAutoRunWhenTabActive, IsPlaySound,
+         PromptMessage, AccessCode, LabelCopies, LabelLeftMargin, LabelTopMargin,
+         LabelFileSP, LabelFileName, IsWriteToPort, PortNumber, UIStyle,
+         IsPreview, IsShowDataSetWindow, ButtonPicture, CreateDate, UDialogParameter)
+    VALUES
+        (@mids, @oid, N'SnBatchStageSN', N'12',
+         N'SnBatchQuery_StageSN', N'SnBatchSnChunk,SnBatchRunToken', 1, N'',
+         0, 0, 0, 0,
+         N'', N'', 1, 0, 0,
+         N'', N'', 0, N'LPT1:', N'',
+         0, 0, N'', GETDATE(), N'');
+
+    PRINT N'[Step5.2b] 方法 StageSN 已新增';
+END
+ELSE
+BEGIN
+    UPDATE dbo.MESTxnObjectMethod
+    SET    MethodSequence = N'12', SQLDoTxn = N'SnBatchQuery_StageSN',
+           TxnParameter = N'SnBatchSnChunk,SnBatchRunToken', IsHidden = 1,
+           RefreshGridParameter = N'', IsBeforeRunningConfirm = 0, IsResetWhenDone = 0,
+           IsAutoRunWhenTabActive = 0, IsPlaySound = 0, PromptMessage = N'', AccessCode = N'',
+           LabelFileSP = N'', LabelFileName = N'', IsWriteToPort = 0, PortNumber = N'LPT1:',
+           UIStyle = N'', IsPreview = 0, IsShowDataSetWindow = 0, ButtonPicture = N''
+    WHERE  MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchStageSN';
+    PRINT N'[Step5.2b] 方法 StageSN 已存在，定义已对齐';
 END;
 
 /* 5.2 RunQuery：批量查询（可见按钮，走存储过程，刷 SnBatchResultList 网格） */
@@ -436,11 +617,11 @@ BEGIN
          LabelFileSP, LabelFileName, IsWriteToPort, PortNumber, UIStyle,
          IsPreview, IsShowDataSetWindow, ButtonPicture, CreateDate, UDialogParameter)
     VALUES
-        (@mid2, @oid, N'SnBatchRunQuery', N'11',
-         N'SnBatchQueryDoMethod', N'SnBatchSnList,SnBatchSiteFilter', 0, N'SnBatchResultList',
+        (@mid2, @oid, N'SnBatchRunQuery', N'13',
+         N'SnBatchQueryDoMethod', N'SnBatchRunToken,SnBatchSiteFilter', 1, N'SnBatchResultList',
          0, 0, 0, 0,
          N'', N'', 1, 0, 0,
-         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|135][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]',
+         N'', N'', 0, N'LPT1:', N'',
          0, 0, N'', GETDATE(), N'');
 
     PRINT N'[Step5.2] 方法 RunQuery 已新增';
@@ -448,13 +629,13 @@ END
 ELSE
 BEGIN
     UPDATE dbo.MESTxnObjectMethod
-    SET    MethodSequence = N'11', SQLDoTxn = N'SnBatchQueryDoMethod',
-           TxnParameter = N'SnBatchSnList,SnBatchSiteFilter', IsHidden = 0,
+    SET    MethodSequence = N'13', SQLDoTxn = N'SnBatchQueryDoMethod',
+           TxnParameter = N'SnBatchRunToken,SnBatchSiteFilter', IsHidden = 1,
            RefreshGridParameter = N'SnBatchResultList', IsBeforeRunningConfirm = 0,
            IsResetWhenDone = 0, IsAutoRunWhenTabActive = 0, IsPlaySound = 0,
            PromptMessage = N'', AccessCode = N'', LabelFileSP = N'', LabelFileName = N'',
            IsPreview = 0, IsShowDataSetWindow = 0, ButtonPicture = N'',
-           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|135][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]'
+           UIStyle = N''
     WHERE  MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchRunQuery';
     PRINT N'[Step5.2] 方法 RunQuery 已存在，定义已对齐';
 END;
@@ -474,11 +655,11 @@ BEGIN
          LabelFileSP, LabelFileName, IsWriteToPort, PortNumber, UIStyle,
          IsPreview, IsShowDataSetWindow, ButtonPicture, CreateDate, UDialogParameter)
     VALUES
-        (@mid3, @oid, N'SnBatchExportExcel', N'12',
+        (@mid3, @oid, N'SnBatchExportExcel', N'14',
          N'', N'', 0, N'',
          0, 0, 0, 0,
          N'', N'', 1, 0, 0,
-         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|265][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]',
+         N'', N'', 0, N'LPT1:', N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|265][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]',
          0, 0, N'', GETDATE(), N'');
 
     PRINT N'[Step5.3] 方法 ExportExcel 已新增';
@@ -486,12 +667,12 @@ END
 ELSE
 BEGIN
     UPDATE dbo.MESTxnObjectMethod
-    SET    MethodSequence = N'12', SQLDoTxn = N'', TxnParameter = N'', IsHidden = 0,
+    SET    MethodSequence = N'14', SQLDoTxn = N'', TxnParameter = N'', IsHidden = 0,
            RefreshGridParameter = N'', IsBeforeRunningConfirm = 0, IsResetWhenDone = 0,
            IsAutoRunWhenTabActive = 0, IsPlaySound = 0, PromptMessage = N'', AccessCode = N'',
            LabelFileSP = N'', LabelFileName = N'', IsPreview = 0, IsShowDataSetWindow = 0,
            ButtonPicture = N'',
-           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|265][LocationY|115][SizeHeight|23][SizeWidth|120][ForeColor|ControlText]'
+           UIStyle = N'[ImageSizeWidth|16][ImageSizeHeight|16][Font|微软雅黑, 9pt][LocationX|265][LocationY|58][SizeHeight|25][SizeWidth|120][ForeColor|ControlText]'
     WHERE  MESTxnObjectId = @oid AND MESTxnObjectMethodName = N'SnBatchExportExcel';
     PRINT N'[Step5.3] 方法 ExportExcel 已存在，定义已对齐';
 END;
@@ -511,7 +692,7 @@ BEGIN
          LabelFileSP, LabelFileName, IsWriteToPort, PortNumber, UIStyle,
          IsPreview, IsShowDataSetWindow, ButtonPicture, CreateDate, UDialogParameter)
     VALUES
-        (@mid4, @oid, N'SnBatchClearQuery', N'13',
+        (@mid4, @oid, N'SnBatchClearQuery', N'15',
          N'SnBatchQueryDoMethod', N'SnBatchSnList,SnBatchSiteFilter', 1, N'SnBatchResultList',
          0, 0, 0, 0,
          N'', N'', 1, 0, 0,
@@ -523,7 +704,7 @@ END
 ELSE
 BEGIN
     UPDATE dbo.MESTxnObjectMethod
-    SET    MethodSequence = N'13', SQLDoTxn = N'SnBatchQueryDoMethod',
+    SET    MethodSequence = N'15', SQLDoTxn = N'SnBatchQueryDoMethod',
            TxnParameter = N'SnBatchSnList,SnBatchSiteFilter', IsHidden = 1,
            RefreshGridParameter = N'SnBatchResultList', IsBeforeRunningConfirm = 0,
            IsResetWhenDone = 0, IsAutoRunWhenTabActive = 0, IsPlaySound = 0,
@@ -548,11 +729,19 @@ EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchRunQuery',            @Te
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchExportExcel',         @Text1 = N'SnBatchExportExcel',         @Text2 = N'导出回填Excel';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchClearQuery',          @Text1 = N'SnBatchClearQuery',          @Text2 = N'清空';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchColIndex',          @Text1 = N'SnBatchColIndex',          @Text2 = N'SN列号';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchQueryStart',        @Text1 = N'SnBatchQueryStart',        @Text2 = N'批量查询';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchStageSN',           @Text1 = N'SnBatchStageSN',           @Text2 = N'暂存SN批次';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchSnChunk',           @Text1 = N'SnBatchSnChunk',           @Text2 = N'SN批次';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchRunToken',          @Text1 = N'SnBatchRunToken',          @Text2 = N'批次令牌';
 
-/* 网格结果集列名的中文表头（结果集列名全英文） */
+/* 网格结果集固定列的中文表头（结果集列名全英文）
+ * 采集项动态列的列名就是 DataChainAssembly.ItemName 本身（中文），不走 SysText */
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchSN',           @Text1 = N'SnBatchSN',           @Text2 = N'SN';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchOrderNo',      @Text1 = N'SnBatchOrderNo',      @Text2 = N'订单号';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchMOName',       @Text1 = N'SnBatchMOName',       @Text2 = N'工单号';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchOrderQty',     @Text1 = N'SnBatchOrderQty',     @Text2 = N'订单数量';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchProductName',  @Text1 = N'SnBatchProductName',  @Text2 = N'产品名称';
+EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchLotSN',        @Text1 = N'SnBatchLotSN',        @Text2 = N'批号';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchLine',         @Text1 = N'SnBatchLine',         @Text2 = N'生产线体';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchTime',         @Text1 = N'SnBatchTime',         @Text2 = N'生产时间';
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchSite',         @Text1 = N'SnBatchSite',         @Text2 = N'站点';
@@ -561,13 +750,21 @@ EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchStatus',       @Text1 = N
 PRINT N'[Step6] SysText 文案已保存';
 
 /* ============================================================
- * Step 7：ObjectScript 与 UIStyle 单独 UPDATE
- * 脚本源码见同目录 ObjectScript.cs，交付时用该文件内容替换下面的 N'' 占位。
- * 服务端没有脚本编译校验，必须客户端登入后编译。
+ * Step 7：UIStyle 单独 UPDATE；ObjectScript 只在为空时填占位
+ *
+ * ⚠️ ObjectScript 绝不能在这里覆盖成占位符！
+ *    客户端编译脚本失败时抛「字符串的长度不能为零」
+ *    （RuntimeAssembly.GetType("") → CreateInstance）。
+ *    真实脚本由 var/tmp_sn_script_load.ps1 从 ObjectScript.cs 写入，
+ *    重跑本脚本会把它冲掉，所以这里只在为空时填。
  * ============================================================ */
 UPDATE dbo.MESTxnObject
-SET    ObjectScript = N'/* 见交付目录 ObjectScript.cs */',
-       UIStyle = N'[BackColor|White]'
+SET    UIStyle = N'[BackColor|White]'
 WHERE  MESTxnObjectId = @oid;
 
-PRINT N'[Step7] ObjectScript / UIStyle 已更新（脚本源码需用 ObjectScript.cs 替换）';
+UPDATE dbo.MESTxnObject
+SET    ObjectScript = N'/* 见交付目录 ObjectScript.cs */'
+WHERE  MESTxnObjectId = @oid
+  AND (ObjectScript IS NULL OR LTRIM(RTRIM(ObjectScript)) = N'');
+
+PRINT N'[Step7] UIStyle 已更新；ObjectScript 为空时才填占位（已有真脚本不覆盖）';

@@ -1,6 +1,6 @@
 ---
 title: 需求3：SN 批量查询 MES 并自动回填 Excel 工具
-status: 进行中（2026-12-02；口径已核实，交付形态改为 MES 静态事务对象，页面件待实施）
+status: 已实施（2026-12-03；流程改造完成 + 测试库回归通过 + 正式库已部署，待跨站开关与客户端验收）
 type: 数据报表
 library: zongzhuang-mes-prod
 recorded: 2026-11-23
@@ -48,3 +48,7 @@ recorded: 2026-11-23
 - 交付形态 —— **定为 MES 静态事务对象（PC 端）**，页面流程：选 Excel → 批量查询 → 网格显示 → 导出回填 Excel。
 - 待业务确认：越南旧机型是否另有「解码板」单独采集项要一起匹配；Excel 回填是在原文件追加列还是只导出结果；静态事务对象挂深圳一份（跨链接服务器查三地）还是三地各建一份；一次批量 SN 的规模。
 - 附件 docx 尚未拿到。
+- 正式库部署 —— **已部署（2026-12-03）**：总装正式库账号权限已放开，按 `deploy/DEPLOY-正式库.md` 四步顺序由本会话执行完毕：暂存表 `SnBatchQuery_SnStage` → 存储过程 `SnBatchQueryDoMethod` / `SnBatchQuery_SiteList` / `SnBatchQuery_StageSN` → 页面件 → ObjectScript 写入对象体（26488 字符，非占位符）。对象 `SnBatchQuery` = `MTO1000001B4`，插件 `SNBQ` = `SPI10000035L`，SysParameter 2 条，SysText 24 条，参数行 7 条、方法行 6 条均查无 NULL。**剩客户端验收**。
+- 客户端传参上限 —— **已用「暂存表 + 分批送数」规避**：每批 50 条走 `SnBatchQuery_StageSN` 落 `SnBatchQuery_SnStage`，最后一次 `SnBatchQueryDoMethod` 按 `@SnBatchRunToken` 一次取走。测试库 12-03 回归通过（100 条分 2 批 → 返 100 行 / 命中 100 / 24 列 / 0.4 秒 / 查完暂存表自清）。正式库同一套过程已部署，**客户端侧待实测**。
+- 正式库跨站开关 —— **待确认**：`[SN Batch Query Sites]` 当前正式库值为 `深圳`（只查本库）。正式库 `sys.servers` 已确认存在链接服务器 `10.254.2.39`（越南 OrBitXIZC）与 `10.250.9.38`（墨西哥 TV），要一次查三地需改成 `深圳,越南,墨西哥`。**是否开、什么时候开待业务侧定**。
+- 操作流程改造 —— **已回归通过**（2026-12-03，测试库）：选文件不取数、点查询才分批查；100 条 SN 分 2 批暂存 → 一次查询返回 100 行 / 命中 100 / 24 列 / 暂存表查完自清。
