@@ -3,6 +3,20 @@
 > 2026-11-25　目标库 `jiban-mes-prod`（基板正式）　开发库 `jiban-mes-test`
 > 交付目录 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`　详细说明见 `README.md`，设计见 `plan.md`，**测试步骤见 `TEST.md`**
 
+## 2026-12-03：查询报表 = 独立插件 + 查询元对象（**已发正式库**）
+
+客户口径：查询报表是**全新功能** —— 发布自己的插件（`SKRP`「SMT套料检查报表」）、自己的查询元对象（`SMTKittingAuditReport`），按钮全部新增（核对流水 / 未闭环NG / 按班汇总 / 按班推送）。
+
+- 3 个取数过程：加 `@MOName` 工单号过滤；按班汇总加「撤销次数 / 撤销机台数」（人工撤销的记录也要进查询）。
+- `config/ReportMetadata.insert.sql.tpl`：未闭环NG / 按班汇总 两组各加 `MOName` 条件 + 按钮参数同步；新增 5.1 段 9 条 `SysText` 文案（原来界面标题会是英文）。
+- 菜单挂载：**和 QUMR「上料记录查询」挂同一组、序号紧跟其后** —— `SUU10000023Q`（B.Inquiry / TV 通用查询组），QUMR 在该组是 02，本插件排 03。模板 `config/ReportMenu.insert.sql.tpl` 已填好，随 `Report` 分组自动跑。
+- 口径、部署命令、待办见 **`REPORT-QUMR.md`**。
+- **已发库**：测试库 + 正式库 `jiban-mes-prod`（`deploy.ps1 -Feature Report -Verify`），自检 **23/23 PASS**（插件 SKRP、元对象、3 页签、14 条件、4 按钮、9 条文案、菜单行、撤销统计列）。
+- **已实测**（测试库造 1 条 `EMP_CANCEL` 撤销流水）：核对流水 32 行含该撤销记录（显示「品质撤销 / 已撤销」）；未闭环NG 4 行**不含**撤销记录（撤销后回到未纳管）；按班汇总 5 行含新增「撤销次数 / 撤销机台数」。
+- **2026-12-03 追加合并**：三个查询条件本来是同一套，页签从 3 个合并成 **1 个「套料核对记录」**，4 个按钮（核对流水 / 未闭环NG / 按班汇总 / 按班推送）共用 6 个条件，各按钮只取自己过程声明过的参数。迁移脚本 `config/Report_MigrateSingleGroup.sql` 幂等，测试库与正式库都已跑完，自检 0 FAIL。
+- **2026-12-03 补插件名中英文**：客户端插件页「插件多语言翻译」区是空的 —— 少了 `SysText`（`TextOwner='[Public Text]'`、`TextModule=插件中文名`）那一行。已补 `Text1='SMT Kitting Audit Report'` / `Text2='SMT套料检查报表'` / `Text3='SMT套料檢查報表'`，模板 5.1 段同时改成 upsert（8 条文案，英文/简中/繁中都填）。两库已发，自检 0 FAIL。**规则已写进 skill**：`dev-plugin` 新增 §3.1 + 验收项，`dev-report-metadata` 自检清单加「界面标题都有中文」。
+- **2026-12-03 开始日期改必填**：三个取数过程不传开始日期直接返回 -1「请先选择开始日期!」，不查数据（不填等于查全量，数据量会爆）；另加跨度上限 1 年（超了报「查询跨度不能超过一年」）。实测：留空 / 起止颠倒 / 超一年 三种情况都被拦下，正常区间正常出数。两库已发，自检 0 FAIL。
+
 ## 2026-12-02：菜单挂载（正式库，权限发布）
 
 挂到 SMT 上料用户组的 `01.SMT` 菜单组（`SMG1000000W2`），权限字符串 `(0)` 完全控制，和 ABNOR 一致。走 `SysMenuODSaveData` / `SysMenuSaveData`，保留修改历史。

@@ -1,8 +1,9 @@
 -- =============================================
 -- Description:	SMT 套料检查 —— 报表 L2「未闭环 NG」
--- Remark:		取数过程，供查询元对象「SMTKittingAuditReport」调用。
+-- Remark:		取数过程，挂在 QUMR 插件「上料记录查询」的「套料/物料核对记录查询」页签。
 --				口径：核对流水里结论=NG(1) 且闭环状态=未闭环(1) 的行 —— 即
 --				「点了 NG 却没人点 OK」的遗留项（跨班次也不消，验收标准 #14）。
+--				人工撤销的记录不算未闭环（撤销后回到未纳管），撤销流水看「核对流水」那张表。
 --				只读，不写库。
 -- =============================================
 
@@ -26,7 +27,8 @@ ALTER PROCEDURE [dbo].[PDA_SMTKittingOpenNGQueryDoMethod]
 --以上变量为系统服务固定接口参数，必须在每一个DoEvent过程中实现.
     @BeginDate DATETIME = '' ,                    --班次日期 起（留空=近 7 天）
     @EndDate DATETIME = '' ,                      --班次日期 止（留空=今天）
-    @MachineNumber NVARCHAR(50) = ''             --机台编号，空=全部
+    @MachineNumber NVARCHAR(50) = '' ,            --机台编号，空=全部
+    @MOName NVARCHAR(50) = ''                    --工单号，空=全部
 AS
 BEGIN
     BEGIN TRY
@@ -36,9 +38,14 @@ BEGIN
         SET @I_ReturnMessage = '';
         SET @I_ExceptionFieldName = '';
 
-        DECLARE @FromDate DATE = CASE WHEN ISNULL(@BeginDate, '') = ''
-                                      THEN DATEADD(DAY, -7, CAST(GETDATE() AS DATE))
-                                      ELSE CAST(@BeginDate AS DATE) END;
+        -- 开始日期必填：不填就等于查全量，数据量会爆
+        IF ISNULL(@BeginDate, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:请先选择开始日期!';
+            RETURN -1;
+        END;
+
+        DECLARE @FromDate DATE = CAST(@BeginDate AS DATE);
         DECLARE @ToDate DATE = CASE WHEN ISNULL(@EndDate, '') = ''
                                     THEN CAST(GETDATE() AS DATE)
                                     ELSE CAST(@EndDate AS DATE) END;
@@ -46,6 +53,13 @@ BEGIN
         IF @FromDate > @ToDate
         BEGIN
             SET @I_ReturnMessage = N'ServerMessage:开始日期不能晚于结束日期!';
+            RETURN -1;
+        END;
+
+        -- 防爆：跨度不超过 1 年
+        IF DATEDIFF(DAY, @FromDate, @ToDate) > 366
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:查询跨度不能超过一年，请缩小开始日期范围!';
             RETURN -1;
         END;
 
@@ -93,6 +107,7 @@ BEGIN
         AND     L.ShiftDate >= @FromDate
         AND     L.ShiftDate <= @ToDate
         AND     ( @MachineNumber = '' OR L.MachineNumber = @MachineNumber )
+        AND     ( @MOName = '' OR ISNULL(M.MOName, '') = @MOName )
         ORDER BY L.ConfirmTime DESC;
 
         SET @I_ReturnMessage = N'ServerMessage:获取数据成功!';

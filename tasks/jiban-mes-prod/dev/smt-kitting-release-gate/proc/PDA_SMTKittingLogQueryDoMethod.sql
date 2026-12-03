@@ -1,7 +1,8 @@
 -- =============================================
 -- Description:	SMT 套料检查 —— 报表 L1「核对流水」
--- Remark:		取数过程，供查询元对象「SMTKittingAuditReport」调用。
+-- Remark:		取数过程，挂在 QUMR 插件「上料记录查询」的「套料/物料核对记录查询」页签。
 --				口径按**班次日期**（ShiftDate）过滤：D 班 07:30~18:30，N 班 18:30~次日 07:30。
+--				人工撤销记录（ConfirmSource='EMP_CANCEL'）也在结果里，显示「品质撤销 / 已撤销」。
 --				只读，不写库。
 -- =============================================
 
@@ -38,9 +39,14 @@ BEGIN
         SET @I_ReturnMessage = '';
         SET @I_ExceptionFieldName = '';
 
-        DECLARE @FromDate DATE = CASE WHEN ISNULL(@BeginDate, '') = ''
-                                      THEN DATEADD(DAY, -7, CAST(GETDATE() AS DATE))
-                                      ELSE CAST(@BeginDate AS DATE) END;
+        -- 开始日期必填：不填就等于查全量，数据量会爆
+        IF ISNULL(@BeginDate, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:请先选择开始日期!';
+            RETURN -1;
+        END;
+
+        DECLARE @FromDate DATE = CAST(@BeginDate AS DATE);
         DECLARE @ToDate DATE = CASE WHEN ISNULL(@EndDate, '') = ''
                                     THEN CAST(GETDATE() AS DATE)
                                     ELSE CAST(@EndDate AS DATE) END;
@@ -48,6 +54,13 @@ BEGIN
         IF @FromDate > @ToDate
         BEGIN
             SET @I_ReturnMessage = N'ServerMessage:开始日期不能晚于结束日期!';
+            RETURN -1;
+        END;
+
+        -- 防爆：跨度不超过 1 年
+        IF DATEDIFF(DAY, @FromDate, @ToDate) > 366
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:查询跨度不能超过一年，请缩小开始日期范围!';
             RETURN -1;
         END;
 

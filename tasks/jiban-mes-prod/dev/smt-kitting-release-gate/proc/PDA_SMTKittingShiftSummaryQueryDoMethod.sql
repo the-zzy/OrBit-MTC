@@ -1,7 +1,8 @@
 -- =============================================
 -- Description:	SMT 套料检查 —— 报表 L3「按班汇总」
--- Remark:		取数过程，供查询元对象「SMTKittingAuditReport」调用。
+-- Remark:		取数过程，挂在 QUMR 插件「上料记录查询」的「套料/物料核对记录查询」页签。
 --				口径：按班次（ShiftDate + ShiftCode）聚合核对流水。
+--				人工撤销（ConfirmSource='EMP_CANCEL'）单独计数，不算扫描台次、不算 NG 次数。
 --				只读，不写库。
 -- =============================================
 
@@ -25,7 +26,8 @@ ALTER PROCEDURE [dbo].[PDA_SMTKittingShiftSummaryQueryDoMethod]
 --以上变量为系统服务固定接口参数，必须在每一个DoEvent过程中实现.
     @BeginDate DATETIME = '' ,                    --班次日期 起（留空=近 7 天）
     @EndDate DATETIME = '' ,                      --班次日期 止（留空=今天）
-    @ShiftCode VARCHAR(4) = ''                   --班次，空=全部（D/N）
+    @ShiftCode VARCHAR(4) = '' ,                  --班次，空=全部（D/N）
+    @MOName NVARCHAR(50) = ''                     --工单号，空=全部
 AS
 BEGIN
     BEGIN TRY
@@ -35,9 +37,14 @@ BEGIN
         SET @I_ReturnMessage = '';
         SET @I_ExceptionFieldName = '';
 
-        DECLARE @FromDate DATE = CASE WHEN ISNULL(@BeginDate, '') = ''
-                                      THEN DATEADD(DAY, -7, CAST(GETDATE() AS DATE))
-                                      ELSE CAST(@BeginDate AS DATE) END;
+        -- 开始日期必填：不填就等于查全量，数据量会爆
+        IF ISNULL(@BeginDate, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:请先选择开始日期!';
+            RETURN -1;
+        END;
+
+        DECLARE @FromDate DATE = CAST(@BeginDate AS DATE);
         DECLARE @ToDate DATE = CASE WHEN ISNULL(@EndDate, '') = ''
                                     THEN CAST(GETDATE() AS DATE)
                                     ELSE CAST(@EndDate AS DATE) END;
@@ -45,6 +52,13 @@ BEGIN
         IF @FromDate > @ToDate
         BEGIN
             SET @I_ReturnMessage = N'ServerMessage:开始日期不能晚于结束日期!';
+            RETURN -1;
+        END;
+
+        -- 防爆：跨度不超过 1 年
+        IF DATEDIFF(DAY, @FromDate, @ToDate) > 366
+        BEGIN
+            SET @I_ReturnMessage = N'ServerMessage:查询跨度不能超过一年，请缩小开始日期范围!';
             RETURN -1;
         END;
 
@@ -60,6 +74,8 @@ BEGIN
                 COUNT(DISTINCT CASE WHEN L.ResultStatus = 1 THEN L.MachineNumber END) AS NG机台数,
                 SUM(CASE WHEN L.ResultStatus = 1 AND L.ClosureStatus = 1 THEN 1 ELSE 0 END) AS 未闭环数,
                 SUM(CASE WHEN L.ResultStatus = 1 THEN L.AbnormalCount ELSE 0 END) AS 异常总数,
+                ISNULL(SUM(CASE WHEN L.ConfirmSource = 'EMP_CANCEL' THEN 1 ELSE 0 END), 0) AS 撤销次数,
+                COUNT(DISTINCT CASE WHEN L.ConfirmSource = 'EMP_CANCEL' THEN L.MachineNumber END) AS 撤销机台数,
                 CASE WHEN SUM(CASE WHEN L.ResultStatus = 1 THEN 1 ELSE 0 END) = 0 THEN CAST(100.0 AS DECIMAL(5,2))
                      ELSE CAST(SUM(CASE WHEN L.ResultStatus = 1 AND L.ClosureStatus = 2 THEN 1 ELSE 0 END) * 100.0
                                 / SUM(CASE WHEN L.ResultStatus = 1 THEN 1 ELSE 0 END) AS DECIMAL(5,2))
@@ -68,10 +84,13 @@ BEGIN
                                      THEN DATEDIFF(MINUTE, L.ConfirmTime, GETDATE()) END), 0) AS DECIMAL(10,1))
                                                                                AS 平均等待分钟
         FROM    dbo.SMTKittingReleaseLog L WITH ( NOLOCK )
+        LEFT JOIN dbo.MO M WITH ( NOLOCK )
+               ON M.MOId = L.MOId
         WHERE   L.ConfirmSource NOT IN ('SYS_PUSH', 'SYS_SHADOW')
         AND     L.ShiftDate >= @FromDate
         AND     L.ShiftDate <= @ToDate
         AND     ( @ShiftCode = '' OR L.ShiftCode = @ShiftCode )
+        AND     ( @MOName = '' OR ISNULL(M.MOName, '') = @MOName )
         GROUP BY L.ShiftDate, L.ShiftCode
         ORDER BY L.ShiftDate DESC, L.ShiftCode DESC;
 

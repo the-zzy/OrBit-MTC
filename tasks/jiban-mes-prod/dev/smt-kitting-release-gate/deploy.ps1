@@ -110,13 +110,20 @@ $features = [ordered]@{
             'generated:config/Plugin.insert.sql.tpl:config/generated/$Env.Plugin.insert.sql'
         )
     }
+    # Report = 3 个报表取数过程 + 查询元对象（插件 SKRP「SMT套料检查报表」）
+    #   元对象 SMTKittingAuditReport，3 个页签：核对流水 / 未闭环NG / 按班汇总（含「按班推送」按钮）。
+    #   菜单挂载单独用 config/ReportMenu.insert.sql.tpl（目标用户组待定，不在 -All 里自动跑）。
     Report = @{
         DependsOn = @('Table')
         Steps = @(
             'literal:proc/PDA_SMTKittingLogQueryDoMethod.sql',
             'literal:proc/PDA_SMTKittingOpenNGQueryDoMethod.sql',
             'literal:proc/PDA_SMTKittingShiftSummaryQueryDoMethod.sql',
-            'generated:config/ReportMetadata.insert.sql.tpl:config/generated/$Env.ReportMetadata.insert.sql'
+            'literal:proc/Query_SMTKittingAuditDoMethod.sql',
+            'literal:config/Report_MigrateSingleGroup.sql',
+            'generated:config/ReportMetadata.insert.sql.tpl:config/generated/$Env.ReportMetadata.insert.sql',
+            'generated:config/ReportMenu.insert.sql.tpl:config/generated/$Env.ReportMenu.insert.sql',
+            'generated:config/ReportInQUMR.insert.sql.tpl:config/generated/$Env.ReportInQUMR.insert.sql'
         )
     }
     Push = @{

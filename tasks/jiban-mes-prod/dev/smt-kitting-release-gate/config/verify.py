@@ -129,8 +129,39 @@ FEATURES = {
         ("过程 PDA_SMTKittingLogQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingLogQueryDoMethod'", 1),
         ("过程 PDA_SMTKittingOpenNGQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingOpenNGQueryDoMethod'", 1),
         ("过程 PDA_SMTKittingShiftSummaryQueryDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='PDA_SMTKittingShiftSummaryQueryDoMethod'", 1),
+        # 独立插件 + 查询元对象（全新功能，2026-12-03 定案）
+        ("插件 SKRP 存在", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand)='SKRP'", 1),
+        ("插件 SKRP 类型 1 / Plugin Query.dll", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand)='SKRP' AND PluginType='1' AND PluginFileName='Plugin Query.dll'", 1),
+        ("插件 SKRP 绑定元对象", "SELECT COUNT(*) AS C FROM dbo.SysPlugIn p JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(p.MetadataId) WHERE RTRIM(p.PluginCommand)='SKRP' AND m.MetadataName='SMTKittingAuditReport'", 1),
         ("报表元对象 SMTKittingAuditReport", "SELECT COUNT(*) AS C FROM dbo.SysMetadata WHERE MetadataName='SMTKittingAuditReport'", 1),
-        ("元字段组 3 个", "SELECT COUNT(*) AS C FROM dbo.SysMetadataFieldGroup g JOIN dbo.SysMetadata m ON RTRIM(g.MetadataId)=RTRIM(m.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 3),
+        ("元字段组 1 个（三个查询合并成一组）", "SELECT COUNT(*) AS C FROM dbo.SysMetadataFieldGroup g JOIN dbo.SysMetadata m ON RTRIM(g.MetadataId)=RTRIM(m.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 1),
+        ("组名 套料核对记录", "SELECT COUNT(*) AS C FROM dbo.SysMetadataFieldGroup g JOIN dbo.SysMetadata m ON RTRIM(g.MetadataId)=RTRIM(m.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND g.FieldGroupName=N'套料核对记录'", 1),
+        # 按钮 4 个：核对流水 / 未闭环NG / 按班汇总 / 按班推送
+        ("按钮 4 个", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 4),
+        ("按钮 核对流水", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'核对流水' AND mm.SQLDoMethod='PDA_SMTKittingLogQueryDoMethod'", 1),
+        ("按钮 未闭环NG", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'未闭环NG' AND mm.SQLDoMethod='PDA_SMTKittingOpenNGQueryDoMethod'", 1),
+        ("按钮 按班汇总", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'按班汇总' AND mm.SQLDoMethod='PDA_SMTKittingShiftSummaryQueryDoMethod'", 1),
+        ("按钮 按班推送", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND mm.MethodName=N'按班推送' AND mm.SQLDoMethod='PDA_SMTKittingShiftPushDoMethod'", 1),
+        # 查询条件：核对流水 6 个 / 未闭环NG 4 个 / 按班汇总 4 个 = 14
+        ("查询条件 6 个（一组一套）", "SELECT COUNT(*) AS C FROM dbo.SysMetadataQuery q JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(q.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport'", 6),
+        ("条件 MOName 在这一组里", "SELECT COUNT(*) AS C FROM dbo.SysMetadataQuery q JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(q.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='SMTKittingAuditReport' AND q.FieldName='MOName'", 1),
+        # 文案 9 条（条件标题 + 3 个页签名）
+        ("文案 8 条（含插件名中英文繁）", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule IN ('BeginDate','EndDate','ShiftCode','MachineNumber','MOName','ResultStatus','套料核对记录','SMT套料检查报表')", 8),
+        ("插件名中英文繁都填了", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule='SMT套料检查报表' AND ISNULL(Text1,'')<>'' AND ISNULL(Text2,'')<>'' AND ISNULL(Text3,'')<>''", 1),
+        # 菜单：和 QUMR 同组、序号紧跟其后
+        ("菜单挂 TV 通用查询组 seq 03", "SELECT COUNT(*) AS C FROM dbo.SysMenu m JOIN dbo.SysPlugIn p ON RTRIM(p.PluginId)=RTRIM(m.PlugInId) WHERE RTRIM(p.PluginCommand)='SKRP' AND RTRIM(m.MenuGroupId)='SUU10000023Q' AND RTRIM(m.MenuSequence)='03'", 1),
+        # 过程口径：撤销统计 + 工单号过滤
+        ("按班汇总含撤销统计列", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingShiftSummaryQueryDoMethod') AND definition LIKE '%撤销次数%' AND definition LIKE '%撤销机台数%'", 1),
+        ("未闭环NG 含工单号过滤", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingOpenNGQueryDoMethod') AND definition LIKE '%@MOName%'", 1),
+        ("按班汇总 含工单号过滤", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id=OBJECT_ID('PDA_SMTKittingShiftSummaryQueryDoMethod') AND definition LIKE '%@MOName%'", 1),
+        # 开始日期必填 + 跨度上限（防数据爆炸）
+        ("三个过程开始日期必填", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id IN (OBJECT_ID('PDA_SMTKittingLogQueryDoMethod'), OBJECT_ID('PDA_SMTKittingOpenNGQueryDoMethod'), OBJECT_ID('PDA_SMTKittingShiftSummaryQueryDoMethod')) AND definition LIKE '%请先选择开始日期%'", 3),
+        ("三个过程跨度上限 1 年", "SELECT COUNT(*) AS C FROM sys.sql_modules WHERE object_id IN (OBJECT_ID('PDA_SMTKittingLogQueryDoMethod'), OBJECT_ID('PDA_SMTKittingOpenNGQueryDoMethod'), OBJECT_ID('PDA_SMTKittingShiftSummaryQueryDoMethod')) AND definition LIKE '%查询跨度不能超过一年%'", 3),
+        # QUMR「套料/物料核对记录查询」页签里新增的那 1 个按钮（2026-12-03 客户口径：只加一个）
+        ("包装过程 Query_SMTKittingAuditDoMethod", "SELECT COUNT(*) AS C FROM sys.procedures WHERE name='Query_SMTKittingAuditDoMethod'", 1),
+        ("QUMR 页签新增 1 个按钮", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='MOLotOnRecordQuery' AND g.FieldGroupName='Query_NestingRecord Group' AND mm.MethodName=N'新套料记录管控查询'", 1),
+        ("QUMR 按钮绑的过程正确", "SELECT COUNT(*) AS C FROM dbo.SysMetadataMethod mm JOIN dbo.SysMetadataFieldGroup g ON RTRIM(g.MetadataFieldGroupId)=RTRIM(mm.MetadataFieldGroupId) JOIN dbo.SysMetadata m ON RTRIM(m.MetadataId)=RTRIM(g.MetadataId) WHERE m.MetadataName='MOLotOnRecordQuery' AND mm.MethodName=N'新套料记录管控查询' AND mm.SQLDoMethod='Query_SMTKittingAuditDoMethod' AND mm.MainViewParameter='DateFrom,DateTo,MOName'", 1),
+        ("QUMR 按钮文案中英文繁", "SELECT COUNT(*) AS C FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule=N'新套料记录管控查询' AND ISNULL(Text1,'')<>'' AND ISNULL(Text2,'')<>'' AND ISNULL(Text3,'')<>''", 1),
     ],
     "Push": [
         ("配置 SMTKittingPushEnabled", "SELECT COUNT(*) AS C FROM dbo.SysParameter WHERE ParameterName='SMTKittingPushEnabled'", 1),

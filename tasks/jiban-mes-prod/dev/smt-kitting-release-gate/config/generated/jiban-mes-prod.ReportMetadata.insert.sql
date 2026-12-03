@@ -21,7 +21,7 @@ DECLARE @I_Error NVARCHAR(400) = '';
 SELECT TOP 1 @PlugId = PluginId FROM dbo.SysPlugIn WHERE RTRIM(PluginCommand) = 'SKRP';
 IF ISNULL(@PlugId, '') = ''
 BEGIN
-    SET @PlugId = 'SPI10000034L';
+    SET @PlugId = 'SPI10000034N';
     INSERT INTO dbo.SysPlugIn
         (PluginId, PluginCommand, PluginName, PluginDescription, PluginType, PluginFileName,
          PluginImageURL, SOPId, PluginParameter, MetadataId, IsActivity, Protected, IsHidden,
@@ -37,7 +37,7 @@ END;
 SELECT TOP 1 @MtdId = MetadataId FROM dbo.SysMetadata WHERE MetadataName = 'SMTKittingAuditReport';
 IF ISNULL(@MtdId, '') = ''
 BEGIN
-    SET @MtdId = 'MTD1000002F2';
+    SET @MtdId = 'MTD1000002F5';
     INSERT INTO dbo.SysMetadata
         (MetadataId, MetadataName, MetadataDescription, MetadataMajorVersion, MetadataMinorVersion,
          IsActivity, IsFullReadOnly, IsTreeViewStyle, IsMultiPageSupport, ObjectId,
@@ -71,9 +71,7 @@ CREATE TABLE #MtdGroup
 
 INSERT INTO #MtdGroup (Id, GrpName, GrpSeq)
 VALUES
-    ('MFG1000002XB', N'核对流水', '01'),
-    ('MFG1000002XC', N'未闭环NG', '02'),
-    ('MFG1000002XD', N'按班汇总', '03');
+    ('MFG1000002XE', N'套料核对记录', '01');
 
 DECLARE @g INT = 1;
 DECLARE @gn INT = ( SELECT COUNT(*) FROM #MtdGroup );
@@ -120,18 +118,12 @@ CREATE TABLE #QField
 
 INSERT INTO #QField (Id, GrpName, FieldName, DataType, FieldSequence)
 VALUES
-    ('SMQ1000001YZ',  N'核对流水', N'BeginDate',     'D', '01'),
-    ('SMQ1000001Z0',  N'核对流水', N'EndDate',       'D', '02'),
-    ('SMQ1000001Z1',  N'核对流水', N'ShiftCode',     'C', '03'),
-    ('SMQ1000001Z2',  N'核对流水', N'MachineNumber', 'C', '04'),
-    ('SMQ1000001Z3',  N'核对流水', N'MOName',        'C', '05'),
-    ('SMQ1000001Z4',  N'核对流水', N'ResultStatus',  'C', '06'),
-    ('SMQ1000001Z5',  N'未闭环NG', N'BeginDate',     'D', '01'),
-    ('SMQ1000001Z6',  N'未闭环NG', N'EndDate',       'D', '02'),
-    ('SMQ1000001Z7',  N'未闭环NG', N'MachineNumber', 'C', '03'),
-    ('SMQ1000001Z8', N'按班汇总', N'BeginDate',     'D', '01'),
-    ('SMQ1000001Z9', N'按班汇总', N'EndDate',       'D', '02'),
-    ('SMQ1000001ZA', N'按班汇总', N'ShiftCode',     'C', '03');
+    ('SMQ1000001Z5',  N'套料核对记录', N'BeginDate',     'D', '01'),
+    ('SMQ1000001Z6',  N'套料核对记录', N'EndDate',       'D', '02'),
+    ('SMQ1000001Z7',  N'套料核对记录', N'ShiftCode',     'C', '03'),
+    ('SMQ1000001Z8',  N'套料核对记录', N'MachineNumber', 'C', '04'),
+    ('SMQ1000001Z9',  N'套料核对记录', N'MOName',        'C', '05'),
+    ('SMQ1000001ZA',  N'套料核对记录', N'ResultStatus',  'C', '06');
 
 DECLARE @i INT = 1;
 DECLARE @n INT = ( SELECT COUNT(*) FROM #QField );
@@ -197,10 +189,10 @@ CREATE TABLE #MtdMethod
 
 INSERT INTO #MtdMethod (Id, GrpName, MethodSequence, MethodName, SQLDoMethod, MainViewParameter)
 VALUES
-    ('SMM100000373', N'核对流水', '01', N'核对流水',   N'PDA_SMTKittingLogQueryDoMethod',          N'BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus'),
-    ('SMM100000374', N'未闭环NG', '01', N'未闭环NG',   N'PDA_SMTKittingOpenNGQueryDoMethod',        N'BeginDate,EndDate,MachineNumber'),
-    ('SMM100000375', N'按班汇总', '01', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode'),
-    ('SMM100000376', N'按班汇总', '02', N'按班推送',   N'PDA_SMTKittingShiftPushDoMethod',         N'BeginDate,EndDate,ShiftCode');
+    ('SMM100000377', N'套料核对记录', '01', N'核对流水',   N'PDA_SMTKittingLogQueryDoMethod',          N'BeginDate,EndDate,ShiftCode,MachineNumber,MOName,ResultStatus'),
+    ('SMM100000378', N'套料核对记录', '02', N'未闭环NG',   N'PDA_SMTKittingOpenNGQueryDoMethod',        N'BeginDate,EndDate,MachineNumber,MOName'),
+    ('SMM100000379', N'套料核对记录', '03', N'按班汇总',   N'PDA_SMTKittingShiftSummaryQueryDoMethod',  N'BeginDate,EndDate,ShiftCode,MOName'),
+    ('SMM10000037A', N'套料核对记录', '04', N'按班推送',   N'PDA_SMTKittingShiftPushDoMethod',         N'BeginDate,EndDate,ShiftCode');
 
 DECLARE @j INT = 1;
 DECLARE @m INT = ( SELECT COUNT(*) FROM #MtdMethod );
@@ -257,6 +249,63 @@ BEGIN
 END;
 
 DROP TABLE #MtdMethod;
+
+------------------------------------------------------------
+-- 5.1 文案（条件标题、页签名走 SysText.Text2，TextOwner='[Public Text]'）
+------------------------------------------------------------
+IF OBJECT_ID(N'tempdb..#Txt') IS NOT NULL DROP TABLE #Txt;
+
+CREATE TABLE #Txt
+(
+    Id       CHAR(12) NOT NULL,
+    Module   NVARCHAR(100) NOT NULL,
+    Eng      NVARCHAR(200) NOT NULL,
+    Simp     NVARCHAR(200) NOT NULL,
+    Trad     NVARCHAR(200) NOT NULL
+);
+
+INSERT INTO #Txt (Id, Module, Eng, Simp, Trad)
+VALUES
+    ('STX10000D9OA', N'BeginDate',     N'BeginDate',     N'开始日期', N'開始日期'),
+    ('STX10000D9OB', N'EndDate',       N'EndDate',       N'结束日期', N'結束日期'),
+    ('STX10000D9OC', N'ShiftCode',     N'ShiftCode',     N'班次',     N'班次'),
+    ('STX10000D9OD', N'MachineNumber', N'MachineNumber', N'机台编号', N'機台編號'),
+    ('STX10000D9OE', N'MOName',        N'MOName',        N'工单号',   N'工單號'),
+    ('STX10000D9OF', N'ResultStatus',  N'ResultStatus',  N'核对结论', N'核對結論'),
+    ('STX10000D9OG', N'套料核对记录',  N'SMTKittingAuditRecord', N'套料核对记录', N'套料核對記錄'),
+    -- 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区就是空白）
+    ('STX10000D9OH', N'SMT套料检查报表', N'SMT Kitting Audit Report', N'SMT套料检查报表', N'SMT套料檢查報表');
+
+DECLARE @t INT = 1;
+DECLARE @tn INT = ( SELECT COUNT(*) FROM #Txt );
+DECLARE @TId CHAR(12), @TMod NVARCHAR(100), @TEng NVARCHAR(200), @TSimp NVARCHAR(200), @TTrad NVARCHAR(200);
+
+WHILE @t <= @tn
+BEGIN
+    SELECT @TId = Id, @TMod = Module, @TEng = Eng, @TSimp = Simp, @TTrad = Trad
+    FROM    #Txt
+    ORDER BY Id
+    OFFSET (@t - 1) ROWS FETCH NEXT 1 ROWS ONLY;
+
+    IF EXISTS ( SELECT 1 FROM dbo.SysText t WITH (NOLOCK)
+                WHERE t.TextOwner = '[Public Text]' AND t.TextModule = @TMod )
+    BEGIN
+        UPDATE dbo.SysText
+        SET    Text1 = @TEng, Text2 = @TSimp, Text3 = @TTrad
+        WHERE  TextOwner = '[Public Text]' AND TextModule = @TMod;
+    END
+    ELSE
+    BEGIN
+        INSERT INTO dbo.SysText
+            (SysTextId, TextOwner, TextModule, Text1, Text2, Text3, CreateDate, Protected)
+        VALUES
+            (@TId, '[Public Text]', @TMod, @TEng, @TSimp, @TTrad, GETDATE(), 0);
+    END;
+
+    SET @t = @t + 1;
+END;
+
+DROP TABLE #Txt;
 
 ------------------------------------------------------------
 -- 6. 核对
