@@ -42,7 +42,7 @@
 | 未闭环NG | 只取「品质核对 + 结论=NG + 未闭环」的行，跨班次不消 |
 | 只读 | 三个取数过程只读不改库；写库动作只有「按班推送」按钮（受 `SMTKittingPushEnabled` 开关控制，默认 0） |
 
-## 三、本次改动的文件
+## 四、本次改动的文件
 
 | 文件 | 改动 |
 |---|---|
@@ -56,7 +56,7 @@
 过程参数名必须与 `SysMetadataQuery.FieldName` / `SysMetadataMethod.MainViewParameter` 一致，
 否则客户端传不进去 —— 本轮为此核对过一遍：过程用 `BeginDate/EndDate`，元对象条件也用同名。
 
-## 四、部署
+## 五、部署
 
 ```powershell
 # 测试库
@@ -83,7 +83,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-pr
 本次报表的发布方式与它同构（Plugin Query.dll 插件 + 独立查询元对象 + 新增按钮），
 差别是本次**把菜单挂上**，且是 3 个页签、4 个按钮、3 个取数过程（按页签分开）。
 
-## 五、状态与待办
+## 六、状态与待办
 
 - [x] 测试库部署 + 点按钮验证（能出网格）
 - [x] 正式库部署（含菜单挂载），自检 23/23 PASS
