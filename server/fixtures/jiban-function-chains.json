@@ -1,0 +1,378 @@
+{
+  "plant": "jiban",
+  "source": "jiban-mes-prod",
+  "reviewedOn": "2026-12-03",
+  "functions": {
+    "ACLWB": {
+      "label": "老化柜负载维保统计", "object": "AgingCabinetLoadMaintStats", "domain": "equipment",
+      "keywords": ["资产条码", "负载编码", "维保汇总", "维修报废更换", "AgingCabinetLoadMaintLog"],
+      "summary": "按资产条码、负载编码和日期切换汇总或明细。异常处理路径写过程问题日志。",
+      "training": "暂缓。旧测试库有此功能，部署的查询过程版本不同。",
+      "chains": [["汇总查询 / 明细查询", "Query_AgingCabinetLoadMaintStatsDoMethod", "AgingCabinetLoadMaintLog"], ["Query_AgingCabinetLoadMaintStatsDoMethod", "异常记录", "SqlProcedureIssueLog"]]
+    },
+    "ACPL": {
+      "label": "设备验收", "object": "AcceptanceList", "domain": "equipment",
+      "keywords": ["采购单号", "验货单", "验收完成", "设备验收单打印", "CreateYanShouSN"],
+      "summary": "采购单及验货单带出设备信息，保存生成或更新验收单，支持打印和关闭验收。",
+      "training": "排除。需采购验货数据并涉及验收状态、附件与打印。",
+      "chains": [["采购订单 / 验货单", "AcceptanceListSaveData", "CreateYanShouSN", "AcceptanceList"], ["验收完成", "yanshouCloseDoMethod", "AcceptanceList"], ["打印", "PrintYanShouOrderDoMethod"]]
+    },
+    "AGUA": {
+      "label": "锡膏搅拌", "object": "AccessoryStir", "domain": "production",
+      "keywords": ["辅料搅拌", "搅拌人工号", "辅料条码", "线体", "锡膏扫码"],
+      "summary": "先选 SMT 线体和扫描搅拌员工号，再进入辅料条码及提交。扫码员查询有 SQL 绑定，提交由客户端脚本驱动。",
+      "training": "可练静态事务的工号回车回填，旧测试库回填过程一致。辅料扫码及提交暂不纳入。",
+      "chains": [["SMT线体", "SMTWorkcenter_ViewList", "Workcenter"], ["搅拌人工号", "Txn_ScanOperatorStirScanOperator", "PersonInfo"], ["辅料条码 / 提交", "ObjectScript"]]
+    },
+    "AGVS": {
+      "label": "AGV轨道", "object": "AGVCallRoute", "domain": "warehouse",
+      "keywords": ["AGV路线", "左货架", "右货架", "场地", "货架路线", "AGV调度基础配置"],
+      "summary": "维护 AGV 路线、场地及左右货架，支持列表、详情和本地保存删除。",
+      "training": "可用。旧测试库确认列表、详情、值列表过程一致。先练选项和撤回。",
+      "chains": [["列表 / 详情", "AGVCallRouteTreeView / AGVCallRouteMainView", "AGVCallRoute"], ["场地 / 左右货架", "Site_ViewList / CellHead_ViewList / CellHead2_ViewList", "Site / Cell"], ["保存 / 删除", "AGVCallRouteSaveData / AGVCallRouteDeleteData", "AGVCallRoute"]]
+    },
+    "ALFL": {
+      "label": "辅料备料", "object": "AccessoryIssue", "domain": "warehouse",
+      "keywords": ["发料计划单", "辅料领料", "辅料寄存仓", "取消批号", "SAP库存同步"],
+      "summary": "维护备料计划及工单、领料明细和寄存信息。子页可取消批次、提交 SAP 领料和同步库存。",
+      "training": "排除。包含 SAP 调用和库存相关写入。",
+      "chains": [["备料计划", "AccessoryIssueSaveData", "AccessoryIssue"], ["工单和批次明细", "AccessoryIssueItem / AccessoryIssueItemLot / PickingListItemLot"], ["SAP领料提交", "SAPFuLiangTiJiaODoMethod", "Proc_CallWebServiceSAPMD"], ["同步SAP库存", "SyncSapMaterialStockDoMethod", "Proc_CallWebServiceItemStock2"], ["取消批号", "PickinglistitemlotCancelDoMethod", "PickingListItem / WW_RMInventory"]]
+    },
+    "ALOB": {
+      "label": "警告事件", "object": "AlarmObject", "domain": "system",
+      "keywords": ["告警事件", "警告来源", "告警接收人", "警告失效时间", "AlarmReceiveMember"],
+      "summary": "维护事件、警告内容与有效期、接收成员。元对象中包含已发送标记，实际通知是否由其他任务发送有待核查。",
+      "training": "暂缓。发送路径尚未核实。",
+      "chains": [["警告事件", "AlarmObjectSaveData", "AlarmObject"], ["警告内容与有效期", "AlarmSaveData", "Alarm"], ["接收成员", "AlarmReceiveMemberSaveData", "AlarmReceiveMember"]]
+    },
+    "APIGA": {
+      "label": "AV入库确认(ALL)", "object": "AVPredictInStorage", "domain": "warehouse",
+      "keywords": ["预入库", "栈板入库", "成品库存", "入库确认", "过站链", "撤销选择"],
+      "summary": "先查询预入库单及栈板，再选择、撤销或确认。确认涉及库存和过站，撤销路径涉及入库接口记录。",
+      "training": "排除。涉及权限、库存、批次移动和接口表。",
+      "chains": [["预入库单 / 栈板 / 箱批次", "PredictInStorage / PredictInStorageItemPalletSN / PredictInStorageItemLot"], ["选择", "Txn_PredictInStorageSelectPallSNDoMethod", "MetadataPermissionCheckDoMethod"], ["撤销", "Txn_RevocationPredictInStorageSelectPallSNDoMethod", "Interface_MOInStorage"], ["入库确认", "Txn_AVPredictInStorageAffirmDoMethod", "TxnBase_DataChainMainLine / TxnBase_LotMove", "DataChainInStorage / WW_FGInventory"]]
+    },
+    "ASOS": {
+      "label": "辅料出库", "object": "AccessoryOutStorage / AccessoryOutStorageDetailed", "domain": "warehouse",
+      "keywords": ["辅料扫描出库", "发料计划单", "出库明细", "寄存仓分配", "PickingListItemLot", "MLotAdjustRecord"],
+      "summary": "选计划、仓库和物料后扫码，共用过程处理出库及分配分支，涉及领料明细、库存和批次调整。",
+      "training": "排除。库存、工单发料量和批次调整写入。",
+      "chains": [["计划 / 仓库 / 物料", "AccessoryIssueName_ViewList / WareHouse_ViewListEx / FULiaoProductName_ViewList"], ["扫码出库 / 明细 / 寄存仓分配", "PDA_AccessoryOutStoragebyMo2", "PickingListItemLot / WW_RMInventory / MLotAdjustRecord"]]
+    },
+    "ASRT": {
+      "label": "设备资产登记卡", "object": "AssetRegister", "domain": "equipment",
+      "keywords": ["固定资产编号", "设备建档", "设备登记单", "登记卡完成", "CreateAssetRegisterSN"],
+      "summary": "选设备代码和使用单位，维护资产登记卡。保存可写设备档案，完成按钮更新登记状态。",
+      "training": "排除。涉及自动编号、设备档案和完成状态。",
+      "chains": [["设备代码 / 使用单位", "AssetEquipmentCode_ViewList / userworkshop_ViewList"], ["保存登记卡", "AssetRegisterSaveData", "CreateAssetRegisterSN", "AssetRegister / Equipment"], ["登记卡完成", "AssetFinishDoMethod", "AssetRegister"]]
+    },
+    "AVDSC": {
+      "label": "AVDectfctRecivedScan", "object": "AVDectfctRecivedScan", "domain": "quality",
+      "keywords": ["AV不良接收", "不良批号扫描", "接收扫描", "完成数量", "WorkflowDefect"],
+      "summary": "识别操作员并扫描不良批号，接收动作更新不良流转记录。",
+      "training": "排除。需要有效业务批号并改变不良流转状态。",
+      "chains": [["操作员 / 批号", "接收扫描", "Txn_DCAVDefectReceivedScan", "WorkflowDefect"]]
+    },
+    "BBP": {
+      "label": "箱号条码打印", "object": "DC BoxBarcodesPrint", "domain": "material",
+      "keywords": ["箱号打印", "外箱条码", "DC BoxBarcodesPrint", "打印插件配置缺失"],
+      "summary": "插件存在。参数组指向 DC BoxBarcodesPrint，按该值和界面名精确查询名称与描述均未找到事务对象。",
+      "training": "阻塞。事务对象缺失。",
+      "chains": [["MESTXN 参数组", "DC BoxBarcodesPrint", "事务对象未解析"]]
+    },
+    "BCOS": {
+      "label": "Barcodes collect on specification", "object": "Barcodes collect on specification", "domain": "material",
+      "keywords": ["钢网条码", "工艺条码采集", "Lot信息", "BarcodeScan"],
+      "summary": "钢网条码输入关联 Lot 信息和扫描结果。元数据中有 ObjectScript，无独立 SQL 方法。",
+      "training": "排除。钢网数据及脚本动作尚未隔离。",
+      "chains": [["钢网条码", "ObjectScript", "Lot信息 / 扫描结果"]]
+    },
+    "BFHS": {
+      "label": "烽火料号设置", "object": "BurnFengHuoSetTwo", "domain": "production",
+      "keywords": ["老化时间", "烽火老化参数", "控制类型", "控制值", "启动否"],
+      "summary": "维护控制类型、控制值、老化时长、启用状态和备注。操作目标为本地配置表，异常路径写问题日志。",
+      "training": "可练标准元对象新增、保存、回读、修改、撤回及删除。旧测试库四个过程一致。使用普通账号和唯一禁用测试记录，实测许可后执行。",
+      "chains": [["列表 / 详情", "BurnFengHuoSetTwoTreeView / BurnFengHuoSetTwoMainView", "BurnFengHuoSetTwo"], ["保存 / 删除", "BurnFengHuoSetTwoSaveData / BurnFengHuoSetTwoDeleteData", "BurnFengHuoSetTwo"]]
+    },
+    "BHFT": {
+      "label": "BHFT数据采集", "object": "Data Collect OEE", "domain": "equipment",
+      "keywords": ["OEE设备采集", "设备故障维修", "定期保养", "数值监控图", "流量监控图"],
+      "summary": "设备图片、监控图和设备状态按钮共存。部分按钮绑定演示或批号过程，另有客户端脚本和无 SQL 绑定按钮。",
+      "training": "排除。批号、设备及脚本动作混在同页。",
+      "chains": [["设备图片", "Txn_ShowEquipmentPic"], ["设备校验 / 维修 / 保养", "Txn_ChartDemo"], ["非正常停机", "Txn_Henry", "Lot"], ["其他设备状态", "客户端动作待核实"]]
+    },
+    "BIME": {
+      "label": "批量导入EXCEL", "object": "ImportExcelBatch", "domain": "system",
+      "keywords": ["Excel批量导入", "工作表名称", "计划编号", "导入目标表", "FuncName_ViewList"],
+      "summary": "指定功能、文件与工作表，预览后触发批量导入。三个按钮无独立 SQL 绑定，导入路径在 ObjectScript 与其引用组件。",
+      "training": "排除。目标表随功能变化，写入范围未隔离。",
+      "chains": [["功能名称", "FuncName_ViewList"], ["选择文件 / 打开文件 / 导入", "ObjectScript / ScriptImportDll", "目标表依导入功能确定"]]
+    },
+    "BKPJ": {
+      "label": "数据备份参数表", "object": "BackupProject", "domain": "system",
+      "keywords": ["备份策略", "备份间隔", "最后执行日期", "处理程序", "执行服务器"],
+      "summary": "维护备份目标表、执行模式、间隔和服务器。表单保存写本地配置，实际调度不在这些对象方法内。",
+      "training": "排除。备份策略变更可能影响外部调度。",
+      "chains": [["执行方式", "ExeMode_ViewList"], ["保存 / 删除配置", "BackupProjectSaveData / BackupProjectDeleteData", "BackupProject"], ["调度触发", "实际消费者待核实"]]
+    },
+    "BMPL": {
+      "label": "新功（可变更）", "object": "", "domain": "system",
+      "keywords": ["新功", "占位插件", "缺少MetadataId"],
+      "summary": "PC 插件存在，MetadataId 和插件参数为空，无法从该配置定位业务对象。",
+      "training": "阻塞。无可核验的元对象入口。",
+      "chains": [["标准插件配置", "MetadataId 为空"]]
+    },
+    "BOXP": {
+      "label": "OnlineBoxPrint", "object": "DC OnLineBoxLabelPrint", "domain": "material",
+      "keywords": ["在线外箱标签", "参数项扫描", "外箱标签打印机", "标签模板", "CustomPrintTemp", "PrintDocument", "PrinterSettings"],
+      "summary": "选模板后显示和扫描参数，过程保存工作数据，打印或重建列表可清理临时记录。打印机设置由客户端负责。",
+      "training": "排除。依赖模板、打印机和临时记录。",
+      "chains": [["选标签模板", "LabelNameByCutom_ViewList", "Label / LabelItem"], ["扫描参数", "Txn_OnLineBoxLabelItemScan", "CustomPrintTemp"], ["显示列表 / 打印", "Txn_OnLineBoxLabelItemShow / Txn_OnLineBoxLabelPrint", "CustomPrintTemp"]]
+    },
+    "BRVI": {
+      "label": "老化车号绑定记录", "object": "BurningVehicleInfo", "domain": "production",
+      "keywords": ["装车车号", "车号绑定", "批号追溯", "老化记录", "BurningVehicleInfoQueryDoMethod"],
+      "summary": "按工单、订单、料号、车号、批号和日期查询绑定记录，过程采用动态 SQL。",
+      "training": "暂缓。动态查询涉及 Lot，需另核规模、过滤及测试样本。",
+      "chains": [["筛选条件", "BurningVehicleInfoQueryDoMethod", "动态查询", "BurningVehicleInfo / Lot / MO / Product"]]
+    },
+    "BURN": {
+      "label": "老化管理", "object": "Burnlot", "domain": "production",
+      "keywords": ["老化批号", "装车车号", "开始老化", "结束老化", "Burnlot"],
+      "summary": "显示批号、工单、线体及老化起止和操作员。当前插件只配置列表和详情，写入入口未从该插件确认。",
+      "training": "暂缓。需先取得旧测试库可重复的老化数据样本。",
+      "chains": [["列表 / 详情", "BurnlotTreeView / BurnlotMainView", "Burnlot / Workcenter / MO"]]
+    },
+    "BXSL": {
+      "label": "成品拆箱", "object": "DC FG BoxSplit", "domain": "warehouse",
+      "keywords": ["确认箱号", "拆箱指令", "成品箱", "ShipBox", "ShipPallet"],
+      "summary": "输入原箱和确认箱号后执行拆箱。过程核对箱、栈板及成品库存，更新箱记录。",
+      "training": "排除。需要实际箱批关系并改变箱状态。",
+      "chains": [["箱号 / 确认箱号", "拆箱", "Txn_DCBoxSNSplit", "ShipBox / ShipPallet / WW_FGInventory"]]
+    },
+    "CAPA": {
+      "label": "阻容物料误差查询", "object": "CapacityQuery", "domain": "material",
+      "keywords": ["阻容公差", "误差值", "电阻电容", "产品名称", "PDA_CapacityErrorValueDoMethod"],
+      "summary": "PC 移动事务单对象。按产品名称精确查询本地 Capacity，验证命中误差值和未命中反馈两条路径。",
+      "training": "优先。旧测试库对象和过程齐全，去注释后的过程内容与正式库一致。",
+      "chains": [["产品名称", "查询", "PDA_CapacityErrorValueDoMethod", "Capacity", "误差结果 / 未命中反馈"]]
+    },
+    "CDRT": {
+      "label": "读码器调试", "object": "code reader test", "domain": "equipment",
+      "keywords": ["串口设置", "读码器", "称重", "过磅", "SuppliedMaterialsWeight", "SerialPort", "GetPortNames", "DataReceived", "ReadLine", "COM端口"],
+      "summary": "设置串口和重量，读取称重及物料数据并支持导出。发送和串口由客户端脚本管理。",
+      "training": "排除。串口、读码器与称重设备状态影响重复性。",
+      "chains": [["串口 / 设置重量 / 发送", "ObjectScript / 读码器"], ["扫描 / 导出", "Txn_DCWeightCollectShow_BW / Txn_SuppliedMaterialsWeighOutputExcel", "SuppliedMaterialsWeight"]]
+    },
+    "CDST": {
+      "label": "商检报告", "object": "CommodityInspection", "domain": "quality",
+      "keywords": ["商检流水号", "商检报告导出", "风行格式", "商检补印", "底座", "遥控器", "EMRAssembly"],
+      "summary": "按客户和机型维护商检报告、流水号、附件及整机和组件码。支持录入原因、配件勾选、导出和补印。录入路径含跨服务器批号查询，并写商检明细和在制记录。",
+      "training": "排除。录入跨服务器读取 Lot，并改变商检、组件及在制记录。",
+      "chains": [["客户 / 机型 / 商检报告", "CommodityInspectionSaveData", "CommodityInspection"], ["录入信息", "Txn_CommodityInspectionInputDoMethod", "远端 Lot / 本地批号和组装关系", "CommodityInspectionItem / CommodityInspectionItemInfo / CommodityInspectionWIP / EMRAssembly"], ["原因录入 / 客户修改", "Txn_CommodityInspectionItemEditDoMethod", "CommodityReason / CommodityInspectionItem"], ["导出 / 风行格式 / 补印", "Txn_CommodityInspectionExportDataDoMethod / txn_CommodityInspectionItemQueryDoMethod / Txn_CommodityInspectionRePrintDoMethod"]]
+    },
+    "CELL": {
+      "label": "库位管理", "object": "Cell", "domain": "warehouse",
+      "keywords": ["灯控条码", "灯控编号", "IP地址", "端口", "AGV库位", "AGVCAR", "货架条码", "尾数库位", "车位条码"],
+      "summary": "维护库位、可放物料、线体关联及尾数货位。创建普通库位可关联灯控配置，创建 AGV 库位关联车辆配置，可打印车位和货架标签。",
+      "training": "排除。维护动作会改变仓库、灯控和 AGV 基础配置，打印另需设备。",
+      "chains": [["创建库位", "Cell_CreateCell_DoMethod", "Cell / LightControl / LightControlItem"], ["创建AGV库位 / 储位类别", "Cell_CreateAGVCell_DoMethod", "Cell / AGVCAR"], ["添加到仓库", "Cell_AddToWareHouse_DoMethod", "WorkCenterCell"], ["货架和车位条码", "PrintCellName_DoMethod / PrintCellNameStable_DoMethod"]]
+    },
+    "CERR": {
+      "label": "无尘车间环境记录", "object": "Cleanroom Environment Record", "domain": "equipment",
+      "keywords": ["洁净车间", "无尘室", "环境监测", "环境记录查询", "采集时间", "CleanerMonitor"],
+      "summary": "按起止日期查询本地 CleanerMonitor 环境记录。页面当前只配置查询入口，设备采集来源不在该查询链中。",
+      "training": "可用。旧测试库对象和查询过程已核实，2026-10-26 有 12 条来源记录。先练日期范围和表格结果。",
+      "chains": [["开始日期 / 结束日期", "查询", "Query_CleanroomEnvironmentDoMethod", "CleanerMonitor"]]
+    },
+    "CHAIN": {
+      "label": "数据链定义", "object": "DataChainQuery", "domain": "system",
+      "keywords": ["主查询SQL", "概要查询SQL", "父级数据链", "子数据链连接", "权限控制码", "SysTextSaveModuleValue"],
+      "summary": "配置数据链名称、主查询与概要查询、参数传递、父子链接、访问权限和多语言文本。保存修改定义表及界面文案。",
+      "training": "排除。涉及共享查询配置和权限，运行所存 SQL 属于另一个入口。",
+      "chains": [["数据链列表 / 详情", "DataChainQueryTreeView / DataChainQueryMainView", "DataChainQuery / SysText"], ["菜单访问权限 / 父级链", "SysMenuAccessList_ViewList / DataChainParentQuery_ViewList"], ["保存定义", "DataChainQuerySaveData", "DataChainQuery / SysTextSaveModuleValue"]]
+    },
+    "CHEQ": {
+      "label": "车辆进出统计", "object": "CheQuery", "domain": "warehouse",
+      "keywords": ["车辆登记日期", "进厂日期", "离厂日期", "车辆进出厂", "门岗车辆查询", "CheQueryDoMethod"],
+      "summary": "用同一日期范围分别按登记、进厂或离厂日期查车辆记录。三个按钮共享同一过程并按触发入口切换筛选字段。",
+      "training": "可用。旧测试库过程一致，三个入口均有日期样本。适合练同参数不同按钮的分支。",
+      "chains": [["登记日期 / 进厂日期 / 离厂日期", "CheQueryDoMethod", "che / SysParameter"]]
+    },
+    "CIAM": {
+      "label": "商检老化检查", "object": "CommodityInspectionAgeing", "domain": "quality",
+      "keywords": ["商检老化", "流水号", "老化检查记录", "CommodityInspectionTest"],
+      "summary": "PC 移动事务按流水号触发老化检查，过程关联商检测试记录，并新增或更新商检老化明细。",
+      "training": "排除。需要具备相应商检状态的流水号，提交会改变老化记录。",
+      "chains": [["流水号", "商检老化检查", "PDA_CommodityInspectionAgeingDoMethod", "CommodityInspectionTest / CommodityInspectionAgeing"]]
+    },
+    "CIBPH": {
+      "label": "白平衡测试", "object": "", "domain": "equipment",
+      "keywords": ["白平衡测试", "显示测试", "白平衡工站", "MESTXN对象缺失"],
+      "summary": "PC 静态事务插件的配置指向“白平衡测试”。按该值精确核对正式库中的事务名称及描述，未找到对象。",
+      "training": "阻塞。事务对象未解析，设备通信、数据写入和实际启动路径未核实。",
+      "chains": [["白平衡测试插件", "MESTXN 参数", "事务对象未解析"]]
+    },
+    "CICH": {
+      "label": "客验抽检", "object": "CustomerInspectionCheck", "domain": "quality",
+      "keywords": ["客验扫描", "客验订单", "托盘或箱号", "抽检明细", "CustomerInspectionCheckItem"],
+      "summary": "按操作员、订单、托盘或箱和批号处理客验采集。扫描过程核对包装、订单与不良信息，新增或更新抽检明细，确定按钮另依赖客户端脚本。",
+      "training": "排除。需要实际客验订单和包装关系，扫描即可能写入抽检记录。",
+      "chains": [["订单选择", "OrderName_ViewList"], ["托盘 / 箱号 / 批号", "Txn_CustomerInspectionCheckScan", "CustomerInspectionCheckItem"], ["确定", "ObjectScript"]]
+    },
+    "CIDGY": {
+      "label": "打高压测试", "object": "CommodityInspectionTestDGY", "domain": "equipment",
+      "keywords": ["高压测试", "耐压测试", "商检高压", "测试次数", "更换部件", "整机条码", "测试结果撤销"],
+      "summary": "记录检查员、整机条码、流水号、测试结果和更换部件。提交、撤销与导出绑定同一过程，涉及商检测试、日志和在制记录。事务对象通过插件显示名与事务描述唯一解析。",
+      "training": "排除。提交和撤销会影响商检状态，未核实仪器通信接口。",
+      "chains": [["检查员 / 条码 / 测试情况", "提交 / 撤销 / 导出", "Txn_CommodityInspectionTestDGY", "CommodityInspectionTest / CommodityInspectionLog / CommodityInspectionWIP"], ["更换部件选项", "CommodityConfigureAdOpOptionsName_ViewListEx"]]
+    },
+    "CIOQC": {
+      "label": "客户抽检PDA", "object": "CustomerInspecitionOQC / SetDataChain", "domain": "quality",
+      "keywords": ["PDA客验抽检", "抽检确认", "送货定义", "抽检订单", "批号追溯", "PDA_SetDataChainQuery"],
+      "summary": "PC 移动插件包含客户抽检和送货定义两页。前页按人员、批号和包装关系确认抽检，后页按批号查看送货定义关联的数据链。",
+      "training": "排除。确认会写抽检明细，送货定义过程涉及批次及过站数据链。",
+      "chains": [["抽检订单选项", "QCInspecition_ViewList"], ["批号 / 托盘 / 箱号", "抽检确认", "PDA_CustomerInspectionCheckScan", "CustomerInspectionCheckItem"], ["送货定义", "PDA_SetDataChainQuery", "DataChain / Lot"]]
+    },
+    "CIRS": {
+      "label": "商品检验扫描", "object": "CommodityInspectionRecord", "domain": "quality",
+      "keywords": ["商品检验扫码", "员工名显示", "检验员工号", "流水号显示信息", "商检扫码"],
+      "summary": "输入员工号与商检流水号，界面可回显检验员和流水号信息。回显与提交共享过程，提交新增或更新商品检验记录。",
+      "training": "暂缓写入训练。旧测试库对象和过程一致，方法配置了访问码，普通账号权限和撤回方式待核实。",
+      "chains": [["员工号 / 流水号回显", "PDA_CommodityInspectionRecordDoMethod", "PersonInfo / CommodityInspectionItem"], ["提交", "PDA_CommodityInspectionRecordDoMethod", "CommodityInspectionRecord"]]
+    },
+    "CISPF": {
+      "label": "客验EMR", "object": "CustomerCommodity", "domain": "quality",
+      "keywords": ["客验客户", "EMR商检报告", "商检补印", "组件SN", "CustomerInspecitionTreeView"],
+      "summary": "以客户档案为根页，向下管理商检客户、报告明细、条码与组件关系。商检子页与 CDST 复用录入、导出、补印等过程，录入包含跨服务器批号查询。",
+      "training": "排除。会维护客户和商检共享数据，录入含跨库依赖。",
+      "chains": [["客户列表 / 维护", "CustomerInspecitionTreeView / CustomerSaveData", "Customer"], ["商检明细录入", "Txn_CommodityInspectionInputDoMethod", "远端 Lot / 本地批号和组装关系", "CommodityInspectionItem / CommodityInspectionWIP / EMRAssembly"], ["导出 / 补印", "Txn_CommodityInspectionExportDataDoMethod / Txn_CommodityInspectionRePrintDoMethod"]]
+    },
+    "CIWQ": {
+      "label": "EMR 生产查询", "object": "CommodityInspectionWIPQuery", "domain": "quality",
+      "keywords": ["EMR在制查询", "生产数据链", "PCB条码", "商检流水号", "测试维修包装", "CommodityInspectionWIP"],
+      "summary": "按数据链类型、时间、商检流水号或 PCB 条码查询 EMR。过程读取商检在制、测试、维修和包装数据，把分支结果写入临时变量表后返回。",
+      "training": "暂缓。旧测试库过程一致，但按数据链类型进入不同分支，需要分别准备已知样本。",
+      "chains": [["数据链列表", "CommodityInspectionWIPQuery_ViewListPK", "UserCode"], ["日期 / 流水号 / PCB条码", "CommodityInspectionWIPQueryDoMethod", "CommodityInspectionWIP / CommodityInspectionTest / CommodityInspectionRepair / CommodityInspectionPCBRepair / CommodityInspectionPack"]]
+    },
+    "CIZQ": {
+      "label": "整机维修查询", "object": "CommodityInspectionQuery", "domain": "quality",
+      "keywords": ["EMR整机维修", "商检维修日期", "商检流水号", "维修客户", "CommodityInspectionPCBRepair"],
+      "summary": "按商检流水号、客户和维修日期查询整机维修记录。客户选项来自商检配置，结果关联商检明细、商检日志和 PCB 维修。",
+      "training": "可用作只读查询候选。旧测试库过程一致，客户端命中样本和日期字段行为待实测。",
+      "chains": [["客户值列表", "EMRC_ViewList", "CommodityInspection"], ["流水号 / 客户 / 维修日期", "CommodityInspectionQueryDoMethod", "CommodityInspectionItem / CommodityInspectionLog / CommodityInspectionPCBRepair"]]
+    },
+    "CJQY": {
+      "label": "拆解查询", "object": "PreDisassemblyInfoCJ", "domain": "production",
+      "keywords": ["预置单号", "拆解记录", "订单拆解", "员工号查询", "PreDisassemblyQuery103DoMethod"],
+      "summary": "查询页按员工、订单、预置单和起止时间筛选拆解信息。查询按钮动态构造本地表查询，元对象还配置了保存和删除角色。",
+      "training": "暂缓。旧测试库过程一致，先核对筛选和日期边界。后续专项只使用查询按钮。",
+      "chains": [["员工号 / 订单 / 预置单 / 日期", "PreDisassemblyQuery103DoMethod", "动态查询", "PreDisassemblyInfoCJ"], ["元数据配置的保存 / 删除角色", "PreDisassemblyInfoCJSaveData / PreDisassemblyInfoCJDeleteData", "PreDisassemblyInfoCJ"]]
+    },
+    "CKDF": {
+      "label": "CKD包装扫描", "object": "CKDPacking(Forein) / CKD RelieveBox / CKD Pallet Scan(Forein) / CKDLotsnMerge", "domain": "warehouse",
+      "keywords": ["发料计划单", "CKD海外包装", "海外装箱", "批号合并", "巴西发料", "数码库存同步", "SYNC_WWRMInventoryFromSM"],
+      "summary": "包含海外装箱、外箱解绑、绑板和批号合并。海外装箱按发料计划和批号处理，在部分分支读取数码库存、同步本地库存，并调用发料过程。",
+      "training": "排除。包括跨服务器库存读取、本地库存同步、发料及解绑写入。",
+      "chains": [["发料计划单 / 箱号 / 批号", "PDA_CKDPacking_Forein", "SYNC_WWRMInventoryFromSM", "数码库存 / 本地 WW_RMInventory"], ["PDA_CKDPacking_Forein", "PDA_BrazilMatOutStoragebyMo", "PickingList / PickingListItemLot"], ["外箱解绑", "PDA_BoxRelieveScan", "CKDPackinghis / CKDPackingBox"], ["海外绑板", "PDA_KDPalletScanForien", "ShipPallet / CKDPackingBox"], ["批号合并", "PDA_CKDPacking_Merge", "BrazilMatIssueSplitLot / PickingListItemLot"]]
+    },
+    "CKDFU": {
+      "label": "CKD批号解绑-全部", "object": "CKD RelieveBox All", "domain": "warehouse",
+      "keywords": ["全部解绑", "批号解绑", "解绑计划单", "解绑栈板", "CKDPackinghis", "PDA_BoxRelieveScan"],
+      "summary": "以箱号和批号为入口，可选择解绑栈板或发料计划单。复用 CKDF 的解绑过程，保存解绑历史并更新箱板关系。",
+      "training": "排除。解绑可能影响箱、板与发料计划关系。",
+      "chains": [["箱号 / 批号 / 解绑选项", "PDA_BoxRelieveScan", "CKDPackinghis / CKDPackingBox / ShipPallet"]]
+    },
+    "CKDP": {
+      "label": "CKD 装箱", "object": "CKDPacking", "domain": "warehouse",
+      "keywords": ["CKD订单装箱", "CKD箱号", "需求数", "批次数量", "PDA_CKDPacking"],
+      "summary": "按订单、操作员、箱号和原料批次扫码装箱，校验工单物料和库存，维护 CKD 包装头及箱记录。",
+      "training": "排除。依赖订单、工单和原料批次，装箱会写包装记录。",
+      "chains": [["订单 / 箱号 / 批号", "PDA_CKDPacking", "MO / MOItem / WW_RMInventory", "CKDPacking / CKDPackingBox"]]
+    },
+    "CKDS": {
+      "label": "CKD绑板", "object": "CKD Pallet Scan", "domain": "warehouse",
+      "keywords": ["CKD栈板", "CKD绑定栈板", "绑板数量", "KDShipPalletScan", "PDA_KDPalletScan02"],
+      "summary": "用操作员、订单和栈板处理绑板及数量回显。确认和回显共用过程，确认新增或更新 CKD 绑板主记录与明细。",
+      "training": "排除。需要可绑定的订单和栈板，确认会写绑板记录。",
+      "chains": [["订单 / 栈板 / 需求数量", "PDA_KDPalletScan02", "KDOrderInfo / KDPalletInfo", "KDShipPalletScan / KDShipPalletScanItem"]]
+    },
+    "CKDYN": {
+      "label": "CKD装箱扫描(越南)", "object": "CKD Packing YN / CKD BoxRelieve YN / CKD PalletScan / CKD PalletRelieve", "domain": "warehouse",
+      "keywords": ["越南CKD装箱", "越南外箱解绑", "CKD通用装栈", "装栈解绑", "总装库存同步", "SYNC_WWRMInventoryFromZZ", "KDBoxItem"],
+      "summary": "四页分别完成装箱、外箱解绑、装栈和装栈解绑。装箱可展开 CKD 物料并同步总装库存。其余页处理箱与批、箱与栈板的关联。",
+      "training": "排除。装箱含跨服务器库存依赖，四页提交涉及业务写入。",
+      "chains": [["装箱", "PDA_CKDPacking_YN", "SYNC_WWRMInventoryFromZZ", "总装库存 / 本地 WW_RMInventory"], ["PDA_CKDPacking_YN", "KDOrderExpandItemDoMethod_ForSingleMaterial", "KDMOItem / KDOrderItem"], ["外箱解绑", "PDA_CKDBoxRelieveYN", "KDBoxInfo / KDBoxItem / KDMOItemLot"], ["装栈", "PDA_CKDPalletScan", "ShipPallet / OrigShipPallet"], ["装栈解绑", "PDA_CKDPalletRelieve", "ShipPallet / OrigShipPallet"]]
+    },
+    "CKIS": {
+      "label": "CKD预入库", "object": "KDShipPalletScan", "domain": "warehouse",
+      "keywords": ["CKD预入库确认", "更换工单入库", "拆分工单入库数量", "重新释放数量", "SAP返回消息", "Interface_MOInStorage"],
+      "summary": "以 CKD 栈板记录为入口，提供栈板选择、撤销和预入库确认。接口页可重确认、拆分或重新释放数量，换工单路径还调用批次非标准移动。",
+      "training": "排除。涉及预入库接口表、工单和过站状态。",
+      "chains": [["栈板选择 / 撤销", "Txn_InStorageSelectPallSNDoMethod / Txn_RevocationInStorageSelectPallSNDoMethod", "KDShipPalletScanItem"], ["预入库确认", "Txn_CKDInStorageDoMethod", "Interface_MOInStorage"], ["重确认 / 拆分 / 重新释放数量", "Txn_PredictInStorageReAffirmDoMethod", "Interface_MOInStorage / PredictInStorage"], ["更换工单入库", "MoToSapCovertDoMethod", "TxnBase_LotNonStdMove", "DataChainMove / Lot"]]
+    },
+    "CKKX": {
+      "label": "开箱验货", "object": "CheckOutOfTheBox", "domain": "equipment",
+      "keywords": ["采购开箱", "验货单", "验货明细", "关闭单据", "开箱单号", "OpenCheckSN", "viewlist_Answer_1"],
+      "summary": "由采购单选择设备，记录包装、配件、技术资料及验货附件。保存生成验货单号并可更新采购单，另有打印和关闭单据入口。",
+      "training": "排除。涉及采购验货状态、编号和打印。",
+      "chains": [["采购单选择", "GetPurchaseOrder_ViewList", "PurchaseOrder / PurchaseOrderDetail"], ["保存验货单", "CheckOutOfTheBoxSaveData", "OpenCheckSN", "SNCounter / CheckOutOfTheBox / PurchaseOrder"], ["验货明细", "CheckOutOfTheBoxDetailSaveData", "CheckOutOfTheBoxDetail"], ["打印 / 关闭", "PrintCheckBoxOrderDoMethod / CloseOrderDoMethod"], ["答案值列表", "viewlist_Answer_1", "独立定义未解析"]]
+    },
+    "CKPCB": {
+      "label": "B面工单核对", "object": "SMT CheckPCB", "domain": "production",
+      "keywords": ["SMT B面工单", "车号", "PCB条码", "底面工单", "PcbSideCheck", "SmtProductionMark"],
+      "summary": "输入工单、车号与 PCB 条码核对 B 面工单。核对过程读取 SMT 生产标识，满足条件时写入核对记录，异常可写问题日志。",
+      "training": "排除。需要有效 SMT 标识和匹配条码，正常分支会写入。",
+      "chains": [["工单 / 车号 / PCB条码", "PDA_PcbSideCheck", "SmtProductionMark", "PcbSideCheck"]]
+    },
+    "CKPQ": {
+      "label": "CKD装箱查询", "object": "CKDPackingQuery", "domain": "warehouse",
+      "keywords": ["CKD装箱记录", "CKD箱号查询", "订单号", "装箱时间", "CKDPackingQueryDoMethod"],
+      "summary": "按订单、箱号及起止时间查 CKD 装箱记录。过程动态构造本地查询，关联装箱、工单和产品。本次核查未见直接写入或远端引用。",
+      "training": "可做限定范围的查询训练。旧测试库过程一致，已有来源日期，实际命中待实机确认。",
+      "chains": [["订单号 / 箱号 / 起止时间", "CKDPackingQueryDoMethod", "本地动态查询", "CKDPacking / CKDPackingBox / MO / MOItem / SO / Product"]]
+    },
+    "CKWC": {
+      "label": "CKD BOX Weight Collect", "object": "CKD BOX Weight Collect", "domain": "equipment",
+      "keywords": ["CKD箱称重", "散件组件明细", "去皮重量", "物料毛重", "串口秤", "SerialPort", "DataReceived", "Txn_DCUpdateCKDWeight"],
+      "summary": "按订单和称重箱号显示散件明细。客户端脚本经串口接收重量，并调用重量更新过程写入 CKD 包装数据。",
+      "training": "排除。依赖串口称重设备并更新包装重量。",
+      "chains": [["订单 / 散件组件", "Txn_GetKdOrderItemList", "BrazilMatIssue / CKDPacking / CKDPackingBox"], ["串口重量数据", "ObjectScript / SerialPort / DataReceived", "Txn_DCUpdateCKDWeight", "CKDPacking / CKDPackingBox"]]
+    },
+    "CLPT": {
+      "label": "自定义标签打印", "object": "Custom LabelPrint", "domain": "material",
+      "keywords": ["标签模板", "参数项扫描", "打印临时参数", "CustomPrintTemp", "Txn_CustomLabelPrint"],
+      "summary": "选择标签模板后显示所需参数、逐项扫码并发起打印。参数扫描写入临时记录，重建参数列表会清理临时记录。",
+      "training": "可练普通账号的模板参数录入与清理，前提是独占测试操作员和空白临时数据。旧测试库扫描、清理过程一致，训练范围不含打印。",
+      "chains": [["选标签", "LabelNameByCutom_ViewList", "Label / LabelItem / FtpFile"], ["显示 / 扫描参数", "Txn_CustomLabelItemShow / Txn_CustomLabelItemScan", "CustomPrintTemp"], ["打印", "Txn_CustomLabelPrint", "Label / LabelItem / CustomPrintTemp"]]
+    },
+    "CMAQC": {
+      "label": "转单与首件检验", "object": "ConvertMOAndQCResult", "domain": "quality",
+      "keywords": ["SMT转单记录", "首件检验结果", "A/B面", "SMTConvertRecord", "QC_FAI_Ins", "QC_PassInfo"],
+      "summary": "按订单、工单、线体、A/B 面和时间查询 SMT 转单与首件结果。查询包含动态分支，关联转单、线体和首件记录。",
+      "training": "暂缓。旧测试库过程一致，需先准备能对应转单及首件状态的样本。",
+      "chains": [["线体选项", "SMTWorkcenter_ViewList", "Site / Workcenter"], ["工单 / A/B面 / 时间", "ConvertMOAndQCResultDoMethod", "SMTConvertRecord / QC_FAI_Ins / QC_PassInfo"]]
+    },
+    "CMCF": {
+      "label": "配置", "object": "CommodityConfigure", "domain": "quality",
+      "keywords": ["商检配置", "程序名称", "附加选项", "预留选项", "真实名称", "列名配置"],
+      "summary": "维护商检程序、附加选项和值、预留选项及真实名称。页面有三个对象层级，更改列名按钮绑定选项过程。",
+      "training": "可用。旧测试库有三层数据，相关列表定义一致。只练读取和切换页签，暂不保存共享配置。",
+      "chains": [["程序配置", "CommodityConfigureTreeView / CommodityConfigureSaveData", "CommodityConfigure"], ["附加选项", "CommodityConfigureAdOpTreeView / CommodityConfigureAdOpSaveData", "CommodityConfigureAdOp"], ["预留选项 / 更改列名", "CommodityConfigureObOpTreeView / Txn_UpdateRealNameDoMethod", "CommodityConfigureObOp"]]
+    },
+    "CMIN": {
+      "label": "仓库客验", "object": "CustomerInspection", "domain": "quality",
+      "keywords": ["客验栈板判定", "合格不合格", "判定撤销", "不校验发料", "待判定栈板", "Txn_CustomerInspectionAffirmDoMethod"],
+      "summary": "按客户、订单和栈板查看待判定及抽检记录。选择后可判合格、不合格、撤销或跳过发料校验，判定过程可调用批次移动。",
+      "training": "排除。涉及权限、客验判定状态和批次过站。",
+      "chains": [["客户 / 订单 / 栈板", "CustomerInspectionTreeView / CustomerInspectionItemTreeView"], ["选择 / 撤销", "Txn_CustomerInspectionSelectPallSNDoMethod / Txn_RevocationCustomerInspectionSelectPallSNDoMethod", "CustomerInspectionItem"], ["合格 / 不合格 / 判定撤销 / 不校验发料", "Txn_CustomerInspectionAffirmDoMethod", "CustomerInspection / CustomerInspectionItem / TxnBase_LotMove"]]
+    },
+    "CNCT": {
+      "label": "连号采集", "object": "ConsecutiveNumbersCollect", "domain": "production",
+      "keywords": ["临时批号", "正式批号", "连续号采集", "组装扫描", "材料倒扣", "自动标签打印", "Txn_DCPrintLabelAuto"],
+      "summary": "录入人员、工单及临时和正式批号进行连号采集。部分采集或回显分支调用在制数据链、材料倒扣及过站，客户端脚本另有关联的标签打印路径。",
+      "training": "排除。采集及部分回显路径会影响批次、组装链、过站和库存，另有打印依赖。",
+      "chains": [["扫码人员", "Txn_ConsecutiveNumbersScanPersonInfo", "PersonInfo"], ["临时批号 / 正式批号", "Txn_ConsecutiveNumbersCollect / Txn_ConsecutiveNumbersCollectShow", "DataChainWIPDoMethod / OtherBackflushDoMethod / TxnBase_LotMove", "DataChainAssembly / Lot / WW_RMInventory"], ["标签打印", "ObjectScript / Txn_DCPrintLabelAuto", "PrintDocument / PrinterSettings"]]
+    }
+  }
+}

@@ -111,16 +111,16 @@ class BoundaryTest(unittest.TestCase):
         self.assertEqual(response.status_code, 403)
         self.assertIn("计划模式", response.json().get("detail", ""))
 
-    def test_run_requires_library(self) -> None:
-        client = self.client_for("boss")
+    def test_plan_requires_library(self) -> None:
+        client = self.client_for("alice")
         response = client.post(
-            "/api/agent/run", json={"conversationId": "conv-0003", "prompt": "查一下", "mode": "dev"}
+            "/api/agent/run", json={"conversationId": "conv-0003", "prompt": "查一下", "mode": "plan"}
         )
         self.assertEqual(response.status_code, 400)
         self.assertIn("先选择库", response.json().get("detail", ""))
 
     def test_admin_mode_runs_without_library(self) -> None:
-        # 管理员开发档不用选库：四套正式库全开，prompt 里也不锁库。
+        # 管理员开发档不用选库：已接入的库全开，prompt 里也不锁库。
         client = self.client_for("boss")
         captured: dict = {}
         original_stream = app_module.agent_runner.stream
@@ -142,10 +142,7 @@ class BoundaryTest(unittest.TestCase):
             app_module.agent_runner.stream = original_stream
             app_module.agent_runner.describe = original_describe
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertEqual(
-            sorted(captured.get("sources") or []),
-            ["guangyuan-mes-prod", "guangyuan-wms-prod", "jiban-mes-prod", "zongzhuang-mes-prod"],
-        )
+        self.assertIsNone(captured.get("sources"))
 
     def test_admin_mode_sends_no_prompt_boilerplate(self) -> None:
         # 管理员开发档跟 VSCode 一样：只发用户说的话，不加任何提示词。
@@ -202,6 +199,35 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("【开发模式】", prompt)
         self.assertIn("【当前库】", prompt)
         self.assertIn("查一下", prompt)
+
+    def test_dev_mode_can_use_test_library(self) -> None:
+        # 开发档不锁库：测试库也能用，跑的时候所有已接入的库全开，可按需求无缝切换。
+        client = self.client_for("boss")
+        captured: dict = {}
+        original_stream = app_module.agent_runner.stream
+        original_describe = app_module.agent_runner.describe
+        app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
+
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+            captured["sources"] = sources
+            yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
+
+        app_module.agent_runner.stream = fake_stream
+        try:
+            response = client.post(
+                "/api/agent/run",
+                json={
+                    "conversationId": "conv-dev-test-lib",
+                    "prompt": "查一下",
+                    "mode": "dev",
+                    "source": "zongzhuang-mes-test",
+                },
+            )
+        finally:
+            app_module.agent_runner.stream = original_stream
+            app_module.agent_runner.describe = original_describe
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIsNone(captured.get("sources"))
 
     def test_run_rejects_unknown_library(self) -> None:
         client = self.client_for("boss")
@@ -329,11 +355,12 @@ class BoundaryTest(unittest.TestCase):
             self.assertTrue(started.wait(timeout=5), "这一轮没有起来")
             self.assertTrue(finished.wait(timeout=5), "断开连接后这一轮没有跑完")
             self.assertEqual(cancelled, [], "断开连接把 CLI 进程掐了")
-            # 留档是这一轮跑完后写的，等它落盘。
-            path = self.conversations / "conv-live-0001.jsonl"
-            deadline = time.monotonic() + 5
-            while not path.is_file() and time.monotonic() < deadline:
-                time.sleep(0.05)
+            # 开跑时文件就已存在，等后台回合结束后再检查正式留档。
+            turn = app_module.live_turn_get("conv-live-0001")
+            self.assertIsNotNone(turn)
+            with turn.condition:
+                self.assertTrue(turn.condition.wait_for(lambda: turn.done, timeout=5))
+            self.assertTrue(turn.archived)
         finally:
             runner._run_once = original_once
             runner.cancel = original_cancel
@@ -344,6 +371,7 @@ class BoundaryTest(unittest.TestCase):
         records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["user"], "接着干")
+        self.assertFalse(records[0].get("running"))
 
     def test_page_can_reattach_to_a_running_turn(self) -> None:
         # 页面刷新后接回正在跑的那一轮：事件接着往下走，不重跑。

@@ -437,8 +437,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     const state = createState(id, defaultMode)
     if (current) {
       state.mode = current.mode
-      // 管理员开发档不用选库，其余档位沿用当前这段选好的库。
-      state.source = current.mode === 'admin' ? '' : current.source
+      // 只有计划档要选库；开发和管理员开发档都不锁库。
+      state.source = current.mode === 'plan' ? current.source : ''
     }
     states.set(id, state)
     activeId.value = id

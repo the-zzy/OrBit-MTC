@@ -14,6 +14,7 @@ const allKind = '全部'
 const unsupportedPlugins = new Set(['PluginExcelUpLod.dll'])
 const kindOrder = ['标准元对象', '查询元对象', '静态事务对象', '移动事务对象', '工作流对象']
 const liveFunctionRows = ref({})
+const functionKeywords = ref({})
 const indexLoading = ref(false)
 const indexLoadError = ref('')
 let indexLoadRevision = 0
@@ -84,6 +85,8 @@ const activeRows = computed(() => {
       || row.n.toLowerCase().includes(q)
       || kind.includes(q)
       || String(row.f || '').toLowerCase().includes(q)
+      || (functionKeywords.value[props.plant]?.[row.c] || [])
+        .some((keyword) => keyword.toLowerCase().includes(q))
   })
 })
 
@@ -189,6 +192,14 @@ watch(() => props.plant, (plant, previousPlant) => {
   functionPullNote.value = ''
   functionPullFailed.value = false
   if (!liveFunctionRows.value[plant]) loadFunctionIndex(plant)
+  if (plant === 'jiban' && !functionKeywords.value[plant]) {
+    fetch(`/api/memory/keywords/${plant}`)
+      .then((response) => response.ok ? response.json() : null)
+      .then((keywords) => {
+        if (keywords) functionKeywords.value = { ...functionKeywords.value, [plant]: keywords }
+      })
+      .catch(() => {})
+  }
 }, { immediate: true })
 
 function getAiContext() {
@@ -247,7 +258,7 @@ defineExpose({
         v-model="query"
         class="search"
         type="search"
-        placeholder="系统、命令、插件名称或元对象名称"
+        placeholder="系统、命令、名称或业务关键词"
       />
     </div>
     <div class="kinds">

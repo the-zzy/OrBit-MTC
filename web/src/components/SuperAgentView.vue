@@ -53,8 +53,8 @@ const canChat = computed(() => chat.canChat.value)
 const isPlan = computed(() => mode.value === 'plan')
 const isDev = computed(() => mode.value === 'dev')
 const isAdminDev = computed(() => mode.value === 'admin')
-// 管理员开发不用选库：MES 数据按需要自己挑库，其余档位必须先选。
-const needsLibrary = computed(() => !isAdminDev.value)
+// 只有计划档必须先选一套正式库；开发和管理员开发档不锁库，按需求自己切。
+const needsLibrary = computed(() => isPlan.value)
 const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
 // 归档区里的对话不在历史对话里显示。正在跑的那段还没落盘，
@@ -142,9 +142,9 @@ function setMode(id) {
   mode.value = id
 }
 
-// 管理员开发档不锁库：把之前选的那套清掉，四套正式库都放开。
+// 开发和管理员开发档不锁库：把之前选的那套清掉，已接入的库全开。
 watch(mode, (value) => {
-  if (value === 'admin') source.value = ''
+  if (value === 'dev' || value === 'admin') source.value = ''
 })
 
 function stamp(value) {
@@ -296,7 +296,8 @@ async function afterOpen(opened, id) {
   const next = knownLibrary(opened.source)
     || knownLibrary(libraryFromMessages(messages.value))
     || knownLibrary(currentPlan.value?.target?.mcp)
-  if (next) source.value = next
+  // 认不出（比如留档里记了个已不开放的测试库）就清掉，别把旧库名带进下一轮。
+  source.value = next
   const modeIds = modeTabs.value.map((tab) => tab.id)
   if (opened.mode && modeIds.includes(opened.mode)) mode.value = opened.mode
   draft.value = ''

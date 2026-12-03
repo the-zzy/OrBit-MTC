@@ -62,6 +62,7 @@ function scoreNode(node, term) {
     ['中文', node.label, 90],
     ['English', node.english, 86],
     ...(node.commands || []).map((command) => ['命令', command, 82]),
+    ...(node.keywords || []).map((keyword) => ['关键词', keyword, 76]),
   ]
   let best = { score: 0, hint: '' }
   for (const [name, value, weight] of fields) {
@@ -196,6 +197,7 @@ function applyEmphasis() {
 
 function selectNode(node, moveCamera = false) {
   if (!node) return
+  if (node.kind === 'plugin') showTechnical.value = true
   tableMode.value = false
   selectedId.value = node.id
   const liveNode = graph?.graphData().nodes.find((item) => item.id === node.id) || node
@@ -481,6 +483,7 @@ onUnmounted(() => {
           <h2>{{ selectedNode.code }} <small>{{ selectedNode.label }}</small></h2>
           <p class="english">{{ selectedNode.english }}</p>
           <p>{{ selectedNode.description }}</p>
+          <p v-if="selectedNode.training">{{ selectedNode.training }}</p>
           <p v-if="selectedNode.commands?.length > 1" class="plugin">命令：{{ selectedNode.commands.join(' / ') }}</p>
           <p v-if="selectedNode.table" class="plugin">数据表：{{ selectedNode.table }}</p>
           <p v-if="selectedNode.plugin" class="plugin">{{ selectedNode.plugin }}</p>

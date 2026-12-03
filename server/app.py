@@ -3110,15 +3110,17 @@ def conversation_source(records: list[dict]) -> str:
         source = str(record.get("source") or "").strip()
         if source:
             return source
+    known = set(agent_runner.server_names())
     for record in reversed(records):
         timeline = record.get("timeline") or []
         if not isinstance(timeline, list):
             continue
         for step in reversed(timeline):
-            if not isinstance(step, dict):
+            # 失败的调用不算数：试过但工具不可用（比如没开测试库），不能当成这段对话用的库。
+            if not isinstance(step, dict) or step.get("isError"):
                 continue
             parts = str(step.get("rawName") or "").split("__")
-            if len(parts) >= 3 and parts[0] == "mcp" and parts[1]:
+            if len(parts) >= 3 and parts[0] == "mcp" and parts[1] in known:
                 return parts[1]
     return ""
 
@@ -3355,14 +3357,15 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
     servers = agent_runner.server_names()
     user_libraries = chat_libraries(servers)
     allowed_sources = [item["id"] for item in user_libraries]
-    # 管理员开发档不用选库：留空表示四套正式库都放开。
-    admin_dev = is_admin() and payload.mode == "admin"
-    if not payload.source and not admin_dev:
+    # 开发和管理员开发档不锁库：已接入的库全开，按具体需求自己切（含测试库）。
+    # 计划档还是只能查选中的那套正式库。
+    dev_mode = is_admin() and payload.mode in ("dev", "admin")
+    if not payload.source and not dev_mode:
         raise HTTPException(status_code=400, detail="请先选择库")
     if payload.source:
         if payload.source not in servers:
             raise HTTPException(status_code=400, detail="没有这套库")
-        if payload.source not in allowed_sources:
+        if not dev_mode and payload.source not in allowed_sources:
             detail = "只能选正式环境" if payload.source.endswith("-test") or is_test_source(payload.source) else "只能选基板、总装、光元WMS、光元MES"
             raise HTTPException(status_code=403, detail=detail)
     # 同一段对话不能同时跑两轮：会话是接力续的，并行会把上下文搅乱。
@@ -3383,7 +3386,9 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
     # 免得前面任何一步报错留下一个永远删不掉的标记。
     saved_images = save_chat_images(payload.conversation_id, payload.images)
     saved_files = save_chat_files(payload.conversation_id, payload.files)
-    sources = [payload.source] if payload.source else list(allowed_sources)
+    # dev_mode 传 None：沿用 .mcp.json 里所有已接入的库，模型可以按需求无缝切换。
+    # 计划档只给选中的那一套。
+    sources = None if dev_mode else [payload.source]
 
     page = payload.context
     parts: list[str] = []
@@ -3409,12 +3414,14 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
         parts.append("【范围】只走 ops 和 dev 两个大模块，不做别的分支。")
     else:
         if picked:
-            parts.append(f"【当前库】这一轮只查 {picked['label']}（{picked['id']}）。不要换库，不要查测试库。")
+            parts.append(
+                f"【当前库】这轮从 {picked['label']}（{picked['id']}）开始。"
+                "开发按具体需求来：要查别的库或对应的测试库，直接切，不用重新选库。"
+            )
         else:
             parts.append(
-                "【当前库】管理员开发不用选库：需要查 MES 数据时自己挑对应的库"
-                "（基板 jiban-mes-prod / 总装 zongzhuang-mes-prod / 光元WMS guangyuan-wms-prod / 光元MES guangyuan-mes-prod）。"
-                "只查正式库，不查测试库。"
+                "【当前库】开发档不锁库：所有已接入的库都开着，按具体需求自己挑、自己切，"
+                "包括基板、总装的测试库。写库、部署前先确认目标环境是测试还是正式。"
             )
         if payload.mode == "dev":
             parts.append(
@@ -3590,20 +3597,17 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
                 "tokens": (record.get("usage") or {}).get("input_tokens", 0),
             },
         )
-        live_turn_finish(turn)
-        # 跑位在这一轮真正结束时才放开：页面切走了，这一轮还在后台跑。
-        mark_conversation_running(payload.conversation_id, False)
-
     # 线程不继承 contextvars，acting_user() / is_admin() 会读到空值。
     # 复制一份当前上下文带进去，留档才记得到是谁跑的。
     def pump() -> None:
         try:
             run_turn()
         except Exception:  # noqa: BLE001
-            live_turn_finish(turn)
+            pass
         finally:
             # 无论怎么结束，占位都要还回去，不然这段对话永远发不出下一句。
             mark_conversation_running(payload.conversation_id, False)
+            live_turn_finish(turn)
 
     # 立刻起跑，不等客户端来读。
     # 这一轮属于 live turn，不属于这个 HTTP 请求：
