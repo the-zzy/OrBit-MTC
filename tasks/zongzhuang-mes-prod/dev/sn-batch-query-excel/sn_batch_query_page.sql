@@ -959,8 +959,31 @@ EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchSite',         @Text1 = N
 EXEC dbo.SysTextSaveModuleValue @TextModule = N'SnBatchStatus',       @Text1 = N'SnBatchStatus',       @Text2 = N'状态';
 
 /* 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区整片空白）
- * TextModule 必须是插件中文名（SysPlugIn.PluginName 原样），不是插件命令 SNBQ。 */
-EXEC dbo.SysTextSaveModuleValue @TextModule = N'SN批量查询MES并回填Excel', @Text1 = N'SN Batch Query MES and Backfill Excel', @Text2 = N'SN批量查询MES并回填Excel', @Text3 = N'SN批量查詢MES並回填Excel';
+ * 2026-12-04 更正口径：TextModule = SysPlugIn.PluginId（插件主键），不是 PluginName。
+ * 依据 dbo.SysPluginMainView：LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule。
+ * 主键用 NEWID() 派生，不用 SysTextSaveModuleValue（它内部取号序列落后，会撞主键）。 */
+DECLARE @PluginIdTx NVARCHAR(12);
+
+SELECT @PluginIdTx = RTRIM(PluginId)
+FROM   dbo.SysPlugIn WITH(NOLOCK)
+WHERE  RTRIM(PluginCommand) = N'SNBQ';
+
+IF @PluginIdTx IS NOT NULL
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextModule = @PluginIdTx)
+        INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl,
+                                 Text1, Text2, Text3, Text4, Text5, Text6, Text7, Text8,
+                                 CreateDate, Protected)
+        VALUES (SUBSTRING(CONVERT(char(36), NEWID()), 1, 12), N'[Public Text]', @PluginIdTx, N'',
+                N'SN Batch Query MES and Backfill Excel', N'SN批量查询MES并回填Excel', N'SN批量查詢MES並回填Excel',
+                N'', N'', N'', N'', N'', GETDATE(), 0);
+    ELSE
+        UPDATE dbo.SysText
+        SET    Text1 = N'SN Batch Query MES and Backfill Excel',
+               Text2 = N'SN批量查询MES并回填Excel',
+               Text3 = N'SN批量查詢MES並回填Excel'
+        WHERE  TextModule = @PluginIdTx;
+END;
 
 PRINT N'[Step6] SysText 文案已保存';
 

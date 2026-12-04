@@ -454,19 +454,25 @@ csc.exe @build.rsp    # 必须用响应文件，Git Bash 下 /nologo /r: 会被�
 
 离线编译**零错误**；测试库 ObjectScript 已重写（脚本长度随改动增加），`deploy/03_object_script.sql` 已重新生成。
 
-## 插件多语言翻译（2026-12-03 补）
+## 插件多语言翻译（2026-12-03 补，2026-12-04 更正关联键）
 
-客户端插件管理页底部「插件多语言翻译」区读 `SysText` 里 `TextOwner='[Public Text]'` + `TextModule=插件中文名` 的行。
-本对象原先只有 `TextModule='SnBatchQuery'`（对象名）那一行，客户端读不到 → 翻译区空白。
+客户端插件管理页底部「插件多语言翻译」区读 `SysText` 里 **`TextModule = SysPlugIn.PluginId`（插件主键）** 那一行 ——
+口径来自 `dbo.SysPluginMainView` 源码：`LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule`。
+不是 `PluginName`、不是 `PluginDescription`、不是元对象名。
 
-已补（正式库 `STX10000BA5S`，测试库同步）：
+| 日期 | 用的关联键 | 结果 |
+|---|---|---|
+| 2026-12-03 | `TextModule = PluginName`（`STX10000BA5S`） | 关联键错，客户端读不到 |
+| 2026-12-04 | **`TextModule = PluginId`** | ✅ 正式库 `SPI10000035L`、测试库 `SPI100000368` 各插一行，三列写全 |
 
 | TextModule | Text1（英文） | Text2（简） | Text3（繁） |
 |---|---|---|---|
-| SN批量查询MES并回填Excel | SN Batch Query MES and Backfill Excel | SN批量查询MES并回填Excel | SN批量查詢MES並回填Excel |
+| `SPI10000035L`（正式）/ `SPI100000368`（测试） | SN Batch Query MES and Backfill Excel | SN批量查询MES并回填Excel | SN批量查詢MES並回填Excel |
 
-- 修复脚本：`deploy/fix_plugin_multilang.sql`（幂等）
-- 同一条 EXEC 已折进 `sn_batch_query_page.sql` 的 Step 6，重跑部署不会再掉
+- 修复脚本：`deploy/fix_plugin_multilang.sql`（幂等：按 `PluginCommand` 查主键，不存在则 INSERT、存在则 UPDATE）
+- 主键用 `NEWID()` 派生，**不用 `SysTextSaveModuleValue`**（它内部取号序列落后，会撞已有行主键）
+- 同一段逻辑已折进 `sn_batch_query_page.sql` 的 Step 6，重跑部署不会再掉
+- 旧的两行（`TextModule='SN批量查询MES并回填Excel'` 和 `TextModule='SnBatchQuery'`）保留未删：前者是关联键错的死行，后者是对象标题用的
 - 其它插件的历史欠账清单见 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/config/PLUGIN-MULTILANG-BACKLOG.md`
 
 ## 站点选择改为三个勾选框（2026-12-04，已上总装正式库）
