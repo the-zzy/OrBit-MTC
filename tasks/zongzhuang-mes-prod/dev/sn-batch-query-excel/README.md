@@ -468,3 +468,157 @@ csc.exe @build.rsp    # 必须用响应文件，Git Bash 下 /nologo /r: 会被�
 - 修复脚本：`deploy/fix_plugin_multilang.sql`（幂等）
 - 同一条 EXEC 已折进 `sn_batch_query_page.sql` 的 Step 6，重跑部署不会再掉
 - 其它插件的历史欠账清单见 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/config/PLUGIN-MULTILANG-BACKLOG.md`
+
+## 站点选择改为三个勾选框（2026-12-04，已上总装正式库）
+
+页面不再用单选下拉，改成三个 `DataType='B'` 勾选框：**深圳TV / 墨西哥TV / 越南TV**。
+
+### 正式库现状（已核验）
+
+| 项 | 值 |
+|---|---|
+| 参数 | `SnBatchChkSZ`(B, seq 08, 默认 '1') / `SnBatchChkMX`(B, seq 09, 默认 '0') / `SnBatchChkVN`(B, seq 10, 默认 '0') |
+| 旧下拉 | `SnBatchSiteFilter` 行保留但 `IsHidden=1`（`ClearQuery` 方法还引用它） |
+| 方法 `SnBatchRunQuery` | `TxnParameter = 'SnBatchRunToken,SnBatchChkSZ,SnBatchChkMX,SnBatchChkVN'` |
+| 过程签名新增 | `@SnBatchChkSZ/@SnBatchChkMX/@SnBatchChkVN NVARCHAR(10) = NULL`（收在 3 个业务参数之后） |
+| SysText | `SnBatchChkSZ`→深圳TV、`SnBatchChkMX`→墨西哥TV、`SnBatchChkVN`→越南TV |
+| `[SN Batch Query Sites]` | 正式库已改成 `深圳,越南,墨西哥`（原来只有 `深圳`） |
+
+### 口径
+
+1. **勾选框为准（且总闸放行）**：勾了就查该站点。三个都没勾 → 过程直接回空 + 提示「请至少勾选一个查询站点」，不发跨库 SQL。
+2. **勾选值解析**：客户端可能给 `1`/`true`/`True`/`0`/`''`/`NULL`；`0`/`false`/`no`/`n`/空 = 未勾，**其余非空一律当已勾**（防客户端编码差异漏查）。
+3. **新旧分流**：靠批次令牌判断是否新页面（`@SnBatchRunToken` 非空 = 新页面）——老调用方（直接调过程、旧一次性传参）没令牌，走旧的 `[SN Batch Query Sites]` 口径，行为不变。
+4. **第二道保险仍在**：链接服务器不在本库 `sys.servers` 里 → 该站点跳过（不标「查询失败」）。
+5. **勾选与总闸的关系（2026-12-04 改成取交集）**：`Enabled = 总闸放行 AND 勾选框`。
+   总闸 `[SN Batch Query Sites]` 管「这个环境允许查哪些站点」，勾选框管「这次查哪些」。
+   正式库总闸是 `深圳,越南,墨西哥`，两边一致；**测试库总闸是 `深圳`，勾了墨西哥/越南也不发跨库 SQL**
+   （测试库那条 `10.250.9.38` 链路登录是坏的，原来勾了会整批刷「查询失败」）。
+   老调用方（没传勾选框、没令牌）仍只看总闸，行为不变。
+
+### 兼容
+
+- 过程新增参数全部带 `= NULL` 默认值，老调用方不受影响。
+- 页面件脚本幂等可重跑；`sn_batch_query_page.rollback.sql` 已补删三个勾选参数行。
+
+## 菜单挂载：TV 品质查询（2026-12-04，已上总装正式库）
+
+### 结论：AccessList 不是「脚本造不出」，走标准 SaveData 就行
+
+之前 `dev-plugin` 技能里写「静态事务的 `SysMenu.AccessList` 是加密签名，脚本不插，交客户端」——**这条对静态事务不准确**。
+
+查证：正式库 `dbo.SysMenuSaveData` 的 `@AccessList` 收的是**明文**（NVARCHAR），过程内部调 `dbo.fn_EncryptString(@AccessList)` 加密后写 `SysMenu.AccessList`。
+反解也成立：`dbo.fn_DecryptString(m.AccessList)` 能读回明文。
+
+- `B.Inquiry` 组里 19 条菜单行的明文 AccessList 全是 `(0)`
+- 长 AccessList 形如 `-(COLS)-(DYZBH)…[-1][-3]…`（报表类才有，几十~几百个权限码）
+
+**结论**：菜单行可以脚本插，走 `SysMenuSaveData` 即可，不用交客户端手工挂。命名冲突检查（PlugInId + MenuGroupId 已有行）由过程自己判。
+
+### 已发布内容
+
+| 项 | 值 |
+|---|---|
+| 菜单行 | `SMU10000066H` |
+| 菜单组 | `SMG100000101` = `B.Inquiry`，归属用户组 `SUG1000000X6` = **TV 品质查询** |
+| 插件 | `SPI10000035L` = `SNBQ`（`PluginType=1`，`PluginMESStaticTxn.dll`） |
+| MenuSequence | `22`（21=基板生产记录查询，23 空，无冲突） |
+| AccessList | 明文 `(0)`，与本组其它行一致 |
+
+⚠️ **同名菜单组要认准**：`B.Inquiry` 这个名字有多个 MenuGroupId，靠 `SysMenuGroup.UserGroupId` 区分：
+- `SMG100000101` → `SUG1000000X6` = **TV 品质查询** ← 本次用的
+- `SUU10000023Q` → `SUG1000000YE` = TV 通用查询组
+- `SUU10000025T` → `SUG1000000YF` = AV 业务通用查询组
+- `SUU10000086O` → `SUG10000025Z` = 异常数据获取系统维护
+
+### 发布脚本
+
+`deploy/add_menu_tv_quality.sql`（幂等，可重跑）：走 `SysMenuSaveData`，`@I_ParentPKId='SMG100000101'`，`@AccessList=N'(0)'`。
+MenuId 由 `SysGetObjectPKId 'SysMenu'` 实时取，不硬编码。
+
+### 静态事务挂菜单的前提（已满足）
+
+| 前提 | 值 |
+|---|---|
+| 插件类型 | `PluginType=1` + `PluginMESStaticTxn.dll`（正式库已有 10+ 条同类菜单行） |
+| 对象绑定串 | `SysPlugIn.PluginParameter = '[MESTXN:SnBatchQuery][N]'` |
+| 参数映射行 | `SysParameter '[MESTXN:SnBatchQuery][N]'` = `SnBatchQuery`（`SPR100000461`）✅ |
+
+
+## 跨库查询卡死 —— 已修复（2026-12-04）
+
+见 `CROSSSITE-PERF.md`（完整诊断与测试步骤）。
+
+**已修复并部署到总装正式库，三地实测通过**（3 条 SN 合计 **2.95 秒**，全部命中，无异常日志）。
+
+### 三个坑（都实测定位）
+
+| # | 坑 | 现象 | 解法 |
+|---|---|---|---|
+| 1 | 窗口函数跨库下推不了 | `ROW_NUMBER() OVER (PARTITION BY ...)` 把远端整批行拉回本地排序。越南 1 条 SN **4.15 秒**，100 条×2 站×2 批 ≈ **800 秒** → 卡死 | 查询搬进**远端存储过程** `proc/SnBatchQuery_Remote.sql` |
+| 2 | `INSERT...EXEC` 触发分布式事务 | `INSERT INTO #t ... EXEC [远端].过程` 两地都报 **7391**（要为 INSERT 开事务 + 远端目标 → 提升分布式事务，而深圳↔越南/墨西哥 MSDTC 不通）。直连 `EXEC` 两地都通 | 改用 `INSERT ... SELECT * FROM OPENQUERY(链路, 'EXEC ...')`，不开事务 |
+| 3 | `FOR XML PATH` 把换行编码成 XML 实体 | SN 清单里换行变成 `&#x0D;`，远端按 `CHAR(10)` 切不开 → 墨西哥报 **7357** | 用 `FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)')` 取解码后原文 |
+
+> 坑 2 排查中曾误判「调用方有活动事务」是主因（pymssql 隐式事务确实会触发 7391），
+> 但实测 `@@TRANCOUNT = 0` 时 `INSERT...EXEC` 照样 7391 —— 真因是模式本身。
+
+### 落地文件
+
+| 文件 | 部署到 | 说明 |
+|---|---|---|
+| `SnBatchQueryDoMethod.sql` | 总装正式库（已 `committed`） | 远端站点分支改 OPENQUERY；本地深圳分支原样保留 |
+| `proc/SnBatchQuery_Remote.sql` | 越南 `OrBitXIZC` + 墨西哥 `TV`（均已 `committed`） | 同一份脚本，采集项名用 `@ItemName` 传；**过程内用表变量不用临时表**（表变量不支持 `WITH(NOLOCK)`） |
+
+### 当前状态（2026-12-04）
+
+正式库跨站总闸 `[SN Batch Query Sites]` = **`深圳,越南,墨西哥`**，常开。
+三个库都由 OrBit 侧维护，不分地区，`SnBatchQuery_Remote` 长期留在越南/墨西哥库。
+
+失败兜底：站点查询失败由既有 `TRY/CATCH` 兜住 → 该站点本批未命中的 SN 标「查询失败」，不影响其它批次/站点，
+异常写 `SqlProcedureIssueLog`，`ParamBrief` 带 `TranCount=`（`>0` 说明客户端自己包了事务，
+那时得让 DBA 关掉链路的 `remote proc transaction promotion`）。
+
+## 全部优化 + 墨西哥整机批号修复（2026-12-04，已部署，客户端已实测）
+
+### 1. 性能与健壮性优化（详见 `OPTIMIZE-REVIEW.md`）
+
+| 层 | 改动 |
+|---|---|
+| 服务端 | 第 1 段 B 的 `ROW_NUMBER()` 从 P0 表 `DataChainAssembly` 挪到临时表 `#Seed`，不再在 P0 表上排序 |
+| 服务端 | 没勾的站点 / 链接服务器不存在的站点，在拼字符串之前就跳过 |
+| 服务端 | 订单数量改成 `OUTER APPLY` 按订单号走 `IX_OrderFieldSetting_SOName`，不再每批整表 `GROUP BY` |
+| 服务端 | `#Base` 插入加 `NOT EXISTS` 兜底（历史 2627） |
+| 客户端 | 三个按钮加运行中守卫（防 `DoEvents` 期间重入） |
+| 客户端 | 重绑网格后回写 SysText 中文表头 |
+| 客户端 | 快照跳过空行；完成判定改成 `done >= total`；OLEDB 连接 `try/finally` 关闭 |
+
+客户端脚本离线编译零错误；`deploy/03_object_script.sql` 已重新生成。
+
+### 2. 墨西哥/越南查不到整机批号（详见 `FIX-MX-LOTSN.md`）
+
+**根因**：远端过程 `SnBatchQuery_Remote` 只有通道 B（采集项 SN），没有通道 A（`Lot.LotSN`）。
+深圳本地两条都有，所以整机批号在深圳查得到、勾了墨西哥也只出「未查到」。
+
+**改法**：两条通道合成一条动态 SQL（`UNION ALL`，通道 A 排序键前缀 `0`、通道 B 前缀 `1`，一个 SN 仍只锁一个批号）。
+
+⚠️ **新坑 11514**：远端过程里的动态 SQL 必须保持 `INSERT INTO @HitLot … EXEC sys.sp_executesql` 形状。
+写成裸 `EXEC sys.sp_executesql` 或拆成两条，深圳侧 `OPENQUERY` 探测元数据就报
+11514「无法确定元数据，因为过程…包含动态 SQL」，整站变「查询失败」。
+
+### 3. 回归（总装正式库，autocommit 直连）
+
+| 用例 | 结果 |
+|---|---|
+| 只勾墨西哥：板 SN + 2 条整机批号 | 3 条全命中，0.78 秒 |
+| 三站全勾：各地 1 条 + 1 条不存在 + 1 条重复 | 4 行齐全、首发即止正常，2.95 秒 |
+| 只勾越南 / 只勾深圳 | 各自命中，没勾的站点「未查到」，约 0.6 秒 |
+
+客户端已实测通过；实测期间 `SqlProcedureIssueLog` 无新记录。
+
+### 待确认
+
+1. ~~越南的整机批号口径~~ —— ✅ 2026-12-04 已验：`sample_lot_300_明细.xlsx` 越南 100 个整机批号只勾越南跑，100/100 命中，3.11 秒。
+2. ~~跨库少查多少没量~~ —— ✅ 2026-12-04 已量：`sample_lot_300_明细.xlsx` 300 条三站全勾、分 6 批（每批 50），**300/300 命中**，深圳/墨西哥/越南各 100 且与样例来源完全一致，总耗时 17.87 秒，日志无新记录。首发即止的效果：深圳查 300 条、墨西哥只查 200 条、越南只查 100 条（不剔命中的话墨西哥和越南各要查 300 条）。纯深圳批次 0.6～1.3 秒，含跨站的批次约 3 秒。
+3. 大批量耗时没实测（客户端每批 50 条，1000 条 = 20 批 × 2 次往返）。
+4. ~~测试库未同步~~ —— ✅ **2026-12-04 已同步**：过程、页面件、ObjectScript（36021 字符）都发到 `zongzhuang-mes-test`，总闸保持 `深圳`、不发跨库 SQL。测试库核验：勾三站跑 2 条 SN → 深圳命中、不存在的「未查到」（不是「查询失败」），1.04 秒。
+   ⚠️ 测试库里**注册了** `10.250.9.38` 这条链路但登录失败（`用户 'Limh' 登录失败`），所以总闸必须一直是 `深圳`。

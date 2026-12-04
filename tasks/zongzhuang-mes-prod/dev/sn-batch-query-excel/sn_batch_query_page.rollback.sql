@@ -36,7 +36,9 @@ BEGIN
     DELETE FROM dbo.MESTxnObjectParameter
     WHERE MESTxnObjectId = @ObjId
       AND TxnParameterName IN (N'SnBatchExcelPath', N'SnBatchSnList', N'SnBatchSiteFilter',
-                                N'SnBatchResultList', N'SnBatchColIndex');
+                                N'SnBatchResultList', N'SnBatchColIndex',
+                                N'SnBatchChkSZ', N'SnBatchChkMX', N'SnBatchChkVN',
+                                N'SnBatchSnChunk', N'SnBatchRunToken', N'SnBatchProgress');
     PRINT N'>> 已删参数/网格行';
 END;
 

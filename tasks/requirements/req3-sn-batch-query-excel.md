@@ -1,6 +1,6 @@
 ---
 title: 需求3：SN 批量查询 MES 并自动回填 Excel 工具
-status: 已实施（2026-12-03；流程改造完成 + 测试库回归通过 + 正式库已部署，待跨站开关与客户端验收）
+status: 已实施（2026-12-04；正式库已部署，全部优化与墨西哥/越南整机批号修复已上线，客户端实测通过）
 type: 数据报表
 library: zongzhuang-mes-prod
 recorded: 2026-11-23
@@ -50,5 +50,9 @@ recorded: 2026-11-23
 - 附件 docx 尚未拿到。
 - 正式库部署 —— **已部署（2026-12-03）**：总装正式库账号权限已放开，按 `deploy/DEPLOY-正式库.md` 四步顺序由本会话执行完毕：暂存表 `SnBatchQuery_SnStage` → 存储过程 `SnBatchQueryDoMethod` / `SnBatchQuery_SiteList` / `SnBatchQuery_StageSN` → 页面件 → ObjectScript 写入对象体（26488 字符，非占位符）。对象 `SnBatchQuery` = `MTO1000001B4`，插件 `SNBQ` = `SPI10000035L`，SysParameter 2 条，SysText 24 条，参数行 7 条、方法行 6 条均查无 NULL。**剩客户端验收**。
 - 客户端传参上限 —— **已用「暂存表 + 分批送数」规避**：每批 50 条走 `SnBatchQuery_StageSN` 落 `SnBatchQuery_SnStage`，最后一次 `SnBatchQueryDoMethod` 按 `@SnBatchRunToken` 一次取走。测试库 12-03 回归通过（100 条分 2 批 → 返 100 行 / 命中 100 / 24 列 / 0.4 秒 / 查完暂存表自清）。正式库同一套过程已部署，**客户端侧待实测**。
-- 正式库跨站开关 —— **待确认**：`[SN Batch Query Sites]` 当前正式库值为 `深圳`（只查本库）。正式库 `sys.servers` 已确认存在链接服务器 `10.254.2.39`（越南 OrBitXIZC）与 `10.250.9.38`（墨西哥 TV），要一次查三地需改成 `深圳,越南,墨西哥`。**是否开、什么时候开待业务侧定**。
+- 正式库跨站开关 —— **已开**（2026-12-04）：`[SN Batch Query Sites]` 正式库值已从 `深圳` 改成 `深圳,越南,墨西哥`；同时页面站点选择从单选下拉换成三个勾选框（`SnBatchChkSZ`/`SnBatchChkMX`/`SnBatchChkVN`，DataType='B'），勾了哪个查哪个，三个都没勾直接提示。正式库 `sys.servers` 已确认有 `10.254.2.39`（越南 OrBitXIZC）、`10.250.9.38`（墨西哥 TV）。**待客户端实测勾选后的实际查询行为**。
 - 操作流程改造 —— **已回归通过**（2026-12-03，测试库）：选文件不取数、点查询才分批查；100 条 SN 分 2 批暂存 → 一次查询返回 100 行 / 命中 100 / 24 列 / 暂存表查完自清。
+- 全部优化 —— **已上线**（2026-12-04，正式库）：P0 表上不再开窗（挪到临时表 `#Seed`）、禁用站点提前跳过、订单数量改 `OUTER APPLY`、`#Base` 重复键兜底；客户端加运行中守卫、中文表头回写、空行过滤、完成判定修正、OLEDB 连接关闭。详见 `OPTIMIZE-REVIEW.md`。
+- 墨西哥/越南整机批号查不到 —— **已修复**（2026-12-04）：远端过程 `SnBatchQuery_Remote` 补上通道 A（`Lot.LotSN`），两条通道合成一条动态 SQL。详见 `FIX-MX-LOTSN.md`。
+- 远端过程归属 —— **已确认（2026-12-04）**：深圳、越南、墨西哥三个库都由 OrBit 侧维护，不分地区，`SnBatchQuery_Remote` 长期留在越南/墨西哥库。
+- 客户端验收 —— **已通过**（2026-12-04 用户实测）；实测期间服务端零报错。

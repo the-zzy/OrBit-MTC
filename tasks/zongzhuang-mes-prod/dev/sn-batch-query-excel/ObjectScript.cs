@@ -33,6 +33,22 @@ namespace ScriptProj
 
         private Infragistics.Win.UltraWinGrid.UltraGrid grid = null;
 
+        /* 暂停 / 运行中标志：跨方法共享（SnBatchPause 置位，SnBatchQueryStart 批次循环开头检查） */
+        private static bool _paused = false;
+        private static bool _running = false;
+
+        /* 暂停续跑用：暂停时把「清单 / 下一个起始下标 / 已累计结果」留住，
+         * 点【暂停/继续】从断点接着查；点【批量查询】则丢弃、从头开始。 */
+        private static List<string> _snList = null;
+        private static int _nextIndex = 0;
+        private static DataTable _master = null;
+        private static string _resumeFile = null;
+
+        /* 网格表头（SysText 翻译后的中文）：
+         * grid.DataSource = master 之后 UltraGrid 会按 DataTable 重建列，表头会被英文列名覆盖，
+         * 所以每次快照前记下 Key → Caption，重绑后按 Key 回写。 */
+        private static Dictionary<string, string> _captions = new Dictionary<string, string>();
+
         /* 导出字段选择窗体的临时句柄 */
         private Form exportForm = null;
         private CheckedListBox exportList = null;
@@ -169,6 +185,10 @@ namespace ScriptProj
                 {
                     SnBatchExportExcel();
                 }
+                else if (ButtonName == "SnBatchPause")
+                {
+                    SnBatchPause();
+                }
             }
             catch (Exception ex)
             {
@@ -181,6 +201,14 @@ namespace ScriptProj
          * ============================================================ */
         private void SnBatchSelectExcel()
         {
+            /* 查询跑着的时候不能换文件：每批末尾有 DoEvents，点得到按钮，
+             * 不拦住会和正在跑的批次循环抢 _master / 断点（2026-12-04） */
+            if (_running)
+            {
+                Scripter.ShowMessage("查询正在运行，请先点【暂停/继续】暂停，再换文件。", false);
+                return;
+            }
+
             OpenFileDialog dlg = new OpenFileDialog();
             dlg.Filter = "文档(*.xls;*.xlsx)|*.xls;*.xlsx|所有文件(*.*)|*.*";
             dlg.RestoreDirectory = true;
@@ -192,6 +220,12 @@ namespace ScriptProj
 
             /* 只记路径，不读数据：真正读 Excel 在点【批量查询】的时候 */
             Scripter.SetParameterValue("SnBatchExcelPath", dlg.FileName);
+
+            /* 换了文件，旧的暂停断点作废 */
+            _snList = null;
+            _nextIndex = 0;
+            _master = null;
+            _resumeFile = null;
 
             Scripter.ShowMessage("已选择文件：" + dlg.FileName + "，点【批量查询】开始查询。", false);
         }
@@ -205,6 +239,14 @@ namespace ScriptProj
          * ============================================================ */
         private void SnBatchQueryStart()
         {
+            /* 防重入：每批末尾 Application.DoEvents() 期间按钮点得到，
+             * 不拦住会出现两个批次循环同时写网格和断点（2026-12-04） */
+            if (_running)
+            {
+                Scripter.ShowMessage("查询正在运行，请先点【暂停/继续】暂停。", false);
+                return;
+            }
+
             string fileUrl = Scripter.GetParameterValue("SnBatchExcelPath");
             if (String.IsNullOrEmpty(fileUrl))
             {
@@ -269,39 +311,234 @@ namespace ScriptProj
             /* SN 列号留给导出回填用 */
             Scripter.SetParameterValue("SnBatchColIndex", snCol.ToString());
 
-            /* 批次令牌：一次查询一个，服务端按它取走暂存的 SN */
-            string token = Guid.NewGuid().ToString("N").Substring(0, 12).ToUpper();
-            Scripter.SetParameterValue("SnBatchRunToken", token);
+            /* ============================================================
+             * 逐批「暂存 + 查询」，每批返回页面，客户端累积
+             *
+             * 为什么不在服务端累积：网格刷新是**替换**语义（已实测确认），
+             * 每批都调 SnBatchRunQuery 的话网格只剩最后一批。
+             * 所以服务端只管「查本批、返回本批」，累积在客户端做：
+             * 每批查完把网格数据快照进 master，再把 master 绑回网格。
+             *
+             * 为什么逐批而不是全量暂存后一次查：一次大查询没法暂停、也没进度，
+             * 跨库时更容易卡死。逐批后每批之间都能响应暂停按钮。
+             * ============================================================ */
+            /* 每次点【批量查询】都从头开始；暂停后的续跑走【暂停/继续】按钮 */
+            _snList = null;
+            _nextIndex = 0;
+            _master = null;
+            _resumeFile = null;
+            _captions.Clear();          /* 表头重新从服务端结果集取 */
+            RunBatches(snList, 0, null, fileUrl);
+        }
 
-            Scripter.ShowMessage("共 " + snList.Count + " 个 SN，开始分批查询……", false);
+        /* ============================================================
+         * 逐批「暂存 + 查询」循环。
+         * startIndex / master 供暂停后续跑：续跑时从断点接着查，已累计结果不清。
+         * ============================================================ */
+        private void RunBatches(List<string> snList, int startIndex, DataTable master, string fileUrl)
+        {
+            const int chunkSize = 50;          // 客户端传参上限约 200 条，50 条安全
+            int total = snList.Count;
+            int done = startIndex;
+            int batchNo = startIndex / chunkSize;
 
-            /* 分批送服务端（每批 50 条，避开客户端参数长度上限） */
-            const int chunkSize = 50;
-            for (int i = 0; i < snList.Count; i += chunkSize)
+            _paused = false;
+            _running = true;
+            _snList = snList;
+            _resumeFile = fileUrl;
+            _master = master;
+            _nextIndex = startIndex;
+
+            try
             {
-                int n = Math.Min(chunkSize, snList.Count - i);
-
-                StringBuilder sb = new StringBuilder();
-                for (int k = 0; k < n; k++)
+                for (int i = startIndex; i < total; i += chunkSize)
                 {
-                    if (k > 0)
-                        sb.Append("\r\n");
-                    sb.Append(snList[i + k]);
+                    /* 每批开头检查暂停；暂停后保留已查结果，直接退出循环 */
+                    if (_paused)
+                    {
+                        Scripter.ShowMessage("已暂停：已查 " + done + " / " + total
+                            + " 个 SN，网格 " + (master == null ? 0 : master.Rows.Count)
+                            + " 行。点【暂停/继续】接着查，点【批量查询】从头开始。", false);
+                        break;
+                    }
+
+                    batchNo++;
+                    int n = Math.Min(chunkSize, total - i);
+
+                    StringBuilder sb = new StringBuilder();
+                    for (int k = 0; k < n; k++)
+                    {
+                        if (k > 0)
+                            sb.Append("\r\n");
+                        sb.Append(snList[i + k]);
+                    }
+
+                    /* 本批一个令牌：暂存 + 查询用同一个 */
+                    string token = Guid.NewGuid().ToString("N").Substring(0, 12).ToUpper();
+
+                    Scripter.SetParameterValue("SnBatchSnChunk", sb.ToString());
+                    Scripter.SetParameterValue("SnBatchRunToken", token);
+                    Scripter.RunMethod("SnBatchStageSN");
+
+                    Scripter.SetParameterValue("SnBatchRunToken", token);
+                    Scripter.RunMethod("SnBatchRunQuery");
+
+                    /* 本批结果快照进 master，再绑回网格（否则下一批刷新会把本批挤掉） */
+                    CaptureCaptions();
+                    DataTable batch = SnapshotGrid();
+                    if (batch != null && batch.Rows.Count > 0)
+                    {
+                        if (master == null)
+                            master = batch;
+                        else
+                            master.Merge(batch, true, MissingSchemaAction.Add);   // 列并集
+                    }
+                    if (master != null && grid != null)
+                    {
+                        grid.DataSource = master;
+                        ApplyCaptions();      /* 重绑后表头会被英文列名覆盖，回写中文 */
+                    }
+
+                    done += n;
+                    _nextIndex = i + n;       // 断点：下一批从这里开始
+                    _master = master;
+                    int pct = (int)(done * 100L / total);
+                    Scripter.SetParameterValue("SnBatchProgress", done + " / " + total + "（" + pct + "%）");
+                    Scripter.ShowMessage("第 " + batchNo + " 批完成：已查 " + done + " / " + total
+                        + " 个 SN（" + pct + "%），累计 "
+                        + (master == null ? 0 : master.Rows.Count) + " 行。", false);
+
+                    /* 必须让 UI 处理消息，否则暂停按钮点不动、界面假死 */
+                    Application.DoEvents();
                 }
 
-                Scripter.SetParameterValue("SnBatchSnChunk", sb.ToString());
-                Scripter.RunMethod("SnBatchStageSN");
+                /* 按「已查完」判完成，不按 _paused：
+                 * 暂停请求落在最后一批时，循环正常退出但断点会停在末尾，
+                 * 再点【暂停/继续】只会提示「没有可继续的任务」，状态卡住（2026-12-04） */
+                if (done >= total)
+                {
+                    /* 跑完了：清掉断点，【暂停/继续】不再续跑 */
+                    _snList = null;
+                    _nextIndex = 0;
+                    _master = null;
+                    _resumeFile = null;
+                    Scripter.ShowMessage("查询完成：SN " + total + " 个，网格 "
+                        + (master == null ? 0 : master.Rows.Count) + " 行。", false);
+                }
+            }
+            finally
+            {
+                _running = false;
+            }
+        }
+
+        /* ============================================================
+         * 暂停 / 继续（页面按钮 SnBatchPause 触发）
+         * 运行中：只置标志位，真正的退出在 RunBatches 的批次循环开头。
+         * 没在跑且有断点：从断点续跑（已累计结果不清）。
+         * ============================================================ */
+        private void SnBatchPause()
+        {
+            if (_running)
+            {
+                _paused = !_paused;
+                Scripter.ShowMessage(_paused ? "已请求暂停，本批查完就停……" : "已取消暂停。", false);
+                return;
             }
 
-            /* 全部送完后一次查询，结果刷到网格 SnBatchResultList */
-            Scripter.SetParameterValue("SnBatchRunToken", token);
-            Scripter.RunMethod("SnBatchRunQuery");
+            /* 没在跑：有断点就接着查，没有就提示 */
+            if (_snList == null || _nextIndex <= 0 || _nextIndex >= _snList.Count)
+            {
+                Scripter.ShowMessage("当前没有在跑的查询，也没有可继续的暂停任务。", false);
+                return;
+            }
 
-            int rows = 0;
-            if (grid != null)
-                rows = grid.Rows.Count;
+            Scripter.ShowMessage("继续上次暂停的查询：从第 " + (_nextIndex + 1) + " 个 SN 开始。", false);
+            RunBatches(_snList, _nextIndex, _master, _resumeFile);
+        }
 
-            Scripter.ShowMessage("查询完成：SN " + snList.Count + " 个，网格 " + rows + " 行。", false);
+        /* ============================================================
+         * 把当前网格数据快照成 DataTable（跨批累积用）
+         * UltraGrid 没有 Columns 属性，列一律从 DisplayLayout.Bands[0].Columns 取。
+         * ============================================================ */
+        private DataTable SnapshotGrid()
+        {
+            if (grid == null)
+                return null;
+
+            DataTable t = new DataTable();
+            List<string> keys = new List<string>();
+            foreach (Infragistics.Win.UltraWinGrid.UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+            {
+                if (!t.Columns.Contains(col.Key))
+                {
+                    t.Columns.Add(col.Key, typeof(string));
+                    keys.Add(col.Key);
+                }
+            }
+
+            /* SN 列位置：服务端「没有有效的 SN」「请至少勾选一个站点」两个分支会返回一行空值，
+             * 这行不能并进累计（2026-12-04） */
+            int snIdx = keys.IndexOf(ColSn);
+
+            for (int i = 0; i < grid.Rows.Count; i++)
+            {
+                Infragistics.Win.UltraWinGrid.UltraGridRow row = grid.Rows[i];
+
+                if (snIdx >= 0)
+                {
+                    object sv = row.Cells[keys[snIdx]].Value;
+                    if (sv == null || sv == DBNull.Value || Convert.ToString(sv).Trim() == "")
+                        continue;
+                }
+
+                DataRow dr = t.NewRow();
+                for (int c = 0; c < keys.Count; c++)
+                {
+                    object v = row.Cells[keys[c]].Value;
+                    dr[c] = (v == null || v == DBNull.Value) ? "" : Convert.ToString(v);
+                }
+                t.Rows.Add(dr);
+            }
+            return t;
+        }
+
+        /* ---------- 网格表头：记下 / 回写（重绑 DataSource 会丢中文表头） ---------- */
+        private void CaptureCaptions()
+        {
+            if (grid == null)
+                return;
+            try
+            {
+                foreach (Infragistics.Win.UltraWinGrid.UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+                {
+                    string key = Convert.ToString(col.Key);
+                    string cap = Convert.ToString(col.Header.Caption);
+                    if (!String.IsNullOrEmpty(key) && !String.IsNullOrEmpty(cap) && !_captions.ContainsKey(key))
+                        _captions.Add(key, cap);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private void ApplyCaptions()
+        {
+            if (grid == null)
+                return;
+            try
+            {
+                foreach (Infragistics.Win.UltraWinGrid.UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+                {
+                    string cap;
+                    if (_captions.TryGetValue(Convert.ToString(col.Key), out cap) && !String.IsNullOrEmpty(cap))
+                        col.Header.Caption = cap;
+                }
+            }
+            catch
+            {
+            }
         }
 
         /* ============================================================
@@ -309,6 +546,13 @@ namespace ScriptProj
          * ============================================================ */
         private void SnBatchExportExcel()
         {
+            /* 跑着的时候网格还在变，导出会拿到半截数据（2026-12-04） */
+            if (_running)
+            {
+                Scripter.ShowMessage("查询正在运行，请先点【暂停/继续】暂停，再导出。", false);
+                return;
+            }
+
             string fileUrl = Scripter.GetParameterValue("SnBatchExcelPath");
             if (String.IsNullOrEmpty(fileUrl))
             {
@@ -705,22 +949,31 @@ namespace ScriptProj
                 }
 
                 OleDbConnection connection = new OleDbConnection(connStr);
-                connection.Open();
-
-                System.Data.DataTable schema = connection.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
-                string useSheet = sheetName;
-                if (String.IsNullOrEmpty(useSheet) && schema != null && schema.Rows.Count > 0)
+                try
                 {
-                    useSheet = Convert.ToString(schema.Rows[0][schema.Columns["TABLE_NAME"].Ordinal]);
-                }
-                if (!String.IsNullOrEmpty(useSheet))
-                {
-                    useSheet = useSheet.Replace("'", "''");
-                }
+                    connection.Open();
 
-                OleDbDataAdapter adapter = new OleDbDataAdapter("SELECT * FROM [" + useSheet + "]", connection);
-                adapter.Fill(ds, "DataSet");
-                connection.Close();
+                    System.Data.DataTable schema = connection.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
+                    string useSheet = sheetName;
+                    if (String.IsNullOrEmpty(useSheet) && schema != null && schema.Rows.Count > 0)
+                    {
+                        useSheet = Convert.ToString(schema.Rows[0][schema.Columns["TABLE_NAME"].Ordinal]);
+                    }
+                    if (!String.IsNullOrEmpty(useSheet))
+                    {
+                        useSheet = useSheet.Replace("'", "''");
+                    }
+
+                    OleDbDataAdapter adapter = new OleDbDataAdapter("SELECT * FROM [" + useSheet + "]", connection);
+                    adapter.Fill(ds, "DataSet");
+                }
+                finally
+                {
+                    /* 读失败时也要关连接，否则句柄泄漏（2026-12-04） */
+                    try { connection.Close(); }
+                    catch { }
+                    connection.Dispose();
+                }
             }
             catch (Exception ex)
             {
