@@ -417,19 +417,62 @@ namespace ScriptProj
                  * 再点【暂停/继续】只会提示「没有可继续的任务」，状态卡住（2026-12-04） */
                 if (done >= total)
                 {
-                    /* 跑完了：清掉断点，【暂停/继续】不再续跑 */
+                    /* 跑完了：先出结果汇总，再清断点，【暂停/继续】不再续跑 */
+                    string summary = BuildSummary(master, total);
+
                     _snList = null;
                     _nextIndex = 0;
                     _master = null;
                     _resumeFile = null;
-                    Scripter.ShowMessage("查询完成：SN " + total + " 个，网格 "
-                        + (master == null ? 0 : master.Rows.Count) + " 行。", false);
+
+                    /* 汇总三处都留：页面进度参数（一直看得见）、提示条、弹窗（跑完看一眼） */
+                    Scripter.SetParameterValue("SnBatchProgress", summary);
+                    Scripter.ShowMessage("查询完成：" + summary, false);
+                    MessageBox.Show(summary, Scripter.PlugInCommand);
                 }
             }
             finally
             {
                 _running = false;
             }
+        }
+
+        /* ============================================================
+         * 结果汇总：按站点统计成功数 + 未查到 / 查询失败
+         * 口径：「成功」= 状态「命中」，站点取 SnBatchSite 列。
+         * 同一 SN 只在一个站点命中（首发即止），所以各地成功数相加 = 命中总数。
+         * ============================================================ */
+        private string BuildSummary(DataTable master, int total)
+        {
+            int sz = 0, mx = 0, vn = 0, notFound = 0, failed = 0, other = 0;
+
+            if (master != null && master.Columns.Contains(ColSite) && master.Columns.Contains(ColStatus))
+            {
+                for (int i = 0; i < master.Rows.Count; i++)
+                {
+                    string site = Convert.ToString(master.Rows[i][ColSite]).Trim();
+                    string st = Convert.ToString(master.Rows[i][ColStatus]).Trim();
+
+                    if (st == "命中")
+                    {
+                        if (site == "深圳") sz++;
+                        else if (site == "墨西哥") mx++;
+                        else if (site == "越南") vn++;
+                        else other++;
+                    }
+                    else if (st == "未查到") notFound++;
+                    else if (st == "查询失败") failed++;
+                    else other++;
+                }
+            }
+
+            string s = "深圳 " + sz + " 成功，墨西哥 " + mx + " 成功，越南 " + vn + " 成功，未查到 " + notFound;
+            if (failed > 0)
+                s = s + "，查询失败 " + failed;
+            if (other > 0)
+                s = s + "，其它 " + other;
+            s = s + "（共 " + total + " 个 SN）";
+            return s;
         }
 
         /* ============================================================
@@ -600,6 +643,57 @@ namespace ScriptProj
                 return;
             }
 
+            /* ---------- 选导出路径（2026-12-04）----------
+             * 默认原文件旁边的 xxx_回填.xlsx，可以改目录和文件名；
+             * 弹窗不可用时退回默认路径，不中断导出。 */
+            string outPath = Path.Combine(Path.GetDirectoryName(fileUrl),
+                                          Path.GetFileNameWithoutExtension(fileUrl) + "_回填.xlsx");
+            bool pathPicked = false;
+            try
+            {
+                SaveFileDialog sfd = new SaveFileDialog();
+                sfd.Title = "选择导出文件";
+                sfd.Filter = "Excel 工作簿(*.xlsx)|*.xlsx";
+                sfd.FileName = Path.GetFileNameWithoutExtension(fileUrl) + "_回填.xlsx";
+                try { sfd.InitialDirectory = Path.GetDirectoryName(fileUrl); }
+                catch { }
+                sfd.OverwritePrompt = true;
+                sfd.RestoreDirectory = true;
+
+                if (sfd.ShowDialog() == DialogResult.OK && !String.IsNullOrEmpty(sfd.FileName))
+                {
+                    outPath = sfd.FileName;
+                    pathPicked = true;
+                }
+            }
+            catch
+            {
+                pathPicked = true;   /* 弹窗不可用 → 用默认路径继续 */
+            }
+
+            if (!pathPicked)
+            {
+                MessageBox.Show("已取消导出。", Scripter.PlugInCommand);
+                return;
+            }
+
+            /* 固定存成 xlsx（SaveAs 用格式 51）；用户手填了别的扩展名就补上 */
+            if (!outPath.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
+                outPath = outPath + ".xlsx";
+
+            /* 不允许存回原文件：原文件正被 Excel 打开着，SaveAs 到同一路径会写坏 */
+            try
+            {
+                if (String.Equals(Path.GetFullPath(outPath), Path.GetFullPath(fileUrl), StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show("导出文件不能选原文件，请换一个名字。", Scripter.PlugInCommand);
+                    return;
+                }
+            }
+            catch
+            {
+            }
+
             /* 被勾选列里「状态」列的位置（没有则 -1，未命中行不写状态） */
             int statusIdx = -1;
             for (int k = 0; k < picked.Count; k++)
@@ -724,11 +818,9 @@ namespace ScriptProj
                     }
                 }
 
-                /* 另存为 xxx_回填.xlsx，不覆盖原文件
+                /* 另存到上面选好的路径（默认 xxx_回填.xlsx，不覆盖原文件）
                  * 文件格式用数字 51（xlOpenXMLWorkbook），不写枚举名：
                  * 客户端那份 Excel PIA 的 XlFileFormat 没有 xlOpenXMLWorkbook 成员 */
-                string outPath = Path.Combine(Path.GetDirectoryName(fileUrl),
-                                              Path.GetFileNameWithoutExtension(fileUrl) + "_回填.xlsx");
                 book.SaveAs(outPath, 51);
 
                 Scripter.ShowMessage("已导出 " + outPath + "，命中 " + hit + " 条。", false);
