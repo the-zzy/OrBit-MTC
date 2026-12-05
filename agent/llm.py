@@ -45,14 +45,16 @@ def guide() -> str:
     return "\n\n".join(part for part in parts if part)
 
 
-def _request_parts(messages: list[dict[str, str]]) -> tuple[str, dict, str, dict]:
+def _request_parts(
+    messages: list[dict[str, str]], *, model: str = "", include_guide: bool = True,
+) -> tuple[str, dict, str, dict]:
     config = load_config()
-    text = guide()
+    text = guide() if include_guide else ""
     if text:
         messages = [{"role": "system", "content": text}, *messages]
     base = config.get("LLM_BASE_URL", "").rstrip("/")
     key = config.get("LLM_API_KEY", "")
-    model = config.get("LLM_MODEL", "")
+    model = model or config.get("LLM_MODEL", "")
     if not base or not key or not model:
         raise RuntimeError("大模型还没接入")
 
@@ -79,8 +81,8 @@ def _request_parts(messages: list[dict[str, str]]) -> tuple[str, dict, str, dict
     return protocol, body, endpoint, headers
 
 
-def complete(messages: list[dict[str, str]]) -> str:
-    protocol, body, endpoint, headers = _request_parts(messages)
+def complete(messages: list[dict[str, str]], *, model: str = "", include_guide: bool = True) -> str:
+    protocol, body, endpoint, headers = _request_parts(messages, model=model, include_guide=include_guide)
 
     request = Request(
         endpoint,

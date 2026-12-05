@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue'
 const MODE_FALLBACK = [
   { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
   { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
-  { id: 'admin', label: '管理员开发', note: '全部权限：当前项目开发、git、技能优化，都可做' },
+  { id: 'admin', label: '管理员开发', note: 'Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。' },
 ]
 
 // 同时最多跑几段对话。服务端也是这个数（agent/runner.py 里的信号量）。
@@ -284,7 +284,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     }
   }
 
-  async function send(text, onEvent, images = [], files = [], model = '') {
+  async function send(text, onEvent, images = [], files = [], model = '', reasoningEffort = '') {
     const prompt = String(text || '').trim()
     const shots = (images || []).filter((item) => item?.data)
     const docs = (files || []).filter((item) => item?.text)
@@ -322,6 +322,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
           files: docs.map((item) => ({ name: item.name, text: item.text })),
           mode: state.mode,
           model,
+          reasoningEffort,
           source: state.source,
           context,
         }),
@@ -437,7 +438,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     const state = createState(id, defaultMode)
     if (current) {
       state.mode = current.mode
-      // 只有计划档要选库；开发和管理员开发档都不锁库。
+      // 只有计划档要选库。
       state.source = current.mode === 'plan' ? current.source : ''
     }
     states.set(id, state)

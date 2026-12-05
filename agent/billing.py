@@ -7,17 +7,18 @@
 from __future__ import annotations
 
 import json
+import threading
 import urllib.error
 import urllib.request
 from datetime import datetime
 from urllib.parse import urlparse
 
-from agent import runner
+from agent import codex_rpc, runner
 
 TIMEOUT = 12
-# 额度不是实时指标：轮询只走缓存，5 分钟才回上游查一次。
-# 用户手动点刷新时传 force=True，才跳过缓存。
-CACHE_TTL = 300
+# 活跃页面每分钟查询一次，短缓存供多个页面共享。
+CACHE_TTL = 55
+ERROR_CACHE_TTL = 15
 STDERR_MAX = 4000
 
 # 厂商识别 -> 额度种类。subscription 是订阅包剩余，balance 是账户余额。
@@ -29,6 +30,55 @@ PROVIDERS = {
 }
 
 _cache: dict = {"at": 0.0, "value": None}
+_gpt_cache: dict = {"at": 0.0, "value": None}
+_gpt_lock = threading.Lock()
+
+
+def _codex_limits(cli: str) -> dict:
+    with codex_rpc.connection(cli, runner.ROOT, TIMEOUT) as (request, _):
+        return request("account/rateLimits/read")
+
+
+def _gpt_windows(data: dict) -> list[dict]:
+    limits = data.get("rateLimits") or {}
+    items = []
+    for key, fallback in (("primary", "主要窗口"), ("secondary", "次要窗口")):
+        window = limits.get(key) or {}
+        used = window.get("usedPercent")
+        if type(used) is not int:
+            continue
+        duration = window.get("windowDurationMins")
+        label = {300: "5 小时窗口", 10080: "7 天窗口"}.get(
+            duration, f"{duration} 分钟窗口" if duration else fallback,
+        )
+        items.append({"label": label, "value": f"剩 {max(0, min(100, 100 - used))}%"})
+    return items
+
+
+def gpt_status(force: bool = False) -> dict:
+    with _gpt_lock:
+        now = datetime.now().timestamp()
+        cached = _gpt_cache["value"]
+        if (not force and cached is not None
+                and now - _gpt_cache["at"] < (CACHE_TTL if cached["ok"] else ERROR_CACHE_TTL)):
+            return cached
+        result = {"label": "GPT", "ok": False, "items": [], "headline": "", "error": "",
+                  "fetchedAt": datetime.now().astimezone().isoformat(timespec="seconds")}
+        try:
+            cli = runner._codex_path()
+            if not cli:
+                raise RuntimeError("未安装 Codex CLI")
+            items = _gpt_windows(_codex_limits(cli))
+            if not items:
+                raise RuntimeError("Codex 未返回可用的订阅额度，请检查服务端登录方式")
+            result.update(ok=True, items=items,
+                          headline="GPT " + "，".join(f"{item['label']}{item['value']}" for item in items))
+        except RuntimeError as error:
+            result["error"] = str(error)
+        except (OSError, ValueError):
+            result["error"] = "暂时无法读取 Codex 额度"
+        _gpt_cache.update(at=now, value=result)
+        return result
 
 
 def detect_provider(base_url: str) -> str:
@@ -195,7 +245,9 @@ def _request_json(url: str, api_key: str) -> dict:
 def fetch(force: bool = False) -> dict:
     """查一次额度。结果缓存 60 秒，页面别把厂商接口打爆。"""
     now = datetime.now().timestamp()
-    if not force and _cache["value"] is not None and now - float(_cache["at"]) < CACHE_TTL:
+    cached = _cache["value"]
+    if (not force and cached is not None
+            and now - float(_cache["at"]) < (CACHE_TTL if cached["ok"] else ERROR_CACHE_TTL)):
         return _cache["value"]
 
     config = runner._load_config()

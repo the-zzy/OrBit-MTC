@@ -122,6 +122,8 @@ WHERE RTRIM(a.PluginCommand) = @PluginCommand;
 
 中文名：`SysText`，`TextOwner = N'[Public Text]'`，`TextModule` 用字段名或方法名，`Text2` 是界面文字。已有翻译走 UPDATE，不覆盖别的语言列。同名只差大小写时，按 `dev-mobile-txn` 的写法用 `COLLATE Latin1_General_BIN2` 精确匹配。
 
+⚠️ **新建插件时另有一行按插件主键**：`TextModule = SysPlugIn.PluginId`（`SPI100000xxx`，不是 `PluginName`、不是 `PluginDescription`、不是元对象名），`Text1` 英文 / `Text2` 简体 / `Text3` 繁体三列都要填。客户端插件管理页底部的「插件多语言翻译」区读的就是这一行，缺了整片空白。口径来自 `dbo.SysPluginMainView` 源码（`LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule`）—— 2026-12-04 连错三版才查清，**拿不准就 `procedure` 读一次 MainView，别靠反查老插件猜**。约定见 `dev-plugin` §3.1，验收查询见 `dev-static-txn` §9。
+
 ## 5. Step 4：四个主过程
 
 `TreeView`、`MainView`、`MainSave`、`MainDelete` 的过程头抄**同一个标准元**的现有过程，不拿查询元那 12 个 `@I_*` 去套 `MainSave`。

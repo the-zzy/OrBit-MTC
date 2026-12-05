@@ -36,6 +36,7 @@ description: >-
 - 值列表过程名写在 `ValueList`，`IsValueListUsage=1`。
 - 网格 `IsGrid=1`。`ControlLine` 留空则网格不画；套料检查和静态事务的既有网格都用 `10`，抄同插件既有网格，不另发明。
 - 中文在 `SysText`：`TextOwner=N'[Public Text]'`，`TextModule` 等于参数名、方法名或对象名，`Text2` 是界面文字。缺 `Text2` 按钮是空白。
+- ⚠️ **另有一行按插件主键**：`TextModule = SysPlugIn.PluginId`（`SPI100000xxx`），`Text1` 英文 / `Text2` 简体 / `Text3` 繁体三列都要填。客户端插件管理页底部的「插件多语言翻译」区读的是这一行，缺了整片空白。口径来自 `dbo.SysPluginMainView` 源码，**不是 `PluginName`、不是 `PluginDescription`、不是对象名**（2026-12-04 连错三版才查清）。约定见 `dev-plugin` §3.1，验收查询见 `dev-static-txn` §9。
 - 改完客户端要重新登入。
 
 不要从静态事务搬过来的：

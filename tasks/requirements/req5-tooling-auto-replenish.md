@@ -1,6 +1,6 @@
 ---
 title: 需求5：套模、工装数量自动补充及申请
-status: 进行中（2026-12-03 改动1 已上线正式库：ToolGroupItem 加 NeedQty 数量列 + 三个存储过程 + 元数据字段；核对过程与静态事务页待上线）
+status: 进行中（2026-12-04 静态事务页 ToolingPrepCheck 已上线正式库：插件TPCK+6参数+4按钮；核对按钮已改为方法行直接绑定服务端过程（客户端脚本只负责读Excel+导入）；329个品号已挂组合；待现场客户端验收）
 type: 新功能开发
 library: jiban-mes-prod
 recorded: 2026-11-23

@@ -3,6 +3,24 @@
 > 2026-11-25　目标库 `jiban-mes-prod`（基板正式）　开发库 `jiban-mes-test`
 > 交付目录 `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`　详细说明见 `README.md`，设计见 `plan.md`，**测试步骤见 `TEST.md`**
 
+## 2026-12-04：正式库今日增量数据核查（见 `DAILY-2026-12-04.md`）
+
+- 今日流水 4 条（全 `EMP`），N 班（`ShiftDate=2026-12-03`）：S81_02 ×2 NG、S81_01 NG(17)、S82_01 待点OK。**无 SYS_SHADOW / SYS_RESET / EMP_CANCEL**。
+- 库内现状：`SMTKittingGateEnabled=1`、`SMTKittingGateShadowMode=0`（**真拦截**），`PDA_SMTCheckMLotInput2`（换料）已插门禁调用 —— 与本文「影子模式、只记录不拦」的旧记载不一致，**以库内为准**。
+- 待关注：S82_01 至今仍是「待点 OK」，真拦截下该机台换料全站位被拦；S81_01 NG 未闭环。
+- `SqlProcedureIssueLog` 今日 0 行，无程序异常。
+
+## 2026-12-04：核对功能并入 ABNOR（PC 端）
+
+客户口径：「把 ABNOR 里的『SMT制程查询』和『基板装车检查』移走，然后把『（新）SMT套料检查』移到 ABNOR 里面」。
+
+- **移走两项**：`InspectionSMTRecordQuery`（SMT制程查询）、`DipOQACheckQty`（基板装车检查）从 ABNOR 的页签组 `[MOBILETXN:上料缺漏查询PDA]` 删除 —— 两项在别处都有入口（SMT制程查询：独立插件 `ISRQ` 的组、`[MOBILETXN:巡检单]`；基板装车检查：`[MOBILETXN:首件检验]`、`[MOBILETXN:基板过板接收]`、`[MOBILETXN:光照度点检]`）。
+- **并入**：核对 + 撤销两个移动事务挂到 ABNOR 组，序号 35 / 36（接原最大 34 之后）。
+- **PC 独立插件 `SMTK` 撤掉**：菜单行（01.SMT seq 27）与 `SysPlugIn` 行一并删除，独立页签组 `[MOBILETXN:SMT套料核对]` 清空。
+- **PDA 不动**：OrDroid 插件 `OD0100000039` 与两个页面映射、移动事务对象 `SMTKittingAudit` / `SMTKittingCancel` 全部保留。
+- 交付件：`config/MoveKittingToABNOR.insert.sql.tpl`（幂等，已并入 `deploy.ps1` 的 `Plugin` 分组末尾）；`verify.py` 的 Plugin/UI 检查项改成新形态。
+- 两库（测试 + 正式）已发，自检 0 FAIL；正式库已查库核实（ABNOR 组 17 行、PC 插件 0、PDA 插件 1 / 2 页、移动事务 2 个）。
+
 ## 2026-12-03：门禁转真拦截 + 关掉定时撤销管控（**代码已改，正式库待重跑最后一批**）
 
 客户口径：「去掉影子模式，真拦截，有撤销功能，不慌」+ 需求8 第 3 项「关闭定时 7:30/18:30 撤销管控（不做）」。

@@ -108,7 +108,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9NC', N'[Public Text]', 'KittingScan', '', 'KittingScan', @StxLabel, GETDATE());
+    VALUES ('STX10000D9OJ', N'[Public Text]', 'KittingScan', '', 'KittingScan', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -118,7 +118,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9ND', N'[Public Text]', 'KittingOK', '', 'KittingOK', @StxLabel, GETDATE());
+    VALUES ('STX10000D9OK', N'[Public Text]', 'KittingOK', '', 'KittingOK', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -128,7 +128,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9NE', N'[Public Text]', 'AbnormalList', '', 'AbnormalList', @StxLabel, GETDATE());
+    VALUES ('STX10000D9OL', N'[Public Text]', 'AbnormalList', '', 'AbnormalList', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -141,7 +141,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9NO', N'[Public Text]', 'SMTKittingAudit', '', 'SMTKittingAudit', @StxLabel, GETDATE());
+    VALUES ('STX10000D9OV', N'[Public Text]', 'SMTKittingAudit', '', 'SMTKittingAudit', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -155,7 +155,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9NF', N'[Public Text]', 'BOMProductName', '', 'BOMProductName', @StxLabel, GETDATE());
+    VALUES ('STX10000D9OM', N'[Public Text]', 'BOMProductName', '', 'BOMProductName', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -165,7 +165,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9NG', N'[Public Text]', 'LotProductName', '', 'LotProductName', @StxLabel, GETDATE());
+    VALUES ('STX10000D9ON', N'[Public Text]', 'LotProductName', '', 'LotProductName', @StxLabel, GETDATE());
 END;
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -173,15 +173,15 @@ ELSE
 -- Capacity / SMTMountName 跟旧「SMT 套料检查」同名同义，库里已有翻译行，这里保证它在。
 DECLARE @TDef TABLE (Seq INT NOT NULL, Module NVARCHAR(100) NOT NULL, Label NVARCHAR(400) NOT NULL, NewId CHAR(12) NOT NULL);
 INSERT INTO @TDef (Seq, Module, Label, NewId) VALUES
-    (1, 'SlotTotal',     N'站位总数', 'STX10000D9NH' ),
-    (2, 'SlotOK',        N'正常数',   'STX10000D9NI' ),
-    (3, 'AbnormalCount', N'异常数',   'STX10000D9NJ' ),
-    (4, 'SlotDataIssue', N'数据问题', 'STX10000D9NK' ),
-    (5, 'KittingResult', N'结论',     'STX10000D9NL'),
-    (6, 'KittingList',   N'差异明细', 'STX10000D9NM'),
-    (7, 'ReplaceCount',  N'替代料',   'STX10000D9NN'),
-    (8, 'Capacity',      N'产能/小时', 'STX10000D9NP'),
-    (9, 'SMTMountName',  N'站位表名称', 'STX10000D9NQ');
+    (1, 'SlotTotal',     N'站位总数', 'STX10000D9OO' ),
+    (2, 'SlotOK',        N'正常数',   'STX10000D9OP' ),
+    (3, 'AbnormalCount', N'异常数',   'STX10000D9OQ' ),
+    (4, 'SlotDataIssue', N'数据问题', 'STX10000D9OR' ),
+    (5, 'KittingResult', N'结论',     'STX10000D9OS'),
+    (6, 'KittingList',   N'差异明细', 'STX10000D9OT'),
+    (7, 'ReplaceCount',  N'替代料',   'STX10000D9OU'),
+    (8, 'Capacity',      N'产能/小时', 'STX10000D9OW'),
+    (9, 'SMTMountName',  N'站位表名称', 'STX10000D9OX');
 
 DECLARE @TModule NVARCHAR(100);
 DECLARE @TLabel  NVARCHAR(400);
@@ -348,7 +348,7 @@ BEGIN
     END;
     ELSE
     BEGIN
-        SET @MountId = 'OMO10000007F';
+        SET @MountId = 'OMO10000007H';
         INSERT INTO dbo.OrDroid_MobileObject (OrDroid_MobileObjectId, OrDroidPluginId, MobileObjectId, MobileObjectSequence)
         VALUES (@MountId, 'OD0100000005', @MboId, '25');
     END;

@@ -126,9 +126,13 @@ testdata/seed_xxx_testdata.sql       造数脚本（报表分支覆盖用，幂�
 □ 取数过程结果集的列 = 想在网格里看到的列（顺序一致）
 □ ID 是按目标库实时算的，模板里没有硬编码 ID
 □ 插入幂等，重跑不产生重复行
-□ **界面标题都有中文**：每个查询条件字段、每个页签组、插件名，都有一行 `SysText`
-  （`TextOwner='[Public Text]'`，`TextModule` = 字段名 / 组名 / 插件中文名，`Text1`=英文、`Text2`=简中、`Text3`=繁中）。
-  漏了插件名那一行，客户端「插件多语言翻译」区就是空的（2026-12-03 实例）；漏了条件那几行，条件标题显示英文名。约定见 `dev-plugin` §3.1
+□ **界面标题都有中文**：每个查询条件字段、每个页签组，都有一行 `SysText`
+  （`TextOwner='[Public Text]'`，`TextModule` = 字段名 / 组名，`Text1`=英文、`Text2`=简中、`Text3`=繁中）。
+  漏了条件那几行，条件标题显示英文名。
+□ **插件翻译行按插件主键**：另有一行 `TextModule = SysPlugIn.PluginId`（`SPI100000xxx`），
+  三列都填 —— 客户端「插件多语言翻译」区读的是这一行，漏了整片空白。
+  ⚠️ 不是 `PluginName`、不是 `PluginDescription`、不是元对象名；口径来自 `dbo.SysPluginMainView` 源码
+  （2026-12-04 连错三版才查清，别靠反查老插件猜）。约定和验证 SQL 见 `dev-plugin` §3.1
 □ 变量查询前先置空；SUM 包 ISNULL；没有 @游标；别名没裸保留字
 □ 菜单挂载的组 / 顺序已跟用户确认
 ```

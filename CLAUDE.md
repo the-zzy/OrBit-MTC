@@ -65,6 +65,8 @@
 
 ## 数据库
 
+部署或修改存储过程、执行复杂 SQL 或写库 SQL 时，先将实际执行内容保存为任务目录下的 SQL 文件，按 [SQL 文件审查机制](plans/sql-file-review.md) 委派 GPT‑6.2 Sol 审查并完成验证，再执行。
+
 查库先读 `.claude/skills/mes-db/SKILL.md`。
 
 执行任何 SELECT 前先读 `.claude/rules/sql-query-safety.md`（全局红线，子代理查库同样适用）；判定流程见 `.claude/skills/sql-query-safety/SKILL.md`。

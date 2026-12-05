@@ -1,11 +1,10 @@
 # Edit 的参数和锚点
 
-上周 Edit 类报错 22 条，占全部工具报错的 12%：10 条少传 `file_path`，12 条锚点没命中。
-现在 `.claude/hooks/check_edit.py` 会在 Edit 执行前拦一次，拦的是「注定要失败」的调用。
+工具本身的参数校验可能先于 hook。参数报错时直接补齐 `file_path` 等缺项。锚点没命中时重新读取目标附近的少量行，再用最新原文重发。
 
 ## 参数
 
-Edit 只认三个参数，缺一不可：
+Edit 必传 `file_path`、`old_string`、`new_string`。需要改全部匹配项时才设 `replace_all=true`：
 
 ```json
 {"file_path": "e:/OrBitMES/server/app.py",

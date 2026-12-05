@@ -76,10 +76,14 @@ BEGIN
             RETURN -1;
         END;
 
-        /* 同批次幂等：先清掉该批次旧数据
+        /* 按本次导入覆盖的日期区间清旧数据
+           口径（2026-12-04 用户确认）：PMC 每次给**全量** Excel（这份是 36 天）。
+           所以新版 Excel 导入时，要把本次覆盖日期范围内的旧批次数据清掉 ——
+           否则同一 PlanDate 会留着多个批次，而核对过程按 PlanDate 筛、不区分批次，
+           需求套数会叠加翻倍。
            ⚠️ DELETE 的目标表不能带 NOLOCK / READUNCOMMITTED 锁提示，否则 SQL Server 直接报错 */
         DELETE FROM dbo.DIPPlan
-        WHERE BatchNo = @BatchNo;
+        WHERE PlanDate IN (SELECT PlanDate FROM @Rows WHERE PlanDate IS NOT NULL);
 
         /* 落库：线体只取 DIP 车间（DIV1000000WF），品号按 prdname 关联 */
         INSERT INTO dbo.DIPPlan

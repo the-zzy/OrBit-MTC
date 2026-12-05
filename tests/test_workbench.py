@@ -282,24 +282,25 @@ class WorkbenchLoginTests(unittest.TestCase):
                 )
                 self.assertTrue(all(item["id"].endswith("-prod") for item in admin_status["libraries"]))
 
-                missing = admin.post(
-                    "/api/agent/run",
-                    json={"conversationId": "conv-admin-01", "prompt": "hi", "mode": "dev"},
-                )
-                self.assertEqual(missing.status_code, 400)
-                self.assertIn("选择库", missing.json()["detail"])
-
-                denied = admin.post(
-                    "/api/agent/run",
-                    json={
-                        "conversationId": "conv-admin-01",
-                        "prompt": "hi",
-                        "mode": "dev",
-                        "source": "jiban-mes-test",
-                    },
-                )
-                self.assertEqual(denied.status_code, 403)
-                self.assertIn("正式", denied.json()["detail"])
+                with (
+                    patch.object(app.agent_runner, "describe", return_value={"ready": True}),
+                    patch.object(app, "quota_snapshot", return_value={}),
+                    patch.object(app.agent_runner, "stream", side_effect=lambda *args: iter([
+                        {"type": "done", "exitCode": 0, "usage": {}},
+                    ])) as model_stream,
+                ):
+                    for index, source in enumerate(("", "jiban-mes-test")):
+                        allowed = admin.post(
+                            "/api/agent/run",
+                            json={
+                                "conversationId": f"conv-admin-{index:02d}",
+                                "prompt": "hi",
+                                "mode": "dev",
+                                "source": source,
+                            },
+                        )
+                        self.assertEqual(allowed.status_code, 200, allowed.text)
+                        self.assertIsNone(model_stream.call_args.args[3])
 
                 user_missing = user.post(
                     "/api/agent/run",

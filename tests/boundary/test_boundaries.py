@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import sys
 import tempfile
@@ -12,6 +13,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -28,6 +30,38 @@ USERS = {
     "alice": ("alice-pw", "user"),
     "bob": ("bob-pw", "user"),
 }
+
+
+class ClaudeFailureTests(unittest.TestCase):
+    def test_reports_provider_error_instead_of_model_warning(self):
+        self.assertEqual(
+            runner._claude_failure({}, "API Error: 429 rate limited", "unrecognized_model", 1),
+            "API Error: 429 rate limited",
+        )
+        self.assertEqual(runner._claude_failure({}, "", "unrecognized_model", 1), "Claude 退出（1）")
+
+    def test_structured_failure_is_reported_even_with_empty_stderr_and_zero_exit(self):
+        event = {
+            "type": "result", "subtype": "error_during_execution", "is_error": True,
+            "errors": ["API Error: 429 rate limited"],
+        }
+        with (
+            patch.object(runner, "model_names", return_value=[]),
+            patch.object(runner, "_command", return_value=["claude"]),
+            patch.object(runner, "_build_env", return_value={}),
+            patch.object(runner.subprocess, "Popen") as start,
+        ):
+            process = start.return_value
+            process.pid = 0
+            process.stdin = io.BytesIO()
+            process.stdout = io.BytesIO(json.dumps(event).encode())
+            process.stderr = io.BytesIO()
+            process.returncode = 0
+            process.poll.return_value = 0
+            events = list(runner._run_once("hello", "plan", "", None, "", "test-failure"))
+        self.assertTrue(events[-2]["isError"])
+        self.assertEqual(events[-1]["type"], "error")
+        self.assertEqual(events[-1]["message"], "API Error: 429 rate limited")
 
 
 class BoundaryTest(unittest.TestCase):
@@ -73,6 +107,68 @@ class BoundaryTest(unittest.TestCase):
         )
 
     # --- 登录 ---------------------------------------------------------
+
+    def test_run_recalls_archived_history_within_account_mode_and_source(self) -> None:
+        def save(conversation_id, account="alice", mode="plan", source="jiban-mes-prod", **extra):
+            app_module.append_conversation(conversation_id, {
+                "account": account, "mode": mode, "source": source, "user": "装箱校验 PCNF",
+                "timeline": [
+                    {"kind": "text", "text": conversation_id},
+                    {"kind": "tool", "text": "RAW_TOOL_OUTPUT"},
+                ],
+                **extra,
+            })
+
+        save("conv-owned-archive")
+        save("conv-other-account", account="bob")
+        save("conv-test-source", source="jiban-mes-test")
+        save("conv-dev-mode", mode="dev")
+        save("conv-failed", isError=True)
+        save("conv-current-turn", sessionId="known-session")
+        client = self.client_for("alice")
+        archive = client.post("/api/agent/conversations/conv-owned-archive/archive")
+        self.assertEqual(archive.status_code, 200)
+        captured = []
+
+        def fake_stream(prompt, mode, session_id, *args, resume_fallback=None):
+            captured.append((prompt, session_id, resume_fallback() if resume_fallback else ""))
+            yield {"type": "done", "exitCode": 0, "usage": {}}
+
+        payload = {
+            "conversationId": "conv-current-turn", "prompt": "继续看装箱校验 PCNF",
+            "mode": "plan", "source": "jiban-mes-prod", "sessionId": "unowned-session",
+        }
+        with (
+            patch.object(app_module.agent_runner, "describe", return_value={"ready": True}),
+            patch.object(app_module, "quota_snapshot", return_value={}),
+            patch.object(app_module.agent_runner, "stream", side_effect=fake_stream),
+        ):
+            response = client.post("/api/agent/run", json=payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            prompt, session, _ = captured[-1]
+            self.assertEqual(session, "")
+            self.assertIn("【历史对话参考】", prompt)
+            self.assertIn("conv-owned-archive", prompt)
+            self.assertIn("conv-current-turn", prompt)
+            for excluded in ("conv-other-account", "conv-test-source", "conv-dev-mode", "conv-failed", "RAW_TOOL_OUTPUT"):
+                self.assertNotIn(excluded, prompt)
+
+            deleted = client.delete("/api/agent/conversations/conv-owned-archive")
+            self.assertEqual(deleted.status_code, 200)
+            payload["sessionId"] = "known-session"
+            response = client.post("/api/agent/run", json=payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            prompt, session, fresh_prompt = captured[-1]
+            self.assertEqual(session, "known-session")
+            self.assertNotIn("conv-owned-archive", prompt)
+            self.assertNotIn("conv-current-turn", prompt)
+            self.assertIn("conv-current-turn", fresh_prompt)
+            self.assertNotIn("conv-owned-archive", fresh_prompt)
+
+            payload["conversationId"] = "conv-other-account"
+            response = client.post("/api/agent/run", json=payload)
+            self.assertEqual(response.status_code, 404)
+            self.assertEqual(len(captured), 2)
 
     def test_api_needs_login(self) -> None:
         client = TestClient(app_module.app)
@@ -291,22 +387,47 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("trace-cancel-test", runner._cancelled)
         runner._cancelled.clear()
 
-    def test_admin_mode_can_run_but_never_reads_secrets(self) -> None:
+    def test_admin_mode_only_exposes_file_tools(self) -> None:
         tools = runner._allowed_tools("admin", ["jiban-mes-prod"])
-        self.assertIn("Bash", tools)
-        self.assertIn("mcp__jiban-mes-prod__execute", tools)
-        self.assertTrue(any("secrets" in item for item in runner.DENY_ALWAYS))
-        # 管理员开发也必须把凭据挡住：禁用清单在任何档位都在命令行里。
-        command = runner._command("admin", "", ["jiban-mes-prod"])
+        self.assertEqual(tools, ["Read", "Grep", "Glob", "Write", "Edit", "NotebookEdit"])
+        with patch.object(runner, "_scoped_mcp_config") as scoped_config:
+            command = runner._command("admin", "", ["jiban-mes-prod"])
+        scoped_config.assert_not_called()
+        builtins = command[command.index("--tools") + 1].split(",")
+        self.assertEqual(builtins, tools)
+        self.assertIn("--restricted", command)
+        self.assertIn("--bare", command)
+        self.assertIn("--strict-mcp-config", command)
+        self.assertEqual(json.loads(command[command.index("--mcp-config") + 1]), {"mcpServers": {}})
+        self.assertTrue(json.loads(command[command.index("--settings") + 1])["disableAllHooks"])
         self.assertIn("Read(**/secrets/**)", ",".join(command))
-        self.assertNotIn("--dangerously-skip-permissions", command)
+        self.assertNotIn("bypassPermissions", command)
+
+    def test_admin_codex_starts_isolated_without_execution_tools(self) -> None:
+        with patch.object(runner, "_codex_path", return_value="codex"), patch.object(
+            runner.subprocess, "Popen", side_effect=OSError("test stops at launch")
+        ) as launch:
+            with self.assertRaises(runner.AgentError):
+                list(runner._run_codex("检查权限", "test-trace", (), next(iter(runner.CODEX_MODELS)), "", "admin", "old-session"))
+        command = launch.call_args.args[0]
+        self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
+        disabled = [command[index + 1] for index, arg in enumerate(command) if arg == "--disable"]
+        self.assertEqual(disabled, ["shell_tool", "unified_exec", "hooks"])
+        self.assertIn("--ignore-user-config", command)
+        self.assertFalse(any(arg.startswith("mcp_servers.") for arg in command))
+        self.assertNotIn("resume", command)
+        self.assertNotEqual(Path(launch.call_args.kwargs["cwd"]), runner.ROOT)
 
     def test_dev_mode_equals_full_but_never_reads_secrets(self) -> None:
         tools = runner._allowed_tools("dev", ["jiban-mes-prod"])
-        self.assertIn("Bash", tools)
+        self.assertNotIn("Bash", tools)
+        self.assertIn("mcp__orbit-shell__python", tools)
         self.assertIn("Task", tools)
         self.assertIn("mcp__jiban-mes-prod__execute", tools)
         command = runner._command("dev", "", ["jiban-mes-prod"])
+        denied = command[command.index("--disallowedTools") + 1].split(",")
+        self.assertIn("Bash", denied)
+        self.assertIn("PowerShell", denied)
         self.assertIn("bypassPermissions", command)
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("--dangerously-skip-permissions", command)

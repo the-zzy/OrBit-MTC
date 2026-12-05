@@ -30,7 +30,6 @@
       "Bash(osql:*)",
       "Bash(bcp:*)",
       "Bash(Invoke-Sqlcmd:*)",
-      "Bash(git push:*)",
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)"
     ]
@@ -54,7 +53,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_ps1_bom.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/check_ps1_bom.py",
             "timeout": 10
           }
         ]
@@ -64,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_python_exe.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/check_python_exe.py",
             "timeout": 10
           }
         ]
@@ -74,7 +73,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/guard_secrets.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/guard_secrets.py",
             "timeout": 10
           }
         ]
@@ -84,7 +83,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_edit.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/check_edit.py",
             "timeout": 15
           }
         ]
@@ -94,7 +93,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_sql.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/check_sql.py",
             "timeout": 30
           }
         ]
@@ -106,7 +105,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe -I .claude/hooks/check_ps1_bom.py",
+            "command": ".venv/Scripts/python.exe -I -X utf8 .claude/hooks/check_ps1_bom.py",
             "timeout": 10
           }
         ]

@@ -92,6 +92,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-pr
 - [x] 入口形态已定（客户确认「这样就可以了」）：**独立插件 `SKRP`（1 页签 4 按钮）保留** + **QUMR 页签里 1 个按钮**；不动 ACLWB 那种单过程分支写法
 - [x] 换料门禁：2026-12-03 已发正式库，**同日转真拦截**（去掉影子模式）+ **关掉定时撤销管控**（不再每天 07:30/18:30 自动放行，状态有效到人工撤销）；撤销通道 `SMTKittingCancel` 兜底
 - [ ] **正式库重跑最后一批**：`deploy.ps1 -Env jiban-mes-prod -Feature Gate,Plugin -Verify`（`Cancel` 过程在 `Plugin` 分组里，别只发 `Gate`）+ 再跑一次 `config/GateTurnOn.sql` 保险；测试库同样补 `-Feature Plugin`
+- [x] 并入 ABNOR：2026-12-04 已发（移走 SMT制程查询 / 基板装车检查，核对 + 撤销挂进 ABNOR 组 seq 35/36，PC 独立插件 SMTK 撤销，PDA 保留）
 - [ ] 需求8 其余项：
   - 第 1 项 ABNOR 里的「SMT制程查询」（`InspectionSMTRecordQuery`）和「基板装车检查」（`DipOQACheckQty`）移走，再把「（新）SMT套料检查」移回 ABNOR —— **去处未定**
   - 第 3 项 关掉 7:30/18:30 班次重置（门禁侧 `PDA_SMTKittingGateCheck` / `PDA_SMTKittingAudit` / `PDA_SMTKittingCancel`）

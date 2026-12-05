@@ -11,7 +11,7 @@
 |---|---|
 | 只看有哪些凭据文件 | `ls secrets/` |
 | 只看变量名 | `grep -oE '^[A-Za-z_]+=' secrets/jiban-mes-prod.env` |
-| 让脚本自己加载凭据 | `.venv/Scripts/python.exe -I scripts/secret_env.py --env jiban-mes-prod --keys` |
+| 让脚本自己加载凭据 | `.venv/Scripts/python.exe -I -X utf8 scripts/secret_env.py --env jiban-mes-prod --keys` |
 | 脚本里连库 | `sys.path.insert(0, 'scripts')` 后 `from secret_env import load_env; cfg = load_env('jiban-mes-prod')` |
 
 `scripts/secret_env.py` 是统一入口：命令里只出现脚本名，不出现目录名，hook 就不会拦。

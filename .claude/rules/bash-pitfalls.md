@@ -1,6 +1,6 @@
-# Bash 的坑（上周实测）
+# Bash 常见执行错误
 
-上周 47 条 Bash 报错，扣掉被 hook 拦下的 14 条，剩下 33 条基本都是这几类。
+排错先定位失败的子命令和 stderr。搜索命令只返回退出码 1 时先核对是否没有匹配项。路径报错时先确认工具的工作目录，再定位文件。
 
 ## 1. 手拼路径 → 文件不存在（占了近一半）
 
@@ -45,7 +45,7 @@ sleep 45; echo waited
 python - <<'EOF' ...       → exit 49，无任何输出
 ```
 
-**做法**：`.venv/Scripts/python.exe -I`。hook 会拦，别试。
+**做法**：`.venv/Scripts/python.exe -I -X utf8`。hook 会拦，别试。
 
 ## 5. 输出中文 → gbk 报错
 

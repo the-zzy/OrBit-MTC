@@ -172,10 +172,13 @@ def main() -> int:
     ap.add_argument("--env", default="jiban-mes-prod")
     ap.add_argument("--plan-date", default="", help="核对日期，默认取 Excel 里的第一天")
     ap.add_argument("--skip-import", action="store_true")
+    ap.add_argument("--batch-no", default="", help="覆盖批次号（模拟新版 Excel 制表日期变了）")
     ap.add_argument("--xml-out", default="")
     args = ap.parse_args()
 
     batch_no, rows = read_plan(XLSX)
+    if args.batch_no:
+        batch_no = args.batch_no
     print(f"批次号(制表日期): {batch_no}")
     print(f"展开后的(日期×工单)行数: {len(rows)}")
     dates = sorted({r[0] for r in rows})

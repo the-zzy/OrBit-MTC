@@ -58,7 +58,7 @@ IF NOT EXISTS (SELECT 1 FROM dbo.SysParameter
                WHERE ParameterName = '[MOBILETXN:SMT套料核对]'
                AND   ParameterValue = 'SMTKittingCancel')
 BEGIN
-    SET @ParamId = 'SPR1000003ZV';
+    SET @ParamId = 'SPR100000401';
     INSERT INTO dbo.SysParameter
         (ParameterId, ParameterName, ParameterValue, ParameterValueEx, ParameterDescription, Protected, CreateDate, ModifyDate)
     VALUES
@@ -72,7 +72,7 @@ END;
 SELECT TOP 1 @MboId = MobileObjectId FROM dbo.MobileObject WHERE MobileObjectName = 'SMTKittingCancel';
 IF ISNULL(@MboId, '') = ''
 BEGIN
-    SET @MboId = 'MBO10000018Z';
+    SET @MboId = 'MBO100000191';
     INSERT INTO dbo.MobileObject
         (MobileObjectId, MobileObjectName, MobileObjectDesc, IsActivity, ColumnCount, FieldWidth, FieldSpace, MsgCount, AccessCode, CreateDate)
     VALUES
@@ -98,7 +98,7 @@ WHERE   MobileObjectId = @MboId AND MobileObjectMethodName = 'KittingCancel';
 
 IF ISNULL(@MethodId, '') = ''
 BEGIN
-    SET @MethodId = 'MBOM000001Q0';
+    SET @MethodId = 'MBOM000001Q4';
     INSERT INTO dbo.MobileObjectMethod
         (MobileObjectMethodId, MobileObjectId, MobileObjectMethodName, MethodSequence, SQLDoTxn, TxnParameter,
          IsHidden, IsPlaySound, RefreshGridParameter, AccessCode, CreateDate)
@@ -201,12 +201,21 @@ END;
 -- F. 中文文案（SysText.Text2）：页面标题 / 按钮文字 / 字段标题全靠它，缺了就显示英文
 --    2026-11-26 现场手工重建过一次（只填 Text1、Text2 全空）→ 已有的行也要保证 Text2 不空
 ------------------------------------------------------------
+-- F0. 插件名的多语言翻译（客户端「插件多语言翻译」区读这一行；缺了那一区整片空白）
+--     TextModule 必须是插件中文名（SysPlugIn.PluginName 原样），不是插件命令 SMTK。
+--     用标准过程 SysTextSaveModuleValue，主键由过程内部生成，不用手写 STX_ID。
+EXEC dbo.SysTextSaveModuleValue
+     @TextModule = N'（新）SMT套料核对',
+     @Text1     = N'New SMT Kitting Check',
+     @Text2     = N'（新）SMT套料核对',
+     @Text3     = N'（新）SMT套料核對';
+
 SET @StxId = ''; SET @StxLabel = N'（新）SMT套料核对撤销';
 SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Text]' AND TextModule = 'SMTKittingCancel';
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9CZ', N'[Public Text]', 'SMTKittingCancel', '', 'SMTKittingCancel', @StxLabel, GETDATE());
+    VALUES ('STX10000D9E4', N'[Public Text]', 'SMTKittingCancel', '', 'SMTKittingCancel', @StxLabel, GETDATE());
 END
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -216,7 +225,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9D0', N'[Public Text]', 'KittingCancel', '', 'KittingCancel', @StxLabel, GETDATE());
+    VALUES ('STX10000D9E5', N'[Public Text]', 'KittingCancel', '', 'KittingCancel', @StxLabel, GETDATE());
 END
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -226,7 +235,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9D1', N'[Public Text]', 'CancelReason', '', 'CancelReason', @StxLabel, GETDATE());
+    VALUES ('STX10000D9E6', N'[Public Text]', 'CancelReason', '', 'CancelReason', @StxLabel, GETDATE());
 END
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;
@@ -236,7 +245,7 @@ SELECT TOP 1 @StxId = SysTextId FROM dbo.SysText WHERE TextOwner = N'[Public Tex
 IF ISNULL(@StxId, '') = ''
 BEGIN
     INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl, Text1, Text2, CreateDate)
-    VALUES ('STX10000D9D2', N'[Public Text]', 'CancelResult', '', 'CancelResult', @StxLabel, GETDATE());
+    VALUES ('STX10000D9E7', N'[Public Text]', 'CancelResult', '', 'CancelResult', @StxLabel, GETDATE());
 END
 ELSE
     UPDATE dbo.SysText SET Text2 = @StxLabel WHERE SysTextId = @StxId;

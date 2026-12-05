@@ -107,7 +107,8 @@ $features = [ordered]@{
         DependsOn = @('Core', 'UI')
         Steps = @(
             'literal:proc/PDA_SMTKittingCancel.sql',
-            'generated:config/Plugin.insert.sql.tpl:config/generated/$Env.Plugin.insert.sql'
+            'generated:config/Plugin.insert.sql.tpl:config/generated/$Env.Plugin.insert.sql',
+            'generated:config/MoveKittingToABNOR.insert.sql.tpl:config/generated/$Env.MoveKittingToABNOR.insert.sql'
         )
     }
     # Report = 3 个报表取数过程 + 查询元对象（插件 SKRP「SMT套料检查报表」）

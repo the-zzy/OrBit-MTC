@@ -268,30 +268,38 @@ namespace ScriptProj
 
             DataTable dt = ds.Tables[0];
 
-            /* 找 SN 列：表头精确匹配 */
-            int snCol = -1;
-            for (int c = 0; c < dt.Columns.Count && snCol < 0; c++)
+            /* 找 SN 列：表头**不一定在第一行**（2026-12-04 实例：表头在第 5 行）。
+               在前 20 行里找含 SN 关键字的表头行，再在该行里定位列；
+               取值按**列名**（F5…），避免 OleDb 省略空列导致索引错位。 */
+            int headerRow = -1;
+            string snColName = "";
+            int maxRow = dt.Rows.Count < 20 ? dt.Rows.Count : 20;
+            for (int r = 0; r < maxRow && headerRow < 0; r++)
             {
-                string head = Convert.ToString(dt.Columns[c].ColumnName).Trim();
-                for (int k = 0; k < SnHeaderCandidates.Length; k++)
+                for (int c = 0; c < dt.Columns.Count; c++)
                 {
-                    if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                    string head = Convert.ToString(dt.Rows[r][c]).Trim();
+                    if (head == "")
+                        continue;
+                    if (IsSnHeader(head))
                     {
-                        snCol = c;
+                        headerRow = r;
+                        snColName = dt.Columns[c].ColumnName;
                         break;
                     }
                 }
             }
-            if (snCol < 0)
+            if (headerRow < 0)
             {
                 MessageBox.Show("Excel 里没有找到 SN 列（表头可用：SN / 条码 / 序列号）！", Scripter.PlugInCommand);
                 return;
             }
+            int snCol = dt.Columns[snColName].Ordinal;
 
             /* 拼 SN 清单（去重、去空） */
             List<string> snList = new List<string>();
             Dictionary<string, bool> seen = new Dictionary<string, bool>();
-            for (int r = 0; r < dt.Rows.Count; r++)
+            for (int r = headerRow + 1; r < dt.Rows.Count; r++)
             {
                 string sn = Convert.ToString(dt.Rows[r][snCol]).Trim();
                 if (sn == "")
@@ -308,8 +316,10 @@ namespace ScriptProj
                 return;
             }
 
-            /* SN 列号留给导出回填用 */
-            Scripter.SetParameterValue("SnBatchColIndex", snCol.ToString());
+            /* SN 列号留给导出回填用（0 基索引，与导出那段 snColIndex + 1 对齐） */
+            int snExcelCol = 0;
+            int.TryParse(snColName.Substring(1), out snExcelCol);
+            Scripter.SetParameterValue("SnBatchColIndex", Math.Max(snExcelCol - 1, 0).ToString());
 
             /* ============================================================
              * 逐批「暂存 + 查询」，每批返回页面，客户端累积
@@ -1021,6 +1031,20 @@ namespace ScriptProj
         }
 
         /* ---------- 读 Excel（首个工作表） ---------- */
+        /* SN 表头判定：精确匹配候选优先，再包含兜底（SN序列号 / 主板SN / 条码…） */
+        private static bool IsSnHeader(string head)
+        {
+            for (int k = 0; k < SnHeaderCandidates.Length; k++)
+            {
+                if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                    return true;
+            }
+            string h = head.ToUpper();
+            if (h.Contains("SN") || h.Contains("条码") || h.Contains("序列号"))
+                return true;
+            return false;
+        }
+
         private DataSet ReadExcelData(string fileUrl, string sheetName)
         {
             DataSet ds = new DataSet();
@@ -1032,12 +1056,12 @@ namespace ScriptProj
                 if (ext == ".xls")
                 {
                     connStr = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source= " + fileUrl
-                              + ";Extended Properties='Excel 8.0;HDR=YES;IMEX=1'";
+                              + ";Extended Properties='Excel 8.0;HDR=NO;IMEX=1'";
                 }
                 else
                 {
                     connStr = "Provider=Microsoft.Ace.OLEDB.12.0;Data Source= " + fileUrl
-                              + ";Extended Properties='Excel 8.0;HDR=YES;IMEX=1'";
+                              + ";Extended Properties='Excel 12.0 Xml;HDR=NO;IMEX=1'";
                 }
 
                 OleDbConnection connection = new OleDbConnection(connStr);
@@ -1049,7 +1073,15 @@ namespace ScriptProj
                     string useSheet = sheetName;
                     if (String.IsNullOrEmpty(useSheet) && schema != null && schema.Rows.Count > 0)
                     {
-                        useSheet = Convert.ToString(schema.Rows[0][schema.Columns["TABLE_NAME"].Ordinal]);
+                        /* 跳过 Excel 的 $ 隐藏表 */
+                        for (int i = 0; i < schema.Rows.Count; i++)
+                        {
+                            string nm = Convert.ToString(schema.Rows[i][schema.Columns["TABLE_NAME"].Ordinal]);
+                            if (nm == null || nm.EndsWith("$"))
+                                continue;
+                            useSheet = nm;
+                            break;
+                        }
                     }
                     if (!String.IsNullOrEmpty(useSheet))
                     {

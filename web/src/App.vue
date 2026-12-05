@@ -128,6 +128,7 @@ const factories = [
   { id: 'guangyuan-mes', label: '光元MES', match: (env) => env.id.startsWith('guangyuan-mes-') },
   { id: 'guangyuan-wms', label: '光元WMS', match: (env) => env.id.startsWith('guangyuan-wms-') },
   { id: 'mexico', label: '墨西哥', match: (env) => env.id.startsWith('mexico-') },
+  { id: 'vietnam', label: '越南', match: (env) => env.id.startsWith('vietnam-') },
 ]
 const showPlaces = computed(() => current.value === 'workbench' || current.value === 'env')
 const wide = computed(() => showPlaces.value || current.value === 'functions' || current.value === 'logic' || current.value === 'tasks')

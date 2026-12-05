@@ -403,7 +403,8 @@ function money(cost) {
           <span class="chev" aria-hidden="true"></span>
           <span class="dot thought-dot" aria-hidden="true"></span>
           <span v-if="item.running">正在思考…</span>
-          <span v-else>思考了 {{ seconds(item.ms) }}s</span>
+          <span v-else-if="item.ms">思考了 {{ seconds(item.ms) }}s</span>
+          <span v-else>思考摘要</span>
         </button>
         <div class="thought-body">
           <div class="thought-clip">
@@ -861,7 +862,12 @@ function money(cost) {
 .split-cell.gap { color: var(--t-a49a8c); font-style: italic; }
 .split-cell.pad { background: var(--s-f7f3eb); }
 
-.table-wrap { max-height: 280px; overflow: auto; }
+.table-wrap {
+  max-height: 280px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--b-d4c6b4) transparent;
+}
 table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 th, td { padding: 5px 9px; border-bottom: 1px solid var(--b-e8e0d2); text-align: left; white-space: nowrap; }
 th { position: sticky; top: 0; background: var(--s-efe8db); color: var(--t-5c5347); font-weight: 600; }

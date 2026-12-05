@@ -68,6 +68,8 @@ description: >-
 ## 从历史报错改技能
 
 - Claude Code 项目 JSONL 在 `~/.claude/projects/<项目目录>/`，子代理记录也可能在子目录。工作台记录在 `super-agent/conversations/`，按已授权的账号或项目范围读取。逐行解析，按工具调用 ID 关联失败结果，记录工具、错误类别及来源位置。工作台回合失败和工具时间线可能指向同一次问题。
+- 按每条记录的 `timestamp` 和本地时区筛日期。工作台分别统计回合结果和工具错误，`meta.cancelled` 计为用户停止。`var/agent-runs/*.json` 只记 PID 和 trace ID，排错正文用对应对话留档。
+- 工作台只剩退出码或模型、信任提示时，用 `traceId` 找最后几个事件，优先看 CLI 结构化错误和对话流末尾的 API 错误。只有退出码时将原因记为未知。涉及 CLI、模型或库的修复，优先用模拟事件和临时文件验证。
 - 编辑失败先区分参数缺失、锚点找不到和锚点多次命中，按 [Edit 锚点规则](../../rules/edit-anchor.md) 处理。命令退出只给退出码时，查看失败子命令和 stderr。路径找不到时依 [Bash 路径规则](../../rules/bash-pitfalls.md) 核对工作目录和实际文件。读取文件超限时，先定位相关行，再分段读。
 - 服务返回 429 时根据响应中的等待时间或额度恢复时间安排重试。证书错误先核对当前端点、代理和证书信任配置，保持证书验证。用户停止、权限拒绝和 hook 拦截分别记录，按拒绝原因决定是否有可执行的下一步。
 - 只把可复用的预检、恢复步骤或路由写入对应技能。复盘产物保留来源定位与归类，原始提示词、参数和凭据留在原记录中。
@@ -82,7 +84,7 @@ description: >-
 对话/计划可见性、工具白名单、留档字段、额度解析。
 
 - 每回合留档在 `super-agent/conversations/{id}.jsonl`：`traceId`、`prompt` 快照、`usage`、
-  `exitCode`、`stderr`。按 trace 查用 `GET /api/agent/traces/{traceId}`。
+  `exitCode`、`stderr`、`meta.failureMessage` 和 `meta.lastEvents`。按 trace 查用 `GET /api/agent/traces/{traceId}`。
 - 厂商额度用 `GET /api/agent/billing`：工作台默认 MiniMax，查订阅额度
   （`GET {base}/v1/token_plan/remains`）；DeepSeek 查余额（`GET {base}/user/balance`）。
   认厂商看 `secrets/llm.env` 的 `LLM_BASE_URL`；接口不对就用 `LLM_BILLING_URL` 覆盖。

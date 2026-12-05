@@ -5,10 +5,10 @@
 
 ## 解释器
 
-一律用 `.venv/Scripts/python.exe`，加 `-I`（隔离模式，不吃用户 site 和环境变量里的注入）：
+一律用 `.venv/Scripts/python.exe`，加 `-I`（隔离模式）和 `-X utf8`：
 
 ```
-.venv/Scripts/python.exe -I scripts/xxx.py
+.venv/Scripts/python.exe -I -X utf8 scripts/xxx.py
 ```
 
 系统的 `python` 是 WindowsApps 别名桩：退出码 49、无输出。看到 49 就换解释器，
@@ -16,23 +16,12 @@
 
 ## 编码
 
-`.claude/settings.json` 已经设了 `PYTHONIOENCODING=utf-8` 和 `PYTHONUTF8=1`，
-本会话内所有 Bash 里的 Python 都自动生效。
-
-脚本自己往 stdout 打中文时，再加一道保险更稳（终端、管道、重定向时都一致）：
-
-```python
-import sys
-try:
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
-```
+Bash 和 PowerShell 里的 Python 命令统一使用 `-I -X utf8`。`-I` 会忽略 `PYTHONUTF8` 和 `PYTHONIOENCODING`，所以要用 `-X utf8` 显式启用 UTF-8，让标准输出和标准错误在工具捕获时正确显示。
 
 读文件时显式给编码，别用系统默认：
 
 ```python
-text = Path("x.sql").read_text(encoding="utf-8", errors="replace")   # 读
+text = Path("x.sql").read_text(encoding="utf-8")   # 读
 Path("x.sql").write_text(text, encoding="utf-8")                     # 写
 ```
 

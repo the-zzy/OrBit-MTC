@@ -1,4 +1,4 @@
-"""浏览器版 Agent：用无头 Claude Code 跑一个完整回合，逐条事件吐给页面。
+"""浏览器版 Agent：运行无头 CLI，将回合事件交给工作台。
 
 不读 secrets 里的密钥内容，只把它交给子进程的环境变量。
 """
@@ -6,13 +6,15 @@
 from __future__ import annotations
 
 import json
+import locale
 import os
 import shutil
 import signal
 import subprocess
+import tempfile
 import threading
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +24,24 @@ VAR = ROOT / "var"
 # 服务重启后残留的 CLI 子进程：pid 记一份在磁盘上。
 # 下次启动时按这份清单清掉，不然它们没人收输出，白烧额度。
 RUN_PIDS_DIR = VAR / "agent-runs"
+CODEX_MODELS = {
+    "GPT-6.2 Sol": "gpt-6.2-sol",
+    "GPT-6.1 Terra": "gpt-6.1-terra",
+    "GPT-6.1 Sol": "gpt-6.1-sol",
+    "GPT-6 Sol": "gpt-6-sol",
+    "GPT-6 Luna": "gpt-6-luna",
+    "GPT-5.6 Luna": "gpt-5.6-luna",
+}
+RETIRED_MODEL = "minimax-m4"
+MINIMAX_EFFORT_MODELS = {"MiniMax-M3.1-Flash"}
+
+
+def reasoning_efforts(model: str) -> tuple[str, ...]:
+    if model in MINIMAX_EFFORT_MODELS:
+        return ("low", "medium", "high", "xhigh", "max")
+    if model in CODEX_MODELS:
+        return ("low", "medium", "high")
+    return ()
 
 # 权限档位：只保留三档。
 # 普通用户只有计划；开发和管理员开发只有管理员能用。
@@ -36,7 +56,7 @@ MODES = {
     },
     "admin": {
         "label": "管理员开发",
-        "note": "全部权限：当前项目开发、git、技能优化，都可做",
+        "note": "Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。",
     },
 }
 ALLOWED_MODES = ("plan",)
@@ -46,14 +66,19 @@ ADMIN_MODES = ("dev", "admin")
 PERMISSION_MODE = {
     "plan": "default",
     "dev": "bypassPermissions",
-    "admin": "bypassPermissions",
+    "admin": "acceptEdits",
 }
-FULL_MODES = ("dev", "admin")
 
 READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite", "Skill", "Task"]
-FULL_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit", "Bash"]
+FULL_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit"]
+ADMIN_FILE_TOOLS = ["Read", "Grep", "Glob", "Write", "Edit", "NotebookEdit"]
+SHELL_TOOLS = [
+    f"mcp__orbit-shell__{tool}" for tool in ("bash", "powershell", "python", "git", "python_syntax")
+]
+SHELL_PYTHON = ROOT / ".venv/Scripts/python.exe"
+SHELL_SERVER = ROOT / "agent/shell_mcp.py"
 # 凭据永远不读进对话：这一条在任何权限档位下都生效，包括开发和管理员开发。
-DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)"]
+DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)", "Bash", "PowerShell"]
 # 计划档是只读的：写文件、执行命令、联网、跑工作流都不给。
 # 放进 disallowedTools 是把它们从模型的工具清单里去掉，模型就不会去试了再吃一次拒绝。
 PLAN_DENY = ["Bash", "Write", "Edit", "NotebookEdit", "Workflow", "WebFetch", "WebSearch"]
@@ -143,6 +168,19 @@ def _cli_path() -> str | None:
     return str(fallback) if fallback.is_file() else None
 
 
+def _codex_path() -> str | None:
+    cli = shutil.which("codex")
+    if cli or os.name != "nt":
+        return cli
+    local_data = os.environ.get("LOCALAPPDATA")
+    if not local_data:
+        return None
+    installed = Path(local_data) / "OpenAI" / "Codex" / "bin"
+    candidates = installed.glob("*/codex.exe")
+    latest = max(candidates, key=lambda path: path.stat().st_mtime, default=None)
+    return str(latest) if latest else None
+
+
 def _mcp_servers() -> list[str]:
     try:
         data = json.loads(MCP_FILE.read_text(encoding="utf-8"))
@@ -155,16 +193,12 @@ def server_names() -> list[str]:
     return _mcp_servers()
 
 
-def _scoped_mcp_config(sources: list[str] | None) -> Path | None:
-    """只把本次要查的库写进临时配置；八套全开时沿用项目 .mcp.json。"""
-    if not sources:
-        return None
+def _scoped_mcp_config(sources: list[str] | None) -> Path:
+    """只加载选定的数据源和工作台命令工具。"""
     all_servers = _mcp_servers()
-    chosen = [name for name in all_servers if name in set(sources)]
+    chosen = [name for name in all_servers if not sources or name in sources]
     if not chosen:
         raise AgentError("没有可用的库")
-    if len(chosen) == len(all_servers):
-        return None
     try:
         data = json.loads(MCP_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
@@ -175,7 +209,15 @@ def _scoped_mcp_config(sources: list[str] | None) -> Path | None:
         raise AgentError("没有可用的库")
     VAR.mkdir(parents=True, exist_ok=True)
     path = VAR / f"mcp-{'-'.join(scoped)}.json"
-    path.write_text(json.dumps({"mcpServers": scoped}, ensure_ascii=False, indent=2), encoding="utf-8")
+    scoped["orbit-shell"] = {
+        "type": "stdio",
+        "command": str(SHELL_PYTHON),
+        "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
+    }
+    payload = json.dumps({"mcpServers": scoped}, ensure_ascii=False, indent=2)
+    with tempfile.NamedTemporaryFile(mode="w", dir=VAR, encoding="utf-8", delete=False) as temp:
+        temp.write(payload)
+    Path(temp.name).replace(path)
     return path
 
 
@@ -185,7 +227,9 @@ def model_names(config: dict[str, str] | None = None) -> list[str]:
     names: list[str] = []
     for name in [config.get("LLM_MODEL", ""), *config.get("LLM_MODELS", "").split(",")]:
         cleaned = name.strip()
-        if cleaned and cleaned not in names:
+        if cleaned.casefold() == RETIRED_MODEL:
+            continue
+        if cleaned and cleaned != "Codex" and cleaned not in CODEX_MODELS and cleaned not in names:
             names.append(cleaned)
     return names
 
@@ -193,22 +237,29 @@ def model_names(config: dict[str, str] | None = None) -> list[str]:
 def describe(admin: bool = False) -> dict:
     config = _load_config()
     ready = bool(config.get("LLM_BASE_URL") and config.get("LLM_API_KEY") and config.get("LLM_MODEL"))
-    names = model_names(config) if ready else []
+    cli = _cli_path()
+    names = model_names(config) if ready and cli else []
+    if _codex_path():
+        names.extend(CODEX_MODELS)
     allowed = ADMIN_MODES if admin else ALLOWED_MODES
     return {
-        "ready": ready and _cli_path() is not None,
+        "ready": bool(names),
         "model": names[0] if names else "",
         "models": names,
-        "cli": _cli_path() or "",
+        "reasoningEfforts": {name: reasoning_efforts(name) for name in names if reasoning_efforts(name)},
+        "defaultReasoningEfforts": {},
+        "cli": cli or "",
         "modes": [{"id": key, **value} for key, value in MODES.items() if key in allowed],
         "servers": _mcp_servers(),
     }
 
 
 def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
-    full = mode in FULL_MODES
+    if mode == "admin":
+        return ADMIN_FILE_TOOLS.copy()
+    full = mode == "dev"
     base = FULL_TOOLS if full else READ_TOOLS
-    tools = list(base)
+    tools = [*base, *SHELL_TOOLS]
     for server in sources or _mcp_servers():
         tools.append(f"mcp__{server}__query")
         if not full:
@@ -221,10 +272,18 @@ def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
 
 def _build_env(model: str = "") -> dict[str, str]:
     config = _load_config()
-    base, key, default_model = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", ""), config.get("LLM_MODEL", "")
-    if not base or not key or not default_model:
+    base, key = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", "")
+    names = model_names(config)
+    if model.strip().casefold() == RETIRED_MODEL:
+        raise AgentError("没有这个模型")
+    if not base or not key or not names:
         raise AgentError("还没接入大模型")
-    chosen = model if model in model_names(config) else default_model
+    chosen = model if model in names else names[0]
+
+    def configured_alias(key: str) -> str:
+        alias = config.get(key, chosen)
+        return chosen if alias.strip().casefold() == RETIRED_MODEL else alias
+
     env = dict(os.environ)
     # CLI 只认自家模型名，传 MiniMax 的名字每次都会打 unrecognized_model 警告。
     # 这是提示不是错误：名字按原样透传给第三方端点，功能不受影响；
@@ -234,12 +293,12 @@ def _build_env(model: str = "") -> dict[str, str]:
             "ANTHROPIC_BASE_URL": base,
             "ANTHROPIC_AUTH_TOKEN": key,
             "ANTHROPIC_MODEL": chosen,
-            "ANTHROPIC_SMALL_FAST_MODEL": config.get("LLM_SMALL_MODEL", chosen),
+            "ANTHROPIC_SMALL_FAST_MODEL": configured_alias("LLM_SMALL_MODEL"),
             # MiniMax 官方 Claude Code 配置：把 sonnet/opus/haiku 三个别名都指到同一个模型，
             # CLI 才不会因为模型名不认识而回退。
-            "ANTHROPIC_DEFAULT_SONNET_MODEL": config.get("LLM_SONNET_MODEL", chosen),
-            "ANTHROPIC_DEFAULT_OPUS_MODEL": config.get("LLM_OPUS_MODEL", chosen),
-            "ANTHROPIC_DEFAULT_HAIKU_MODEL": config.get("LLM_HAIKU_MODEL", chosen),
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": configured_alias("LLM_SONNET_MODEL"),
+            "ANTHROPIC_DEFAULT_OPUS_MODEL": configured_alias("LLM_OPUS_MODEL"),
+            "ANTHROPIC_DEFAULT_HAIKU_MODEL": configured_alias("LLM_HAIKU_MODEL"),
             "CLAUDE_CODE_AUTO_COMPACT_WINDOW": config.get("LLM_AUTO_COMPACT_WINDOW", "1000000"),
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         }
@@ -267,12 +326,24 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
         "--permission-mode",
         PERMISSION_MODE.get(mode, "default"),
     ]
-    config_path = _scoped_mcp_config(sources)
-    if config_path is not None:
-        args += ["--mcp-config", str(config_path), "--strict-mcp-config"]
-    # 每一档都显式给允许和禁用清单。跳过权限也一样：凭据永远读不到。
+    # --tools 控制可见的内置工具，--allowedTools 只是授权规则。
+    if mode == "admin":
+        args += [
+            "--restricted", "--bare", "--strict-mcp-config",
+            "--mcp-config", '{"mcpServers":{}}',
+            "--settings", '{"disableAllHooks":true}',
+        ]
+        builtin_tools = ADMIN_FILE_TOOLS
+    else:
+        args += ["--mcp-config", str(_scoped_mcp_config(sources)), "--strict-mcp-config"]
+        builtin_tools = FULL_TOOLS if mode == "dev" else READ_TOOLS
+    args += ["--tools", ",".join(builtin_tools)]
     args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
-    denied = DENY_ALWAYS + ([] if mode in FULL_MODES else PLAN_DENY + PLAN_DENY_AGENTS)
+    denied = DENY_ALWAYS.copy()
+    if mode == "plan":
+        denied += PLAN_DENY + PLAN_DENY_AGENTS
+    if mode == "admin":
+        denied += ["Agent", "Task", "Skill", "Workflow", "WebFetch", "WebSearch"]
     args += ["--disallowedTools", ",".join(denied)]
     if session_id:
         args += ["--resume", session_id]
@@ -340,13 +411,29 @@ BENIGN_STDERR = (
 
 
 def _failure_line(stderr: str) -> str:
-    """挑一行最像失败原因的输出。全是已知提示时退回最后一行。"""
+    """挑一行实际报错，跳过已知的非致命提示。"""
     lines = [line.strip() for line in str(stderr or "").splitlines() if line.strip()]
     for line in reversed(lines):
         low = line.lower()
         if not any(mark.lower() in low for mark in BENIGN_STDERR):
             return line[:300]
-    return lines[-1][:300] if lines else ""
+    return ""
+
+
+def _claude_failure(result: dict, api_error: str, stderr: str, exit_code: int | None) -> str:
+    errors = result.get("errors")
+    if isinstance(errors, list):
+        for error in errors:
+            if isinstance(error, str) and (message := _failure_line(error)):
+                return message
+    response = result.get("result")
+    if isinstance(response, str) and response.lstrip().startswith("API Error:"):
+        api_error = response
+    return (
+        _failure_line(api_error)
+        or _failure_line(stderr)
+        or (f"Claude 退出（{exit_code}）" if exit_code else f"Claude 回合失败（{result.get('subtype') or '未知原因'}）")
+    )
 
 
 def _terminate(process: subprocess.Popen) -> None:
@@ -482,6 +569,10 @@ def stream(
     sources: list[str] | None = None,
     model: str = "",
     trace_id: str = "",
+    *,
+    resume_fallback: Callable[[], str] | None = None,
+    images: tuple[str, ...] = (),
+    reasoning_effort: str = "",
 ) -> Iterator[dict]:
     """跑一个回合，逐条产出事件。
 
@@ -495,6 +586,10 @@ def stream(
         raise AgentError("请输入问题")
     if mode not in (*ALLOWED_MODES, *ADMIN_MODES):
         raise AgentError("没有这个权限档位")
+    if model.strip().casefold() == RETIRED_MODEL:
+        raise AgentError("没有这个模型")
+    if reasoning_effort and reasoning_effort not in reasoning_efforts(model):
+        raise AgentError("此模型不支持所选思考强度")
     if sources is not None:
         known = set(_mcp_servers())
         unknown = [name for name in sources if name not in known]
@@ -505,9 +600,13 @@ def stream(
     if not _run_slots.acquire(timeout=LOCK_WAIT_SECONDS):
         raise AgentError(f"同时最多跑 {MAX_CONCURRENT_TURNS} 段对话，请等一段跑完")
     try:
+        if model in CODEX_MODELS:
+            yield from _run_codex(prompt, trace_id, images, model, reasoning_effort, mode, session_id)
+            return
+        options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
         pending: list[dict] = []
         produced = False
-        for event in _run_once(prompt, mode, session_id, sources, model, trace_id):
+        for event in _run_once(prompt, mode, session_id, sources, model, trace_id, **options):
             if produced:
                 yield event
                 continue
@@ -525,13 +624,158 @@ def stream(
                     "text": "这段对话的上下文已经过期，已自动新开一轮。历史还留在左边。",
                     "traceId": trace_id,
                 }
-                yield from _run_once(prompt, mode, "", sources, model, trace_id)
+                fresh_prompt = resume_fallback() if resume_fallback else prompt
+                yield from _run_once(fresh_prompt, mode, "", sources, model, trace_id, **options)
                 pending = []
                 return
         for item in pending:
             yield item
     finally:
         _run_slots.release()
+
+
+def _codex_environment(isolated: bool) -> dict[str, str]:
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    if os.name == "nt" and not isolated:
+        git = shutil.which("git.exe")
+        if git:
+            git_bin = Path(git).parent.parent / "bin"
+            if (git_bin / "bash.exe").is_file():
+                env["PATH"] = os.pathsep.join((str(git_bin), env.get("PATH", "")))
+        env.setdefault("LANG", "C.UTF-8")
+    return env
+
+
+def _decode_codex_stderr(data: bytes) -> str:
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode(locale.getencoding(), errors="replace")
+
+
+def _run_codex(
+    prompt: str, trace_id: str, images: tuple[str, ...], model: str, reasoning_effort: str,
+    mode: str, session_id: str = "",
+) -> Iterator[dict]:
+    cli = _codex_path()
+    if not cli:
+        raise AgentError("找不到 codex 命令")
+    isolated = mode in ("plan", "admin")
+    sandbox = "read-only" if isolated else "danger-full-access"
+    command = [
+        cli, "-a", "never", "exec", "--json", "--ignore-user-config",
+        "--sandbox", sandbox, "--color", "never", "--model", CODEX_MODELS[model],
+        "-c", 'model_reasoning_summary="auto"',
+        "--disable", "shell_tool", "--disable", "unified_exec",
+    ]
+    if mode != "admin":
+        command.extend((
+            "-c", f"mcp_servers.orbit-shell.command={json.dumps(str(SHELL_PYTHON))}",
+            "-c", f"mcp_servers.orbit-shell.args={json.dumps(['-I', '-X', 'utf8', str(SHELL_SERVER)])}",
+        ))
+    if isolated:
+        command.extend((
+            "--skip-git-repo-check", "--ignore-rules",
+            "--disable", "hooks", "-c", 'web_search="disabled"',
+        ))
+    if reasoning_effort:
+        command.extend(("-c", f'model_reasoning_effort="{reasoning_effort}"'))
+    if session_id and mode != "admin":
+        command.extend(("resume", session_id))
+    for image in images:
+        command.extend(("--image", str(ROOT / image)))
+    command.append("-")
+    started = time.monotonic()
+    process = None
+    workdir = None
+    failure = ""
+    turn_failed = False
+    try:
+        workdir = tempfile.TemporaryDirectory(prefix="orbit-agent-") if isolated else None
+        with tempfile.TemporaryFile() as stderr_file:
+            process = subprocess.Popen(
+                command, cwd=workdir.name if workdir else ROOT, stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=stderr_file, env=_codex_environment(isolated),
+            )
+            with _active_guard:
+                _active[trace_id] = process
+                already_cancelled = trace_id in _cancelled
+            _track_pid(trace_id, process.pid)
+            if already_cancelled:
+                _terminate(process)
+            assert process.stdin and process.stdout
+            try:
+                with process.stdin:
+                    process.stdin.write(prompt.encode("utf-8"))
+            except (BrokenPipeError, OSError):
+                pass
+
+            yield {"type": "meta", "model": model, "traceId": trace_id}
+            with process.stdout:
+                for raw in process.stdout:
+                    try:
+                        event = json.loads(raw)
+                    except (ValueError, UnicodeError):
+                        continue
+                    kind = event.get("type")
+                    item = event.get("item") or {}
+                    if item.get("type") == "command_execution":
+                        if kind == "item.started":
+                            yield {
+                                "type": "tool", "id": item.get("id", ""), "name": "Bash",
+                                "input": {"command": item.get("command", "")},
+                            }
+                        elif kind == "item.completed":
+                            yield {
+                                "type": "tool_result", "id": item.get("id", ""),
+                                "text": str(item.get("aggregated_output") or "")[:20000],
+                                "isError": item.get("status") == "failed" or bool(item.get("exit_code")),
+                            }
+                    elif kind == "thread.started" and event.get("thread_id"):
+                        yield {"type": "meta", "sessionId": event["thread_id"], "model": model, "traceId": trace_id}
+                    elif kind == "item.completed":
+                        if item.get("type") == "agent_message" and item.get("text"):
+                            yield {"type": "text", "text": item["text"], "traceId": trace_id}
+                        elif item.get("type") == "reasoning":
+                            summary = item.get("text")
+                            if isinstance(summary, str) and summary.strip():
+                                yield {"type": "thinking_start", "traceId": trace_id}
+                                yield {"type": "thinking_delta", "text": summary, "traceId": trace_id}
+                                yield {"type": "thinking_done", "traceId": trace_id}
+                    elif kind == "turn.failed":
+                        turn_failed = True
+                        failure = str(event.get("error", {}).get("message") or failure)
+                    elif kind == "error":
+                        failure = str(event.get("message") or failure)
+
+            exit_code = process.wait()
+            with _active_guard:
+                cancelled = trace_id in _cancelled
+            stderr_file.seek(0, os.SEEK_END)
+            stderr_file.seek(max(0, stderr_file.tell() - 20000))
+            stderr = _decode_codex_stderr(stderr_file.read()).strip()
+            yield {
+                "type": "done", "traceId": trace_id, "exitCode": exit_code, "cancelled": cancelled,
+                "durationMs": int((time.monotonic() - started) * 1000),
+                "isError": bool(exit_code or turn_failed) and not cancelled,
+                "stderr": stderr,
+            }
+            if (exit_code or turn_failed) and not cancelled:
+                message = failure or _failure_line(stderr) or f"Codex 退出（{exit_code}）"
+                yield {"type": "error", "message": message, "traceId": trace_id, "exitCode": exit_code}
+    except OSError as exc:
+        raise AgentError(f"无法启动或读取 Codex：{exc}") from exc
+    finally:
+        with _active_guard:
+            if _active.get(trace_id) is process:
+                _active.pop(trace_id, None)
+            _cancelled.pop(trace_id, None)
+        if process is not None:
+            if process.poll() is None:
+                _terminate(process)
+            _untrack_pid(process.pid)
+        if workdir is not None:
+            workdir.cleanup()
 
 
 def _run_once(
@@ -541,12 +785,16 @@ def _run_once(
     sources: list[str] | None,
     model: str,
     trace_id: str,
+    *,
+    reasoning_effort: str = "",
 ) -> Iterator[dict]:
     """跑一次，不带重试。"""
     process = None
     try:
         chosen = model if model in model_names() else ""
         command = _command(mode, session_id, sources, chosen)
+        if reasoning_effort:
+            command.extend(("--effort", reasoning_effort))
         env = _build_env(chosen)
         process = subprocess.Popen(
             command,
@@ -578,6 +826,8 @@ def _run_once(
         block_types: dict[int, str] = {}
         thinking_start = 0.0
         result_payload: dict = {}
+        last_result: dict = {}
+        api_error = ""
         # 轮次计数：turns_done 是前面几段 query 已经用掉的轮次（result 里给的），
         # segment 是当前这段里已经出现的 assistant 条数。CLI 的 num_turns 和
         # assistant 事件数一致（实测），所以用 assistant 条数做实时估计。
@@ -627,6 +877,8 @@ def _run_once(
                     yield {"type": "text", "text": delta["text"]}
             elif kind == "assistant":
                 for block in (event.get("message") or {}).get("content") or []:
+                    if block.get("type") == "text" and str(block.get("text") or "").lstrip().startswith("API Error:"):
+                        api_error = block["text"]
                     if block.get("type") == "text" and block.get("text") and not saw_delta:
                         answered = True
                         yield {"type": "text", "text": block["text"]}
@@ -671,6 +923,7 @@ def _run_once(
                 # 我们主动掐断的那一段：result 会标 is_error，但那不是失败，
                 # 接下来要用同一个进程继续喂收尾指令，别把它记成出错、也别关 stdin。
                 interrupted_by_us = wrapup_pending and not wrapup_sent
+                last_result = event
                 result_payload = {
                     "sessionId": event.get("session_id", "") or session_id,
                     "turns": turns_done,
@@ -686,6 +939,7 @@ def _run_once(
                 if interrupted_by_us:
                     # 打断已经落地，这时递收尾指令才会被当成新的一段 query 处理。
                     wrapup_sent = _send(process, WRAPUP_PROMPT)
+                    api_error = ""
                     answered = False
                     if not wrapup_sent:
                         break
@@ -700,6 +954,7 @@ def _run_once(
                     # 再喂一句让它把结论说完，别把死数字丢给用户。
                     fallback_sent = True
                     if _send(process, WRAPUP_FALLBACK):
+                        api_error = ""
                         yield {
                             "type": "notice",
                             "text": f"到 {_max_turns()} 轮上限了，已让助手用现有结果直接给结论。",
@@ -727,6 +982,7 @@ def _run_once(
         exit_code = process.returncode
         # 用户点停止和 CLI 自己报错都会留下非零退出码，留档里要能分开。
         cancelled = trace_id in _cancelled
+        failed = bool(result_payload.get("isError") or exit_code) and not cancelled
         yield {
             "type": "done",
             "traceId": trace_id,
@@ -735,7 +991,7 @@ def _run_once(
             "durationMs": result_payload.get("durationMs", 0),
             "costUsd": result_payload.get("costUsd", 0),
             "usage": result_payload.get("usage") or {},
-            "isError": bool(result_payload.get("isError")) or bool(exit_code),
+            "isError": failed,
             "subtype": result_payload.get("subtype", ""),
             "exitCode": exit_code,
             "cancelled": cancelled,
@@ -743,10 +999,10 @@ def _run_once(
             "stderr": err[-20000:],
         }
         # 被用户停掉的回合不当成失败，也不弹错误；失败原因另挑一行有用的。
-        if exit_code and err and not cancelled:
+        if failed:
             yield {
                 "type": "error",
-                "message": _failure_line(err),
+                "message": _claude_failure(last_result, api_error, err, exit_code),
                 "traceId": trace_id,
                 "exitCode": exit_code,
                 "stderr": err[-20000:],

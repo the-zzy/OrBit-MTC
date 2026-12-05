@@ -58,7 +58,7 @@ def main() -> int:
         f"禁止裸调 python：`{hit}`。\n"
         "系统 `python` 是 WindowsApps 别名桩，退出码 49、无输出，"
         "会被误判成库或凭据有问题。\n"
-        "改用 `.venv/Scripts/python.exe`（读脚本时加 `-I`）。"
+        "改用 `.venv/Scripts/python.exe -I -X utf8`。"
     )
 
 

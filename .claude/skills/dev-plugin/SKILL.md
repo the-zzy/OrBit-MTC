@@ -150,7 +150,7 @@ EXEC dbo.CreateOrDriodPluginDoMethod
 ### 3.1 插件名的中英文（客户端「插件多语言翻译」区）
 
 客户端插件管理页底部那个「插件多语言翻译」区，读的是 `SysText` 里
-**`TextOwner='[Public Text]'` + `TextModule=插件中文名`** 那一行：
+**`TextModule = SysPlugIn.PluginId`**（插件主键，`SPI100000xxx`）那一行：
 
 | 列 | 填什么 |
 |---|---|
@@ -158,53 +158,120 @@ EXEC dbo.CreateOrDriodPluginDoMethod
 | `Text2` | 简体中文 |
 | `Text3` | 繁体中文 |
 
-**发布插件时这一行必须一起写**，否则客户端那一区整片空白。
-2026-12-03 踩过：插件 `SKRP` 建了、元对象做了、菜单也挂了，唯独没插这行，客户端打开插件页翻译区是空的。
-2026-12-03 再踩：`SNBQ` 插件的 `SysText` 里有 `TextModule='SnBatchQuery'`（对象名）那一行，以为写了，
-其实客户端要的是 `TextModule='SN批量查询MES并回填Excel'`（插件名）——**模块名写错，翻译区照样空**。
+**口径来自 `dbo.SysPluginMainView`（`PLUG`「插件管理」的 MainView）源码，不要靠反查老插件猜**：
 
 ```sql
-IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextOwner='[Public Text]' AND TextModule=N'插件中文名')
-    INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, Text1, Text2, Text3, CreateDate, Protected)
-    VALUES ('{STX_ID}', '[Public Text]', N'插件中文名', N'English Name', N'插件中文名', N'插件繁體', GETDATE(), 0);
+LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule
 ```
 
-- `TextModule` 填**插件的中文名**（`SysPlugIn.PluginName` 原样），**不是插件命令**（`SKRP`）。
-- ⚠️ **别拿对象名当模块名**：`SnBatchQuery`（对象名）和 `SN批量查询MES并回填Excel`（插件名）是两个模块名，
-  前者那行是页面标题用的，客户端插件页读不到 → 翻译区照样空白。发布后必查：
+关联键是**插件主键 `PluginId`**，不是 `PluginName`、不是 `PluginDescription`、不是元对象名。
+拿不准就 `procedure` 读一次 `SysPluginMainView` 确认，别猜。
+
+**发布插件时这一行必须一起写**，否则客户端那一区整片空白。
+
+踩坑记录（同一个功能连错三版）：
+
+| 日期 | 用的关联键 | 结果 |
+|---|---|---|
+| 2026-12-03 | `TextModule = PluginName` | 翻译区空 |
+| 2026-12-04 | `TextModule = PluginDescription` | 还是空 |
+| 2026-12-04 | **`TextModule = PluginId`** | ✅ |
+
+⚠️ **v2 为什么"看着对"**：按 `PluginDescription` 反查时，`SysText` 里碰巧有同名行
+（`ToolGroup` / `ToolManage` / `TurnoverTool` 那些是给**元对象界面**用的），跟插件翻译区无关。
+**拿巧合当证据，没读 MainView** —— 这是这次绕三圈的根因。
+
+```sql
+DECLARE @PluginId NVARCHAR(12);
+SELECT @PluginId = RTRIM(PluginId) FROM dbo.SysPlugIn WITH(NOLOCK) WHERE PluginCommand = N'你的命令';
+
+IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextModule = @PluginId)
+    INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl,
+                             Text1, Text2, Text3, Text4, Text5, Text6, Text7, Text8,
+                             CreateDate, Protected)
+    VALUES (SUBSTRING(CONVERT(char(36), NEWID()), 1, 12), N'[Public Text]', @PluginId, N'',
+            N'English Name', N'插件中文名', N'插件繁體', N'', N'', N'', N'', N'', GETDATE(), 0);
+```
+
+- `TextModule` 填 **`SysPlugIn.PluginId`**，先按 `PluginCommand` 查出主键再插，别硬编码。
+- ⚠️ **别用 `SysTextSaveModuleValue`**：它内部 `SysGetObjectPKId` 取号的序列落后于实际数据，
+  会撞已有行主键（2026-12-04 实测撞上别的功能刚建的 `STX10000D9O9`）。主键用 `NEWID()` 派生，
+  与 `SysText` 表默认值一致。
+- 发布后必查（**照 MainView 的关联方式**）：
   ```sql
-  SELECT p.PluginCommand, p.PluginName, t.Text1, t.Text2, t.Text3
-  FROM dbo.SysPlugIn p LEFT JOIN dbo.SysText t
-    ON t.TextOwner = N'[Public Text]' AND t.TextModule = p.PluginName
+  SELECT p.PluginCommand, p.PluginName, RTRIM(p.PluginId) AS PluginId,
+         t.Text1, t.Text2, t.Text3
+  FROM dbo.SysPlugIn p LEFT OUTER JOIN dbo.SysText t ON p.PluginId = t.TextModule
   WHERE RTRIM(p.PluginCommand) = N'你的命令';
   ```
-  `Text1/Text2/Text3` 三列任一为空 = 没写全。
+  `Text1/Text2/Text3` 三列任一为空 = 没写全；整行不存在 = 没插。
 - 库里老插件也有只填了 `Text1`、`Text2` 空着的（历史欠账）——新建的三个都要填。
-- `SysTextId` 用 `STX` 前缀（`gen_config.py` 里 `STX_ID` 是 4 位 base36，和别的前缀位数不同，别混）。
-  想省事可以直接调标准过程 `EXEC dbo.SysTextSaveModuleValue @TextModule=..., @Text1=..., @Text2=..., @Text3=...`，
-  它自己按 `TextOwner='[Public Text]'` 幂等插入/更新，主键由 `SysGetObjectPKId` 生成，不用手写 STX_ID、不撞号。
 - 同一份插件脚本里顺手把**查询条件标题、页签名**的 `SysText` 也写了（`TextModule` = 字段名 / 组名），
   缺了界面上的标题就是英文名，见 `dev-report-metadata`。
 
 ## 4. 普通插件的菜单
 
-只给标准元和查询元插菜单。静态事务的 `SysMenu.AccessList` 是加密签名，脚本不插，交客户端。移动事务的 PC 页签不走 `SysMenu`。
+只给标准元和查询元插菜单。移动事务的 PC 页签不走 `SysMenu`。
+
+### ⭐ 走标准 SaveData 过程，不要手写 INSERT（2026-12-04 查证修正）
+
+**旧结论「静态事务的 `SysMenu.AccessList` 是加密签名，脚本不插，交客户端」是错的。**
+正式库 `dbo.SysMenuSaveData` 的 `@AccessList` 收的是**明文**（NVARCHAR），过程内部调
+`dbo.fn_EncryptString(@AccessList)` 加密后写 `SysMenu.AccessList`；反解用 `dbo.fn_DecryptString`。
+所以**标准元、查询元、静态事务都能脚本挂菜单**，一律走这个过程：
 
 ```sql
-INSERT INTO dbo.SysMenu (MenuId, MenuGroupId, PlugInId, MenuSequence)
-VALUES (@MenuId, @MenuGroupId, @PluginId, @MenuSequence);
+DECLARE @mid CHAR(12);
+EXEC dbo.SysGetObjectPKId @ObjectName = N'SysMenu', @PKID = @mid OUTPUT;
+
+DECLARE @msg NVARCHAR(MAX) = N'', @isNew BIT = 0, @errf NVARCHAR(100) = N'';
+EXEC dbo.SysMenuSaveData
+     @I_ReturnMessage      = @msg  OUTPUT,
+     @I_IsNewRow           = @isNew OUTPUT,
+     @I_ExceptionFieldName = @errf OUTPUT,
+     @I_PKId               = @mid,          -- 新菜单行主键
+     @I_ParentPKId         = @MenuGroupId,  -- 菜单组
+     @PlugInId             = @PluginId,
+     @MenuSequence         = N'22',
+     @AccessList           = N'(0)',         -- 明文！常见值 (0)
+     @PluginName           = N'插件名',
+     @PluginCommand        = N'命令',
+     @AccessCode           = N'';
 ```
 
-不写 `AccessList`。`MenuSequence` 按字符串排序。组从 `SysMenuGroup` → `SysUserGroup` → `SysApplication` 查，MES / WMS 分开，组名先跟用户确认。同组同 `PlugInId` 已有行就复用。
+- `@AccessList` 明文：普通查询菜单一律 `(0)`；报表类才是长串 `-(COLS)-(DYZBH)…[-1][-3]…`。
+- 过程自带命名冲突检查（`PlugInId + MenuGroupId` 已有行 → 返回 `NamingConflicts`）。
+- `MenuId` 用 `SysGetObjectPKId 'SysMenu'` 实时取，不硬编码。
 
-`MenuId` 用 `SMU` 前缀或 `SysGetObjectPKId @ObjectName = N'SysMenu'`，同样只选一套。
+### 选菜单组：同名组要靠 UserGroupId 认
+
+`SysMenuGroup` 里**不同 UserGroupId 下可能有同名 MenuGroupName**（如「B.Inquiry」有 4 个 MenuGroupId）。
+查组时必须带上归属用户组，否则挂错组：
+
+```sql
+SELECT mg.MenuGroupId, mg.MenuGroupName, mg.UserGroupId, ug.UserGroupName
+FROM   dbo.SysMenuGroup mg WITH(NOLOCK)
+LEFT JOIN dbo.SysUserGroup ug WITH(NOLOCK) ON ug.UserGroupId = mg.UserGroupId
+WHERE  ug.UserGroupName = N'TV 品质查询';
+```
+
+`SysMenuGroup.UserGroupId` 就是这个菜单组归属的用户组；`SysUser_UserGroup` 决定谁能看到。
+组从 `SysMenuGroup` → `SysUserGroup` → `SysApplication` 查，MES / WMS 分开，组名先跟用户确认。
+
+### 静态事务挂菜单的前提
+
+| 前提 | 说明 |
+|---|---|
+| 插件类型 | `PluginType=1` + `PluginMESStaticTxn.dll`（正式库有 10+ 条同类菜单行，先查有没有先例） |
+| 对象绑定串 | `SysPlugIn.PluginParameter = '[MESTXN:对象名][N]'` |
+| 参数映射行 | `SysParameter` 里要有 `'[MESTXN:对象名][N]'` = 对象名 这一行，缺了客户端打不开页面 |
 
 ## 5. 交付和验收
 
 | 文件 | 内容 |
 |---|---|
 | `config/plugin.insert.sql.tpl` | 只放 `SysPlugIn` 的插入，幂等。OrDroid 插件不在这文件里 |
-| `config/menu.insert.sql.tpl` | 仅标准元、查询元需要菜单时 |
+| `config/menu.insert.sql.tpl` | 需要菜单时（走 `SysMenuSaveData`，标准元/查询元/静态事务都适用） |
 | `README.md` | 命令、哪张表、菜单组；还要 OrDroid 插件时写明「请在客户端插件管理页点『Create OrDriod Plugin』」；没有改对象本体时写明 |
 
 | 检查 | 判据 |
@@ -213,7 +280,7 @@ VALUES (@MenuId, @MenuGroupId, @PluginId, @MenuSequence);
 | 命令 | `RTRIM` 后唯一；长度在 5 以内 |
 | 类型 | `PluginFileName` 和对象技能一致 |
 | 绑定 | 标准元/查询元的 `MetadataId` 指对本元对象；静态事务的 `PluginParameter` 在 `SysParameter` 里有同名行 |
-| 菜单 | 只出现在标准元或查询元上；没有写 `AccessList` |
+| 菜单 | 走 `SysMenuSaveData` 建的行；`AccessList` 解密后与同组其它行一致（查询类 `(0)`）；菜单组归属的用户组对 |
 | 多语言 | 插件中文名有 `SysText` 行（§3.1），`Text1`/`Text2`/`Text3` 都非空 |
 | OrDroid | 脚本调 `CreateOrDriodPluginDoMethod` 生成（§2.1）；脚本里没有 `INSERT INTO dbo.OrDroidPlugin`；`OrDroidPluginCommand` 与 PC 插件的 `PluginCommand` 一致 |
 

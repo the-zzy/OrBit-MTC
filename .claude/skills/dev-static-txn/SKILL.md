@@ -155,7 +155,24 @@ C# 形态 `namespace ScriptProj { public class OrBitClass { ... } }`。常用事
 
 写法要点：按钮名比较用 `ButtonName.ToUpper() == "COMPARE".ToUpper()`。脚本改不了就让用户在客户端改，**交付件里写明要加哪几行**。
 
-⚠️ 服务端**没有**脚本编译/校验流程（`MESTxnObjectScriptDoMethod` 是导出元数据脚本的工具，不是编译器）。改完由客户端编译，改动要在客户端登入后生效。
+⚠️ **写 `MESTxnObject.ObjectScript` 时不要转义单引号**：用 `UPDATE ... SET ObjectScript = '<源码>'` 或参数化写入时，若把源码里的 `'` 写成 `''`，客户端读到的是 `''0''` → C# 编译器报 **CS1011「空字符」**（2026-12-04 实例：14 处报错，全在 `PadLeft(2, '0')`、`Split(' ')` 附近）。
+**用参数化写入、原样存**，不要做 `Replace("'", "''")`。（客户端本身不转义单引号 —— 双写是我们自己的部署脚本干的，转义一次就够，不要套两层。）
+
+另注：`.NET Framework` **没有** `string.PadLeft(int, string)` 重载，只有 `PadLeft(int, char)` —— 要补位就用 `PadLeft(2, (char)48)`。
+
+⚠️ **客户端编译器比本地旧**：本地 `csc`（.NET 4.0）编译通过 ≠ 客户端能编译。用 `scripts/compile_object_script.ps1` 校验时 `-ClientDir` 要指**客户端真实安装目录**（`C:\OrBit Systems MOM\OrBit-Browser+\`，不是 `Program Files (x86)` 那份副本）。
+
+修改 `ObjectScript` 后，在生成或提交入库 SQL 前，从仓库根目录运行本地编译检查。例如，`ToolingPrepCheck` 引用了 Excel Interop：
+
+```powershell
+.\scripts\compile_object_script.ps1 `
+    -Source .\tasks\jiban-mes-prod\dev\tooling-auto-replenish\ObjectScript.cs `
+    -ImportDll Microsoft.Office.Interop.Excel.dll
+```
+
+- 工具使用 Windows .NET Framework 编译器和 OrBit 客户端的 `OrBitScript.dll`。客户端装在其他位置时传入 `-ClientDir`，并通过 `-ImportDll` 传入目标对象 `MESTxnObject.ScriptImportDll` 配置的额外程序集。
+- 编译失败时按输出的行号和错误码定位。遇到 `CS0136`，检查同一方法的内外层作用域是否声明了同名变量，例如日期文本 `dateText` 与计划数据集 `dsPlan`。
+- `MESTxnObjectScriptDoMethod` 用于导出元数据。脚本入库后，重新登录目标客户端，验证页面加载、按钮事件及参数绑定。脚本中的参数名应与 `MESTxnObjectParameter.TxnParameterName` 一致。
 
 ### 6.3 布局（`UIStyleLabel` / `UIStyleControl` / `MESTxnObject.UIStyle`）
 
@@ -201,7 +218,15 @@ END
 3. `MESTxnObject` 建对象体（`MESTxnObjectType='50'`、`ColumnCount` / `FieldWidth` / `FieldSpace` 参照同类型既有对象、默认 `4 / 200 / 20`）。
 4. `MESTxnObjectParameter` 建字段与网格（写全列）。
 5. `MESTxnObjectMethod` 建按钮与隐藏方法（写全列）。
-6. `SysText` 建文案。
+6. `SysText` 建文案。**必须有 `TextModule = SysPlugIn.PluginId`（插件主键 `SPI100000xxx`）那一行**，
+   `Text1` 英文 / `Text2` 简体 / `Text3` 繁体三个都要填 —— 客户端插件管理页底部的「插件多语言翻译」区读的就是它，
+   缺了整片空白。口径来自 `dbo.SysPluginMainView` 源码（`LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule`），
+   **不是 `PluginName`、不是 `PluginDescription`、不是对象名**。
+   2026-12-04 连错三版：按 `PluginName` 插 → 空；按 `PluginDescription` 插 → 还是空（反查老插件时
+   `SysText` 里碰巧有同名行，那是给元对象界面用的，拿巧合当证据）；按 `PluginId` 插 → 才对。
+   **拿不准就 `procedure` 读一次 `SysPluginMainView` 确认，别猜。**
+   完整约定、插入模板和验证 SQL 见 `dev-plugin` §3.1。
+   > `dev-mobile-txn` 同理（两边结构同一套），`dev-standard-metadata` 新建插件时也一样。
 7. `ObjectScript` / `UIStyle` 单独 UPDATE（`MESTxnObjectSaveData` 不写这两列）。
 
 ⚠️ 库内虽有 `AutoGeneratePlugInDoMethod` / `SysPluginSaveData`，但它们写的是 `SysPlugin` 表 —— **基板库没有这张表**，直接调会失败。基板库建插件走手工 INSERT `SysPlugIn` + `SysParameter`（模板见 `references/templates.md` §4.1）。
@@ -242,6 +267,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/proc_sql.ps1 -Env ji
 | 方法行落地 | `SQLDoTxn` / `RefreshGridParameter` / `TxnParameter` 指向对的过程和网格 |
 | **无 NULL 列** | 方法表逐列查 NULL，与同对象既有行一致 |
 | SysText | 新翻译各一行，`Text2` 非空；已有翻译没被覆盖 |
+| **插件名翻译** | `TextModule = SysPlugIn.PluginId`（插件主键）那一行存在，`Text1`/`Text2`/`Text3` 三列都非空（§8 第 6 步）。发布后必查（**照 `SysPluginMainView` 的关联方式**）：<br>`SELECT p.PluginCommand, p.PluginName, RTRIM(p.PluginId) AS PluginId, t.Text1, t.Text2, t.Text3 FROM dbo.SysPlugIn p LEFT OUTER JOIN dbo.SysText t ON p.PluginId = t.TextModule WHERE RTRIM(p.PluginCommand)=N'你的命令'` |
 | 过程跑通 | 真实单号执行有预期行；清空分支回一行空值 |
 | 客户端 | **重新登入**后网格/表头/按钮正常，页面无空白控件 |
 

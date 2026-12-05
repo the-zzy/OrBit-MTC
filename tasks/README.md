@@ -29,18 +29,19 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 |---|---|---|---|
 | 需求1：基板 CKD 物料漏发预警推送 | `tasks/jiban-mes-prod/dev/kd-order-finish/` | 进行中（完成状态已上、差异子页已挂正式；预警推送取消；定时任务编排已出，流水号已领，仅剩导入+改数据源+启用） | 收尾步骤见 `tasks/jiban-mes-prod/dev/kd-order-finish/完成步骤.md` |
 | 需求2：PCN 锁定批号在总装上线扫描时群推送 | `tasks/requirements/req2-pcn-lock-aups-push.md` | 已完成（2026-12-02 上线通信正式） | `tasks/tongxin-mes-prod/dev/pcn-lock-wx-push/`（衍生自 `tasks/jiban-mes-prod/dev/pcn-first-article-lock/`） |
-| 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 已实施（正式库已部署；2026-12-04 全部优化 + 墨西哥/越南整机批号修复，客户端实测通过） | `tasks/zongzhuang-mes-prod/dev/sn-batch-query-excel/`（`PLAN.md`、`README.md`、`OPTIMIZE-REVIEW.md`、`FIX-MX-LOTSN.md`、`deploy/DEPLOY-正式库.md`） |
+| 需求3：SN 批量查询 MES 并自动回填 Excel 工具 | `tasks/requirements/req3-sn-batch-query-excel.md` | 进行中（正式库已部署；2026-12-04 全部优化 + 墨西哥/越南整机批号修复，客户端实测通过） | `tasks/zongzhuang-mes-prod/dev/sn-batch-query-excel/`（`PLAN.md`、`README.md`、`OPTIMIZE-REVIEW.md`、`FIX-MX-LOTSN.md`、`deploy/DEPLOY-正式库.md`） |
 | 需求4：首件制作资料清单准备及系统核查/信息收集 | `tasks/requirements/req4-first-article-docs-preparation.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-first-article-doc-checklist/` |
 | 需求5：套模、工装数量自动补充及申请 | `tasks/requirements/req5-tooling-auto-replenish.md` | 进行中（数据体检完成，方案待确认） | `tasks/jiban-mes-prod/dev/tooling-auto-replenish/`（`e:/work` 无对应卡） |
 | 需求6：基板物料超周期前置管控——节点数据优化 | `tasks/requirements/req6-substrate-material-overdue-control.md` | 未完成 | `e:/work/15-Tasks/2026-10-26-material-overage-control/` |
 | 需求7：物料超周期返检流程优化 | `tasks/requirements/req7-material-overdue-reinspection.md` | 未完成 | 同上（与需求 6 同一张卡） |
 | 需求8：SMT 套料检查作为上料放行前置条件（套料门禁） | `tasks/requirements/req8-smt-kitting-release-gate.md` | 进行中（核对功能、新插件 `SMTK` + 撤销核对已发基板正式库；换料门禁与报表待发） | `tasks/jiban-mes-prod/dev/smt-kitting-release-gate/`（`plan.md`） |
-| 需求9：移动盘点（PDOT）APP 在数码/通信正式环境落地 | `tasks/requirements/req9-pdot-stocktake-prod.md` | 未完成（总装测试已联调，正式未部署；目标库待确认） | `tasks/shuma-mes-prod/dev/pdot-pda-api/` |
+| 需求9：移动盘点（PDOT）APP 在数码/通信正式环境落地 | `tasks/requirements/req9-pdot-stocktake-prod.md` | 进行中（总装测试已联调，正式未部署；目标库待确认） | `tasks/shuma-mes-prod/dev/pdot-pda-api/` |
 
 ## 当前任务
 
 | 任务 | 目录 |
 |---|---|
+| 总装温湿度 3D 看板接入 PLCM | [需求卡](zongzhuang-mes-prod/dev/th-3d-kanban-plcm/plan.md) |
 | PDOT 移动盘点 PDA 网关 | `tasks/shuma-mes-prod/dev/pdot-pda-api/` |
 | CKD 装箱（越南）合盘校验 | `tasks/jiban-mes-prod/dev/pda-ckd-packing-yn/` |
 | PDA_BindBarCodeDoMethod 一对多绑定修复 | `tasks/jiban-mes-prod/dev/pda-bind-barcode-domethod/` |

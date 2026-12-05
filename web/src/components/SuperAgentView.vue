@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import AgentMessage from './AgentMessage.vue'
+import DeploymentReview from './DeploymentReview.vue'
 import PlanCard from './PlanCard.vue'
 import { useAgentChat, MAX_CONVERSATIONS } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
@@ -34,11 +35,23 @@ const attachments = ref([])
 const fileInput = ref(null)
 const scroller = ref(null)
 const input = ref(null)
+const deploymentReview = ref(null)
+const deploymentMention = '@部署审查'
+const matchesDeploymentMention = computed(() => {
+  const query = draft.value.trim()
+  return query.startsWith('@') && deploymentMention.startsWith(query)
+})
+const deploymentMentionOpen = computed(() => status.value.admin === true && matchesDeploymentMention.value)
+
+function openDeploymentReview() {
+  draft.value = ''
+  deploymentReview.value?.show()
+}
 
 const MODE_TABS = [
   { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
   { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
-  { id: 'admin', label: '管理员开发', note: '全部权限：当前项目开发、git、技能优化，都可做' },
+  { id: 'admin', label: '管理员开发', note: 'Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。' },
 ]
 
 // 权限面板的图标：计划=清单，开发=代码括号，管理员开发=闪电。
@@ -53,7 +66,7 @@ const canChat = computed(() => chat.canChat.value)
 const isPlan = computed(() => mode.value === 'plan')
 const isDev = computed(() => mode.value === 'dev')
 const isAdminDev = computed(() => mode.value === 'admin')
-// 只有计划档必须先选一套正式库；开发和管理员开发档不锁库，按需求自己切。
+// 只有计划档必须先选一套正式库。
 const needsLibrary = computed(() => isPlan.value)
 const isRegular = computed(() => status.value.admin === false)
 const archivedView = computed(() => railView.value === 'tasks')
@@ -86,6 +99,7 @@ const currentMode = computed(() => modeTabs.value.find((item) => item.id === mod
 const permOpen = ref(false)
 const serverOptions = computed(() => status.value.libraries || [])
 const quota = ref({ provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: '' })
+const gptQuota = ref({ label: 'GPT', ok: false, headline: '', items: [], error: '' })
 const quotaText = computed(() => {
   if (quota.value.ok) return quota.value.headline || '额度已读取'
   if (quota.value.error) return `${quota.value.label || '额度'}未知`
@@ -142,7 +156,7 @@ function setMode(id) {
   mode.value = id
 }
 
-// 开发和管理员开发档不锁库：把之前选的那套清掉，已接入的库全开。
+// 切换到无需选库的档位时清空选择。
 watch(mode, (value) => {
   if (value === 'dev' || value === 'admin') source.value = ''
 })
@@ -157,12 +171,31 @@ function stamp(value) {
 }
 
 async function loadQuota(force = false) {
+  const suffix = force ? '?force=1' : ''
+  await Promise.all([
+    loadQuotaBadge(quota, '/api/agent/billing' + suffix, '额度'),
+    loadQuotaBadge(gptQuota, '/api/agent/billing/gpt' + suffix, 'GPT'),
+  ])
+}
+
+const quotaRequests = new WeakMap()
+
+async function loadQuotaBadge(badge, url, label) {
+  const force = url.endsWith('?force=1')
+  if (!force && quotaRequests.has(badge)) return
+  const request = Symbol()
+  quotaRequests.set(badge, request)
   try {
-    const response = await fetch(`/api/agent/billing${force ? '?force=1' : ''}`)
+    const response = await fetch(url)
     if (!response.ok) throw new Error('查不到额度')
-    quota.value = await response.json()
+    const result = await response.json()
+    if (quotaRequests.get(badge) === request) badge.value = result
   } catch (err) {
-    quota.value = { provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: err instanceof Error ? err.message : '查不到额度' }
+    if (quotaRequests.get(badge) === request) {
+      badge.value = { label, ok: false, headline: '', items: [], error: err instanceof Error ? err.message : '查不到额度' }
+    }
+  } finally {
+    if (quotaRequests.get(badge) === request) quotaRequests.delete(badge)
   }
 }
 
@@ -174,7 +207,6 @@ function startQuotaPolling() {
   stopQuotaPolling()
   quotaTimer = window.setInterval(() => {
     if (document.hidden) return
-    // 轮询走服务端 5 分钟缓存，不每次强制打上游；手动刷新才传 force。
     loadQuota()
   }, QUOTA_POLL_MS)
 }
@@ -383,20 +415,102 @@ function removeAttachment(index) {
   attachments.value.splice(index, 1)
 }
 
-const pickedModel = ref('')
+const modelPreferences = ref({})
+function preferencesFor(id) {
+  const current = modelPreferences.value[id]
+  if (current) return current
+  try {
+    return JSON.parse(localStorage.getItem(`orbit-agent-model:${id}`)) || {}
+  } catch {
+    return {}
+  }
+}
+function saveModelPreferences(changes) {
+  const id = activeId.value
+  if (!id) return
+  const next = { ...preferencesFor(id), ...changes }
+  modelPreferences.value[id] = next
+  try {
+    localStorage.setItem(`orbit-agent-model:${id}`, JSON.stringify(next))
+  } catch {
+    // 当前页面仍保留选择。
+  }
+}
+const pickedModel = computed(() => {
+  const saved = preferencesFor(activeId.value).model
+  const options = models.value
+  if (options.includes(saved)) return saved
+  return messages.value.findLast(message => options.includes(message.model))?.model
+    || (options.includes(status.value.model) ? status.value.model : options[0]) || ''
+})
+const effortLabels = { low: '低', medium: '中', high: '高', xhigh: '很高', max: '最高' }
+const modelEfforts = computed(() => status.value.reasoningEfforts?.[pickedModel.value] || [])
+const defaultEffortLabel = computed(() => effortLabels[status.value.defaultReasoningEfforts?.[pickedModel.value]])
+const pickedEffort = computed({
+  get: () => {
+    const effort = preferencesFor(activeId.value).efforts?.[pickedModel.value]
+    return modelEfforts.value.includes(effort) ? effort : ''
+  },
+  set: effort => saveModelPreferences({
+    efforts: { ...preferencesFor(activeId.value).efforts, [pickedModel.value]: effort },
+  }),
+})
 const modelOpen = ref(false)
 const slashIndex = ref(0)
 const slashFolded = ref(false)
 const models = computed(() => {
   const list = status.value.models || []
-  if (list.length) return list
-  return status.value.model ? [status.value.model] : []
+  const available = list.length ? list : [status.value.model].filter(Boolean)
+  return available.filter(name => !/^minimax[-\s]/i.test(name) || isVisibleMiniMaxModel(name))
 })
+function isVisibleMiniMaxModel(name) {
+  return /^minimax[-\s][mv](?:3(?:\.1)?|4)-flash$/i.test(name)
+}
+const modelGroups = computed(() => [
+  { label: 'MiniMax', items: models.value.filter(isVisibleMiniMaxModel) },
+  { label: 'GPT', items: models.value.filter(name => /^GPT-/i.test(name)) },
+  { label: '其他模型', items: models.value.filter(name => !isVisibleMiniMaxModel(name) && !/^GPT-/i.test(name)) },
+].filter(group => group.items.length))
 const slashQuery = computed(() => {
   if (!draft.value.startsWith('/') || draft.value.includes('\n')) return null
   return draft.value.slice(1).trim().toLowerCase()
 })
 const slashOpen = computed(() => slashQuery.value !== null && !slashFolded.value)
+const compacting = ref(false)
+const compactNotice = ref('')
+watch([activeId, mode, source], () => { compactNotice.value = '' })
+
+async function compactContext() {
+  if (compacting.value || sending.value) return
+  const id = activeId.value
+  const scope = { mode: mode.value, source: source.value, model: pickedModel.value }
+  const sameScope = () => id === activeId.value && scope.mode === mode.value
+    && scope.source === source.value && scope.model === pickedModel.value
+  compacting.value = true
+  compactNotice.value = ''
+  error.value = ''
+  try {
+    const response = await fetch(`/api/agent/conversations/${id}/compact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(scope),
+    })
+    const data = await response.json()
+    if (!response.ok) throw new Error(data.detail || '压缩上下文失败')
+    if (sameScope()) {
+      if (data.native) compactNotice.value = 'Codex 已压缩当前线程上下文。'
+      else if (data.summary) compactNotice.value = data.turns
+        ? `MiniMax 已将 ${data.turns} 轮对话纳入上下文摘要。`
+        : '上下文摘要已是最新。'
+      else compactNotice.value = `上下文已压缩，保留最近 ${data.turns} 轮摘录。`
+    }
+  } catch (err) {
+    if (sameScope()) error.value = err instanceof Error ? err.message : '压缩上下文失败'
+  } finally {
+    compacting.value = false
+  }
+}
+
 const slashItems = computed(() => {
   const items = [
     { id: 'new', group: '对话', label: '新对话', note: '另起一段，不接上文', run: startNew },
@@ -405,10 +519,16 @@ const slashItems = computed(() => {
     items.push({ id: 'library', group: '对话', label: '换库', note: '重新选这一轮要查的库', run: () => { source.value = '' } })
   }
   if (messages.value.length && activeId.value) {
+    if (sending.value) {
+      items.push({ id: 'stop', group: '对话', label: '停止生成', note: '/stop', run: stop })
+    } else if (!compacting.value) {
+      items.push({ id: 'compact', group: '对话', label: '压缩上下文', note: '/compact · 压缩当前对话的上下文', run: compactContext })
+    }
     items.push({ id: 'archive', group: '对话', label: '归档', note: '把这段对话收进历史任务', run: () => archive(activeId.value) })
     items.push({ id: 'delete', group: '对话', label: '删除', note: '删掉这段对话，删了找不回来', run: () => remove(activeId.value) })
     items.push({ id: 'export', group: '对话', label: '导出', note: '把这段对话存成 Markdown', run: exportChat })
   }
+  items.push({ id: 'quota', group: '额度', label: '刷新额度', note: '/quota · 刷新顶部额度', run: () => loadQuota(true) })
   for (const tab of modeTabs.value) {
     items.push({ id: `mode-${tab.id}`, group: '模式', label: tab.label, note: tab.note, run: () => setMode(tab.id) })
   }
@@ -423,11 +543,7 @@ const slashItems = computed(() => {
   }
   const query = slashQuery.value
   if (!query) return items
-  return items.filter((item) => `${item.group} ${item.label} ${item.note}`.toLowerCase().includes(query))
-})
-
-watch(models, (list) => {
-  if (!list.includes(pickedModel.value)) pickedModel.value = list[0] || ''
+  return items.filter((item) => `${item.id} ${item.group} ${item.label} ${item.note}`.toLowerCase().includes(query))
 })
 
 watch(slashQuery, (value) => {
@@ -453,7 +569,7 @@ function onPagePointer(event) {
 }
 
 function pickModel(name) {
-  pickedModel.value = name
+  saveModelPreferences({ model: name })
   modelOpen.value = false
 }
 
@@ -486,6 +602,17 @@ function runSlash(item) {
 }
 
 function onComposerKey(event) {
+  if (event.isComposing) return
+  if (deploymentMentionOpen.value && (event.key === 'Tab' || (event.key === 'Enter' && !event.shiftKey))) {
+    event.preventDefault()
+    openDeploymentReview()
+    return
+  }
+  if (deploymentMentionOpen.value && event.key === 'Escape') {
+    event.preventDefault()
+    draft.value = ''
+    return
+  }
   if (slashOpen.value) {
     const items = slashItems.value
     if (event.key === 'ArrowDown') {
@@ -523,10 +650,14 @@ async function send() {
     return
   }
   const text = draft.value.trim()
+  if (deploymentMentionOpen.value) {
+    openDeploymentReview()
+    return
+  }
   const pending = attachments.value.slice()
   const shots = pending.filter((item) => item.kind !== 'file')
   const docs = pending.filter((item) => item.kind === 'file')
-  if ((!text && !pending.length) || sending.value) return
+  if ((!text && !pending.length) || sending.value || compacting.value) return
   if (needsLibrary.value && !source.value) {
     error.value = '先选一个库：基板、总装、光元WMS 或 光元MES。'
     return
@@ -547,7 +678,7 @@ async function send() {
   const targetId = chat.conversationId.value
   await chat.send(text, () => {
     if (chat.conversationId.value === targetId) scrollToEnd()
-  }, shots, docs, pickedModel.value)
+  }, shots, docs, pickedModel.value, pickedEffort.value)
   await scrollToEnd()
 }
 
@@ -697,7 +828,7 @@ onMounted(async () => {
         <div class="head-info">
           <button type="button" class="bench" @click="emit('leave')">工作台</button>
           <strong>super-agent</strong>
-          <span>{{ status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : (needsLibrary ? '请先选库' : '全部库') }}</span>
+          <span>{{ pickedModel || status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : (needsLibrary ? '请先选库' : '全部库') }}</span>
           <button v-if="pickedLibrary && needsLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
         </div>
         <div class="head-right">
@@ -762,6 +893,15 @@ onMounted(async () => {
           >
             {{ quotaText }}
           </button>
+          <button
+            type="button"
+            class="quota"
+            :class="{ off: !gptQuota.ok }"
+            :title="gptQuota.error || gptQuota.headline || '读取 GPT 额度'"
+            @click="loadQuotaBadge(gptQuota, '/api/agent/billing/gpt?force=1', 'GPT')"
+          >
+            {{ gptQuota.headline || (gptQuota.error ? 'GPT 额度未知' : 'GPT 额度…') }}
+          </button>
           <span class="live" :class="{ off: !canChat }">{{ canChat ? '可用' : '未接入' }}</span>
         </div>
       </header>
@@ -785,7 +925,7 @@ onMounted(async () => {
         <div v-else-if="!messages.length" class="welcome">
           <template v-if="isAdminDev">
             <h3>管理员开发</h3>
-            <p>全部权限：能开发当前项目、跑 git、优化技能，也能做 MES 业务。交付物照样写进 tasks/。</p>
+            <p>Claude 可读写项目文件，Codex 可根据对话和附件提供建议。此档位禁止运行命令、执行 SQL 和修改数据库中的存储过程。</p>
             <div class="suggestions">
               <button type="button" @click="ask('按管理员开发，先看一下 server/ 和 web/ 现在的结构')">改工作台</button>
               <button type="button" @click="ask('按管理员开发，检查 .claude/skills 里哪些技能需要更新')">优化技能</button>
@@ -863,6 +1003,7 @@ onMounted(async () => {
       </button>
 
       <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-if="compacting || compactNotice" class="compact-status" role="status">{{ compacting ? '正在压缩上下文…' : compactNotice }}</p>
 
       <div v-if="messages.length && !pickedLibrary && needsLibrary" class="resume-lib">
         <span>接着这段对话，先选一个库</span>
@@ -876,7 +1017,14 @@ onMounted(async () => {
         </button>
       </div>
 
+      <DeploymentReview v-if="status.admin === true" :key="activeId" ref="deploymentReview" :source="source" :preview="deploymentMentionOpen" />
       <div class="composer">
+        <div v-if="deploymentMentionOpen" class="slash" aria-label="@ 候选">
+          <button type="button" class="on" @mousedown.prevent @click="openDeploymentReview">
+            <strong>{{ deploymentMention }}</strong>
+            <span>交给 GPT‑6.2 Sol 审查 SQL</span>
+          </button>
+        </div>
         <div v-if="slashOpen" class="slash" role="listbox" aria-label="命令">
           <template v-for="(item, index) in slashItems" :key="item.id">
             <p v-if="index === 0 || item.group !== slashItems[index - 1].group" class="slash-group">{{ item.group }}</p>
@@ -886,17 +1034,6 @@ onMounted(async () => {
             </button>
           </template>
           <p v-if="!slashItems.length" class="slash-empty">没有这条命令</p>
-        </div>
-        <div v-if="modelOpen" class="model-menu">
-          <button
-            v-for="name in models"
-            :key="name"
-            type="button"
-            :class="{ on: name === pickedModel }"
-            @click="pickModel(name)"
-          >
-            {{ name }}
-          </button>
         </div>
         <div v-if="attachments.length" class="pending-shots">
           <span v-for="(item, index) in attachments" :key="index" class="shot" :class="{ markdown: item.kind === 'file' }">
@@ -910,7 +1047,7 @@ onMounted(async () => {
             ref="input"
             v-model="draft"
             rows="2"
-            :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : '问点什么，输入 / 打开命令'"
+            :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : status.admin === true ? '问点什么，输入 / 或 @' : '问点什么，输入 / 打开命令'"
             :disabled="sending || (needsLibrary && !source)"
             @paste="onPaste"
             @focus="onComposerFocus"
@@ -919,11 +1056,37 @@ onMounted(async () => {
           <div class="composer-bar">
             <div class="bar-left">
               <button type="button" class="slash-btn" title="命令" aria-label="命令" @click="openCommands">/</button>
+              <button v-if="status.admin === true" type="button" class="slash-btn" title="@ 候选" aria-label="打开 @ 候选" :disabled="sending || (!!draft.trim() && !matchesDeploymentMention)" @click="draft = '@'; input?.focus()">@</button>
               <div class="model-pick">
-                <button type="button" class="model-btn" :disabled="!models.length || sending" @click="modelOpen = !modelOpen">
+                <button type="button" class="model-btn" :aria-expanded="modelOpen" :disabled="!models.length || sending" @click="modelOpen = !modelOpen; permOpen = false">
                   {{ pickedModel || '模型' }}
                 </button>
+                <div v-if="modelOpen" class="model-menu" aria-label="选择模型" @keydown.esc.stop="modelOpen = false">
+                  <section v-for="group in modelGroups" :key="group.label" class="model-group" :aria-label="group.label">
+                    <p>{{ group.label }}</p>
+                    <div class="model-grid">
+                      <button
+                        v-for="name in group.items"
+                        :key="name"
+                        type="button"
+                        :class="{ on: name === pickedModel }"
+                        :aria-pressed="name === pickedModel"
+                        @click="pickModel(name)"
+                      >
+                        <span>{{ name }}</span>
+                        <span v-if="name === pickedModel" class="model-check" aria-hidden="true">✓</span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
               </div>
+              <label v-if="modelEfforts.length" class="effort-pick">
+                <span>思考</span>
+                <select v-model="pickedEffort" aria-label="思考强度" :disabled="sending">
+                  <option value="">{{ defaultEffortLabel ? `默认（${defaultEffortLabel}）` : '默认' }}</option>
+                  <option v-for="effort in modelEfforts" :key="effort" :value="effort">{{ effortLabels[effort] }}</option>
+                </select>
+              </label>
             </div>
             <div class="bar-right">
               <div class="perm">
@@ -973,7 +1136,7 @@ onMounted(async () => {
           </div>
         </div>
       </div>
-      <p class="foot">/ 打开命令 · 右边可换模型 · Enter 发送</p>
+      <p class="foot">/ 打开命令 · Enter 发送</p>
     </div>
   </section>
 </template>
@@ -1377,6 +1540,7 @@ onMounted(async () => {
 }
 
 .error { margin: 0; padding: 8px 16px; color: var(--t-8a3b32); font-size: 12.5px; }
+.compact-status { margin: 0; padding: 8px 16px; color: var(--t-8a7d6f); font-size: 12.5px; }
 
 .resume-lib {
   display: flex;
@@ -1630,7 +1794,52 @@ onMounted(async () => {
   background: var(--s-fdfaf3);
   box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.12);
 }
-.model-menu { left: auto; min-width: 220px; }
+.model-pick { position: relative; }
+.effort-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 8px;
+  min-height: 28px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 999px;
+  background: var(--s-ffffff);
+  color: var(--t-3d342b);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.effort-pick select {
+  border: 0;
+  margin: 0 5px 0 0;
+  background: var(--s-ffffff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.model-menu {
+  right: auto;
+  width: min(330px, calc(100vw - 86px));
+  max-height: min(340px, 55vh);
+  padding: 7px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--b-d4c6b4) transparent;
+}
+.model-group + .model-group {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--b-d4c6b4);
+}
+.model-group p {
+  margin: 3px 7px 4px;
+  color: var(--t-8a7d6f);
+  font-size: 11px;
+  font-weight: 650;
+}
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
 .slash-group {
   margin: 6px 8px 2px;
   color: var(--t-8a7d6f);
@@ -1651,6 +1860,8 @@ onMounted(async () => {
   cursor: pointer;
 }
 .slash button.on, .slash button:hover, .model-menu button.on, .model-menu button:hover { background: var(--s-efe8db); }
+.model-menu button { align-items: center; gap: 4px; padding: 5px 7px; min-height: 29px; font-size: 12px; }
+.model-check { color: var(--t-3d342b); font-weight: 700; }
 .slash button strong { font-size: 13px; font-weight: 650; }
 .slash button span, .slash-empty { color: var(--t-8a7d6f); font-size: 12px; }
 .slash-empty { margin: 6px 8px; }
