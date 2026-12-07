@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -33,13 +34,18 @@ def catalog_db(env_name: str) -> str | None:
     return m.group(1).strip("'\"") if m else None
 
 
-def connect(env_name: str):
+def connect(env_name: str, *, reviewed_release: bool = False):
     cfg = load_env(env_name)
     host = cfg.get("DB_HOST") or cfg.get("HOST")
     db = catalog_db(env_name) or cfg.get("DB_NAME") or cfg.get("DB") or "OrBitXIZC"
     user = cfg.get("DB_USER") or cfg.get("USER")
     pwd = cfg.get("DB_PASSWORD") or cfg.get("PASSWORD")
     port = cfg.get("DB_PORT") or cfg.get("PORT")
+    if reviewed_release:
+        release = load_env(f"{env_name}-deployment")
+        user, pwd = release.get("DB_USER"), release.get("DB_PASSWORD")
+        if not env_name.endswith("-prod") or not catalog_db(env_name) or not (user and pwd):
+            raise SystemExit("未配置正式库部署专用账号")
     if not (host and db and user):
         raise SystemExit(f"{env_name} 凭据缺少 HOST/DB/USER")
     kwargs = dict(server=host, database=db, user=user, password=pwd, charset="UTF-8")
@@ -55,31 +61,73 @@ def split_batches(sql: str) -> list[str]:
     return [b for b in re.split(r"(?im)^\s*GO\s*$", cleaned) if b.strip()]
 
 
+BATCH_SEPARATOR = re.compile(r"[ \t]*GO[ \t]*(?:--[^\r\n]*)?", re.IGNORECASE)
+SQL_MARKER = re.compile(r"""--|/\*|\*/|''|""|\]\]|['"\[\]]""")
+
+
+def split_reviewed_batches(sql: str) -> list[str]:
+    """Preserve the source and recognize GO only outside literals and comments."""
+    batches, lines = [], []
+    quote_end, comment_depth = "", 0
+    for line in sql.splitlines(keepends=True):
+        if not quote_end and not comment_depth and BATCH_SEPARATOR.fullmatch(line.rstrip("\r\n")):
+            if lines:
+                batches.append("".join(lines))
+            lines = []
+            continue
+        lines.append(line)
+        for marker in SQL_MARKER.findall(line):
+            if quote_end:
+                if marker == quote_end:
+                    quote_end = ""
+            elif marker == "/*":
+                comment_depth += 1
+            elif comment_depth:
+                if marker == "*/":
+                    comment_depth -= 1
+            elif marker == "--":
+                break
+            elif marker in ("'", '"', "["):
+                quote_end = "]" if marker == "[" else marker
+    if lines:
+        batches.append("".join(lines))
+    return [batch for batch in batches if batch.strip()]
+
+
 def main() -> int:
-    if len(sys.argv) < 3:
-        print("用法: sql_put.py <环境名> <sql文件> [--dry-run]")
-        return 2
-    env_name, sql_file = sys.argv[1], sys.argv[2]
-    dry = "--dry-run" in sys.argv
+    parser = argparse.ArgumentParser()
+    parser.add_argument("environment")
+    parser.add_argument("files", nargs="+", type=Path)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--reviewed-release", action="store_true")
+    args = parser.parse_args()
 
-    path = Path(sql_file)
-    if not path.is_absolute():
-        path = Path.cwd() / sql_file
-    sql = path.read_text(encoding="utf-8-sig")  # utf-8-sig：BOM 不留在第一个批次里
-    batches = split_batches(sql)
-    print(f"文件: {path}  批次: {len(batches)}  dry-run={dry}")
+    batches = []
+    for path in args.files:
+        splitter = split_reviewed_batches if args.reviewed_release else split_batches
+        file_batches = splitter(path.read_text(encoding="utf-8-sig"))
+        if args.reviewed_release and not file_batches:
+            parser.error(f"{path.name} 没有可执行批次")
+        print(f"文件: {path.name}  批次: {len(file_batches)}  dry-run={args.dry_run}")
+        batches.extend((path.name, i, batch) for i, batch in enumerate(file_batches, 1))
 
-    conn = connect(env_name)
+    conn = connect(args.environment, reviewed_release=args.reviewed_release)
     cur = conn.cursor()
     try:
-        for i, batch in enumerate(batches, 1):
+        for file, i, batch in batches:
             cur.execute(batch)
-            if cur.description:
+            if args.reviewed_release:
+                while True:
+                    if cur.description:
+                        for _ in cur:
+                            pass
+                    if not cur.nextset():
+                        break
+            elif cur.description:
                 for row in cur.fetchall():
-                    print(f"  [批{i}] {row}")
-            else:
-                print(f"  [批{i}] ok")
-        if dry:
+                    print(f"  [{file} 批{i}] {row}")
+            print(f"  [{file} 批{i}] ok")
+        if args.dry_run:
             conn.rollback()
             print("dry-run: rolled back")
         else:

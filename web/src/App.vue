@@ -1,18 +1,46 @@
 <script setup>
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { AUTH_EVENT } from './api-guard.js'
 import { functionPlants } from './functionPlants.js'
 import AiAssistant from './AiAssistant.vue'
 import LoginView from './components/LoginView.vue'
 import SkillsMap from './components/SkillsMap.vue'
+import WorkspaceLoading from './components/WorkspaceLoading.vue'
 import { emptyFunctionRoute, functionPath, readFunctionRoute } from './utils/functionRoutes.js'
 
-const FunctionsView = defineAsyncComponent(() => import('./components/FunctionsView.vue'))
-const MemoryGraphView = defineAsyncComponent(() => import('./components/MemoryGraphView.vue'))
-const SuperAgentView = defineAsyncComponent(() => import('./components/SuperAgentView.vue'))
-const TasksView = defineAsyncComponent(() => import('./components/TasksView.vue'))
+const preloads = new Map()
+
+function workspace(id, importer) {
+  let request
+  function load() {
+    request ??= importer().catch((error) => {
+      request = undefined
+      throw error
+    })
+    return request
+  }
+  preloads.set(id, load)
+  return defineAsyncComponent({
+    loader: load,
+    delay: 0,
+    loadingComponent: WorkspaceLoading,
+    errorComponent: WorkspaceLoading,
+  })
+}
+
+const FunctionsView = workspace('functions', () => import('./components/FunctionsView.vue'))
+const MemoryGraphView = workspace('logic', () => import('./components/MemoryGraphView.vue'))
+const SuperAgentView = workspace('agent', () => import('./components/SuperAgentView.vue'))
+const AgentLobby = workspace('lobby', () => import('./components/AgentLobby.vue'))
+const TasksView = workspace('tasks', () => import('./components/TasksView.vue'))
+const ScheduledTasks = workspace('scheduled', () => import('./components/ScheduledTasks.vue'))
+const ToolStatistics = workspace('tool-statistics', () => import('./components/ToolStatistics.vue'))
+
+function preloadModule(id) {
+  preloads.get(id)?.().catch(() => {})
+}
 
 marked.setOptions({ gfm: true, breaks: false })
 
@@ -27,8 +55,11 @@ const loginRole = ref('')
 const modules = [
   { id: 'workbench', label: 'Workbench 工作台', short: '工作台' },
   { id: 'layout', label: 'Architecture 架构', short: '架构' },
+  { id: 'lobby', label: '架构 · Agent 大厅', short: '大厅' },
   { id: 'agent', label: 'super-agent', short: '助手' },
   { id: 'tasks', label: 'Tasks 任务', short: '任务' },
+  { id: 'scheduled', label: '定时任务', short: '定时任务' },
+  { id: 'tool-statistics', label: '工具统计', short: '工具统计' },
   { id: 'skills', label: 'Skills 技能', short: '技能' },
   { id: 'env', label: 'Environment 环境', short: '环境' },
   { id: 'functions', label: 'Functions 功能', short: '功能' },
@@ -62,12 +93,14 @@ function readRoute() {
 const route = readRoute()
 const current = ref(route.menu)
 // 助手整屏时右侧不留页面留白，左侧导航照样是窄栏。
-const agentMode = computed(() => current.value === 'agent')
+const agentMode = computed(() => current.value === 'agent' || current.value === 'lobby')
 const openSkillId = ref(route.skillId)
 const pickedSkillId = ref(route.skillId)
 const plant = ref(route.plant)
 const functionRoute = ref(route.functionRoute || emptyFunctionRoute())
 const functionsLoaded = ref(current.value === 'functions')
+const desk = ref(null)
+let pageTransition
 
 function remember() {
   const skillId = current.value === 'skills' ? openSkillId.value : ''
@@ -91,12 +124,45 @@ function openPlant(id) {
 }
 
 function openModule(id) {
-  if (id !== 'functions') {
+  pageTransition?.skipTransition()
+  pageTransition = null
+  if (id === current.value) return
+
+  function showModule() {
+    if (auth.value !== 'in' || id === current.value) return
     if (id === 'agent') capturePage()
-    current.value = id
+    if (id === 'functions') openPlant(plant.value)
+    else current.value = id
+    return nextTick()
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showModule()
     return
   }
-  openPlant(plant.value)
+
+  if (!document.startViewTransition) {
+    showModule()
+    desk.value?.getAnimations().filter((animation) => animation.id === 'module-entry')
+      .forEach((animation) => animation.cancel())
+    const animation = desk.value?.animate?.(
+      [{ opacity: 0.6, clipPath: 'inset(0 0 0 2%)' }, { opacity: 1, clipPath: 'inset(0)' }],
+      { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    )
+    if (animation) animation.id = 'module-entry'
+    return
+  }
+
+  const transition = document.startViewTransition(() => {
+    if (pageTransition === transition) return showModule()
+  })
+  pageTransition = transition
+  // 快速切换会让尚未开始的过渡取消，ready 随之拒绝。
+  transition.ready.catch(() => {})
+  function clearTransition() {
+    if (pageTransition === transition) pageTransition = null
+  }
+  transition.finished.then(clearTransition, clearTransition)
 }
 
 const actionName = {
@@ -108,12 +174,6 @@ const actions = ['query', 'procedure', 'execute']
 
 function allowed(env, action) {
   return env.tools.some((tool) => tool.endsWith(`-${action}`))
-}
-
-function stageLabel(env) {
-  const system = env.id.includes('-wms-') ? 'WMS' : 'MES'
-  const stage = env.kind === 'test' ? '测试' : '正式'
-  return `${system} ${stage}`
 }
 
 const title = computed(() => {
@@ -332,6 +392,8 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  pageTransition?.skipTransition()
+  pageTransition = null
   window.removeEventListener('keydown', onKey)
   window.removeEventListener(AUTH_EVENT, onUnauthorized)
 })
@@ -343,12 +405,12 @@ onUnmounted(() => {
     <aside class="side">
       <p class="mark">OrBit</p>
       <nav>
-        <template v-for="(item, index) in visibleModules" :key="item.id">
-          <button type="button" :class="{ on: current === item.id }" :title="item.label" @click="openModule(item.id)">
-            <span class="no">{{ index + 1 }}</span>
-            <span class="short">{{ item.short }}</span>
-          </button>
-        </template>
+          <button v-for="item in visibleModules" :key="item.id" type="button"
+          :class="{ on: current === item.id }" :aria-current="current === item.id ? 'page' : undefined"
+          :title="item.label" @pointerenter="preloadModule(item.id)"
+          @focus="preloadModule(item.id)" @click="openModule(item.id)">
+          <span class="short">{{ item.short }}</span>
+        </button>
       </nav>
       <div class="who">
         <span class="who-name" :title="loginUser">
@@ -358,10 +420,13 @@ onUnmounted(() => {
       </div>
     </aside>
 
-    <main class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc, spread: current === 'skills' && !skillDoc }">
+    <main ref="desk" class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc, spread: (current === 'skills' && !skillDoc) || current === 'tool-statistics' }">
       <header v-if="!wide && !agentMode" class="top"><h1>{{ title }}</h1></header>
 
       <SuperAgentView v-if="current === 'agent'" :get-context="aiPageContext" @leave="openModule('workbench')" />
+      <AgentLobby v-else-if="current === 'lobby'" :user="loginUser" />
+      <ScheduledTasks v-else-if="current === 'scheduled'" :admin="loginRole === 'admin'" />
+      <ToolStatistics v-else-if="current === 'tool-statistics'" />
 
       <template v-else>
         <FunctionsView
@@ -438,7 +503,10 @@ onUnmounted(() => {
               <div class="stages">
                 <section v-for="env in factory.items" :key="env.id" :class="env.kind">
                   <div class="copy">
-                    <h4>{{ stageLabel(env) }}</h4>
+                    <h4 class="environment-label">
+                      <span class="environment-stage">{{ env.kind === 'test' ? '测试环境' : '正式环境' }}</span>
+                      <span>{{ env.id.includes('-wms-') ? 'WMS' : 'MES' }}</span>
+                    </h4>
                     <p class="ip">{{ env.host }}</p>
                     <p class="where">{{ env.machine }} {{ env.database }}</p>
                     <p v-if="env.account || env.port" class="acct">
@@ -464,6 +532,7 @@ onUnmounted(() => {
         </template>
       </template>
     </main>
+    <div class="module-scan" aria-hidden="true"></div>
     <AiAssistant v-if="current !== 'agent'" @open-agent="openModule('agent')" />
   </div>
 </template>

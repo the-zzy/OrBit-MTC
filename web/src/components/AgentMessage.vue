@@ -4,6 +4,7 @@ import { marked } from 'marked'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { highlightShell } from '../utils/shellHighlight'
 import { deliverablesOf, isPreviewable } from '../utils/deliverables'
+import OperationStatus from './OperationStatus.vue'
 
 const props = defineProps({
   message: { type: Object, required: true },
@@ -428,8 +429,9 @@ function money(cost) {
           <strong class="tool-title">{{ item.name }}</strong>
           <span class="tool-summary">{{ item.summary }}</span>
           <span v-if="changeStat(item)" class="tool-state">{{ changeStat(item) }}</span>
-          <span v-if="item.running" class="tool-state">运行中…</span>
-          <span v-else-if="item.isError" class="tool-state bad">失败</span>
+          <OperationStatus v-if="item.running" inline state="busy">{{ toolKind(item) === 'query' ? '查询中…' : '执行中…' }}</OperationStatus>
+          <OperationStatus v-else-if="item.isError" inline state="error">执行失败</OperationStatus>
+          <OperationStatus v-else-if="item.result" inline state="success">{{ toolKind(item) === 'query' ? '查询完成' : '执行完成' }}</OperationStatus>
         </summary>
 
         <div v-if="toolKind(item) === 'bash'" class="tool-body io" @dblclick="openZoom(item)">
@@ -484,8 +486,8 @@ function money(cost) {
             <div class="io-label">OUT</div>
             <div class="io-content">
               <template v-if="parseQuery(item)">
-                <div class="table-wrap">
-                  <table>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="查询结果预览">
+                  <table class="data-pane" aria-label="SQL 查询结果">
                     <thead>
                       <tr><th v-for="column in parseQuery(item).columns" :key="column">{{ column }}</th></tr>
                     </thead>
@@ -586,8 +588,8 @@ function money(cost) {
               <div class="io-part">
                 <div class="io-label">OUT</div>
                 <div class="io-content">
-                  <div v-if="parseQuery(zoom)" class="table-wrap">
-                    <table>
+                  <div v-if="parseQuery(zoom)" class="table-wrap" tabindex="0" role="region" aria-label="完整查询结果">
+                    <table class="data-pane" aria-label="SQL 查询结果">
                       <thead>
                         <tr><th v-for="column in parseQuery(zoom).columns" :key="column">{{ column }}</th></tr>
                       </thead>
@@ -630,7 +632,10 @@ function money(cost) {
       </div>
     </Teleport>
 
-    <p v-if="message.error" class="tool-error">{{ message.error }}</p>
+    <OperationStatus v-if="message.error || meta?.exitCode" state="error">
+      {{ message.error || `助手请求失败 · 退出码 ${meta.exitCode}` }}
+    </OperationStatus>
+    <OperationStatus v-else-if="meta" state="success">助手已完成回复</OperationStatus>
     <details v-if="message.stderr" class="tool-stderr">
       <summary>进程 stderr</summary>
       <pre>{{ message.stderr }}</pre>
@@ -645,83 +650,10 @@ function money(cost) {
   </div>
 </template>
 
+<style scoped src="../styles/agent-markdown.css"></style>
+
 <style scoped>
 .transcript { display: flex; flex-direction: column; gap: 8px; }
-.transcript :deep(.markdown) { font-size: 13px; line-height: 1.55; }
-
-/* markdown 里的标题、表格、列表都走浏览器默认值的话，h2 会到 1.5em，
-   整段回复的标题比正文大一大截。这里统一压到正文的档次上。 */
-.markdown :deep(h1),
-.markdown :deep(h2),
-.markdown :deep(h3),
-.markdown :deep(h4) {
-  margin: 10px 0 4px;
-  font-weight: 650;
-  line-height: 1.4;
-  color: var(--t-3d342b);
-}
-.markdown :deep(h1) { font-size: 14.5px; }
-.markdown :deep(h2) { font-size: 13.5px; }
-.markdown :deep(h3) { font-size: 13px; }
-.markdown :deep(h4) { font-size: 12.5px; }
-.markdown :deep(h1:first-child),
-.markdown :deep(h2:first-child),
-.markdown :deep(h3:first-child) { margin-top: 0; }
-
-.markdown :deep(p) { margin: 4px 0; }
-.markdown :deep(ul),
-.markdown :deep(ol) { margin: 4px 0; padding-left: 20px; }
-.markdown :deep(li) { margin: 1px 0; }
-.markdown :deep(li > p) { margin: 1px 0; }
-.markdown :deep(blockquote) {
-  margin: 6px 0;
-  padding: 4px 10px;
-  border-left: 2px solid var(--b-cfc4b2);
-  color: var(--t-6f6256);
-}
-.markdown :deep(code) {
-  padding: 1px 5px;
-  border: 1px solid var(--b-e0d6c6);
-  border-radius: 4px;
-  background: var(--s-f4efe5);
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
-}
-.markdown :deep(pre) {
-  margin: 6px 0;
-  padding: 7px 9px;
-  border: 1px solid var(--b-e0d6c6);
-  border-radius: 6px;
-  background: var(--s-f4efe5);
-  overflow: auto;
-}
-.markdown :deep(pre code) {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font-size: 11.5px;
-}
-.markdown :deep(a) { color: var(--t-6ba4ee); }
-.markdown :deep(table) {
-  margin: 6px 0;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-.markdown :deep(th),
-.markdown :deep(td) {
-  padding: 4px 9px;
-  border: 1px solid var(--b-e0d6c6);
-  text-align: left;
-}
-.markdown :deep(th) {
-  background: var(--s-efe8db);
-  color: var(--t-3f5748);
-  font-weight: 650;
-  text-align: center;
-}
-.markdown :deep(hr) { margin: 12px 0; border: 0; border-top: 1px solid var(--b-e3d9c6); }
-
 /* 正文主体留卡片底色，思考条和结尾句共用浅底色带，形成上中下三块 */
 .markdown :deep(p:last-of-type) {
   margin: 3px 0 0;
@@ -881,7 +813,6 @@ td { font-family: ui-monospace, Consolas, monospace; color: var(--t-3f3a33); }
 .tool-stderr { margin: 4px 0 0; font-size: 11px; color: var(--t-8a7f71); }
 .tool-stderr summary { cursor: pointer; }
 .tool-stderr pre { margin: 4px 0 0; padding: 6px 8px; background: var(--s-f6f1e8); border-radius: 4px; white-space: pre-wrap; word-break: break-all; }
-.tool-error { margin: 0; color: var(--t-aa3333); font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
 .deliv {

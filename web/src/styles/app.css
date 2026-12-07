@@ -79,22 +79,6 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.no {
-  width: 1.1em;
-  color: var(--t-8a7b6a);
-  font-variant-numeric: tabular-nums;
-}
-
-button.on .no { color: var(--t-6f6256); }
-
-button.sub {
-  padding-left: calc(12px + 1.1em + 8px);
-  color: var(--t-6f6256);
-}
-
-button.sub .no { width: 2.4em; }
-button.sub.on { color: var(--t-3d342b); }
-
 .desk {
   width: min(1040px, calc(100% - 56px));
   margin: 0 auto;
@@ -527,7 +511,7 @@ ul {
 .banner, .foot { color: var(--t-6f6256); }
 .foot { margin-top: 28px; font-size: 13px; }
 
-/* 窄栏导航：编号在上、中文短名在下 */
+/* 窄栏导航 */
 .side .mark {
   margin: 0 0 16px;
   text-align: center;
@@ -543,18 +527,7 @@ ul {
   padding: 9px 4px;
 }
 
-.side nav button .no { width: auto; font-size: 11px; }
-
 .side .short { font-size: 12px; line-height: 1.15; }
-
-.side nav button.sub {
-  padding: 6px 2px;
-  font-size: 11.5px;
-  color: var(--t-6f6256);
-  text-align: center;
-}
-
-.side nav button.sub .no { display: none; }
 
 .side .who {
   flex-direction: column;

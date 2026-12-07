@@ -194,6 +194,35 @@ EXEC dbo.SysTextSaveModuleValue
     @Text3 = N'', @Text4 = N'', @Text5 = N'', @Text6 = N'', @Text7 = N'', @Text8 = N'';
 ```
 
+### 4.3 插件名的中英文（**必做**，漏了客户端翻译区整片空白）
+
+客户端插件管理页底部「插件多语言翻译」区读的是 `SysText` 里
+**`TextModule = SysPlugIn.PluginId`**（插件主键，`SPI100000xxx`）那一行。
+不是 `PluginName`、不是 `PluginDescription`、不是对象名。
+口径来自 `dbo.SysPluginMainView`（`LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule`）。
+
+```sql
+-- ⚠️ 这一行不要用 SysTextSaveModuleValue：它内部取号序列落后于实际数据，会撞已有行主键
+-- ⚠️ @PluginId 是 char(12)，比较和插入都先 RTRIM
+IF NOT EXISTS (SELECT 1 FROM dbo.SysText WHERE TextModule = RTRIM(@PluginId))
+    INSERT INTO dbo.SysText (SysTextId, TextOwner, TextModule, TextControl,
+                             Text1, Text2, Text3, Text4, Text5, Text6, Text7, Text8,
+                             CreateDate, Protected)
+    VALUES (SUBSTRING(CONVERT(char(36), NEWID()), 1, 12), N'[Public Text]', RTRIM(@PluginId), N'',
+            N'{English Name}', N'{插件中文名}', N'{插件繁體}', N'', N'', N'', N'', N'', GETDATE(), 0);
+```
+
+`Text1` / `Text2` / `Text3` 三列都要填。发布后必查：
+
+```sql
+SELECT p.PluginCommand, p.PluginName, RTRIM(p.PluginId) AS PluginId,
+       t.Text1, t.Text2, t.Text3
+FROM dbo.SysPlugIn p LEFT OUTER JOIN dbo.SysText t ON p.PluginId = t.TextModule
+WHERE RTRIM(p.PluginCommand) = N'{命令}';
+```
+
+任一列为空 = 没写全；整行不存在 = 没插。完整约定见 `dev-plugin` §3.1。
+
 `ObjectScript`（C# 源码）和 `UIStyle` 是后补的，单独 UPDATE：
 
 ```sql
@@ -260,3 +289,14 @@ WHERE TextOwner = N'[Public Text]' AND TextModule IN (N'{网格名}', N'{列名}
 ```
 
 新建整个对象时，回退还要：删 `SysPlugIn` 行 → 删 `SysParameter` 行 → 删 `MESTxnObject` 行（会级联参数/方法）→ `DROP` 过程。**`SysText` 只删自己新增的翻译**，既有翻译不动。
+
+插件名翻译行（§4.3 插的那行，`TextModule = PluginId`）也在回退范围内：
+
+```sql
+DECLARE @PluginId CHAR(12);
+SELECT @PluginId = PluginId FROM dbo.SysPlugIn WITH(NOLOCK)
+WHERE RTRIM(PluginCommand) = N'{命令}';
+
+DELETE FROM dbo.SysText
+WHERE TextOwner = N'[Public Text]' AND TextModule = RTRIM(@PluginId);
+```

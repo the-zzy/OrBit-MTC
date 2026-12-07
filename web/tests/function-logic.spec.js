@@ -43,7 +43,7 @@ test('功能逻辑：3D 图、筛选、搜索、关系表和拖动均可用', as
     return link.source === workcenter.id || link.target === workcenter.id
   }).length
 
-  const logicMenu = page.getByRole('button', { name: /7\s*功能逻辑/ })
+  const logicMenu = page.getByRole('button', { name: '逻辑', exact: true })
   await expect(logicMenu).toBeVisible()
   await logicMenu.click()
   await expect(page).toHaveURL('http://127.0.0.1:3000/logic')

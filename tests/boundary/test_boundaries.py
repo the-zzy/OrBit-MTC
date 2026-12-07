@@ -124,7 +124,8 @@ class BoundaryTest(unittest.TestCase):
         save("conv-test-source", source="jiban-mes-test")
         save("conv-dev-mode", mode="dev")
         save("conv-failed", isError=True)
-        save("conv-current-turn", sessionId="known-session")
+        save("conv-current-turn", sessionId="old-session")
+        save("conv-current-turn", sessionId="known-session", meta={"contextScope": "conversation"})
         client = self.client_for("alice")
         archive = client.post("/api/agent/conversations/conv-owned-archive/archive")
         self.assertEqual(archive.status_code, 200)
@@ -136,7 +137,7 @@ class BoundaryTest(unittest.TestCase):
 
         payload = {
             "conversationId": "conv-current-turn", "prompt": "继续看装箱校验 PCNF",
-            "mode": "plan", "source": "jiban-mes-prod", "sessionId": "unowned-session",
+            "mode": "plan", "source": "jiban-mes-prod", "sessionId": "old-session",
         }
         with (
             patch.object(app_module.agent_runner, "describe", return_value={"ready": True}),
@@ -147,10 +148,9 @@ class BoundaryTest(unittest.TestCase):
             self.assertEqual(response.status_code, 200, response.text)
             prompt, session, _ = captured[-1]
             self.assertEqual(session, "")
-            self.assertIn("【历史对话参考】", prompt)
-            self.assertIn("conv-owned-archive", prompt)
+            self.assertIn("【本对话历史】", prompt)
             self.assertIn("conv-current-turn", prompt)
-            for excluded in ("conv-other-account", "conv-test-source", "conv-dev-mode", "conv-failed", "RAW_TOOL_OUTPUT"):
+            for excluded in ("conv-owned-archive", "conv-other-account", "conv-test-source", "conv-dev-mode", "conv-failed", "RAW_TOOL_OUTPUT"):
                 self.assertNotIn(excluded, prompt)
 
             deleted = client.delete("/api/agent/conversations/conv-owned-archive")
@@ -169,6 +169,35 @@ class BoundaryTest(unittest.TestCase):
             response = client.post("/api/agent/run", json=payload)
             self.assertEqual(response.status_code, 404)
             self.assertEqual(len(captured), 2)
+
+    def test_failed_turn_links_audit_and_archive_without_exposing_tool_output(self) -> None:
+        def fake_stream(*args, **kwargs):
+            yield {"type": "tool", "id": "tool-one", "name": "Read"}
+            yield {"type": "tool_result", "id": "tool-one", "isError": True, "text": "private tool output"}
+            yield {"type": "error", "message": "HTTP 429 Too Many Requests"}
+            yield {"type": "done", "exitCode": 1}
+
+        client = self.client_for("alice")
+        conversation = "conv-turn-diagnostics"
+        with (
+            patch.object(app_module.agent_runner, "describe", return_value={"ready": True}),
+            patch.object(app_module, "quota_snapshot", return_value={}),
+            patch.object(app_module.agent_runner, "stream", side_effect=fake_stream),
+        ):
+            response = client.post("/api/agent/run", json={
+                "conversationId": conversation, "prompt": "查一下", "mode": "plan",
+                "source": "jiban-mes-prod",
+            })
+        self.assertEqual(response.status_code, 200, response.text)
+        record = json.loads((self.conversations / f"{conversation}.jsonl").read_text(encoding="utf-8"))
+        entry = next(item for item in agent_audit.read() if item["action"] == "agent.run")
+        detail = entry["detail"]
+        self.assertEqual(detail["traceId"], record["traceId"])
+        self.assertEqual(detail["outcome"], record["meta"]["outcome"])
+        self.assertEqual(detail["outcome"], "rate_limited")
+        self.assertEqual(detail["toolErrors"], 1)
+        self.assertTrue(detail["archived"])
+        self.assertNotIn("private tool output", json.dumps(entry))
 
     def test_api_needs_login(self) -> None:
         client = TestClient(app_module.app)
@@ -223,7 +252,7 @@ class BoundaryTest(unittest.TestCase):
         original_describe = app_module.agent_runner.describe
         app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
 
-        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             captured["prompt"] = prompt
             captured["sources"] = sources
             yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
@@ -240,15 +269,22 @@ class BoundaryTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         self.assertIsNone(captured.get("sources"))
 
-    def test_admin_mode_sends_no_prompt_boilerplate(self) -> None:
-        # 管理员开发档跟 VSCode 一样：只发用户说的话，不加任何提示词。
+    def test_admin_mode_retains_current_chat_when_switching_from_dev(self) -> None:
         client = self.client_for("boss")
+        app_module.append_conversation("conv-admin-plain", {
+            "account": "boss", "mode": "dev", "source": "",
+            "user": "核对工单 1011241439 的 A 面", "assistant": "先确认核对功能入口",
+        })
+        app_module.append_conversation("conv-other-admin", {
+            "account": "boss", "mode": "admin", "source": "",
+            "user": "切换权限了，查找原因", "assistant": "无关的 IIS 403",
+        })
         captured: dict = {}
         original_stream = app_module.agent_runner.stream
         original_describe = app_module.agent_runner.describe
         app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
 
-        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             captured["prompt"] = prompt
             yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
 
@@ -256,13 +292,17 @@ class BoundaryTest(unittest.TestCase):
         try:
             response = client.post(
                 "/api/agent/run",
-                json={"conversationId": "conv-admin-plain", "prompt": "看下结构", "mode": "admin"},
+                json={"conversationId": "conv-admin-plain", "prompt": "切换权限了，查找原因", "mode": "admin"},
             )
         finally:
             app_module.agent_runner.stream = original_stream
             app_module.agent_runner.describe = original_describe
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertEqual(captured.get("prompt", ""), "看下结构")
+        prompt = captured["prompt"]
+        self.assertTrue(prompt.endswith("切换权限了，查找原因"))
+        self.assertIn("只读 MCP", prompt)
+        self.assertIn("核对工单 1011241439 的 A 面", prompt)
+        self.assertNotIn("无关的 IIS 403", prompt)
 
     def test_dev_mode_still_sends_prompt_boilerplate(self) -> None:
         # 开发档和计划档照旧加提示词。
@@ -272,7 +312,7 @@ class BoundaryTest(unittest.TestCase):
         original_describe = app_module.agent_runner.describe
         app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
 
-        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             captured["prompt"] = prompt
             yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
 
@@ -304,7 +344,7 @@ class BoundaryTest(unittest.TestCase):
         original_describe = app_module.agent_runner.describe
         app_module.agent_runner.describe = lambda *args, **kwargs: {"ready": True, "model": "test-model"}
 
-        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_stream(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             captured["sources"] = sources
             yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}
 
@@ -376,10 +416,28 @@ class BoundaryTest(unittest.TestCase):
         # 只读保证靠禁用名单：allowedTools 里的 Task(x) 并不限制类型。
         self.assertIn("Agent(dev-implementer)", command)
         self.assertIn("Agent(ops-surveyor)", command)
+        self.assertIn("--permission-mode,plan", command)
+        self.assertIn("--permission-prompts,none", command)
         # 会写文件的两件事都不给。
         self.assertIn("Write", runner.PLAN_DENY)
         self.assertIn("Edit", runner.PLAN_DENY)
         self.assertIn("Bash", runner.PLAN_DENY)
+
+    def test_codex_plan_launches_native_transport_with_scoped_mcp(self) -> None:
+        with patch.object(runner, "_codex_path", return_value="codex"), patch.object(
+            runner.subprocess, "Popen", side_effect=OSError("test stops at launch")
+        ) as launch:
+            with self.assertRaises(runner.AgentError):
+                list(runner._run_codex("检查计划权限", "test-trace", (), next(iter(runner.CODEX_MODELS)),
+                                       "", "plan", "", ["jiban-mes-prod"]))
+        command = launch.call_args.args[0]
+        self.assertEqual(command[1], "app-server")
+        self.assertIn('sandbox_mode="read-only"', command)
+        self.assertIn('approvals_reviewer="auto_review"', command)
+        self.assertIn('mcp_servers.orbit-shell.default_tools_approval_mode="approve"', command)
+        db_args = next(arg for arg in command if arg.startswith("mcp_servers.jiban-mes-prod.args="))
+        self.assertIn("--read-only", json.loads(db_args.split("=", 1)[1]))
+        self.assertFalse(any(arg.startswith("mcp_servers.jiban-mes-test.") for arg in command))
 
     def test_cancel_marks_a_round_and_kills_its_process(self) -> None:
         # 点了停止要能杀掉子进程，并记住这一轮已被叫停（进程后起也要杀掉）。
@@ -387,18 +445,22 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("trace-cancel-test", runner._cancelled)
         runner._cancelled.clear()
 
-    def test_admin_mode_only_exposes_file_tools(self) -> None:
+    def test_admin_mode_exposes_file_and_read_only_database_tools(self) -> None:
         tools = runner._allowed_tools("admin", ["jiban-mes-prod"])
-        self.assertEqual(tools, ["Read", "Grep", "Glob", "Write", "Edit", "NotebookEdit"])
+        self.assertIn("mcp__jiban-mes-prod__query", tools)
+        self.assertIn("mcp__jiban-mes-prod__procedure", tools)
+        self.assertFalse(any("execute" in tool or "orbit-shell" in tool for tool in tools))
         with patch.object(runner, "_scoped_mcp_config") as scoped_config:
             command = runner._command("admin", "", ["jiban-mes-prod"])
         scoped_config.assert_not_called()
         builtins = command[command.index("--tools") + 1].split(",")
-        self.assertEqual(builtins, tools)
+        self.assertEqual(builtins, runner.ADMIN_FILE_TOOLS)
         self.assertIn("--restricted", command)
         self.assertIn("--bare", command)
         self.assertIn("--strict-mcp-config", command)
-        self.assertEqual(json.loads(command[command.index("--mcp-config") + 1]), {"mcpServers": {}})
+        servers = json.loads(command[command.index("--mcp-config") + 1])["mcpServers"]
+        self.assertEqual(list(servers), ["jiban-mes-prod"])
+        self.assertIn("--read-only", servers["jiban-mes-prod"]["args"])
         self.assertTrue(json.loads(command[command.index("--settings") + 1])["disableAllHooks"])
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("bypassPermissions", command)
@@ -408,13 +470,19 @@ class BoundaryTest(unittest.TestCase):
             runner.subprocess, "Popen", side_effect=OSError("test stops at launch")
         ) as launch:
             with self.assertRaises(runner.AgentError):
-                list(runner._run_codex("检查权限", "test-trace", (), next(iter(runner.CODEX_MODELS)), "", "admin", "old-session"))
+                list(runner._run_codex("检查权限", "test-trace", (), next(iter(runner.CODEX_MODELS)),
+                                       "", "admin", "old-session", ["jiban-mes-prod"]))
         command = launch.call_args.args[0]
         self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
         disabled = [command[index + 1] for index, arg in enumerate(command) if arg == "--disable"]
         self.assertEqual(disabled, ["shell_tool", "unified_exec", "hooks"])
         self.assertIn("--ignore-user-config", command)
-        self.assertFalse(any(arg.startswith("mcp_servers.") for arg in command))
+        mcp_config = [arg for arg in command if arg.startswith("mcp_servers.")]
+        self.assertEqual(len(mcp_config), 3)
+        self.assertTrue(all(arg.startswith("mcp_servers.jiban-mes-prod.") for arg in mcp_config))
+        self.assertTrue(any("--read-only" in arg for arg in mcp_config))
+        self.assertIn('mcp_servers.jiban-mes-prod.default_tools_approval_mode="approve"', mcp_config)
+        self.assertIn('approvals_reviewer="auto_review"', command)
         self.assertNotIn("resume", command)
         self.assertNotEqual(Path(launch.call_args.kwargs["cwd"]), runner.ROOT)
 
@@ -423,7 +491,8 @@ class BoundaryTest(unittest.TestCase):
         self.assertNotIn("Bash", tools)
         self.assertIn("mcp__orbit-shell__python", tools)
         self.assertIn("Task", tools)
-        self.assertIn("mcp__jiban-mes-prod__execute", tools)
+        self.assertNotIn("mcp__jiban-mes-prod__execute", tools)
+        self.assertIn("--read-only", runner._database_mcp_servers(["jiban-mes-prod"], read_only=False)["jiban-mes-prod"]["args"])
         command = runner._command("dev", "", ["jiban-mes-prod"])
         denied = command[command.index("--disallowedTools") + 1].split(",")
         self.assertIn("Bash", denied)
@@ -440,7 +509,7 @@ class BoundaryTest(unittest.TestCase):
         finished = threading.Event()
         cancelled = []
 
-        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             started.set()
             yield {"type": "text", "text": "开工"}
             # 等主线程把连接掐了，再接着往下跑。
@@ -500,7 +569,7 @@ class BoundaryTest(unittest.TestCase):
         release = threading.Event()
         emitted = threading.Event()
 
-        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             yield {"type": "text", "text": "第一句"}
             emitted.set()
             release.wait(timeout=5)
@@ -572,7 +641,7 @@ class BoundaryTest(unittest.TestCase):
         started: list[str] = []
         results: list[str] = []
 
-        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id=""):
+        def fake_run_once(prompt, mode, session_id, sources=None, model="", trace_id="", **kwargs):
             started.append(prompt)
             release.wait(timeout=5)
             yield {"type": "done", "turns": 0, "durationMs": 1, "usage": {}}

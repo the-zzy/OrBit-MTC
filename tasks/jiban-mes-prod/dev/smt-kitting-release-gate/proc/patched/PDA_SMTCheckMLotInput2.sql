@@ -122,6 +122,7 @@ BEGIN
     SET @MachineNumber = UPPER(LTRIM(RTRIM(@MachineNumber)));
 
         -- ===== SMT 套料放行门禁 =====
+        /* 暂停新增的 SMT 套料换料门禁。
         -- 只在真正进入上料动作（界面已给站位）时判定；扫机台、扫批号等前置动作一律放行
         IF ISNULL(@SLotNO, '') <> ''
         BEGIN
@@ -146,6 +147,7 @@ BEGIN
                 RETURN -1;
             END;
         END;
+        */
         -- ===== 门禁结束 =====
     IF @I_OrBitUserName = 'SC1100'
         SELECT  @Locationid = SiteId

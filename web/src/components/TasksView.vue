@@ -1,13 +1,18 @@
 <script setup>
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import OperationStatus from './OperationStatus.vue'
 
 marked.setOptions({ gfm: true, breaks: false })
 
 const data = ref(null)
 const error = ref('')
 const picked = ref('')
+const loading = ref(false)
+const refreshed = ref(false)
+const readerClose = ref(null)
+let ticketTrigger
 
 const columns = computed(() =>
   (data.value?.statuses || []).map((status) => ({
@@ -32,19 +37,42 @@ function summary(text) {
 }
 
 async function load() {
+  if (loading.value) return
+  const refreshing = Boolean(data.value)
+  loading.value = true
+  refreshed.value = false
   error.value = ''
   try {
     const response = await fetch('/api/tasks')
     if (!response.ok) throw new Error(`接口 ${response.status}`)
     data.value = await response.json()
     if (picked.value && !selected.value) picked.value = ''
+    refreshed.value = refreshing
   } catch (err) {
     error.value = err instanceof Error ? err.message : '任务没有读出来'
+  } finally {
+    loading.value = false
   }
 }
 
+function closeTicket() {
+  picked.value = ''
+  ticketTrigger?.focus()
+}
+
+async function openTicket(id, event) {
+  if (picked.value === id) {
+    closeTicket()
+    return
+  }
+  ticketTrigger = event.currentTarget
+  picked.value = id
+  await nextTick()
+  readerClose.value?.focus()
+}
+
 function onKey(event) {
-  if (event.key === 'Escape' && picked.value) picked.value = ''
+  if (event.key === 'Escape' && picked.value) closeTicket()
 }
 
 onMounted(() => {
@@ -67,13 +95,14 @@ onUnmounted(() => {
           <template v-else>需求池</template>
         </p>
       </div>
-      <button type="button" class="refresh" @click="load">刷新</button>
+      <button type="button" class="refresh" :disabled="loading" @click="load">刷新</button>
     </header>
 
-    <p v-if="error" class="banner">{{ error }}</p>
-    <p v-else-if="!data" class="banner">正在读取…</p>
+    <OperationStatus v-if="error" state="error">任务读取失败 · {{ error }}</OperationStatus>
+    <OperationStatus v-else-if="loading" state="busy">{{ data ? '正在刷新任务…' : '正在读取任务…' }}</OperationStatus>
+    <OperationStatus v-else-if="refreshed" state="success">任务已刷新</OperationStatus>
 
-    <div v-else class="board">
+    <div v-if="data" class="board" :aria-busy="loading">
       <section v-for="column in columns" :key="column.status" class="col">
         <header>
           <h3>{{ column.status }}</h3>
@@ -84,9 +113,9 @@ onUnmounted(() => {
           :key="task.id"
           class="ticket"
           :class="{ on: picked === task.id }"
-          @click="picked = picked === task.id ? '' : task.id"
         >
-          <h4>{{ task.title }}</h4>
+          <h4><button type="button" class="ticket-open" :aria-expanded="picked === task.id"
+            @click="openTicket(task.id, $event)">{{ task.title }}</button></h4>
           <p class="meta">
             <span v-if="task.type">{{ task.type }}</span>
             <span v-if="task.library">{{ task.library }}</span>
@@ -98,10 +127,10 @@ onUnmounted(() => {
       </section>
     </div>
 
-    <div v-if="selected" class="backdrop" @click="picked = ''" />
+    <div v-if="selected" class="backdrop" @click="closeTicket" />
     <aside v-if="selected" class="reader">
       <div class="reader-bar">
-        <button type="button" class="back" @click="picked = ''">关闭</button>
+        <button ref="readerClose" type="button" class="back" @click="closeTicket">关闭</button>
         <code>{{ selected.path }}</code>
       </div>
       <article class="sheet" v-html="html" />
@@ -205,6 +234,7 @@ onUnmounted(() => {
 .col:nth-child(2) h3 { color: var(--t-496552); }
 
 .ticket {
+  position: relative;
   padding: 10px 12px;
   background: var(--s-fdfaf3);
   border: 1px solid var(--b-d4c6b4);
@@ -221,9 +251,23 @@ onUnmounted(() => {
 }
 
 .ticket.on {
-  outline: 2px solid var(--b-496552);
+  background: var(--s-e4d9c4);
+  outline: 2px solid var(--armor-accent);
   outline-offset: -2px;
 }
+
+.ticket-open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ticket-open::after { content: ""; position: absolute; inset: 0; }
+.ticket:has(.ticket-open:focus-visible) { outline: 2px solid var(--armor-accent); outline-offset: 2px; }
 
 .ticket h4 {
   margin: 0;

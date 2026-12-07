@@ -20,8 +20,8 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-test -All -Verify
 
 .EXAMPLE
-    # 正式库演练，不落库
-    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All -DryRun
+    # 生成正式库待审清单，仅准备实际 SQL 文件
+    powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1 -Env jiban-mes-prod -All -Prepare
 
 .EXAMPLE
     # 只装界面挂载（自动补装 Core 和 Table）
@@ -44,6 +44,10 @@ param(
     [switch]$Verify,
 
     [switch]$List,
+
+    [switch]$Prepare,
+
+    [string]$ReviewManifest,
 
     [switch]$DryRun
 )
@@ -203,23 +207,69 @@ foreach ($step in $steps) {
     $genSpecs += $out
     Write-Host "--- generate [$($step.Feature)] $($parts[1])"
 }
-if ($genSpecs.Count -gt 0) {
-    & $python -I (Join-Path $base 'config/gen_config.py') $Env @genSpecs
+if ($Prepare -and $ReviewManifest) { throw 'Choose Prepare or ReviewManifest.' }
+if ($Env -eq 'jiban-mes-prod' -and -not $Prepare -and -not $ReviewManifest) {
+    throw 'Production requires a review manifest. Run -Prepare first.'
+}
+if ($genSpecs.Count -gt 0 -and -not $ReviewManifest) {
+    & $python -I -X utf8 (Join-Path $base 'config/gen_config.py') $Env @genSpecs | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "generate failed" }
+}
+
+$files = @(
+    foreach ($step in $steps) {
+        $path = Join-Path $base $step.File
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "missing file: $path" }
+        [pscustomobject]@{ file = $step.File; sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash }
+    }
+)
+if ($Prepare) {
+    [pscustomobject]@{ environment = $Env; status = 'incomplete'; files = $files } | ConvertTo-Json -Depth 4
+    exit 0
+}
+if ($ReviewManifest) {
+    $review = Get-Content -LiteralPath $ReviewManifest -Encoding UTF8 -Raw | ConvertFrom-Json
+    if ($review.environment -cne $Env -or $review.status -cne 'passed' -or
+        $review.model -cne 'gpt-6.2-sol' -or -not $review.evidence -or
+        @($review.files).Count -ne $files.Count) {
+        throw 'Review manifest must match the target, model, passed status, evidence and step count.'
+    }
+    for ($i = 0; $i -lt $files.Count; $i++) {
+        if ($review.files[$i].file -cne $files[$i].file -or $review.files[$i].sha256 -ne $files[$i].sha256) {
+            throw "Review manifest mismatch at step $($i + 1): $($files[$i].file)"
+        }
+    }
 }
 
 # ------------------------------------------------------------------
 # 逐步执行
 # ------------------------------------------------------------------
-foreach ($step in $steps) {
-    $path = Join-Path $base $step.File
-    if (-not (Test-Path $path)) { throw "missing file: $path" }
-    Write-Host "--- [$($step.Feature)] $($step.File)"
-    $runnerArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $runner,
-                    '-Env', $Env, '-Action', 'put', '-File', $path)
-    if ($DryRun) { $runnerArgs += '-DryRun' }
-    & powershell @runnerArgs
-    if ($LASTEXITCODE -ne 0) { throw "step failed: $($step.File)" }
+$snapshot = Join-Path ([System.IO.Path]::GetTempPath()) ("orbit-smt-" + [guid]::NewGuid())
+try {
+    New-Item -ItemType Directory -Path $snapshot | Out-Null
+    for ($i = 0; $i -lt $steps.Count; $i++) {
+        $path = Join-Path $snapshot "$i.sql"
+        Copy-Item -LiteralPath (Join-Path $base $steps[$i].File) -Destination $path
+        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash -ne $files[$i].sha256) {
+            throw "SQL changed while preparing execution: $($steps[$i].File)"
+        }
+    }
+    for ($i = 0; $i -lt $steps.Count; $i++) {
+        $step = $steps[$i]
+        Write-Host "--- [$($step.Feature)] $($step.File) SHA256=$($files[$i].sha256)"
+        $runnerArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $runner,
+                        '-Env', $Env, '-Action', 'put', '-File', (Join-Path $snapshot "$i.sql"))
+        if ($DryRun) { $runnerArgs += '-DryRun' }
+        & powershell @runnerArgs
+        if ($LASTEXITCODE -ne 0) { throw "step failed: $($step.File)" }
+    }
+}
+finally {
+    for ($i = 0; $i -lt $steps.Count; $i++) {
+        $path = Join-Path $snapshot "$i.sql"
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
+    }
+    if (Test-Path -LiteralPath $snapshot) { Remove-Item -LiteralPath $snapshot }
 }
 
 # ------------------------------------------------------------------
@@ -227,7 +277,7 @@ foreach ($step in $steps) {
 # ------------------------------------------------------------------
 if ($Verify) {
     Write-Host "--- verify"
-    & $python -I (Join-Path $base 'config/verify.py') $Env ($resolved -join ',')
+    & $python -I -X utf8 (Join-Path $base 'config/verify.py') $Env ($resolved -join ',')
     if ($LASTEXITCODE -ne 0) { throw 'verify failed' }
 }
 

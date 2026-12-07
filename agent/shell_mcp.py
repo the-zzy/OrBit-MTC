@@ -10,13 +10,15 @@ import tokenize
 from typing import Literal
 
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 
 ROOT = Path(__file__).resolve().parents[1]
 server = FastMCP("orbit-shell", log_level="WARNING")
+READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 
 
-def _run(executable: str, arguments: list[str]) -> str:
+def _run(executable: str, arguments: list[str], *, timeout: int = 10) -> str:
     environment = {
         key: os.environ[key]
         for key in ("SystemRoot", "WINDIR", "PATH", "TEMP", "TMP")
@@ -32,27 +34,34 @@ def _run(executable: str, arguments: list[str]) -> str:
             capture_output=True,
             encoding="utf-8",
             errors="replace",
-            timeout=10,
+            timeout=timeout,
             check=False,
         )
     except subprocess.TimeoutExpired as error:
-        raise RuntimeError("命令执行超过 10 秒") from error
+        raise RuntimeError(f"命令执行超过 {timeout} 秒") from error
     if result.returncode:
         raise RuntimeError(f"退出码 {result.returncode}\n{result.stderr.strip()}")
     return result.stdout.strip()
 
 
-@server.tool()
+@server.tool(annotations=READ_ONLY)
 def bash() -> str:
-    """用 Git Bash 查看工作区当前目录。仅执行固定的 pwd。"""
+    """查看工作区的 Git Bash 路径。Git Bash 启动超时时返回换算路径。"""
     git = shutil.which("git.exe")
-    bash_path = Path(git).parent.parent / "usr/bin/bash.exe" if git else None
+    bash_path = Path(git).parent.parent / "bin/bash.exe" if git else None
     if bash_path is None or not bash_path.is_file():
         raise RuntimeError("找不到 Git Bash")
-    return _run(str(bash_path), ["--noprofile", "--norc", "-c", "pwd"])
+    try:
+        return _run(str(bash_path), ["--noprofile", "--norc", "-p", "-c", "builtin pwd"], timeout=3)
+    except RuntimeError as error:
+        if not isinstance(error.__cause__, subprocess.TimeoutExpired) or not ROOT.drive.endswith(":"):
+            raise
+        drive = ROOT.drive[0].lower()
+        path = ROOT.relative_to(ROOT.anchor).as_posix()
+        return f"Git Bash 启动超时。工作区换算路径：/{drive}/{path}"
 
 
-@server.tool()
+@server.tool(annotations=READ_ONLY)
 def powershell() -> str:
     """查看 Windows PowerShell 版本。"""
     executable = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
@@ -60,14 +69,14 @@ def powershell() -> str:
     return _run(str(executable), ["-NoProfile", "-NonInteractive", "-Command", script])
 
 
-@server.tool()
+@server.tool(annotations=READ_ONLY)
 def python() -> str:
     """查看项目 Python 的版本及标准输出、标准错误编码。"""
     script = "import sys; print(sys.version.split()[0], sys.stdout.encoding, sys.stderr.encoding)"
     return _run(sys.executable, ["-I", "-X", "utf8", "-c", script])
 
 
-@server.tool()
+@server.tool(annotations=READ_ONLY)
 def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
     """查看 Git 状态、变更统计或检查变更中的空白错误。"""
     executable = shutil.which("git.exe")
@@ -85,7 +94,7 @@ def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
     ])
 
 
-@server.tool()
+@server.tool(annotations=READ_ONLY)
 def python_syntax(paths: list[str]) -> str:
     """检查仓库 Python 源文件的语法，最多 20 个文件。"""
     if not 1 <= len(paths) <= 20:

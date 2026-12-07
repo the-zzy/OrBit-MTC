@@ -1,0 +1,74 @@
+.markdown { font-size: 13px; line-height: 1.55; }
+
+/* markdown 里的标题、表格、列表都走浏览器默认值的话，h2 会到 1.5em，
+   整段回复的标题比正文大一大截。这里统一压到正文的档次上。 */
+.markdown :deep(h1),
+.markdown :deep(h2),
+.markdown :deep(h3),
+.markdown :deep(h4) {
+  margin: 10px 0 4px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--t-3d342b);
+}
+.markdown :deep(h1) { font-size: 14.5px; }
+.markdown :deep(h2) { font-size: 13.5px; }
+.markdown :deep(h3) { font-size: 13px; }
+.markdown :deep(h4) { font-size: 12.5px; }
+.markdown :deep(h1:first-child),
+.markdown :deep(h2:first-child),
+.markdown :deep(h3:first-child) { margin-top: 0; }
+
+.markdown :deep(p) { margin: 4px 0; }
+.markdown :deep(ul),
+.markdown :deep(ol) { margin: 4px 0; padding-left: 20px; }
+.markdown :deep(li) { margin: 1px 0; }
+.markdown :deep(li > p) { margin: 1px 0; }
+.markdown :deep(blockquote) {
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--b-cfc4b2);
+  color: var(--t-6f6256);
+}
+.markdown :deep(code) {
+  padding: 1px 5px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 4px;
+  background: var(--s-f4efe5);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.markdown :deep(pre) {
+  margin: 6px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  border-radius: 6px;
+  background: var(--s-f4efe5);
+  overflow: auto;
+}
+.markdown :deep(pre code) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 11.5px;
+}
+.markdown :deep(a) { color: var(--t-6ba4ee); }
+.markdown :deep(table) {
+  margin: 6px 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.markdown :deep(th),
+.markdown :deep(td) {
+  padding: 4px 9px;
+  border: 1px solid var(--b-e0d6c6);
+  text-align: left;
+}
+.markdown :deep(th) {
+  background: var(--s-efe8db);
+  color: var(--t-3f5748);
+  font-weight: 650;
+  text-align: center;
+}
+.markdown :deep(hr) { margin: 12px 0; border: 0; border-top: 1px solid var(--b-e3d9c6); }

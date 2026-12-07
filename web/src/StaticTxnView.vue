@@ -26,7 +26,6 @@ const VIEWS = ['style', 'valueList', 'metaMethod']
 const showFieldText = ref(true)
 const showFieldName = ref(true)
 // 预览页使用工作台主题色；还原 MES 白色画布时改这里。
-const CUSTOM_CANVAS_BACKGROUND = '#f4efe4'
 const currentView = computed(() => VIEWS.includes(props.view) ? props.view : 'style')
 const isMobile = computed(() => props.doc.kind === '移动事务对象' || props.doc.channel === 'OrDroid')
 const objects = computed(() => {
@@ -133,7 +132,6 @@ function customCanvasStyle(group) {
   return {
     width: `${right + 30}px`,
     height: `${bottom + 30}px`,
-    background: CUSTOM_CANVAS_BACKGROUND,
   }
 }
 
@@ -943,7 +941,33 @@ button.object-path.on { background: var(--s-3d342b); color: var(--t-f4efe4); }
 .group-meta { color: var(--t-8a7c6b); font-size: 12px; }
 .field-grid { display: grid; gap: 10px 14px; padding: 12px; }
 .field-control { display: contents; }
-.custom-canvas { position: relative; display: block; padding: 0; }
+.custom-canvas {
+  /* PageStyle colors are authored for a light canvas. Keep its fallback colors light too. */
+  --s-f4efe4: #f4efe4;
+  --s-f6efe2: #f6efe2;
+  --s-efe4cf: #efe4cf;
+  --s-ffffff: #ffffff;
+  --b-c7b89f: #c7b89f;
+  --b-a8946f: #a8946f;
+  --b-b8c4cc: #b8c4cc;
+  --t-3d342b: #3d342b;
+  --t-8a7b6a: #6f6256;
+  --t-f4efe4: #f4efe4;
+  --t-a9bfd2: #a9bfd2;
+  --t-34556f: #34556f;
+  --t-ece9e2: #ece9e2;
+  --t-c8c2b8: #c8c2b8;
+  --t-777168: #777168;
+  --t-fff5df: #fff5df;
+  --t-d6a24a: #d6a24a;
+  --t-805414: #805414;
+  --t-3f7a34: #3f7a34;
+  color-scheme: light;
+  position: relative;
+  display: block;
+  padding: 0;
+  background: var(--s-f4efe4);
+}
 .custom-canvas .field.custom { display: contents; }
 .custom-canvas .field-label { position: absolute; flex-wrap: nowrap; align-items: center; white-space: nowrap; }
 .custom-canvas .field-label em,
@@ -966,7 +990,7 @@ button.object-path.on { background: var(--s-3d342b); color: var(--t-f4efe4); }
     var(--field-border) 28px
   );
 }
-.custom-canvas .grid-preview { height: 100%; }
+.custom-canvas .grid-preview { height: 100%; background-color: #fffdf8; }
 .custom-canvas .picture-preview { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: 1px solid var(--b-b8c4cc); color: var(--t-8a7b6a); background: var(--s-ffffff); font-size: 12px; }
 .custom-canvas .method-separator { display: none; }
 .custom-canvas .custom-method { position: absolute; }

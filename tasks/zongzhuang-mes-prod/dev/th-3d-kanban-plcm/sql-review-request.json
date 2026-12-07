@@ -1,0 +1,101 @@
+{
+  "requestType": "sql_review",
+  "title": "总装 TPDD 温湿度插件：新增 PLC 平台类型与 5 台 PLCM 设备，PLC 温湿度历史落插件明细表",
+  "taskDir": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm",
+  "reviewBasis": "E:\\OrBitMES\\plans\\sql-file-review.md",
+  "reviewModel": "gpt-6.2-sol",
+  "reviewSession": {
+    "mode": "read_only",
+    "connectsToBusinessDb": false,
+    "note": "审查会话不连业务库、不执行发布脚本；库内证据已在 SQL-REVIEW-INPUT.md 里摘录。"
+  },
+  "environments": {
+    "target": {
+      "role": "正式环境",
+      "mcp": "zongzhuang-mes-prod",
+      "host": "172.16.8.31",
+      "database": "OrBitXIZC",
+      "account": "Zhuozy"
+    },
+    "test": {
+      "role": "测试环境",
+      "mcp": "zongzhuang-mes-test",
+      "host": "172.16.9.112",
+      "database": "TV",
+      "account": "AIAssistant"
+    }
+  },
+  "publishFiles": [
+    {
+      "order": 1,
+      "path": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-THPlatform_ViewList.sql",
+      "purpose": "台账「数据来源平台」下拉新增 'PLC'",
+      "expectedRows": "1 个过程，VALUES 加 1 行",
+      "sha256": null
+    },
+    {
+      "order": 2,
+      "path": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-UserCode-plc-device-type.sql",
+      "purpose": "dbo.UserCode 新增供应商设备类型 'PLCM 温湿度'",
+      "expectedRows": "1 行 INSERT",
+      "sha256": null
+    },
+    {
+      "order": 3,
+      "path": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-tpdd-register-plc-devices.sql",
+      "purpose": "台账新增 5 台 PLCM 设备",
+      "expectedRows": "5 行 INSERT",
+      "sha256": null
+    },
+    {
+      "order": 4,
+      "path": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-APIBP_PLCEnvPull.sql",
+      "purpose": "新建过程 dbo.APIBP_PLCEnvPull：取 PLC 温湿度 → 幂等写插件明细表 → 阈值告警 → 回写台账",
+      "expectedRows": "新过程",
+      "sha256": null
+    },
+    {
+      "order": 5,
+      "path": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-Interface_PLC_ValueSetAndGet.sql",
+      "purpose": "核心采集过程新增一段调用 APIBP_PLCEnvPull（无调度，靠采集回传驱动）",
+      "expectedRows": "整过程 ALTER，新增段约 25 行",
+      "risk": "highest",
+      "sha256": null
+    }
+  ],
+  "verifyFiles": [
+    "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-verify-tpdd-plc.sql"
+  ],
+  "rollbackFiles": [
+    "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-Interface_PLC_ValueSetAndGet-restore.sql",
+    "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\sql\\02-tpdd-register-plc-devices-rollback.sql"
+  ],
+  "evidencePack": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\SQL-REVIEW-INPUT.md",
+  "reviewRecord": "E:\\OrBitMES\\tasks\\zongzhuang-mes-prod\\dev\\th-3d-kanban-plcm\\SQL-REVIEW.md",
+  "executionOrder": [
+    "02-THPlatform_ViewList.sql",
+    "02-UserCode-plc-device-type.sql",
+    "02-tpdd-register-plc-devices.sql",
+    "02-APIBP_PLCEnvPull.sql",
+    "02-Interface_PLC_ValueSetAndGet.sql",
+    "02-verify-tpdd-plc.sql"
+  ],
+  "verification": {
+    "readOnlyChecks": "done",
+    "readOnlyCheckNote": "2026-12-07 只读核对：台账 6 行、明细表 5 个 SN 共 7377 行、唯一索引 (sn, RecordDate)、PK 序列与 Fn_GetObjectPKId 存在、THPlatform_ViewList 与 THSupplierDeviceType_ViewList 现状、UserCode 父节点 URC1000003T0、核心过程旧定义逐段核对。",
+    "syntaxCheck": "not_done",
+    "syntaxCheckCommand": "scripts/validate_sql_parse.ps1 -SqlFile <文件> -EnvName zongzhuang-mes-test（含 GO 的文件需能按批处理的执行器在测试环境跑）",
+    "testEnvBehavior": "not_done",
+    "sha256": "not_done",
+    "sha256Command": "Get-FileHash -Algorithm SHA256 -LiteralPath <文件>"
+  },
+  "focusAreas": [
+    "核心过程新增段的失败隔离与调用顺序",
+    "APIBP_PLCEnvPull 幂等性与「缺值行会持续新增」",
+    "PLC_ReadAndWriteItemLog ÷10 与 ×10 还原的位置",
+    "缺值默认 0 + warning 标「缺值」是否与既有 NULLIF('-999.0') 口径冲突",
+    "新增 Platform='PLC' 对既有 1weilian / quectel 拉取无影响",
+    "台账 5 行的 Floor/LocationNo/Location 是否满足看板挂点规则"
+  ],
+  "status": "ready_for_review"
+}

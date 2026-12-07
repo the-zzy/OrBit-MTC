@@ -288,7 +288,7 @@ defineExpose({
         >{{ functionPulling ? '正在拉取…' : '拉取插件' }}</button>
       </span>
     </div>
-    <div ref="ledger" class="ledger">
+    <div ref="ledger" class="ledger data-pane" tabindex="0" role="region" aria-label="功能列表">
       <table>
         <thead>
           <tr>
@@ -306,7 +306,8 @@ defineExpose({
           >
             <td v-if="showingTypes">{{ kindLabel(functionKind(row)) }}</td>
             <td class="cmd">{{ row.c }}</td>
-            <td>{{ row.n }}</td>
+            <td><button type="button" class="data-open" @click.stop="emit('open', row)"
+              @dblclick.stop>{{ row.n || row.c }}</button></td>
             <td class="cmd">
               <div v-for="(name, objectIndex) in String(row.o || '').split(' / ')" :key="objectIndex">
                 {{ objectIndex === 0 ? [name, row.n].filter(Boolean).join(' ') : name }}

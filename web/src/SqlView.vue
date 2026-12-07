@@ -6,6 +6,7 @@ import { Compartment, EditorSelection, EditorState } from '@codemirror/state'
 import { drawSelection, EditorView, keymap, lineNumbers, ViewPlugin } from '@codemirror/view'
 import { tags } from '@lezer/highlight'
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
+import OperationStatus from './components/OperationStatus.vue'
 
 const props = defineProps({
   name: { type: String, required: true },
@@ -474,7 +475,10 @@ function loadFont() {
         </button>
       </div>
     </header>
-    <p v-if="parseMessage" class="parse-result" :class="parseState" role="status">{{ parseMessage }}</p>
+    <OperationStatus v-if="parseMessage" class="parse-result"
+      :state="parseState === 'checking' ? 'busy' : parseState === 'ok' ? 'success' : 'error'">
+      {{ parseMessage }}
+    </OperationStatus>
     <div ref="host" class="host"></div>
   </div>
   <Teleport to="body">
@@ -591,8 +595,6 @@ header {
   overflow-wrap: anywhere;
 }
 
-.parse-result.ok { color: var(--t-28623c); }
-.parse-result.error { color: var(--t-a33e35); }
 
 .size {
   font-variant-numeric: tabular-nums;

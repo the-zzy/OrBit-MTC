@@ -33,17 +33,17 @@
     <article aria-live="polite" aria-labelledby="device-title">
       <h2 id="device-title"></h2>
       <dl id="readings"></dl>
-      <p>趋势待核实温湿度历史数据源。</p>
+      <p>趋势待核实温湿度历史数据源：只有 SZ4F8-1M 开了 D12/D14 历史日志（约 5 分钟一条，日志原始值需 ×10 才是 °C / %RH）。</p>
     </article>
   </div>
 </main>
 <script>
   const devices = [
-    { floor: 3, id: '3007667', center: 'Z301', temperature: '24.79', humidity: '58.61', updated: '2026-09-30 08:00:03' },
-    { floor: 4, id: 'SZ4F1M', center: 'Z411', temperature: '23.55', humidity: '52.24', updated: '2026-03-16 18:17:41' },
-    { floor: 4, id: 'SZ4F8-1M', center: 'Z408', temperature: '20.12', humidity: '63.56', updated: '2026-11-25 19:00:06' },
-    { floor: 5, id: 'SZ5F1M', center: 'Z508', temperature: '20.54', humidity: '65.18', updated: '2026-12-01 19:00:04' },
-    { floor: 5, id: 'SZ5F7M', center: 'Z507', temperature: '23.17', humidity: '65.63', updated: '2025-12-05 10:23:31' }
+    { floor: 3, id: '3007667', center: 'Z301', temperature: '24.79', humidity: '58.61', updated: '2026-09-30 08:00:03', history: false },
+    { floor: 4, id: 'SZ4F1M', center: 'Z411', temperature: '23.55', humidity: '52.24', updated: '2026-03-16 18:17:41', history: false },
+    { floor: 4, id: 'SZ4F8-1M', center: 'Z408', temperature: '20.12', humidity: '63.56', updated: '2026-11-25 19:00:06', history: true },
+    { floor: 5, id: 'SZ5F1M', center: 'Z508', temperature: '19.55', humidity: '68.03', updated: '2026-12-05 13:59:58', history: false },
+    { floor: 5, id: 'SZ5F7M', center: 'Z507', temperature: '23.17', humidity: '65.63', updated: '2025-12-05 10:23:31', history: false }
   ];
   const floors = document.querySelector('#floors');
   const title = document.querySelector('#device-title');
@@ -59,7 +59,8 @@
       ['工作中心', device.center], ['设备类型', 'PLC'],
       ['温度 · D12', device.temperature + ' °C'], ['湿度 · D14', device.humidity + ' %RH'],
       ['最后更新时间', device.updated],
-      ['更新状态', device.updated >= '2026-11-28' ? '快照日前七个自然日内更新' : '距快照日超过六天']
+      ['更新状态', device.updated >= '2026-11-28' ? '快照日前七个自然日内更新' : '距快照日超过六天'],
+      ['历史日志', device.history ? '已开 D12/D14 历史，可做趋势与涨幅' : '未开历史，只有实时值']
     ];
     readings.replaceChildren();
     for (const [label, value] of rows) {

@@ -147,6 +147,9 @@ EXEC dbo.CreateOrDriodPluginDoMethod
 
 命令占用时停下换命令，不覆盖原行。重复会 `NamingConflicts`。
 
+**`PluginDescription` 惯例**：放**对象名**（`TPCK`→`ToolingPrepCheck`、`DJHQ`→`DianJianHstoryQuery`、`QUMR`→`MOLotOnRecord`），不是按钮名拼接。`PluginName` 放中文显示名。
+
+
 ### 3.1 插件名的中英文（客户端「插件多语言翻译」区）
 
 客户端插件管理页底部那个「插件多语言翻译」区，读的是 `SysText` 里
@@ -168,6 +171,16 @@ LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule
 拿不准就 `procedure` 读一次 `SysPluginMainView` 确认，别猜。
 
 **发布插件时这一行必须一起写**，否则客户端那一区整片空白。
+
+⚠️ **客户端插件管理页的栏位名是反直觉的**（元对象 `SysPlugIn`，字段组 `MFG100000046`）：
+
+| 客户端栏位 | 实际字段 |
+|---|---|
+| **插件名** | `PluginCommand`（5 位命令码） |
+| **插件编号** | `PluginName`（中文名） |
+
+截图里「插件名」那栏显示的是命令码。看图时先分清这两栏，别把 `PluginName` 当成命令。
+
 
 踩坑记录（同一个功能连错三版）：
 

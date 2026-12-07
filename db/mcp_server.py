@@ -12,6 +12,7 @@ from typing import Any
 
 import pymssql
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "db" / "catalog"
@@ -108,7 +109,7 @@ def validate_procedure(name: str) -> str:
 class MesDatabase:
     """连接不跨调用复用，避免失效连接污染后续对话。"""
 
-    def __init__(self, source: str):
+    def __init__(self, source: str, *, read_only: bool = False):
         if not SOURCE_PATTERN.fullmatch(source):
             raise ValueError("数据源名称不合法")
         catalog_path = CATALOG / source
@@ -128,6 +129,8 @@ class MesDatabase:
             for item in self.catalog.get("TOOLS", "").split(",")
             if item.strip()
         }
+        if read_only:
+            self.tools.discard("execute")
 
     def allows(self, tool: str) -> bool:
         return tool in self.tools
@@ -291,23 +294,24 @@ class MesDatabase:
 
 
 def create_server(database: MesDatabase) -> FastMCP:
+    read_only = ToolAnnotations(readOnlyHint=True)
     server = FastMCP(database.source, log_level="WARNING")
 
     if database.allows("query"):
-        @server.tool(description=f"在 {database.scope} 执行一条只读 SELECT 查询，支持 CTE；默认最多返回 200 行，单个值超过 4000 字符会截断并标注。")
+        @server.tool(description=f"在 {database.scope} 执行一条只读 SELECT 查询，支持 CTE；默认最多返回 200 行，单个值超过 4000 字符会截断并标注。", annotations=read_only)
         def query(sql: str, limit: int = 200) -> dict:
             return database.query(sql, limit)
 
-        @server.tool(description=f"列出 {database.scope} 的表名和行数；prefix 只做前缀过滤，按行数从大到小返回。")
+        @server.tool(description=f"列出 {database.scope} 的表名和行数；prefix 只做前缀过滤，按行数从大到小返回。", annotations=read_only)
         def list_tables(prefix: str = "", limit: int = 200) -> dict:
             return database.list_tables(prefix, limit)
 
-        @server.tool(description=f"查看 {database.scope} 一张表的字段、类型、可空、默认值和主键。name 写成 表名 或 dbo.表名。")
+        @server.tool(description=f"查看 {database.scope} 一张表的字段、类型、可空、默认值和主键。name 写成 表名 或 dbo.表名。", annotations=read_only)
         def describe_table(name: str) -> dict:
             return database.describe_table(name)
 
     if database.allows("procedure"):
-        @server.tool(description=f"查看 {database.scope} 中一个存储过程的完整定义。name 可写为 名称 或 dbo.名称。")
+        @server.tool(description=f"查看 {database.scope} 中一个存储过程的完整定义。name 可写为 名称 或 dbo.名称。", annotations=read_only)
         def procedure(name: str) -> dict:
             return database.procedure(name)
 
@@ -323,8 +327,9 @@ def main() -> None:
     sources = sorted(path.name for path in CATALOG.iterdir() if path.is_file() and SOURCE_PATTERN.fullmatch(path.name))
     parser = argparse.ArgumentParser(description="OrBit 单库 MCP 服务")
     parser.add_argument("--source", required=True, choices=sources)
+    parser.add_argument("--read-only", action="store_true")
     args = parser.parse_args()
-    create_server(MesDatabase(args.source)).run(transport="stdio")
+    create_server(MesDatabase(args.source, read_only=args.read_only)).run(transport="stdio")
 
 
 if __name__ == "__main__":

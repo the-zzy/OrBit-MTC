@@ -2,7 +2,7 @@ import { ref, watch } from 'vue'
 
 const KEY = 'orbit.theme'
 const stored = localStorage.getItem(KEY)
-const dark = ref(stored === 'dark')
+const dark = ref(stored !== 'light')
 
 function apply() {
   document.documentElement.classList.toggle('theme-dark', dark.value)

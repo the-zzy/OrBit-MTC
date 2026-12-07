@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import AgentMessage from './AgentMessage.vue'
+import OperationStatus from './OperationStatus.vue'
 import DeploymentReview from './DeploymentReview.vue'
 import PlanCard from './PlanCard.vue'
 import { useAgentChat, MAX_CONVERSATIONS } from '../composables/useAgentChat'
@@ -21,7 +22,7 @@ const chat = useAgentChat({
   getContext: () => props.getContext(),
   onPlan: (next) => planState.adopt(next),
 })
-const { messages, sending, error, status, mode, source, runningCount, isRunning, openStates } = chat
+const { messages, sending, error, status, mode, modes: modeTabs, source, runningCount, isRunning, openStates } = chat
 const maxSlots = MAX_CONVERSATIONS
 
 const conversations = ref([])
@@ -47,12 +48,6 @@ function openDeploymentReview() {
   draft.value = ''
   deploymentReview.value?.show()
 }
-
-const MODE_TABS = [
-  { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
-  { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
-  { id: 'admin', label: '管理员开发', note: 'Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。' },
-]
 
 // 权限面板的图标：计划=清单，开发=代码括号，管理员开发=闪电。
 const PERM_ICONS = {
@@ -90,12 +85,7 @@ const chatList = computed(() => [
 ])
 const railList = computed(() => (archivedView.value ? archived.value : chatList.value))
 const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史对话'))
-const modeTabs = computed(() => {
-  const available = status.value.modes || []
-  if (!available.length) return MODE_TABS
-  return MODE_TABS.filter((tab) => available.some((item) => item.id === tab.id))
-})
-const currentMode = computed(() => modeTabs.value.find((item) => item.id === mode.value) || MODE_TABS[0])
+const currentMode = computed(() => modeTabs.value.find((item) => item.id === mode.value) || modeTabs.value[0])
 const permOpen = ref(false)
 const serverOptions = computed(() => status.value.libraries || [])
 const quota = ref({ provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: '' })
@@ -924,8 +914,8 @@ onMounted(async () => {
         </div>
         <div v-else-if="!messages.length" class="welcome">
           <template v-if="isAdminDev">
-            <h3>管理员开发</h3>
-            <p>Claude 可读写项目文件，Codex 可根据对话和附件提供建议。此档位禁止运行命令、执行 SQL 和修改数据库中的存储过程。</p>
+            <h3>自动权限</h3>
+            <p>Claude 可读写项目文件。Claude 和 Codex 均可查询已接入数据库的数据、表结构和存储过程定义。</p>
             <div class="suggestions">
               <button type="button" @click="ask('按管理员开发，先看一下 server/ 和 web/ 现在的结构')">改工作台</button>
               <button type="button" @click="ask('按管理员开发，检查 .claude/skills 里哪些技能需要更新')">优化技能</button>
@@ -1002,7 +992,8 @@ onMounted(async () => {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
       </button>
 
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <OperationStatus v-if="error" class="request-status" state="error">{{ error }}</OperationStatus>
+      <OperationStatus v-else-if="sending" class="request-status" state="busy">助手正在处理请求…</OperationStatus>
       <p v-if="compacting || compactNotice" class="compact-status" role="status">{{ compacting ? '正在压缩上下文…' : compactNotice }}</p>
 
       <div v-if="messages.length && !pickedLibrary && needsLibrary" class="resume-lib">
@@ -1017,12 +1008,12 @@ onMounted(async () => {
         </button>
       </div>
 
-      <DeploymentReview v-if="status.admin === true" :key="activeId" ref="deploymentReview" :source="source" :preview="deploymentMentionOpen" />
+      <DeploymentReview v-if="status.admin === true" :key="activeId" ref="deploymentReview" :conversation="activeId" />
       <div class="composer">
         <div v-if="deploymentMentionOpen" class="slash" aria-label="@ 候选">
           <button type="button" class="on" @mousedown.prevent @click="openDeploymentReview">
             <strong>{{ deploymentMention }}</strong>
-            <span>交给 GPT‑6.2 Sol 审查 SQL</span>
+            <span>查看 Agent 提交的发布记录</span>
           </button>
         </div>
         <div v-if="slashOpen" class="slash" role="listbox" aria-label="命令">
@@ -1539,7 +1530,7 @@ onMounted(async () => {
   .working::before { animation: none; }
 }
 
-.error { margin: 0; padding: 8px 16px; color: var(--t-8a3b32); font-size: 12.5px; }
+.request-status { padding: 8px 16px; }
 .compact-status { margin: 0; padding: 8px 16px; color: var(--t-8a7d6f); font-size: 12.5px; }
 
 .resume-lib {

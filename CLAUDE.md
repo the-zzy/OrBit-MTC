@@ -43,6 +43,8 @@
 
 要一次跑完整条链、让子代理并行干活时用工作流：`/ops-flow`、`/dev-flow`（`.claude/workflows/*.js`）。工作流和技能共用 `/` 命名空间，所以带 `-flow` 后缀，别改成和技能同名。
 
+需要需求 AI、实施 AI 和审核 AI 用队友消息协作时，从 PowerShell 运行 `.\scripts\start-mes-team.ps1`，然后在打开的 Claude Code CLI 输入 `/mes-team <任务描述或任务目录>`。需求 AI 主动发送送审请求，审核 AI 从独立会话回复。可在 CLI 队友面板选中角色查看原始消息。
+
 ## 规则
 
 规则在 `.claude/rules/`，比 CLAUDE.md 更细，出事前先看对应那份。

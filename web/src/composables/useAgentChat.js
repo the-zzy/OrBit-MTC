@@ -1,9 +1,9 @@
 import { computed, reactive, ref } from 'vue'
 
 const MODE_FALLBACK = [
-  { id: 'plan', label: '计划', note: '普通用户用：收集任务、查清事实、出计划，只读' },
-  { id: 'dev', label: '开发', note: 'MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库' },
-  { id: 'admin', label: '管理员开发', note: 'Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。' },
+  { id: 'plan', label: '自动 · 计划', note: '自动处理可用的只读操作，查清事实并生成计划。' },
+  { id: 'admin', label: '自动', note: '自动处理允许的操作，数据库工具只读。' },
+  { id: 'dev', label: '完全权限', note: '自动批准开发工具，按项目规则执行。' },
 ]
 
 // 同时最多跑几段对话。服务端也是这个数（agent/runner.py 里的信号量）。
@@ -273,7 +273,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         status.value = await response.json()
         const ids = (status.value.modes || []).map((item) => item.id)
         if (status.value.admin === false && ids.includes('plan')) defaultMode = 'plan'
-        else if (status.value.admin && ids.includes('dev')) defaultMode = 'dev'
+        else if (status.value.admin && ids.includes('admin')) defaultMode = 'admin'
         else if (ids.length) defaultMode = ids[0]
         // 已经选好的档位不覆盖：管理员切到「管理员开发」后刷新不能被打回「开发」。
         const state = activeState()

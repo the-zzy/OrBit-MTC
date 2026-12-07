@@ -17,6 +17,8 @@ import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
+from agent import codex_rpc
+
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / "secrets" / "llm.env"
 MCP_FILE = ROOT / ".mcp.json"
@@ -47,26 +49,26 @@ def reasoning_efforts(model: str) -> tuple[str, ...]:
 # 普通用户只有计划；开发和管理员开发只有管理员能用。
 MODES = {
     "plan": {
-        "label": "计划",
-        "note": "普通用户用：收集任务、查清事实、出计划，只读",
+        "label": "自动 · 计划",
+        "note": "自动处理可用的只读操作，查清事实并生成计划。",
     },
     "dev": {
-        "label": "开发",
-        "note": "MES 开发档：只走 ops / dev 两个大模块，可改文件、执行命令、写库",
+        "label": "完全权限",
+        "note": "自动批准开发工具。按项目规则修改文件、验证交付物和执行数据库操作。",
     },
     "admin": {
-        "label": "管理员开发",
-        "note": "Claude 可读写项目文件，Codex 可根据对话和附件提供建议。禁止执行命令和 SQL。",
+        "label": "自动",
+        "note": "自动处理允许的操作，数据库工具只读。",
     },
 }
 ALLOWED_MODES = ("plan",)
-ADMIN_MODES = ("dev", "admin")
+ADMIN_MODES = ("admin", "dev")
 
 # 每档权限对应的 CLI 权限模式。
 PERMISSION_MODE = {
-    "plan": "default",
+    "plan": "plan",
     "dev": "bypassPermissions",
-    "admin": "acceptEdits",
+    "admin": "auto",
 }
 
 READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite", "Skill", "Task"]
@@ -77,6 +79,7 @@ SHELL_TOOLS = [
 ]
 SHELL_PYTHON = ROOT / ".venv/Scripts/python.exe"
 SHELL_SERVER = ROOT / "agent/shell_mcp.py"
+DB_SERVER = ROOT / "db/mcp_server.py"
 # 凭据永远不读进对话：这一条在任何权限档位下都生效，包括开发和管理员开发。
 DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)", "Bash", "PowerShell"]
 # 计划档是只读的：写文件、执行命令、联网、跑工作流都不给。
@@ -193,22 +196,29 @@ def server_names() -> list[str]:
     return _mcp_servers()
 
 
-def _scoped_mcp_config(sources: list[str] | None) -> Path:
+def _database_mcp_servers(sources: list[str] | None, *, read_only: bool) -> dict:
+    return {
+        name: {
+            "command": str(SHELL_PYTHON),
+            "args": ["-I", "-X", "utf8", str(DB_SERVER), "--source", name]
+            + (["--read-only"] if read_only or name.endswith("-prod") else []),
+        }
+        for name in _mcp_servers() if sources is None or name in sources
+    }
+
+
+def _query_mcp_servers(sources: list[str] | None) -> dict:
+    return _database_mcp_servers(sources, read_only=True)
+
+
+def _scoped_mcp_config(sources: list[str] | None, *, read_only: bool = False) -> Path:
     """只加载选定的数据源和工作台命令工具。"""
-    all_servers = _mcp_servers()
-    chosen = [name for name in all_servers if not sources or name in sources]
-    if not chosen:
-        raise AgentError("没有可用的库")
-    try:
-        data = json.loads(MCP_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise AgentError("读不到 .mcp.json") from error
-    servers = data.get("mcpServers") or {}
-    scoped = {name: servers[name] for name in chosen if name in servers}
+    scoped = _database_mcp_servers(sources, read_only=read_only)
     if not scoped:
         raise AgentError("没有可用的库")
     VAR.mkdir(parents=True, exist_ok=True)
-    path = VAR / f"mcp-{'-'.join(scoped)}.json"
+    suffix = "-read-only" if read_only else ""
+    path = VAR / f"mcp-{'-'.join(scoped)}{suffix}.json"
     scoped["orbit-shell"] = {
         "type": "stdio",
         "command": str(SHELL_PYTHON),
@@ -255,17 +265,17 @@ def describe(admin: bool = False) -> dict:
 
 
 def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
-    if mode == "admin":
-        return ADMIN_FILE_TOOLS.copy()
     full = mode == "dev"
-    base = FULL_TOOLS if full else READ_TOOLS
-    tools = [*base, *SHELL_TOOLS]
+    if mode == "admin":
+        tools = ADMIN_FILE_TOOLS.copy()
+    else:
+        base = FULL_TOOLS if full else READ_TOOLS
+        tools = [*base, *SHELL_TOOLS]
     for server in sources or _mcp_servers():
         tools.append(f"mcp__{server}__query")
-        if not full:
-            for extra in ("procedure", "list_tables", "describe_table"):
-                tools.append(f"mcp__{server}__{extra}")
-        else:
+        for extra in ("procedure", "list_tables", "describe_table"):
+            tools.append(f"mcp__{server}__{extra}")
+        if full and not server.endswith("-prod"):
             tools.append(f"mcp__{server}__execute")
     return tools
 
@@ -306,7 +316,15 @@ def _build_env(model: str = "") -> dict[str, str]:
     return env
 
 
-def _command(mode: str, session_id: str, sources: list[str] | None = None, model: str = "") -> list[str]:
+def _deployment_config(deployment: tuple[int, str]) -> dict:
+    port, token = deployment
+    return {"command": str(SHELL_PYTHON), "args": [
+        "-I", "-X", "utf8", str(ROOT / "agent/deployment_mcp.py"), str(port), token,
+    ]}
+
+
+def _command(mode: str, session_id: str, sources: list[str] | None = None, model: str = "",
+             deployment: tuple[int, str] | None = None) -> list[str]:
     cli = _cli_path()
     if not cli:
         raise AgentError("找不到 claude 命令")
@@ -325,20 +343,33 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
         str(_max_turns()),
         "--permission-mode",
         PERMISSION_MODE.get(mode, "default"),
+        "--permission-prompts", "none",
     ]
     # --tools 控制可见的内置工具，--allowedTools 只是授权规则。
+    scoped = None
+    if deployment and mode in ("dev", "admin"):
+        scoped = _database_mcp_servers(sources, read_only=mode == "admin")
+        scoped["orbit-deployment"] = _deployment_config(deployment)
+        if mode == "dev":
+            scoped["orbit-shell"] = {
+                "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
+            }
     if mode == "admin":
         args += [
             "--restricted", "--bare", "--strict-mcp-config",
-            "--mcp-config", '{"mcpServers":{}}',
+            "--mcp-config", json.dumps({"mcpServers": scoped or _query_mcp_servers(sources)}),
             "--settings", '{"disableAllHooks":true}',
         ]
         builtin_tools = ADMIN_FILE_TOOLS
     else:
-        args += ["--mcp-config", str(_scoped_mcp_config(sources)), "--strict-mcp-config"]
+        config = json.dumps({"mcpServers": scoped}) if scoped else str(_scoped_mcp_config(sources, read_only=mode == "plan"))
+        args += ["--mcp-config", config, "--strict-mcp-config"]
         builtin_tools = FULL_TOOLS if mode == "dev" else READ_TOOLS
     args += ["--tools", ",".join(builtin_tools)]
-    args += ["--allowedTools", ",".join(_allowed_tools(mode, sources))]
+    tools = _allowed_tools(mode, sources)
+    if scoped:
+        tools.extend(("mcp__orbit-deployment__submit_sql_review", "mcp__orbit-deployment__get_sql_review_result"))
+    args += ["--allowedTools", ",".join(tools)]
     denied = DENY_ALWAYS.copy()
     if mode == "plan":
         denied += PLAN_DENY + PLAN_DENY_AGENTS
@@ -573,6 +604,9 @@ def stream(
     resume_fallback: Callable[[], str] | None = None,
     images: tuple[str, ...] = (),
     reasoning_effort: str = "",
+    conversation_id: str = "",
+    conversation_source: str = "",
+    deployment: tuple[int, str] | None = None,
 ) -> Iterator[dict]:
     """跑一个回合，逐条产出事件。
 
@@ -600,10 +634,19 @@ def stream(
     if not _run_slots.acquire(timeout=LOCK_WAIT_SECONDS):
         raise AgentError(f"同时最多跑 {MAX_CONCURRENT_TURNS} 段对话，请等一段跑完")
     try:
+        if deployment:
+            prompt += ("\n\n用户要求审查 SQL 时，用 orbit-deployment 的 submit_sql_review 传本地文件路径、预期结果和修复的存储过程。"
+                       "仅在用户明确要求上线时提交 deploy=true 和验证证据。"
+                       "返回中没有 review 时，用同一个 id 调用 get_sql_review_result，拿到审查结论后向用户转述。")
         if model in CODEX_MODELS:
-            yield from _run_codex(prompt, trace_id, images, model, reasoning_effort, mode, session_id)
+            yield from _run_codex(
+                prompt, trace_id, images, model, reasoning_effort, mode, session_id, sources,
+                conversation_id=conversation_id, conversation_source=conversation_source, deployment=deployment,
+            )
             return
         options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
+        if deployment:
+            options["deployment"] = deployment
         pending: list[dict] = []
         produced = False
         for event in _run_once(prompt, mode, session_id, sources, model, trace_id, **options):
@@ -636,6 +679,8 @@ def stream(
 
 def _codex_environment(isolated: bool) -> dict[str, str]:
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    if not env.get("CODEX_HOME"):
+        env["CODEX_HOME"] = str(Path.home() / ".codex")
     if os.name == "nt" and not isolated:
         git = shutil.which("git.exe")
         if git:
@@ -655,7 +700,9 @@ def _decode_codex_stderr(data: bytes) -> str:
 
 def _run_codex(
     prompt: str, trace_id: str, images: tuple[str, ...], model: str, reasoning_effort: str,
-    mode: str, session_id: str = "",
+    mode: str, session_id: str = "", sources: list[str] | None = None, *,
+    conversation_id: str = "", conversation_source: str = "",
+    deployment: tuple[int, str] | None = None,
 ) -> Iterator[dict]:
     cli = _codex_path()
     if not cli:
@@ -663,35 +710,72 @@ def _run_codex(
     isolated = mode in ("plan", "admin")
     sandbox = "read-only" if isolated else "danger-full-access"
     command = [
-        cli, "-a", "never", "exec", "--json", "--ignore-user-config",
+        cli, "-a", "on-request" if isolated else "never", "exec", "--json", "--ignore-user-config",
         "--sandbox", sandbox, "--color", "never", "--model", CODEX_MODELS[model],
         "-c", 'model_reasoning_summary="auto"',
         "--disable", "shell_tool", "--disable", "unified_exec",
     ]
+    mcp_servers = _database_mcp_servers(sources, read_only=isolated)
+    if deployment and mode in ("dev", "admin"):
+        mcp_servers["orbit-deployment"] = _deployment_config(deployment)
+    if conversation_id:
+        mcp_servers["orbit-screenshots"] = {
+            "command": str(SHELL_PYTHON),
+            "args": [
+                "-I", "-X", "utf8", str(ROOT / "agent/screenshot_mcp.py"),
+                conversation_id, mode, conversation_source,
+            ],
+        }
+        prompt += (
+            "\n\n【历史截图工具】用户要求搜索截图时，用 orbit-screenshots 的 search_screenshots "
+            "按标签名或关键词查本对话的历史附件，再用 open_screenshot 查看相关图片。"
+            "用户纠正关键词时继续上一轮的搜索。"
+        )
     if mode != "admin":
-        command.extend((
-            "-c", f"mcp_servers.orbit-shell.command={json.dumps(str(SHELL_PYTHON))}",
-            "-c", f"mcp_servers.orbit-shell.args={json.dumps(['-I', '-X', 'utf8', str(SHELL_SERVER)])}",
-        ))
-    if isolated:
+        mcp_servers["orbit-shell"] = {
+            "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
+        }
+    for config in mcp_servers.values():
+        config["default_tools_approval_mode"] = "approve"
+    native_plan = mode == "plan"
+    if native_plan:
+        # Replace the user MCP table before enabling only the workbench servers.
+        command = [
+            cli, "app-server", "--listen", "stdio://",
+            "-c", "mcp_servers={}", "-c", 'sandbox_mode="read-only"',
+            "-c", "mcp_servers.node_repl.enabled=false",
+            "-c", 'approval_policy="on-request"', "-c", 'approvals_reviewer="auto_review"',
+            "-c", 'model_reasoning_summary="auto"', "-c", 'web_search="disabled"',
+            "--disable", "hooks", "--disable", "shell_tool", "--disable", "unified_exec",
+            "--disable", "apps", "--disable", "plugins", "--disable", "js_repl",
+        ]
+        for config in mcp_servers.values():
+            config["cwd"] = str(ROOT)
+    if isolated and not native_plan:
+        command.extend(("-c", 'approvals_reviewer="auto_review"'))
+    for name, config in mcp_servers.items():
+        for key, value in config.items():
+            command.extend(("-c", f"mcp_servers.{name}.{key}={json.dumps(value, ensure_ascii=False)}"))
+    if isolated and not native_plan:
         command.extend((
             "--skip-git-repo-check", "--ignore-rules",
             "--disable", "hooks", "-c", 'web_search="disabled"',
         ))
-    if reasoning_effort:
-        command.extend(("-c", f'model_reasoning_effort="{reasoning_effort}"'))
-    if session_id and mode != "admin":
-        command.extend(("resume", session_id))
-    for image in images:
-        command.extend(("--image", str(ROOT / image)))
-    command.append("-")
+    if not native_plan:
+        if reasoning_effort:
+            command.extend(("-c", f'model_reasoning_effort="{reasoning_effort}"'))
+        if session_id and mode != "admin":
+            command.extend(("resume", session_id))
+        for image in images:
+            command.extend(("--image", str(ROOT / image)))
+        command.append("-")
     started = time.monotonic()
     process = None
     workdir = None
     failure = ""
     turn_failed = False
     try:
-        workdir = tempfile.TemporaryDirectory(prefix="orbit-agent-") if isolated else None
+        workdir = tempfile.TemporaryDirectory(prefix="orbit-agent-", ignore_cleanup_errors=True) if isolated else None
         with tempfile.TemporaryFile() as stderr_file:
             process = subprocess.Popen(
                 command, cwd=workdir.name if workdir else ROOT, stdin=subprocess.PIPE,
@@ -704,17 +788,22 @@ def _run_codex(
             if already_cancelled:
                 _terminate(process)
             assert process.stdin and process.stdout
-            try:
-                with process.stdin:
-                    process.stdin.write(prompt.encode("utf-8"))
-            except (BrokenPipeError, OSError):
-                pass
+            if not native_plan:
+                try:
+                    with process.stdin:
+                        process.stdin.write(prompt.encode("utf-8"))
+                except (BrokenPipeError, OSError):
+                    pass
 
             yield {"type": "meta", "model": model, "traceId": trace_id}
             with process.stdout:
-                for raw in process.stdout:
+                events = codex_rpc.plan_events(
+                    process, prompt, CODEX_MODELS[model], reasoning_effort, session_id,
+                    tuple(ROOT / image for image in images), set(mcp_servers),
+                ) if native_plan else process.stdout
+                for raw in events:
                     try:
-                        event = json.loads(raw)
+                        event = raw if native_plan else json.loads(raw)
                     except (ValueError, UnicodeError):
                         continue
                     kind = event.get("type")
@@ -730,6 +819,19 @@ def _run_codex(
                                 "type": "tool_result", "id": item.get("id", ""),
                                 "text": str(item.get("aggregated_output") or "")[:20000],
                                 "isError": item.get("status") == "failed" or bool(item.get("exit_code")),
+                            }
+                    elif item.get("type") == "mcp_tool_call":
+                        if kind == "item.started":
+                            yield {
+                                "type": "tool", "id": item.get("id", ""),
+                                "name": f"mcp__{item.get('server', '')}__{item.get('tool', '')}",
+                                "input": item.get("arguments") or {},
+                            }
+                        elif kind == "item.completed":
+                            yield {
+                                "type": "tool_result", "id": item.get("id", ""),
+                                "text": json.dumps(item.get("error") or item.get("result"), ensure_ascii=False)[:20000],
+                                "isError": item.get("status") == "failed" or bool(item.get("error")),
                             }
                     elif kind == "thread.started" and event.get("thread_id"):
                         yield {"type": "meta", "sessionId": event["thread_id"], "model": model, "traceId": trace_id}
@@ -787,12 +889,15 @@ def _run_once(
     trace_id: str,
     *,
     reasoning_effort: str = "",
+    deployment: tuple[int, str] | None = None,
 ) -> Iterator[dict]:
     """跑一次，不带重试。"""
     process = None
+    stderr_file = tempfile.TemporaryFile()
     try:
         chosen = model if model in model_names() else ""
-        command = _command(mode, session_id, sources, chosen)
+        command = (_command(mode, session_id, sources, chosen, deployment) if deployment
+                   else _command(mode, session_id, sources, chosen))
         if reasoning_effort:
             command.extend(("--effort", reasoning_effort))
         env = _build_env(chosen)
@@ -802,7 +907,7 @@ def _run_once(
             env=env,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=stderr_file,
             bufsize=0,
         )
         # 登记到活动表，用户点停止时按 trace_id 找得到这个进程。
@@ -978,7 +1083,9 @@ def _run_once(
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.wait(timeout=5)
-        err = (process.stderr.read() or b"").decode("utf-8", errors="replace").strip()
+        stderr_file.seek(0, os.SEEK_END)
+        stderr_file.seek(max(0, stderr_file.tell() - 20000))
+        err = stderr_file.read().decode("utf-8", errors="replace").strip()
         exit_code = process.returncode
         # 用户点停止和 CLI 自己报错都会留下非零退出码，留档里要能分开。
         cancelled = trace_id in _cancelled
@@ -995,8 +1102,7 @@ def _run_once(
             "subtype": result_payload.get("subtype", ""),
             "exitCode": exit_code,
             "cancelled": cancelled,
-            # 完整 stderr 留档：3000 行以内都留着，排查退出码才有现场。
-            "stderr": err[-20000:],
+            "stderr": err,
         }
         # 被用户停掉的回合不当成失败，也不弹错误；失败原因另挑一行有用的。
         if failed:
@@ -1005,11 +1111,12 @@ def _run_once(
                 "message": _claude_failure(last_result, api_error, err, exit_code),
                 "traceId": trace_id,
                 "exitCode": exit_code,
-                "stderr": err[-20000:],
+                "stderr": err,
             }
     except FileNotFoundError as exc:
         raise AgentError("找不到 claude 命令") from exc
     finally:
+        stderr_file.close()
         # 这一轮结束（或被取消），把进程从活动表里摘掉。
         with _active_guard:
             if _active.get(trace_id) is process:

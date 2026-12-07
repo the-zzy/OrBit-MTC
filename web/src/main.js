@@ -3,6 +3,7 @@ import App from './App.vue'
 import { installApiGuard } from './api-guard.js'
 import './styles/theme.css'
 import './style.css'
+import './styles/mecha.css'
 // 主题状态放在全局入口，任何页面刷新都记得住深浅色。
 import './composables/useTheme.js'
 
