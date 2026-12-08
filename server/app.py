@@ -14,7 +14,7 @@ import platform
 import re
 import shutil
 import subprocess
-from difflib import unified_diff
+from difflib import SequenceMatcher, unified_diff
 import sys
 import tempfile
 import threading
@@ -3433,6 +3433,26 @@ def save_chat_files(conversation_id: str, files: list[AgentFileInput]) -> list[d
 def chat_libraries(servers: list[str]) -> list[dict]:
     """聊天可选库：只给这四套正式环境，名称用中文。"""
     return [dict(item) for item in agent_plan.USER_PLAN_LIBRARIES if item["id"] in servers]
+
+
+@app.get("/api/agent/procedure-diffs/{diff_id}")
+def procedure_diff(diff_id: str) -> dict:
+    if not is_admin():
+        raise HTTPException(status_code=403, detail="需要工作台管理员权限")
+    if not re.fullmatch(r"[0-9a-f]{32}", diff_id):
+        raise HTTPException(status_code=404, detail="找不到差异记录")
+    try:
+        record = json.loads((ROOT / "var/procedure-diffs" / f"{diff_id}.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="找不到差异记录") from None
+    left, right = record.pop("before").splitlines(), record.pop("after").splitlines()
+    rows = []
+    for tag, a, b, c, d in SequenceMatcher(None, left, right, autojunk=False).get_opcodes():
+        for offset in range(max(b - a, d - c)):
+            rows.append({"left": [a + offset + 1, left[a + offset]] if a + offset < b else None,
+                         "right": [c + offset + 1, right[c + offset]] if c + offset < d else None,
+                         "changed": tag != "equal"})
+    return {**record, "rows": rows}
 
 
 @app.get("/api/agent/status")

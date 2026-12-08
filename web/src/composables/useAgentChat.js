@@ -273,7 +273,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         status.value = await response.json()
         const ids = (status.value.modes || []).map((item) => item.id)
         if (status.value.admin === false && ids.includes('plan')) defaultMode = 'plan'
-        else if (status.value.admin && ids.includes('admin')) defaultMode = 'admin'
+        else if (status.value.admin && ids.includes('dev')) defaultMode = 'dev'
         else if (ids.length) defaultMode = ids[0]
         // 已经选好的档位不覆盖：管理员切到「管理员开发」后刷新不能被打回「开发」。
         const state = activeState()
@@ -437,9 +437,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
     makeRoom()
     const state = createState(id, defaultMode)
     if (current) {
-      state.mode = current.mode
       // 只有计划档要选库。
-      state.source = current.mode === 'plan' ? current.source : ''
+      state.source = state.mode === 'plan' ? current.source : ''
     }
     states.set(id, state)
     activeId.value = id

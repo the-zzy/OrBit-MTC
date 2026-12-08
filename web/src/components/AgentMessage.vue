@@ -398,6 +398,47 @@ function sideClass(cell) {
   return 'ctx'
 }
 
+function procedureDiffId(item) {
+  if (!item.rawName?.endsWith('orbit-local-sql__update_local_procedure') || item.isError) return ''
+  function find(data) {
+    if (typeof data === 'string') {
+      try { return find(JSON.parse(data)) } catch { return '' }
+    }
+    if (Array.isArray(data)) return data.map(find).find(Boolean) || ''
+    if (!data || typeof data !== 'object') return ''
+    if (/^[a-f0-9]{32}$/.test(data.procedureDiffId || '')) return data.procedureDiffId
+    return find(data.structuredContent) || find(data.structured_content) || find(data.content) || find(data.text)
+  }
+  return find(item.result)
+}
+
+async function openProcedureDiff(item) {
+  const panel = { name: '存储过程差异', summary: item.input?.path, procedureDiff: true, loading: true, compact: false }
+  zoom.value = panel
+  const activePanel = zoom.value
+  await nextTick()
+  zoomClose.value?.focus()
+  try {
+    const response = await fetch(`/api/agent/procedure-diffs/${procedureDiffId(item)}`)
+    if (!response.ok) throw new Error()
+    const comparison = await response.json()
+    if (zoom.value === activePanel) {
+      zoom.value = { ...panel, loading: false, comparison, summary: `${comparison.database} / ${comparison.procedure}` }
+    }
+  } catch {
+    if (zoom.value === activePanel) {
+      zoom.value = { ...panel, loading: false, error: true }
+    }
+  }
+}
+
+const procedureDiffs = computed(() => (props.message.timeline || []).filter(procedureDiffId))
+const procedureRows = computed(() => {
+  const rows = zoom.value?.comparison?.rows || []
+  if (!zoom.value?.compact) return rows
+  return trimContext(rows.map((row) => ({ ...row, sign: row.changed ? '+' : ' ' })))
+})
+
 function parseQuery(item) {
   try {
     const data = JSON.parse(item.result || '')
@@ -462,7 +503,7 @@ function money(cost) {
 
       <p v-else-if="item.kind === 'notice'" class="notice-line">{{ item.text }}</p>
 
-      <details v-else-if="toolVisible(item)" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open ?? (toolKind(item) === 'edit' || toolKind(item) === 'write' || toolKind(item) === 'bash' || toolKind(item) === 'query')">
+      <details v-else-if="toolVisible(item) && !procedureDiffId(item)" class="tool" :class="[toolKind(item), { failed: item.isError }]" :open="item.open ?? (toolKind(item) === 'edit' || toolKind(item) === 'write' || toolKind(item) === 'bash' || toolKind(item) === 'query')">
         <summary @click="onSummaryClick($event, item)">
           <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path v-if="toolKind(item) === 'bash'" d="M5 7l4 5-4 5M12 17h7" />
@@ -594,10 +635,28 @@ function money(cost) {
           <div class="zoom-bar">
             <strong>{{ zoom.name }}</strong>
             <span>{{ zoom.summary }}</span>
+            <button v-if="zoom.comparison" type="button" class="zoom-close" :aria-pressed="zoom.compact" @click="zoom.compact = !zoom.compact">
+              {{ zoom.compact ? '显示全部 SQL' : '省略未修改行' }}
+            </button>
             <button ref="zoomClose" type="button" class="zoom-close" @click="closeZoom">关闭</button>
           </div>
           <div class="zoom-body">
-            <div v-if="toolKind(zoom) === 'bash'" class="tool-body io flat">
+            <template v-if="zoom.procedureDiff">
+              <p v-if="zoom.loading" class="hint" role="status">正在加载差异…</p>
+              <p v-else-if="zoom.error" class="hint" role="alert">无法加载差异，请关闭后重试。</p>
+              <div v-else class="split flat procedure-comparison" tabindex="0" aria-label="存储过程代码对照">
+                <div class="split-head"><span>原代码（库内）</span><span>修改后</span></div>
+                <p v-if="!zoom.comparison.rows.some(row => row.changed)" class="hint">原代码和修改后代码一致，没有差异。</p>
+                <template v-for="(row, line) in procedureRows" :key="line">
+                  <div v-if="row.muted" class="split-cell gap procedure-gap">{{ row.text }}未修改</div>
+                  <div v-else class="split-row">
+                    <div class="split-cell procedure-line" :class="row.left ? (row.changed ? 'del' : 'ctx') : 'pad'"><span>{{ row.left?.[0] }}</span><code>{{ row.left?.[1] || ' ' }}</code></div>
+                    <div class="split-cell procedure-line" :class="row.right ? (row.changed ? 'add' : 'ctx') : 'pad'"><span>{{ row.right?.[0] }}</span><code>{{ row.right?.[1] || ' ' }}</code></div>
+                  </div>
+                </template>
+              </div>
+            </template>
+            <div v-else-if="toolKind(zoom) === 'bash'" class="tool-body io flat">
               <div class="io-part">
                 <div class="io-label">IN</div>
                 <div class="io-content">
@@ -689,6 +748,10 @@ function money(cost) {
       </div>
     </Teleport>
 
+    <OperationStatus v-for="(item, index) in procedureDiffs" :key="procedureDiffId(item)" state="success">
+      本次对话已部署存储过程：<button type="button" class="procedure-diff-link" @click="openProcedureDiff(item)">查看差异{{ procedureDiffs.length > 1 ? ` ${index + 1}` : '' }}</button>
+    </OperationStatus>
+    <OperationStatus v-if="meta && !procedureDiffs.length" state="success">本次对话未部署存储过程</OperationStatus>
     <OperationStatus v-if="message.error || meta?.exitCode" state="error">
       {{ message.error || `助手请求失败 · 退出码 ${meta.exitCode}` }}
     </OperationStatus>
@@ -1021,6 +1084,13 @@ td { font-family: ui-monospace, Consolas, monospace; color: var(--t-3f3a33); }
 }
 .zoom-close:hover { color: var(--t-3f5748); }
 .zoom-body { min-height: 0; overflow: auto; }
+.procedure-diff-link { color: inherit; font: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.procedure-gap { text-align: center; }
+.procedure-comparison .split-head { position: sticky; top: 0; z-index: 1; background: var(--s-e2ecdf); }
+.procedure-comparison .split-row, .procedure-comparison .split-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.procedure-comparison .procedure-line { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 10px; }
+.procedure-line > span { text-align: right; opacity: .65; user-select: none; }
+.procedure-line code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 .zoom-body .tool-body pre,
 .zoom-body .table-wrap,
 .zoom-body .split.tall { max-height: none; }

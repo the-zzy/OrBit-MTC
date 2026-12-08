@@ -73,6 +73,7 @@ PERMISSION_MODE = {
 
 SHELL_PYTHON = ROOT / ".venv/Scripts/python.exe"
 SHELL_SERVER = ROOT / "agent/shell_mcp.py"
+LOCAL_SQL_SERVER = ROOT / "agent/local_sql_mcp.py"
 DB_SERVER = ROOT / "db/mcp_server.py"
 # 只保留一条数据限制：凭据永远不读进对话。
 # 工具不再列白名单，CLI 有什么工具就用什么；Bash/Grep 读凭据由
@@ -321,10 +322,16 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
     if deployment and mode in ("dev", "admin"):
         scoped = _database_mcp_servers(sources, read_only=mode == "admin")
         scoped["orbit-deployment"] = _deployment_config(deployment)
+        if mode == "dev":
+            scoped["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
         if mode in ("dev", "admin"):
             scoped["orbit-shell"] = {
                 "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
             }
+    if mode == "dev" and scoped is None:
+        scoped = _database_mcp_servers(sources, read_only=False)
+        scoped["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
+        scoped["orbit-shell"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)]}
     if mode == "admin":
         # 不加 --bare / --restricted / disableAllHooks：这三项会让 CLAUDE.md、
         # 项目 hooks 和技能全部不加载，模型只能靠猜，工具错误随之翻倍。
@@ -600,6 +607,9 @@ def stream(
     if not _run_slots.acquire(timeout=LOCK_WAIT_SECONDS):
         raise AgentError(f"同时最多跑 {MAX_CONCURRENT_TURNS} 段对话，请等一段跑完")
     try:
+        if mode == "dev":
+            prompt += ("\n\n本机存储过程同步成功后，回复只说明同步结果，并提示点击工具记录的「查看差异」。"
+                       "用户希望通过窗口查看原库定义和修改后代码，聊天正文不贴差异或整段 SQL。")
         if deployment:
             prompt += ("\n\n用户明确要求把 SQL 发布到正式库时，用 orbit-deployment 的 publish_sql 传本地文件路径、"
                        "逐文件预期结果和修复的存储过程。调用即执行并写入目标库，没有二次确认。"
@@ -681,6 +691,8 @@ def _run_codex(
         "-c", 'model_reasoning_summary="auto"',
     ]
     mcp_servers = _database_mcp_servers(sources, read_only=isolated)
+    if mode == "dev":
+        mcp_servers["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
     if deployment and mode in ("dev", "admin"):
         mcp_servers["orbit-deployment"] = _deployment_config(deployment)
     if conversation_id:
