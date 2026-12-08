@@ -1,6 +1,6 @@
 # 总装温湿度 3D 看板接入 PLCM
 
-状态：需求已收录；2026-12-07 已完成取数口径核查（点位取数、历史可用性、采样周期、涨幅口径），待现场确认项未闭环。目标环境：总装 MES 正式 `zongzhuang-mes-prod / OrBitXIZC`。
+状态：2026-12-08 两批已上线总装正式库（台账侧 + 取数过程/采集入口），PLC 温湿度已能写入插件温湿度明细表 `dbo.TemperatureDeviceData`，插件「温湿度历史数据」与看板可查这 5 台 PLCM 设备。仍缺：需求 1 历史日志开关未发、现场采集链路未恢复。目标环境：总装 MES 正式 `zongzhuang-mes-prod / OrBitXIZC`。发布与核对记录见 [DEPLOY-STATUS.md](DEPLOY-STATUS.md)。
 
 ## 原需求与本次范围
 
@@ -154,6 +154,21 @@
 3. **回填历史的前提**：日志表要有数据，得先执行需求 1 的开关脚本；而五台设备当前读数全是陈旧值，**采集链路恢复后才会持续产生新行**。
 
 ### 交付物
+
+> 2026-12-08 更新：本批发布清单已改为**两文件方案**（`02a` 存储过程-修改 + `02b` 表-新增），
+> 下面的旧文件名（`02-THPlatform_ViewList.sql` / `02-UserCode-plc-device-type.sql` /
+> `02-tpdd-register-plc-devices.sql` 三件套）**已作废**，保留仅作追溯。
+> 当前清单见 `SQL-REVIEW.md` 与 `SQL-REVIEW-INPUT-BATCH1.md`。
+>
+> 当前发布清单（第一批，仅台账侧）：
+>
+> | 序 | 文件 | 类别 | 内容 |
+> |---:|---|---|---|
+> | 1 | `sql/02a-THPlatform_ViewList.sql` | 存储过程-修改 | 下拉加 `'PLC'`，末尾新增带默认值的 `@I_ReturnMessage` |
+> | 2 | `sql/02b-tpdd-insert-plc-devices.sql` | 表-新增 | 纯数据：码表加型号 `'PLCM 温湿度'` + 台账加 5 行 |
+> | — | `sql/02b-tpdd-insert-plc-devices-rollback.sql` | 仅回滚 | 按 SN 主键 + `UserCodeId` 删，恢复旧过程定义 |
+>
+> 第一批不含取数过程 `APIBP_PLCEnvPull` 与采集入口 `Interface_PLC_ValueSetAndGet`（另批）。
 
 | 文件 | 作用 |
 |---|---|

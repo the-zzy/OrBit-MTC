@@ -1,6 +1,6 @@
 ---
 title: 需求9：移动盘点（PDOT）APP 在数码/通信正式环境落地
-status: 进行中（2026-12-04；已有实现仅在总装测试环境完成联调，正式环境未部署）
+status: 进行中（2026-12-08；两个网关过程已发布到数码正式库，BP/WG 导入与数据源替换、真机联调待做）
 type: 新功能开发
 library: shuma-mes-prod（目标库待确认，通信为备选）
 link: tasks/shuma-mes-prod/dev/pdot-pda-api/
@@ -18,7 +18,7 @@ recorded: 2026-12-04
 - 部署 `APIBP_PDOTInitQuery`、`APIBP_PDOTOperate` 两个网关入口过程（V2.2）。
 - 7 个用例通过：init、已盘清单、地址清单、单条盘点、批量盘点（同资产两条 = 1 成功 1 失败）、置闲置、取消盘点；写操作均回滚。
 - BP/WG 两对文件结构断言返回 0；BSON 已上传，但**文件导入/内部 API 保存因权限不足未完成**（登录用户 `1003439` 不是应用管理员）。
-- BP 的 `dbConnId` 固定为 `000037`（总装测试），上正式需替换。
+- BP 的 `dbConnId` 原为 `000037`（总装测试），2026-12-08 已改为 `000008`（数码正式库 OrBitXIZC）。
 - OA 通知调用 `SendMsgToOADoMethod` 已注释。
 
 ### 数码正式环境（部分具备）
@@ -44,13 +44,20 @@ recorded: 2026-12-04
 
 > 倾向数码；通信如确有必要，需另行评估资产台账与固定资产盘点计划是否具备。
 
+## 范围界定（2026-12-08 用户确认）
+
+- 本期**不做手持 APP（UHF/RFID 端，源码 `E:\ClaudeCode\uhf-uart-demo`）的软件开发**。
+- 本需求只做 MES 侧：网关入口过程 + 数码正式环境落地 + BP/WG 发布 + 真机联调。
+
 ## 待办
 
 1. 数码正式库执行 `APIBP_PDOT_Gateway.sql`（RTM 不支持 `CREATE OR ALTER`，首次用 `CREATE`）。
-2. BP/WG 数据源 `000037` 替换为数码正式环境数据源后导入、发布两条对外 API：
+   - 2026-12-08：已拆成 `deploy/01-APIBP_PDOTInitQuery.sql`、`deploy/02-APIBP_PDOTOperate.sql`，回滚 `deploy/rollback-PDOT-Gateway.sql`；另补 `deploy/00-Create-SqlProcedureIssueLog.sql`（数码正式库原先无异常日志表，网关 CATCH 分支依赖）；**已发布**，发布编号 `e205d7afc9fa453d876d6fd3ab817097`（released），正式库已核对存在两个过程与日志表。
+2. BP/WG 数据源已由 `000037` 换成 `000008`（数码正式库 OrBitXIZC）；剩导入、发布两条对外 API（人工，ESB「指定数据源」）：
    - `POST /thirdparty/mes/PDOTInitQuery`
    - `POST /thirdparty/mes/PDOTOperate`
 3. `APIBP_PDOTOperate` 恢复 `@SkipOperatorCheck = 0`（工号在职校验）。
+   - 2026-12-08：两个过程都已改为 `0`，等发布时生效。
 4. 确认 OA 通知是否启用（当前已注释）。
 5. 真机联调：扫码入网格 → 批量盘点 → 重复盘点提示。
 6. 通信若纳入范围，先评估并补建固定资产盘点表与插件。

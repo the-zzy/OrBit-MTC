@@ -1,0 +1,62 @@
+{
+  "action": "sql",
+  "env": "jiban-mes-prod",
+  "rows": [
+    {
+      "MergeSN": "RDRADC0000258422",
+      "ProductName": "31111060631Y",
+      "CreateDate": "2026-12-08 09:30:19",
+      "ReelCount": 4,
+      "TotalQty": 16000.0,
+      "BigLotQty": 16000.0,
+      "BigCanceled": false,
+      "LotSN": "RADRADC0000110400",
+      "MergedQty": 4000.0,
+      "ItemCanceled": false,
+      "SourceQty": 0.0,
+      "SourceCanceled": true
+    },
+    {
+      "MergeSN": "RDRADC0000258422",
+      "ProductName": "31111060631Y",
+      "CreateDate": "2026-12-08 09:30:19",
+      "ReelCount": 4,
+      "TotalQty": 16000.0,
+      "BigLotQty": 16000.0,
+      "BigCanceled": false,
+      "LotSN": "RADRADC0000110404",
+      "MergedQty": 4000.0,
+      "ItemCanceled": false,
+      "SourceQty": 0.0,
+      "SourceCanceled": true
+    },
+    {
+      "MergeSN": "RDRADC0000258422",
+      "ProductName": "31111060631Y",
+      "CreateDate": "2026-12-08 09:30:19",
+      "ReelCount": 4,
+      "TotalQty": 16000.0,
+      "BigLotQty": 16000.0,
+      "BigCanceled": false,
+      "LotSN": "RADRADC0000110412",
+      "MergedQty": 4000.0,
+      "ItemCanceled": false,
+      "SourceQty": 0.0,
+      "SourceCanceled": true
+    },
+    {
+      "MergeSN": "RDRADC0000258422",
+      "ProductName": "31111060631Y",
+      "CreateDate": "2026-12-08 09:30:19",
+      "ReelCount": 4,
+      "TotalQty": 16000.0,
+      "BigLotQty": 16000.0,
+      "BigCanceled": false,
+      "LotSN": "RADRADC0000110416",
+      "MergedQty": 4000.0,
+      "ItemCanceled": false,
+      "SourceQty": 0.0,
+      "SourceCanceled": true
+    }
+  ]
+}

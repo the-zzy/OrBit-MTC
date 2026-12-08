@@ -9,6 +9,317 @@
 - 账号：正式 `Zhuozy`、测试 `AIAssistant`（凭据在 `secrets/{MCP名}.env`，不在本文）
 - 审查依据：`plans/sql-file-review.md`（含 GPT‑6.2 Sol 审查清单）
 
+---
+
+# 补充：2026-12-08 第一批（仅「TPDD 插 PLC 设备」三件套）的审查输入
+
+本批只提交三个发布文件，取数过程与核心采集过程**不在本批**：
+
+| 序 | 文件 | 动作 |
+|---:|---|---|
+| 1 | `sql/02-THPlatform_ViewList.sql` | ALTER 过程，下拉加 `'PLC'` |
+| 2 | `sql/02-UserCode-plc-device-type.sql` | `dbo.UserCode` 加型号 `'PLCM 温湿度'` |
+| 3 | `sql/02-tpdd-register-plc-devices.sql` | `dbo.TemperatureDevice` 加 5 行台账 |
+
+回滚文件 `sql/02-tpdd-register-plc-devices-rollback.sql`（仅回滚，不进发布清单）、验收文件
+`sql/02-verify-tpdd-plc.sql`（只读，不参与发布）。涉及过程：`dbo.THPlatform_ViewList`（修改）。
+
+## A. 三轮审查要求补的证据（全部来自正式库只读核对）
+
+### A1. 旧定义（发布前原文）
+
+**`dbo.THPlatform_ViewList`（发布前，modify_date 2026-11-06 10:45:34）**：
+
+```sql
+CREATE PROCEDURE [dbo].[THPlatform_ViewList]
+    @QueryParameter NVARCHAR(100) = ''
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+    BEGIN TRY
+        SELECT v.Platform
+        FROM (VALUES (N'1weilian')
+                   , (N'quectel')) v(Platform);
+
+        RETURN 0;
+    END TRY
+    BEGIN CATCH
+        INSERT INTO dbo.SqlProcedureIssueLog
+              (ProcName, IssueType, StepCode, Message, ErrNumber, ErrLine, ErrMessage, OrBitUserId)
+        VALUES (N'THPlatform_ViewList', N'SQL_EXCEPTION', N'CATCH', N'数据来源平台值列表异常',
+                ERROR_NUMBER(), ERROR_LINE(), ERROR_MESSAGE(), NULL);
+
+        RETURN -1;
+    END CATCH
+END
+```
+
+发布后签名、参数、返回约定（`@QueryParameter`、返回 0/-1）**完全不变**，只多一个 VALUES 行，
+调用方 `dbo.THSupplierDeviceType_ViewList` 之外无其它调用方引用本过程。
+
+### A2. 目标表结构与约束
+
+**`dbo.TemperatureDevice`**（台账）：
+
+| 列 | 类型 | 可空 | 默认 |
+|---|---|---|---|
+| `SN` | char(12) | 否（**主键 PK_TemperatureDevice**，唯一聚簇） | — |
+| `DeviceName` | nvarchar(400) | 否 | — |
+| `Floor` | int | 是 | — |
+| `Location` | nvarchar(400) | 否 | — |
+| `Platform` | varchar(20) | 否 | `(N'1weilian')` |
+| `IsActivity` | bit | 否 | `((1))` |
+| `CreateDate` / `ModifyDate` | datetime | 否 | `(getdate())` |
+| `IsCancel` | bit | 否 | `((0))` |
+| `DeviceShortName` | nvarchar(200) | 是 | — |
+| `LocationNo` | int | 是 | — |
+| `SupplierDeviceType` | nvarchar(200) | 是 | — |
+| `SysPKId` | char(12) | 是 | — |
+
+索引：仅 `PK_TemperatureDevice`（SN，唯一聚簇）。**无其它唯一索引**。
+→ 并发插入同一 SN 会被主键约束挡住（ErrNumber 2601/2627），不会产生重复行。
+`SN` 是主键，**不可能为 NULL**（三轮审查提到的「SN 为 NULL 的占位行」在本表不成立；
+即便如此，脚本的槽位校验仍按 CASE 显式处理 NULL，见下）。
+
+**`dbo.UserCode`**（码表）：
+
+| 列 | 类型 | 可空 | 默认 |
+|---|---|---|---|
+| `UserCodeId` | char(12) | 否（**主键 PK_UserCode**） | `(substring(convert(char(36),newid(),0),1,12))` |
+| `UserCodeName` | nvarchar(200) | 是 | — |
+| `UserCodeDescription` | nvarchar(400) | 是 | `(space((0)))` |
+| `Protected` | bit | 是 | `((1))` |
+| `ParentUserCodeId` | char(12) | 是 | `(space((0)))` |
+| `CreateDate` | datetime | 是 | — |
+| `Divisionid` | varchar(12) | 是 | `(N'')` |
+| `CreateUserId` | char(12) | 是 | — |
+
+索引：`PK_UserCode`（UserCodeId，唯一聚簇）、`IX_UserCode`(ParentUserCodeId)、
+`IX_UserCode_1`(UserCodeName)、`IX_UserCode_Divisionid`(Divisionid)。
+→ **(父节点, 名称) 没有唯一约束**，并发下「先查再插」会插重复行。
+本批脚本用 `sp_getapplock`（会话级 Exclusive 锁）把「查 + 插」串行化。
+
+`dbo.SysParameter` 的 `[UCOD:Supplier Device Type]`：只读核对确认**恰好 1 行**，值 `URC1000003T0`。
+
+### A3. 取号过程契约
+
+`dbo.SysGetObjectPKId @ObjectId CHAR(12) = '', @ObjectName NVARCHAR(100) = '', @PKID CHAR(12) = '' OUTPUT`
+- 返回 0 成功、-1 取不到号；`@PKID` 输出 = `SysObject.ObjectPKHeader` + 8 位 36 进制。
+- `SysObject` 中：`TemperatureDevice` → 表头 `TEMP`（ObjectId `SOB1000002RB`）；
+  `UserCode` → 表头 `URC1`（ObjectId `SOB1000000SF`）。
+- 序列 `dbo.TemperatureDevice_PK`、`dbo.UserCode_PK` 均存在（`SysGetObjectPKId` 优先用序列，
+  失败才回退 `SysObject.ObjectPKCounter`）。
+- 既有 6 行台账的 `SysPKId` 形如 `TEMP000000S0`/`TEMP000000RZ`/`TEMP000000RY`/`TEMP000000RX`/
+  `TEMP000000S1`/`TEMP000000S2` —— 与 `TEMP` + 8 位一致，本批新增行沿用同一规则。
+- 插件树/主视图 `dbo.TemperatureDeviceTreeView` / `TemperatureDeviceMainView` 都按
+  `t.SN = @I_PKId OR t.SysPKId = @I_PKId` 命中，两种键都认。
+
+### A4. 调用方过滤与结果兼容性（新增 `'PLC'` 是否影响既有两条拉取过程）
+
+两条既有拉取过程都**按 Platform 精确等值过滤**，新增 `'PLC'` 不进入它们的设备清单：
+
+```sql
+-- dbo.APIBP_1weilianHistoryPull（modify_date 2026-11-03 11:45:29）
+INSERT INTO @Dev (sn)
+SELECT RTRIM(SN) FROM dbo.TemperatureDevice WITH (NOLOCK)
+WHERE IsActivity = 1
+  AND ISNULL(IsCancel, 0) = 0
+  AND ISNULL(Platform, N'1weilian') = N'1weilian';   -- 精确等值
+
+-- dbo.APIBP_QuectelEnvPull（modify_date 2026-11-06 16:24:57）
+INSERT INTO @Dev (DeviceKey, DeviceName, SN)
+SELECT RTRIM(SN), DeviceName, RTRIM(SN)
+FROM dbo.TemperatureDevice WITH (NOLOCK)
+WHERE IsActivity = 1 AND ISNULL(IsCancel, 0) = 0
+  AND ISNULL(Platform, N'1weilian') = N'quectel'     -- 精确等值
+  AND (ISNULL(@OnlyDev, N'') = N'' OR RTRIM(SN) = @OnlyDev);
+```
+
+→ 新增 `'PLC'` 后，这两条过程取到的设备集合**完全不变**（`'PLC' ≠ '1weilian'` 且 `'PLC' ≠ 'quectel'`）。
+本批只改 `THPlatform_ViewList` 的下拉内容，不改这两个过程的过滤逻辑。
+
+### A5. 台账维护过程对新增行的校验（`dbo.TemperatureDeviceSaveData`）
+
+- `SupplierDeviceType` 必须在 `UserCode` 的 `[UCOD:Supplier Device Type]` 父节点下 → 证实
+  第 2 步必须先于第 3 步（否则插件界面保存这 5 台会被拒）。
+- `Floor` 必须填数字且在 -1~7 且不为 2 → 本批用 3/4/5，合法。
+- `LocationNo` 必须为 0~999 的整数 → 本批用 1/2，合法。
+- `SN` 是主键、不允许修改 → 本批用 PLC 设备号作 SN，合法。
+
+## B. 本批数据口径
+
+| SN | Floor | LocationNo | DeviceName | Location | SupplierDeviceType |
+|---|---:|---:|---|---|---|
+| `3007667` | 3 | 1 | 三1线 温湿度 PLCM | TV总装 三楼1线 Z301 | PLCM 温湿度 |
+| `SZ4F1M` | 4 | 1 | 四11线 温湿度 PLCM | TV总装 四楼11线 Z411 | PLCM 温湿度 |
+| `SZ4F8-1M` | 4 | 2 | 四8线 温湿度 PLCM | TV总线 四楼8线 Z408 | PLCM 温湿度 |
+| `SZ5F1M` | 5 | 1 | 五8线 温湿度 PLCM | TV总装 五楼8线 Z508 | PLCM 温湿度 |
+| `SZ5F7M` | 5 | 2 | 五7线 温湿度 PLCM | TV总装 五楼7线 Z507 | PLCM 温湿度 |
+
+楼层来源：`dbo.Workcenter.WorkcenterDescription`（Z301 三楼1线、Z411 四楼11线、Z408 四楼8线、
+Z508 五楼8线、Z507 五楼7线）。`Workcenter.WorkFloorId` 五台全为 NULL，楼层只能按名称/描述推导。
+槽位与既有台账不冲突：既有 3/4/5 楼各只有 1 行仓库设备且 `LocationNo=3`，本批占 1/2 号
+（已只读核对 `Floor IN (3,4,5) AND LocationNo IN (1,2) AND IsActivity=1` → 0 行）。
+
+## D. 回滚文件（`sql/02-tpdd-register-plc-devices-rollback.sql`，**仅回滚，不进发布执行清单**）
+
+回滚文件不能放进 `paths`：那会让执行器把回滚当成发布步骤直接跑掉。
+为便于审查逐行核对删除范围，下面是它的**实际 SQL 全文**（2026-12-08 五轮审查后修订版，
+与文件内容一致）。
+
+### D0. 回滚口径（六轮审查后定稿）
+
+1. **台账行**：只按本次实际插入的主键 `(SN, SysPKId)` 成对匹配删除，**取消时间窗兜底**。
+   - 只按 SN 删 → 同 SN 的替换行（SysPKId 不同）会被误删；
+   - 只按时间窗删 → 不能证明行归属。
+   - 删除条件同时限定 `Platform='PLC'`，与批次 0 预览范围完全一致。
+   - **台账键清单为空时，只跳过台账删除（批次 1、2）**，码表与平台下拉的回退照常执行
+     —— 避免「只需恢复平台或码表」的部分回退被整体阻断。
+2. **插件明细/告警**：**本批不删**。本批只发布台账侧三件套，没有发布取数过程
+   `dbo.APIBP_PLCEnvPull`，明细表与告警表里这 5 台的数据不是本批写入的，
+   按设备关联删会超出本批写入范围。
+3. **码表项**：按本次实际插入的 `UserCodeId` 删（发布脚本第 02 号文件会输出该值）；
+   不按「父节点 + 名称」删 —— 那会删掉发布时被幂等跳过的既有项。
+4. **平台下拉**：按发布前的旧定义逐字恢复（VALUES 去掉 `(N'PLC')`）。
+   说明：恢复的是**发布前已存在的过程定义**（该定义本就没有 `@I_ReturnMessage`），
+   属「回到发布前状态」，存储过程强制规则第 3 条不追溯适用；
+   本批**发布**的新定义已按规则补上 `@I_ReturnMessage` 输出契约。
+
+### D0b. 尚未验证（放行前必须补）
+
+- 回滚执行器是否提供外层事务、失败时是否整体回滚（回滚脚本自身不开事务）。
+- 02/03 末尾 `GO` 的执行器分批与遇错停止行为。
+- 目标库执行账号的写权限。
+- SQL Server 2016 实际编译（`validate_sql_parse.ps1`）。
+- 本版文件哈希与测试记录的绑定。
+- 首次执行 / 重跑 / 取号失败 / 并发冲突 / 冲突中止 / 回滚保留范围的实际结果。
+
+
+### D1. 回滚脚本实际 SQL（全文）
+
+```sql
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+-- ↓↓↓ 执行前把发布脚本输出的本次插入台账主键填进来（SN + SysPKId 必须成对）↓↓↓
+DECLARE @InsertedKeys TABLE (
+    SN      CHAR(12) NOT NULL PRIMARY KEY,
+    SysPKId CHAR(12) NOT NULL
+);
+-- INSERT INTO @InsertedKeys (SN, SysPKId) VALUES ('3007667', 'TEMP000000XX'), ...;
+
+-- ↓↓↓ 执行前把发布脚本第 02 号文件输出的本次新增码表主键填进来 ↓↓↓
+-- ↓↓↓ 留空表示「本次没有新增码表项」（即发布时型号已存在、被幂等跳过）↓↓↓
+DECLARE @InsertedUserCodeIds TABLE (
+    UserCodeId CHAR(12) NOT NULL PRIMARY KEY
+);
+-- INSERT INTO @InsertedUserCodeIds (UserCodeId) VALUES ('URC100000XXX');
+
+-- 批次 0（只读）：核对回滚范围。台账键清单为空 → 只跳过台账删除（批次 1、2），
+--   码表与平台下拉的回退照常执行，避免「仅需恢复平台或码表」的部分回退被整体阻断。
+IF NOT EXISTS (SELECT 1 FROM @InsertedKeys)
+    SELECT N'提示：@InsertedKeys 为空，本次跳过台账行删除（批次 1、2），仅回退码表与平台下拉。' AS Notice;
+
+-- 批次 0（只读）：列出将被删除的台账行，以及不匹配主键、因而被保留的行
+SELECT t.SN, t.SysPKId, t.DeviceName, t.Floor, t.LocationNo, t.Platform,
+       t.CreateDate, t.ModifyDate,
+       CASE WHEN EXISTS (SELECT 1 FROM @InsertedKeys k
+                         WHERE  RTRIM(k.SN) = RTRIM(t.SN)
+                            AND  RTRIM(k.SysPKId) = RTRIM(t.SysPKId))
+            THEN N'本次插入（主键清单命中）→ 将删除'
+            ELSE N'主键不匹配 → 保留（可能是发布前已存在、被幂等跳过的行）' END AS RollbackDecision
+FROM   dbo.TemperatureDevice t WITH (NOLOCK)
+WHERE  ISNULL(t.Platform, N'1weilian') = N'PLC'
+  AND  RTRIM(t.SN) IN (SELECT RTRIM(SN) FROM @InsertedKeys)
+ORDER BY t.SN;
+
+-- 批次 1：删台账行（SN + SysPKId 必须成对命中；限定 Platform='PLC'，与预览范围一致）
+IF EXISTS (SELECT 1 FROM @InsertedKeys)
+BEGIN
+    DELETE FROM dbo.TemperatureDevice
+    WHERE  ISNULL(Platform, N'1weilian') = N'PLC'
+      AND EXISTS (SELECT 1 FROM @InsertedKeys k
+                  WHERE  RTRIM(k.SN) = RTRIM(dbo.TemperatureDevice.SN)
+                     AND  RTRIM(k.SysPKId) = RTRIM(dbo.TemperatureDevice.SysPKId));
+    SELECT @@ROWCOUNT AS DeletedDeviceRows;
+END
+ELSE
+    SELECT 0 AS DeletedDeviceRows;
+
+-- 批次 2：复核（这 5 台应已不在台账里；键清单为空则跳过）
+IF EXISTS (SELECT 1 FROM @InsertedKeys)
+    SELECT t.SN, t.SysPKId, t.Platform, t.Floor, t.LocationNo, t.CreateDate
+    FROM   dbo.TemperatureDevice t WITH (NOLOCK)
+    WHERE  RTRIM(t.SN) IN (SELECT RTRIM(SN) FROM @InsertedKeys)
+    ORDER BY t.SN;
+
+-- 批次 3：码表项回退（只删本次实际插入的 UserCodeId；既有 4 项与幂等跳过项都不动）
+DELETE FROM dbo.UserCode
+WHERE  EXISTS (SELECT 1 FROM @InsertedUserCodeIds u
+               WHERE  RTRIM(u.UserCodeId) = RTRIM(dbo.UserCode.UserCodeId));
+SELECT @@ROWCOUNT AS DeletedUserCodeRows;
+
+-- 批次 4：复核码表（URC1000003T0 下应回到既有 4 项）
+SELECT u.UserCodeId, u.UserCodeName, u.Protected, u.CreateDate
+FROM   dbo.UserCode u WITH (NOLOCK)
+WHERE  u.ParentUserCodeId = 'URC1000003T0'
+ORDER BY u.UserCodeName;
+
+-- 批次 5：平台下拉回退（把 'PLC' 从下拉里去掉，恢复到发布前旧定义，逐字一致）
+EXEC (N'
+ALTER PROCEDURE [dbo].[THPlatform_ViewList]
+    @QueryParameter NVARCHAR(100) = ''''
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+    BEGIN TRY
+        SELECT v.Platform
+        FROM (VALUES (N''1weilian'')
+                   , (N''quectel'')) v(Platform);
+
+        RETURN 0;
+    END TRY
+    BEGIN CATCH
+        INSERT INTO dbo.SqlProcedureIssueLog
+              (ProcName, IssueType, StepCode, Message, ErrNumber, ErrLine, ErrMessage, OrBitUserId)
+        VALUES (N''THPlatform_ViewList'', N''SQL_EXCEPTION'', N''CATCH'', N''数据来源平台值列表异常'',
+                ERROR_NUMBER(), ERROR_LINE(), ERROR_MESSAGE(), NULL);
+
+        RETURN -1;
+    END CATCH
+END
+');
+
+-- 批次 6：复核下拉已回到两项（并检查返回码）
+DECLARE @Rc INT = 0;
+EXEC @Rc = dbo.THPlatform_ViewList @QueryParameter = N'';
+IF @Rc <> 0
+    RAISERROR(N'平台下拉恢复后自检失败：dbo.THPlatform_ViewList 返回 %d，请查 dbo.SqlProcedureIssueLog', 16, 1, @Rc);
+```
+
+（脚本尾部另有注释说明：本批不删 `dbo.TemperatureDeviceData` / `dbo.TemperatureDeviceDataWarn`，
+理由见 D0 第 2 条。）
+
+### D2. 幂等与事务
+
+- 重复执行：批次 1 的目标行已不存在 → 影响 0 行，不会误删别的行；
+  批次 3 同理；批次 5 是覆盖为同一份定义，幂等。
+- 脚本内不开事务（事务由执行器统一管理）。若执行器无外层事务，各批次按顺序独立生效。
+
+## E. 尚未提供的证据（放行前必须补）
+
+1. **SHA256**：本批 3 个发布文件 + 回滚 + 验收共 5 个文件的哈希，需发布人执行
+   `Get-FileHash -Algorithm SHA256 -LiteralPath <文件>`。
+2. **语法验证**：`scripts/validate_sql_parse.ps1 -SqlFile <文件> -EnvName zongzhuang-mes-test`。
+3. **测试库行为验证**：在 `zongzhuang-mes-test` 跑 01→02→03，再跑 `02-verify-tpdd-plc.sql`
+   的【A】【A2】，确认台账 5 行、槽位互斥、重复执行幂等、冲突中止、回滚结果。
+4. **与本版哈希绑定的实测结果**。
+
+
 ## 一、要读的文件（绝对路径）
 
 发布文件（按执行顺序）：

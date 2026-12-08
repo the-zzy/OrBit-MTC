@@ -32,8 +32,8 @@ BEGIN
     DECLARE @DepartmentsJson NVARCHAR(MAX) = N'[]';
     DECLARE @ListJson        NVARCHAR(MAX) = N'[]';
     DECLARE @ErrorMessage    NVARCHAR(4000);
-    -- 联调临时开关：1=不校验工号是否在职；恢复校验时改为 0
-    DECLARE @SkipOperatorCheck BIT = 1;
+    -- 工号在职校验开关：0=校验工号是否在职（正式环境口径）；1=联调临时跳过
+    DECLARE @SkipOperatorCheck BIT = 0;
 
     BEGIN TRY
         SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
@@ -356,8 +356,8 @@ BEGIN
     DECLARE @SuccessCount INT = 0;
     DECLARE @FailCount    INT = 0;
     DECLARE @ErrorMessage NVARCHAR(4000);
-    -- 联调临时开关：1=不校验工号是否在职；恢复校验时改为 0
-    DECLARE @SkipOperatorCheck BIT = 1;
+    -- 工号在职校验开关：0=校验工号是否在职（正式环境口径）；1=联调临时跳过
+    DECLARE @SkipOperatorCheck BIT = 0;
 
     BEGIN TRY
         SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;

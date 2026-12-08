@@ -1,0 +1,54 @@
+{
+  "action": "sql",
+  "env": "jiban-mes-prod",
+  "rows": [
+    {
+      "WWId": "WWRM000U0ULB",
+      "LotSN": "RADRADC0000110400",
+      "LotQty": 4000.0,
+      "InventoryQty": null,
+      "IsCancel": false,
+      "ModifyDate": null,
+      "ProductId": "PRD10000HXSX",
+      "VendorId": "VEN1000006J8",
+      "BoxSN": "BADRADC0000006029",
+      "IsIssueToPickingList": true
+    },
+    {
+      "WWId": "WWRM000U0ULF",
+      "LotSN": "RADRADC0000110404",
+      "LotQty": 4000.0,
+      "InventoryQty": null,
+      "IsCancel": false,
+      "ModifyDate": null,
+      "ProductId": "PRD10000HXSX",
+      "VendorId": "VEN1000006J8",
+      "BoxSN": "BADRADC0000006029",
+      "IsIssueToPickingList": true
+    },
+    {
+      "WWId": "WWRM000U0ULN",
+      "LotSN": "RADRADC0000110412",
+      "LotQty": 4000.0,
+      "InventoryQty": null,
+      "IsCancel": false,
+      "ModifyDate": null,
+      "ProductId": "PRD10000HXSX",
+      "VendorId": "VEN1000006J8",
+      "BoxSN": "BADRADC0000006029",
+      "IsIssueToPickingList": true
+    },
+    {
+      "WWId": "WWRM000U0ULR",
+      "LotSN": "RADRADC0000110416",
+      "LotQty": 4000.0,
+      "InventoryQty": null,
+      "IsCancel": false,
+      "ModifyDate": null,
+      "ProductId": "PRD10000HXSX",
+      "VendorId": "VEN1000006J8",
+      "BoxSN": "BADRADC0000006029",
+      "IsIssueToPickingList": true
+    }
+  ]
+}
