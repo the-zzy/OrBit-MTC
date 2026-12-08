@@ -10,4 +10,4 @@ description: 排查 OrBitXICH、OrBitXIZC 的 SQL Server 活动请求、慢请�
 
 `SQLStatement` 显示请求关联的 SQL 文本，`DBCC INPUTBUFFER` 显示会话最近提交的输入。排查时结合 `SPID`、`BlkBy`、`LastWaitType` 和 `ElapsedMS` 判断。
 
-收到执行请求后，按项目根目录 `AGENTS.md` 核对目标环境和执行入口权限。执行活动请求查询前，将填好参数的实际 SQL 保存到任务目录，按 `plans/sql-file-review.md` 完成审查和验证。查询生成的 `KillID` 和 `KKKill` 是命令文本。实际执行 `KILL` 须取得明确授权，并在执行前重新确认目标实例和会话。
+收到执行请求后，按项目根目录 `AGENTS.md` 核对目标环境和执行入口权限。执行活动请求查询前，将填好参数的实际 SQL 保存到任务目录，按 `plans/sql-file-review.md` 核对后发布。查询生成的 `KillID` 和 `KKKill` 是命令文本。实际执行 `KILL` 须取得明确授权，并在执行前重新确认目标实例和会话。

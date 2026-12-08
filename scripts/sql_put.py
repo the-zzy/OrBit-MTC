@@ -43,8 +43,13 @@ def connect(env_name: str, *, reviewed_release: bool = False):
     port = cfg.get("DB_PORT") or cfg.get("PORT")
     if reviewed_release:
         release = load_env(f"{env_name}-deployment")
-        user, pwd = release.get("DB_USER"), release.get("DB_PASSWORD")
-        if not env_name.endswith("-prod") or not catalog_db(env_name) or not (user and pwd):
+        if release.get("DB_USER") and release.get("DB_PASSWORD"):
+            user, pwd = release["DB_USER"], release["DB_PASSWORD"]
+        elif env_name.endswith("-prod") and catalog_db(env_name):
+            # 未配置部署专用账号：回落到该环境的日常账号执行（全权限模式）。
+            # 日常账号须自带写权限，否则执行阶段会失败并整体回滚。
+            print(f"警告：未配置 {env_name}-deployment 部署专用账号，改用日常账号执行")
+        else:
             raise SystemExit("未配置正式库部署专用账号")
     if not (host and db and user):
         raise SystemExit(f"{env_name} 凭据缺少 HOST/DB/USER")

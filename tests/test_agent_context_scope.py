@@ -181,6 +181,52 @@ class AgentContextScopeTests(unittest.TestCase):
         self.assertEqual(model_stream.call_args.args[2], "")
         self.assertNotIn("【本对话历史】", model_stream.call_args.args[0])
 
+    def test_switch_cli_rebuilds_history_and_resumes_the_new_thread(self):
+        conversation_id = "conv-switch-cli"
+        claude_model = "MiniMax-M3.1-Flash"
+        codex_model = "GPT-6.2 Sol"
+        thread_id = "12345678-1234-1234-1234-123456789abc"
+        for index in range(5):
+            app.append_conversation(conversation_id, {
+                "account": "root", "mode": "dev", "model": claude_model,
+                "sessionId": "claude-session", "user": f"此前第 {index} 轮",
+                "meta": {"contextScope": "conversation"},
+            })
+        app.append_conversation(conversation_id, {
+            "account": "root", "mode": "dev", "model": claude_model,
+            "sessionId": "claude-session", "user": "检查 CK1072 的工作台历史对话",
+            "assistant": "未完成的答复", "exitCode": 1,
+            "meta": {"contextScope": "conversation", "cancelled": True},
+        })
+        payload = {
+            "conversationId": conversation_id, "mode": "dev", "model": codex_model,
+            "sessionId": "claude-session", "prompt": "帮它归档",
+        }
+        client = self.admin_client()
+        with patch.object(app.agent_runner, "describe", return_value={
+            "ready": True, "models": [claude_model, codex_model],
+        }), patch.object(app.agent_runner, "stream", side_effect=stream_mock(thread_id)) as model_stream:
+            response = client.post("/api/agent/run", json=payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            wait_for_turns(self.conversations, conversation_id, 7)
+            prompt, _, session_id, _, model, _ = model_stream.call_args.args
+            self.assertEqual((session_id, model), ("", codex_model))
+            self.assertIn("此前第 0 轮", prompt)
+            self.assertIn("检查 CK1072 的工作台历史对话", prompt)
+            self.assertNotIn("未完成的答复", prompt)
+            self.assertIn("帮它归档", prompt)
+
+            payload.update(model="GPT-6.1 Terra", prompt="继续")
+            with patch.object(app.agent_runner, "describe", return_value={
+                "ready": True, "models": [payload["model"]],
+            }):
+                response = client.post("/api/agent/run", json=payload)
+            self.assertEqual(response.status_code, 200, response.text)
+            wait_for_turns(self.conversations, conversation_id, 8)
+            prompt, _, session_id, _, model, _ = model_stream.call_args.args
+            self.assertEqual((session_id, model), (thread_id, payload["model"]))
+            self.assertNotIn("【本对话历史】", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

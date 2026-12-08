@@ -10,9 +10,10 @@ const error = ref('')
 const showAll = ref(false)
 let timer
 const labels = {
-  queued: '待审查', reviewing: '正在审查', passed: '审查通过',
-  blocked: '审查阻断', incomplete: '审查未完成', releasing: '正在部署',
-  released: '已部署', unconfirmed: '执行待核对',
+  queued: '待执行', publishing: '正在部署', released: '已部署',
+  blocked: '部署阻断', unconfirmed: '执行待核对',
+  // 旧版审查流程留下的记录，保留显示。
+  reviewing: '正在审查', passed: '审查通过', incomplete: '审查未完成', releasing: '正在部署',
 }
 
 async function load() {
@@ -46,16 +47,16 @@ defineExpose({ show })
 </script>
 
 <template>
-  <section v-if="open" class="deployment" aria-label="部署审查记录">
+  <section v-if="open" class="deployment" aria-label="部署记录">
     <header>
-      <strong>部署记录 · GPT‑6.2 Sol</strong>
+      <strong>部署记录</strong>
       <label><input v-model="showAll" type="checkbox" @change="load"> 全部会话</label>
       <button type="button" @click="close">收起</button>
     </header>
     <p v-if="error" role="alert">{{ error }}</p>
-    <p v-else-if="!entries.length">暂无提交。可在对话中让 Agent 提交已验证的 SQL 发布包。</p>
+    <p v-else-if="!entries.length">暂无提交。可在对话中让 Agent 把 SQL 发布到正式库。</p>
     <details v-for="entry in entries" :key="entry.id">
-      <summary>{{ labels[entry.status] }} · {{ entry.source }} · {{ entry.intent }}</summary>
+      <summary>{{ labels[entry.status] || entry.status }} · {{ entry.source }} · {{ entry.intent }}</summary>
       <p>提交编号 <code>{{ entry.id }}</code></p>
       <p v-if="entry.summary">{{ entry.summary }}</p>
       <p v-if="entry.error" role="alert">{{ entry.error }}</p>

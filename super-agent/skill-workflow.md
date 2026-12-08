@@ -232,14 +232,11 @@ dev-plugin        → mes-db mes-meta-query dev-standard-metadata dev-report-met
 
 ## 运行环境差异（会咬人）
 
-浏览器里的助手走 `/api/agent/run`，每回合起一个无头 `claude`。`agent/runner.py` 给的 allowedTools 是 `Read` `Grep` `Glob` `TodoWrite` 加各 MCP 的 `query` `procedure` `list_tables` `describe_table`，`Bash` 被禁。于是：
+浏览器里的助手走 `/api/agent/run`，每回合起一个无头 `claude` 或 `codex`。`agent/runner.py` 不再列工具白名单，CLI 有什么工具就用什么（`Bash`、`Workflow`、`WebFetch` 都在）；档位只决定 `--permission-mode` 和 MCP 范围，计划档仍走原生只读的 plan 模式。唯一保留的限制是凭据：`Read(**/secrets/**)` 进禁用名单，Bash/Grep 读凭据由 `guard_secrets` hook 拦。
 
-- `scripts/query_meta.ps1` 调不到 → 判类型只能用 MCP `query` 查 `SysPlugIn`
-- 工作台标准拉取接口调不到 → 走测试库那套 SQL
-- plan 模式只读，没有 `Write` → 写不出 survey.md
-- `/ops-flow`、`/dev-flow` 跑不了：Workflow 工具不在 allowedTools 里，拿不到 `Bash` 也起不了子代理。工作台里只能按技能手工走
-
-完整梳理只在 VSCode / 终端跑；工作台里做得到的是查库 + 读旧稿 + 回答。
+- 开发档和管理员开发档能跑 `/ops-flow`、`/dev-flow`、调 `scripts/` 下的脚本，和 VSCode 会话能力一致
+- 计划档受 CLI 原生 plan 模式约束，写不出 survey.md、也不跑工作流
+- 工作台会话仍受轮次预算和「同一对话不并行」约束
 
 ## 已写进 skill 文件的约定
 

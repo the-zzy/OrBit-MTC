@@ -395,33 +395,26 @@ class BoundaryTest(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
-    # --- 工具白名单 ---------------------------------------------------
+    # --- 工具范围：不再列白名单，只留凭据限制 -------------------------
 
-    def test_plan_mode_denies_bash_and_secrets(self) -> None:
-        tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
-        self.assertNotIn("Bash", tools)
-        self.assertNotIn("Write", tools)
-        self.assertIn("Read", tools)
-        self.assertIn("mcp__jiban-mes-prod__query", tools)
-        self.assertIn("mcp__jiban-mes-prod__procedure", tools)
-        self.assertNotIn("mcp__jiban-mes-test__query", tools)
-        self.assertTrue(any("secrets" in item for item in runner.DENY_ALWAYS))
+    def test_no_tool_allowlist_only_secrets_denied(self) -> None:
+        for mode in ("plan", "dev", "admin"):
+            command = runner._command(mode, "", ["jiban-mes-prod"])
+            self.assertNotIn("--tools", command)
+            self.assertNotIn("--allowedTools", command)
+            denied = command[command.index("--disallowedTools") + 1].split(",")
+            self.assertEqual(denied, runner.DENY_ALWAYS)
+            self.assertIn("Read(**/secrets/**)", denied)
+            self.assertNotIn("Bash", denied)
+            self.assertNotIn("PowerShell", denied)
 
-    def test_plan_mode_allows_skill_and_read_only_agents(self) -> None:
-        # 计划档要能调技能、起只读子代理，否则模型只能干瞪眼。
-        tools = runner._allowed_tools("plan", ["jiban-mes-prod"])
-        self.assertIn("Skill", tools)
-        self.assertIn("Task", tools)
+    def test_plan_mode_keeps_native_permission_mode(self) -> None:
         command = ",".join(runner._command("plan", "", ["jiban-mes-prod"]))
-        # 只读保证靠禁用名单：allowedTools 里的 Task(x) 并不限制类型。
-        self.assertIn("Agent(dev-implementer)", command)
-        self.assertIn("Agent(ops-surveyor)", command)
         self.assertIn("--permission-mode,plan", command)
         self.assertIn("--permission-prompts,none", command)
-        # 会写文件的两件事都不给。
-        self.assertIn("Write", runner.PLAN_DENY)
-        self.assertIn("Edit", runner.PLAN_DENY)
-        self.assertIn("Bash", runner.PLAN_DENY)
+        # 计划档只锁 MCP 范围，不再自己维护工具禁用名单。
+        self.assertNotIn("Agent(dev-implementer)", command)
+        self.assertNotIn("Agent(ops-surveyor)", command)
 
     def test_codex_plan_launches_native_transport_with_scoped_mcp(self) -> None:
         with patch.object(runner, "_codex_path", return_value="codex"), patch.object(
@@ -434,6 +427,8 @@ class BoundaryTest(unittest.TestCase):
         self.assertEqual(command[1], "app-server")
         self.assertIn('sandbox_mode="read-only"', command)
         self.assertIn('approvals_reviewer="auto_review"', command)
+        self.assertNotIn("shell_tool", command)
+        self.assertNotIn("unified_exec", command)
         self.assertIn('mcp_servers.orbit-shell.default_tools_approval_mode="approve"', command)
         db_args = next(arg for arg in command if arg.startswith("mcp_servers.jiban-mes-prod.args="))
         self.assertIn("--read-only", json.loads(db_args.split("=", 1)[1]))
@@ -445,27 +440,20 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("trace-cancel-test", runner._cancelled)
         runner._cancelled.clear()
 
-    def test_admin_mode_exposes_file_and_read_only_database_tools(self) -> None:
-        tools = runner._allowed_tools("admin", ["jiban-mes-prod"])
-        self.assertIn("mcp__jiban-mes-prod__query", tools)
-        self.assertIn("mcp__jiban-mes-prod__procedure", tools)
-        self.assertFalse(any("execute" in tool or "orbit-shell" in tool for tool in tools))
+    def test_admin_mode_uses_cli_defaults_and_read_only_database(self) -> None:
         with patch.object(runner, "_scoped_mcp_config") as scoped_config:
             command = runner._command("admin", "", ["jiban-mes-prod"])
         scoped_config.assert_not_called()
-        builtins = command[command.index("--tools") + 1].split(",")
-        self.assertEqual(builtins, runner.ADMIN_FILE_TOOLS)
-        self.assertIn("--restricted", command)
-        self.assertIn("--bare", command)
+        self.assertNotIn("--tools", command)
+        self.assertNotIn("--allowedTools", command)
         self.assertIn("--strict-mcp-config", command)
         servers = json.loads(command[command.index("--mcp-config") + 1])["mcpServers"]
-        self.assertEqual(list(servers), ["jiban-mes-prod"])
+        self.assertEqual(list(servers), ["jiban-mes-prod", "orbit-shell"])
         self.assertIn("--read-only", servers["jiban-mes-prod"]["args"])
-        self.assertTrue(json.loads(command[command.index("--settings") + 1])["disableAllHooks"])
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("bypassPermissions", command)
 
-    def test_admin_codex_starts_isolated_without_execution_tools(self) -> None:
+    def test_admin_codex_enables_shell_and_keeps_read_only_sandbox(self) -> None:
         with patch.object(runner, "_codex_path", return_value="codex"), patch.object(
             runner.subprocess, "Popen", side_effect=OSError("test stops at launch")
         ) as launch:
@@ -475,7 +463,7 @@ class BoundaryTest(unittest.TestCase):
         command = launch.call_args.args[0]
         self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
         disabled = [command[index + 1] for index, arg in enumerate(command) if arg == "--disable"]
-        self.assertEqual(disabled, ["shell_tool", "unified_exec", "hooks"])
+        self.assertEqual(disabled, ["hooks"])
         self.assertIn("--ignore-user-config", command)
         mcp_config = [arg for arg in command if arg.startswith("mcp_servers.")]
         self.assertEqual(len(mcp_config), 3)
@@ -487,16 +475,12 @@ class BoundaryTest(unittest.TestCase):
         self.assertNotEqual(Path(launch.call_args.kwargs["cwd"]), runner.ROOT)
 
     def test_dev_mode_equals_full_but_never_reads_secrets(self) -> None:
-        tools = runner._allowed_tools("dev", ["jiban-mes-prod"])
-        self.assertNotIn("Bash", tools)
-        self.assertIn("mcp__orbit-shell__python", tools)
-        self.assertIn("Task", tools)
-        self.assertNotIn("mcp__jiban-mes-prod__execute", tools)
         self.assertIn("--read-only", runner._database_mcp_servers(["jiban-mes-prod"], read_only=False)["jiban-mes-prod"]["args"])
         command = runner._command("dev", "", ["jiban-mes-prod"])
+        self.assertNotIn("--tools", command)
+        self.assertNotIn("--allowedTools", command)
         denied = command[command.index("--disallowedTools") + 1].split(",")
-        self.assertIn("Bash", denied)
-        self.assertIn("PowerShell", denied)
+        self.assertEqual(denied, runner.DENY_ALWAYS)
         self.assertIn("bypassPermissions", command)
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("--dangerously-skip-permissions", command)

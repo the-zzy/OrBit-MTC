@@ -1,7 +1,9 @@
 """Read-only workspace diagnostics exposed over MCP."""
 
+import hashlib
 import io
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -16,6 +18,7 @@ from mcp.types import ToolAnnotations
 ROOT = Path(__file__).resolve().parents[1]
 server = FastMCP("orbit-shell", log_level="WARNING")
 READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+WRITE_TOOLS = ToolAnnotations(readOnlyHint=False, destructiveHint=True, openWorldHint=False)
 
 
 def _run(executable: str, arguments: list[str], *, timeout: int = 10) -> str:
@@ -44,12 +47,34 @@ def _run(executable: str, arguments: list[str], *, timeout: int = 10) -> str:
     return result.stdout.strip()
 
 
+def _git_exe() -> str | None:
+    found = shutil.which("git.exe")
+    if found:
+        return found
+    for raw in (r"C:\Program Files\Git\cmd\git.exe",
+                r"C:\Program Files (x86)\Git\cmd\git.exe",
+                r"E:\soft\Git\cmd\git.exe"):
+        if Path(raw).is_file():
+            return raw
+    return None
+
+
+def _bash_exe() -> Path | None:
+    git = _git_exe()
+    if not git:
+        return None
+    for parent in Path(git).resolve().parents:
+        candidate = parent / "bin/bash.exe"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 @server.tool(annotations=READ_ONLY)
 def bash() -> str:
     """查看工作区的 Git Bash 路径。Git Bash 启动超时时返回换算路径。"""
-    git = shutil.which("git.exe")
-    bash_path = Path(git).parent.parent / "bin/bash.exe" if git else None
-    if bash_path is None or not bash_path.is_file():
+    bash_path = _bash_exe()
+    if bash_path is None:
         raise RuntimeError("找不到 Git Bash")
     try:
         return _run(str(bash_path), ["--noprofile", "--norc", "-p", "-c", "builtin pwd"], timeout=3)
@@ -63,7 +88,7 @@ def bash() -> str:
 
 @server.tool(annotations=READ_ONLY)
 def powershell() -> str:
-    """查看 Windows PowerShell 版本。"""
+    """只返回 Windows PowerShell 版本，不执行任意命令；脚本验证用 validate_sql_parse。"""
     executable = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     script = "[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); $PSVersionTable.PSVersion.ToString()"
     return _run(str(executable), ["-NoProfile", "-NonInteractive", "-Command", script])
@@ -71,7 +96,7 @@ def powershell() -> str:
 
 @server.tool(annotations=READ_ONLY)
 def python() -> str:
-    """查看项目 Python 的版本及标准输出、标准错误编码。"""
+    """只返回项目 Python 版本和输出编码，不执行任意代码。"""
     script = "import sys; print(sys.version.split()[0], sys.stdout.encoding, sys.stderr.encoding)"
     return _run(sys.executable, ["-I", "-X", "utf8", "-c", script])
 
@@ -79,7 +104,7 @@ def python() -> str:
 @server.tool(annotations=READ_ONLY)
 def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
     """查看 Git 状态、变更统计或检查变更中的空白错误。"""
-    executable = shutil.which("git.exe")
+    executable = _git_exe()
     if not executable:
         raise RuntimeError("找不到 Git")
     commands = {
@@ -92,6 +117,59 @@ def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
         "-c", f"safe.directory={ROOT.as_posix()}",
         "-c", "core.fsmonitor=false", *commands[operation],
     ])
+
+
+@server.tool(annotations=READ_ONLY)
+def sha256(paths: list[str]) -> str:
+    """计算仓库内文件的 SHA256，用于发布前记录哈希。最多 20 个文件。"""
+    if not 1 <= len(paths) <= 20:
+        raise ValueError("请传入 1 到 20 个文件")
+    lines = []
+    for item in paths:
+        path = (ROOT / item).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file():
+            raise ValueError(f"找不到工作区内的文件：{item}")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        lines.append(f"{digest}  {path.relative_to(ROOT).as_posix()}")
+    return "\n".join(lines)
+
+
+@server.tool(annotations=READ_ONLY)
+def validate_sql_parse(sql_file: str, env_name: str) -> str:
+    """在指定测试库上做 SET PARSEONLY 语法验证，不执行 SQL 内容。
+    env_name 用测试库名，如 zongzhuang-mes-test。"""
+    path = (ROOT / sql_file).resolve()
+    if not path.is_relative_to(ROOT) or not path.is_file() or path.suffix.lower() != ".sql":
+        raise ValueError("只接受工作区内的 .sql 文件")
+    if not re.fullmatch(r"[a-z0-9-]{2,60}", env_name):
+        raise ValueError("环境名不合法")
+    executable = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    output = _run(str(executable), [
+        "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+        "-File", str(ROOT / "scripts/validate_sql_parse.ps1"),
+        "-SqlFile", str(path), "-EnvName", env_name,
+    ], timeout=90)
+    return output or "语法验证通过（SET PARSEONLY）"
+
+
+@server.tool(annotations=WRITE_TOOLS)
+def remove_files(paths: list[str]) -> str:
+    """删除 tasks/ 下的文件，不删目录。只接受显式文件路径，最多 20 个。
+    删除前先确认目标确实作废；这是不可逆操作。"""
+    if not 1 <= len(paths) <= 20:
+        raise ValueError("请传入 1 到 20 个文件")
+    tasks = (ROOT / "tasks").resolve()
+    targets = []
+    for item in paths:
+        path = (ROOT / item).resolve()
+        if not path.is_relative_to(tasks):
+            raise ValueError(f"只允许删除 tasks/ 下的文件：{item}")
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"不是普通文件或不存在：{item}")
+        targets.append(path)
+    for path in targets:
+        path.unlink()
+    return "\n".join(f"已删除 {path.relative_to(ROOT).as_posix()}" for path in targets)
 
 
 @server.tool(annotations=READ_ONLY)

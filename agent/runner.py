@@ -58,7 +58,7 @@ MODES = {
     },
     "admin": {
         "label": "自动",
-        "note": "自动处理允许的操作，数据库工具只读。",
+        "note": "自动处理允许的操作，加载项目规则、hooks 和技能，数据库只读。",
     },
 }
 ALLOWED_MODES = ("plan",)
@@ -71,25 +71,13 @@ PERMISSION_MODE = {
     "admin": "auto",
 }
 
-READ_TOOLS = ["Read", "Grep", "Glob", "TodoWrite", "Skill", "Task"]
-FULL_TOOLS = [*READ_TOOLS, "Write", "Edit", "NotebookEdit"]
-ADMIN_FILE_TOOLS = ["Read", "Grep", "Glob", "Write", "Edit", "NotebookEdit"]
-SHELL_TOOLS = [
-    f"mcp__orbit-shell__{tool}" for tool in ("bash", "powershell", "python", "git", "python_syntax")
-]
 SHELL_PYTHON = ROOT / ".venv/Scripts/python.exe"
 SHELL_SERVER = ROOT / "agent/shell_mcp.py"
 DB_SERVER = ROOT / "db/mcp_server.py"
-# 凭据永远不读进对话：这一条在任何权限档位下都生效，包括开发和管理员开发。
-DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)", "Bash", "PowerShell"]
-# 计划档是只读的：写文件、执行命令、联网、跑工作流都不给。
-# 放进 disallowedTools 是把它们从模型的工具清单里去掉，模型就不会去试了再吃一次拒绝。
-PLAN_DENY = ["Bash", "Write", "Edit", "NotebookEdit", "Workflow", "WebFetch", "WebSearch"]
-# 计划档能起子代理，但只给只读的两个。
-# 实测：allowedTools 里写 Task(x) 不限制类型（dev-implementer 照样起得来）；
-# 只有 disallowedTools 里的 Agent(x) 才拦得住 —— 报 "Agent type 'x' has been denied by permission rule"。
-# 所以只读保证靠下面这份禁用名单，不靠 allowedTools。
-PLAN_DENY_AGENTS = ["Agent(dev-implementer)", "Agent(ops-surveyor)"]
+# 只保留一条数据限制：凭据永远不读进对话。
+# 工具不再列白名单，CLI 有什么工具就用什么；Bash/Grep 读凭据由
+# .claude/hooks/guard_secrets.py 在 PreToolUse 拦。
+DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)"]
 # 一轮对话的轮次上限。CLI 撞到上限会直接结束，不给模型收尾的机会，
 # 所以提前到 WRAPUP_TURNS 就往对话里递一句收尾指令：CLI 的输入是 stream-json，
 # 跑着的时候还能再喂消息，模型会当场停下手上的活转去收尾。
@@ -264,22 +252,6 @@ def describe(admin: bool = False) -> dict:
     }
 
 
-def _allowed_tools(mode: str, sources: list[str] | None = None) -> list[str]:
-    full = mode == "dev"
-    if mode == "admin":
-        tools = ADMIN_FILE_TOOLS.copy()
-    else:
-        base = FULL_TOOLS if full else READ_TOOLS
-        tools = [*base, *SHELL_TOOLS]
-    for server in sources or _mcp_servers():
-        tools.append(f"mcp__{server}__query")
-        for extra in ("procedure", "list_tables", "describe_table"):
-            tools.append(f"mcp__{server}__{extra}")
-        if full and not server.endswith("-prod"):
-            tools.append(f"mcp__{server}__execute")
-    return tools
-
-
 def _build_env(model: str = "") -> dict[str, str]:
     config = _load_config()
     base, key = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", "")
@@ -345,37 +317,31 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
         PERMISSION_MODE.get(mode, "default"),
         "--permission-prompts", "none",
     ]
-    # --tools 控制可见的内置工具，--allowedTools 只是授权规则。
     scoped = None
     if deployment and mode in ("dev", "admin"):
         scoped = _database_mcp_servers(sources, read_only=mode == "admin")
         scoped["orbit-deployment"] = _deployment_config(deployment)
-        if mode == "dev":
+        if mode in ("dev", "admin"):
             scoped["orbit-shell"] = {
                 "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
             }
     if mode == "admin":
+        # 不加 --bare / --restricted / disableAllHooks：这三项会让 CLAUDE.md、
+        # 项目 hooks 和技能全部不加载，模型只能靠猜，工具错误随之翻倍。
+        servers = scoped or _query_mcp_servers(sources)
+        servers["orbit-shell"] = {
+            "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
+        }
         args += [
-            "--restricted", "--bare", "--strict-mcp-config",
-            "--mcp-config", json.dumps({"mcpServers": scoped or _query_mcp_servers(sources)}),
-            "--settings", '{"disableAllHooks":true}',
+            "--strict-mcp-config",
+            "--mcp-config", json.dumps({"mcpServers": servers}),
         ]
-        builtin_tools = ADMIN_FILE_TOOLS
     else:
         config = json.dumps({"mcpServers": scoped}) if scoped else str(_scoped_mcp_config(sources, read_only=mode == "plan"))
         args += ["--mcp-config", config, "--strict-mcp-config"]
-        builtin_tools = FULL_TOOLS if mode == "dev" else READ_TOOLS
-    args += ["--tools", ",".join(builtin_tools)]
-    tools = _allowed_tools(mode, sources)
-    if scoped:
-        tools.extend(("mcp__orbit-deployment__submit_sql_review", "mcp__orbit-deployment__get_sql_review_result"))
-    args += ["--allowedTools", ",".join(tools)]
-    denied = DENY_ALWAYS.copy()
-    if mode == "plan":
-        denied += PLAN_DENY + PLAN_DENY_AGENTS
-    if mode == "admin":
-        denied += ["Agent", "Task", "Skill", "Workflow", "WebFetch", "WebSearch"]
-    args += ["--disallowedTools", ",".join(denied)]
+    # 不再列工具白名单：CLI 有什么工具就用什么，档位只决定权限模式和 MCP 范围。
+    # 唯一保留的数据限制是凭据不可读；Bash/Grep 读凭据由 guard_secrets hook 拦。
+    args += ["--disallowedTools", ",".join(DENY_ALWAYS)]
     if session_id:
         args += ["--resume", session_id]
     if model:
@@ -635,9 +601,9 @@ def stream(
         raise AgentError(f"同时最多跑 {MAX_CONCURRENT_TURNS} 段对话，请等一段跑完")
     try:
         if deployment:
-            prompt += ("\n\n用户要求审查 SQL 时，用 orbit-deployment 的 submit_sql_review 传本地文件路径、预期结果和修复的存储过程。"
-                       "仅在用户明确要求上线时提交 deploy=true 和验证证据。"
-                       "返回中没有 review 时，用同一个 id 调用 get_sql_review_result，拿到审查结论后向用户转述。")
+            prompt += ("\n\n用户明确要求把 SQL 发布到正式库时，用 orbit-deployment 的 publish_sql 传本地文件路径、"
+                       "逐文件预期结果和修复的存储过程。调用即执行并写入目标库，没有二次确认。"
+                       "返回未到 released 时，用同一个 id 调用 get_publish_result 查询，拿到结果后向用户转述。")
         if model in CODEX_MODELS:
             yield from _run_codex(
                 prompt, trace_id, images, model, reasoning_effort, mode, session_id, sources,
@@ -713,7 +679,6 @@ def _run_codex(
         cli, "-a", "on-request" if isolated else "never", "exec", "--json", "--ignore-user-config",
         "--sandbox", sandbox, "--color", "never", "--model", CODEX_MODELS[model],
         "-c", 'model_reasoning_summary="auto"',
-        "--disable", "shell_tool", "--disable", "unified_exec",
     ]
     mcp_servers = _database_mcp_servers(sources, read_only=isolated)
     if deployment and mode in ("dev", "admin"):
@@ -746,8 +711,7 @@ def _run_codex(
             "-c", "mcp_servers.node_repl.enabled=false",
             "-c", 'approval_policy="on-request"', "-c", 'approvals_reviewer="auto_review"',
             "-c", 'model_reasoning_summary="auto"', "-c", 'web_search="disabled"',
-            "--disable", "hooks", "--disable", "shell_tool", "--disable", "unified_exec",
-            "--disable", "apps", "--disable", "plugins", "--disable", "js_repl",
+            "--disable", "hooks", "--disable", "apps", "--disable", "plugins", "--disable", "js_repl",
         ]
         for config in mcp_servers.values():
             config["cwd"] = str(ROOT)

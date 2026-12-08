@@ -6,7 +6,7 @@ import DeploymentReview from './DeploymentReview.vue'
 import PlanCard from './PlanCard.vue'
 import { useAgentChat, MAX_CONVERSATIONS } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
-import { takeAttachments, isTextFile, ACCEPT } from '../utils/chatFiles'
+import { takeAttachments, isTextFile, isExcelFile, ACCEPT } from '../utils/chatFiles'
 import { useTheme } from '../composables/useTheme'
 
 const props = defineProps({
@@ -37,7 +37,7 @@ const fileInput = ref(null)
 const scroller = ref(null)
 const input = ref(null)
 const deploymentReview = ref(null)
-const deploymentMention = '@部署审查'
+const deploymentMention = '@部署记录'
 const matchesDeploymentMention = computed(() => {
   const query = draft.value.trim()
   return query.startsWith('@') && deploymentMention.startsWith(query)
@@ -395,7 +395,7 @@ async function addFiles(files) {
 
 function onPaste(event) {
   const files = [...(event.clipboardData?.files || [])]
-  const usable = files.some((file) => String(file.type || '').startsWith('image/') || isTextFile(file))
+  const usable = files.some((file) => String(file.type || '').startsWith('image/') || isTextFile(file) || isExcelFile(file))
   if (!usable) return
   event.preventDefault()
   addFiles(files)

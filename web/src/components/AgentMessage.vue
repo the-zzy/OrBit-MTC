@@ -82,7 +82,34 @@ function onZoomKey(event) {
   else closeZoom()
 }
 
-const deliverables = computed(() => deliverablesOf(props.message))
+const writtenFiles = computed(() => deliverablesOf(props.message))
+const checklistPath = computed(() => writtenFiles.value.find((item) => item.name === '00_交付清单.md')?.path)
+const listedFiles = ref([])
+watch(checklistPath, async (path, _, onCleanup) => {
+  listedFiles.value = []
+  if (!path) return
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+  try {
+    const response = await fetch(`/api/files/core?path=${encodeURIComponent(path)}`, { signal: controller.signal })
+    if (!response.ok) return
+    const { paths } = await response.json()
+    if (!controller.signal.aborted) {
+      listedFiles.value = paths.map((path) => ({
+        path, name: path.split('/').pop(), dir: path.slice(0, path.lastIndexOf('/')),
+      }))
+    }
+  } catch {
+    // Keep the files recorded in the conversation if the checklist cannot be read.
+  }
+}, { immediate: true })
+
+const deliverables = computed(() => {
+  const files = listedFiles.value.length
+    ? [...writtenFiles.value.filter((item) => item.path === checklistPath.value), ...listedFiles.value]
+    : writtenFiles.value
+  return [...new Map(files.map((item) => [item.path, item])).values()]
+})
 
 function fileUrl(path) {
   return `/api/files?path=${encodeURIComponent(path)}`
@@ -90,17 +117,34 @@ function fileUrl(path) {
 
 async function openPreview(item) {
   if (!item) return
-  preview.value = { ...item, text: '', loading: true, error: '' }
+  preview.value = { ...item, text: '', loading: true, error: '', comparing: false, comparison: null }
+  const panel = preview.value
   try {
     const response = await fetch(fileUrl(item.path))
     if (!response.ok) throw new Error(response.status === 404 ? '文件不在了' : '读不到文件')
     const text = await response.text()
-    if (preview.value?.path !== item.path) return
-    preview.value.text = text.length > 200000 ? `${text.slice(0, 200000)}\n…（只显示前 20 万字）` : text
+    panel.text = text.length > 200000 ? `${text.slice(0, 200000)}\n…（只显示前 20 万字）` : text
   } catch (err) {
-    if (preview.value?.path === item.path) preview.value.error = err instanceof Error ? err.message : '读不到文件'
+    panel.error = err instanceof Error ? err.message : '读不到文件'
   } finally {
-    if (preview.value?.path === item.path) preview.value.loading = false
+    panel.loading = false
+  }
+}
+
+async function showComparison() {
+  const panel = preview.value
+  panel.comparing = true
+  if (panel.comparison) return
+  panel.comparison = { loading: true, error: '', base: null, rows: [] }
+  try {
+    const response = await fetch(`/api/files/compare?path=${encodeURIComponent(panel.path)}`)
+    const data = await response.json()
+    if (!response.ok) throw new Error(data.detail || '读取对比失败')
+    Object.assign(panel.comparison, data)
+  } catch (err) {
+    panel.comparison.error = err instanceof Error ? err.message : '读取对比失败'
+  } finally {
+    panel.comparison.loading = false
   }
 }
 
@@ -624,7 +668,20 @@ function money(cost) {
             <button type="button" class="zoom-close" @click="closePreview">关闭</button>
           </div>
           <div class="zoom-body">
-            <p v-if="preview.loading" class="hint">读取中…</p>
+            <div class="file-modes" role="group" aria-label="文件查看方式">
+              <button type="button" class="deliv-act" :aria-pressed="!preview.comparing" @click="preview.comparing = false">当前版本</button>
+              <button type="button" class="deliv-act" :aria-pressed="preview.comparing" @click="showComparison">版本对比</button>
+            </div>
+            <template v-if="preview.comparing">
+              <p v-if="preview.comparison.loading" class="hint">读取对比中…</p>
+              <p v-else-if="preview.comparison.error" class="hint">{{ preview.comparison.error }}</p>
+              <template v-else>
+                <p class="hint">{{ preview.comparison.base ? `上一个版本 ${preview.comparison.base.slice(0, 7)} → 当前版本` : '没有上一个版本，当前内容为新增' }}</p>
+                <pre v-if="preview.comparison.rows.length" class="file-preview file-diff"><span v-for="(line, index) in preview.comparison.rows" :key="index" :class="{ removed: line.startsWith('-'), added: line.startsWith('+'), position: line.startsWith('@@') }">{{ line + '\n' }}</span></pre>
+                <p v-else class="hint">文件内容没有差异。</p>
+              </template>
+            </template>
+            <p v-else-if="preview.loading" class="hint">读取中…</p>
             <p v-else-if="preview.error" class="hint">{{ preview.error }}</p>
             <pre v-else class="file-preview">{{ preview.text || '（空文件）' }}</pre>
           </div>
@@ -895,6 +952,12 @@ td { font-family: ui-monospace, Consolas, monospace; color: var(--t-3f3a33); }
 }
 .deliv-act:hover { border-color: var(--b-496552); background: var(--s-e2ecdf); }
 .deliv-error { margin: 4px 10px 8px; color: var(--t-a3423a); font-size: 11.5px; }
+.file-modes { display: flex; gap: 6px; padding: 8px 12px; }
+.file-modes button[aria-pressed="true"] { font-weight: 700; border-color: var(--b-496552); }
+.file-diff span { display: block; min-width: max-content; }
+.file-diff .removed { background: var(--s-f6d4ce); color: var(--t-8d2f28); }
+.file-diff .added { background: var(--s-d5efd2); color: var(--t-1d6a32); }
+.file-diff .position { opacity: .65; }
 .file-preview {
   margin: 0;
   padding: 12px 14px;

@@ -15,3 +15,6 @@ super-agent/plans/
 super-agent/audit.jsonl
 .claude/settings.local.json
 sp/
+inbox/
+~$*
+OrBitMESvartest_*

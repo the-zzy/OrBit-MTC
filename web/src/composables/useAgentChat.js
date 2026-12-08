@@ -287,7 +287,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   async function send(text, onEvent, images = [], files = [], model = '', reasoningEffort = '') {
     const prompt = String(text || '').trim()
     const shots = (images || []).filter((item) => item?.data)
-    const docs = (files || []).filter((item) => item?.text)
+    const docs = (files || []).filter((item) => item?.text || item?.data)
     const state = activeState()
     if (!state) return
     if ((!prompt && !shots.length && !docs.length) || state.sending) return
@@ -319,7 +319,7 @@ export function useAgentChat({ getContext, onPlan } = {}) {
           sessionId: state.sessionId,
           prompt,
           images: shots.map((item) => ({ mediaType: item.mediaType, data: item.data })),
-          files: docs.map((item) => ({ name: item.name, text: item.text })),
+          files: docs.map(({ name, text, data }) => ({ name, text, data })),
           mode: state.mode,
           model,
           reasoningEffort,

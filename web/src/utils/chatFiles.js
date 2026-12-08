@@ -18,8 +18,10 @@ export const TEXT_EXTENSIONS = [
 
 export const ACCEPT = [
   'image/png', 'image/jpeg', 'image/gif', 'image/webp',
-  ...TEXT_EXTENSIONS,
+  ...TEXT_EXTENSIONS, '.xlsx',
 ].join(',')
+
+const UNSUPPORTED = '只接受图片、文本或 Excel（.xlsx）文件'
 
 export function extensionOf(name) {
   const raw = String(name || '').trim()
@@ -30,6 +32,26 @@ export function extensionOf(name) {
 
 export function isTextFile(file) {
   return TEXT_EXTENSIONS.includes(extensionOf(file?.name))
+}
+
+export function isExcelFile(file) {
+  return extensionOf(file?.name) === '.xlsx'
+}
+
+function readExcelFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.size || file.size > MAX_BYTES) {
+      reject(new Error(file.size ? '单个文件不能超过 1MB' : '文件是空的'))
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      const data = String(reader.result).split(',')[1]
+      resolve({ kind: 'file', name: file.name, data })
+    }
+    reader.onerror = () => reject(new Error('文件读不出来'))
+    reader.readAsDataURL(file)
+  })
 }
 
 export function readTextFile(file) {
@@ -64,18 +86,13 @@ export function readTextFile(file) {
   })
 }
 
-export async function takeTextFiles(files, existing, onError) {
+async function takeDocuments(files, existing, onError) {
   const room = MAX_CHAT_FILES - existing.length
-  const incoming = [...files].filter((file) => file && isTextFile(file))
-  if (!incoming.length) {
-    if (files.length) onError?.('只接受图片或文本文件')
-    return []
-  }
-  if (incoming.length > room) onError?.('一次最多 4 个附件')
+  if (files.length > room) onError?.('一次最多 4 个文件')
   const added = []
-  for (const file of incoming.slice(0, Math.max(room, 0))) {
+  for (const file of files.slice(0, Math.max(room, 0))) {
     try {
-      added.push(await readTextFile(file))
+      added.push(await (isExcelFile(file) ? readExcelFile(file) : readTextFile(file)))
     } catch (err) {
       onError?.(err instanceof Error ? err.message : '文件读不出来')
     }
@@ -86,17 +103,13 @@ export async function takeTextFiles(files, existing, onError) {
 export async function takeAttachments(files, existing, onError) {
   const all = [...files].filter(Boolean)
   const images = all.filter((file) => IMAGE_TYPES[file.type])
-  const docs = all.filter((file) => isTextFile(file) && !IMAGE_TYPES[file.type])
-  if (!images.length && !docs.length) {
-    if (all.length) onError?.('只接受图片或文本文件')
-    return []
-  }
-  if (all.length > images.length + docs.length) onError?.('只接受图片或文本文件')
+  const docs = all.filter((file) => !IMAGE_TYPES[file.type] && (isTextFile(file) || isExcelFile(file)))
+  if (all.length > images.length + docs.length) onError?.(UNSUPPORTED)
   const addedImages = images.length
     ? await takeImages(images, existing.filter((item) => item.kind !== 'file'), onError)
     : []
   const addedDocs = docs.length
-    ? await takeTextFiles(docs, existing.filter((item) => item.kind === 'file'), onError)
+    ? await takeDocuments(docs, existing.filter((item) => item.kind === 'file'), onError)
     : []
   return [
     ...addedImages.map((item) => ({ ...item, kind: 'image' })),

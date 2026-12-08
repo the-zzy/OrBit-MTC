@@ -63,3 +63,11 @@ ls db/catalog/shuma-mes-prod/     → Not a directory
 
 `&&` 链上前一步 exit 1 就整条停。查文件是否存在用 `test -f ... && ... || echo 缺`，
 别让存在性判断决定整条命令成败。
+
+## 8. Read 传目录 → EISDIR
+
+Read 只能读文件。传目录会报 `EISDIR: illegal operation on a directory`，
+不要靠「读一下目录看看有什么」。
+
+**做法**：用 Glob 定位文件（`Glob(pattern="tasks/**/*.md")`），或按已知路径直接读。
+需要看某目录下有哪些文件时也用 Glob，不要用 Read。

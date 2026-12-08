@@ -1,9 +1,12 @@
+import base64
+import io
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from fastapi import HTTPException
+from openpyxl import Workbook
 
 from server import app
 
@@ -52,6 +55,37 @@ class ChatFileTests(unittest.TestCase):
                 )
             target = Path(folder) / "conv-sql-0001" / "files" / saved[0]["stored"]
             self.assertEqual(target.suffix, ".sql")
+
+    def test_save_excel_preserves_original_and_extracts_cells(self):
+        workbook = Workbook()
+        workbook.active.title = "接口字段"
+        workbook.active.append(["字段名", None, "必填"])
+        workbook.active.append(["资产编号", 7, True])
+        workbook.create_sheet("字典").append(["状态", "启用"])
+        stream = io.BytesIO()
+        workbook.save(stream)
+        workbook.close()
+        original = stream.getvalue()
+        attachment = app.AgentFileInput(name="接口.XLSX", data=base64.b64encode(original).decode("ascii"))
+        with tempfile.TemporaryDirectory() as folder, patch.object(app, "AI_CONVERSATIONS", Path(folder)):
+            saved, = app.save_chat_files("conv-xlsx-0001", [attachment])
+            target = Path(folder) / "conv-xlsx-0001" / "files" / saved["stored"]
+            self.assertEqual(target.suffix, ".xlsx")
+            self.assertEqual(target.read_bytes(), original)
+            self.assertIn('1: ["字段名", null, "必填"]', saved["excerpt"])
+            self.assertIn('2: ["资产编号", 7, true]', saved["excerpt"])
+            self.assertIn("工作表：字典", saved["excerpt"])
+
+    def test_rejects_invalid_excel_before_saving_attachments(self):
+        attachments = [
+            app.AgentFileInput(name="说明.txt", text="说明"),
+            app.AgentFileInput(name="无效.xlsx", data="dGV4dA=="),
+        ]
+        with tempfile.TemporaryDirectory() as folder, patch.object(app, "AI_CONVERSATIONS", Path(folder)):
+            with self.assertRaises(HTTPException) as caught:
+                app.save_chat_files("conv-xlsx-0001", attachments)
+            self.assertEqual(caught.exception.status_code, 400)
+            self.assertFalse(list(Path(folder).iterdir()))
 
 
 if __name__ == "__main__":
