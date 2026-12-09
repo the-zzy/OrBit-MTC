@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOScheduleMainView",
-          "file": "MOScheduleMainView.sql"
+          "name": "MOScheduleMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOScheduleTreeView",
-          "file": "MOScheduleTreeView.sql"
+          "name": "MOScheduleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOScheduleSaveData",
-          "file": "MOScheduleSaveData.sql"
+          "name": "MOScheduleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOScheduleDeleteData",
-          "file": "MOScheduleDeleteData.sql"
+          "name": "MOScheduleDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOScheduleNumberMainView",
-          "file": "MOScheduleNumberMainView.sql"
+          "name": "MOScheduleNumberMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOScheduleNumberTreeView",
-          "file": "MOScheduleNumberTreeView.sql"
+          "name": "MOScheduleNumberTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOScheduleNumberSaveData",
-          "file": "MOScheduleNumberSaveData.sql"
+          "name": "MOScheduleNumberSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOScheduleNumberDeleteData",
-          "file": "MOScheduleNumberDeleteData.sql"
+          "name": "MOScheduleNumberDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOScheduleItemMainView",
-          "file": "MOScheduleItemMainView.sql"
+          "name": "MOScheduleItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOScheduleItemTreeView",
-          "file": "MOScheduleItemTreeView.sql"
+          "name": "MOScheduleItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOScheduleItemSaveData",
-          "file": "MOScheduleItemSaveData.sql"
+          "name": "MOScheduleItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOScheduleItemDeleteData",
-          "file": "MOScheduleItemDeleteData.sql"
+          "name": "MOScheduleItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,8 +115,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MOSDBOMItemComparisonTreeView",
-          "file": "MOSDBOMItemComparisonTreeView.sql"
+          "name": "MOSDBOMItemComparisonTreeView"
         }
       ],
       "pulled": {}
@@ -147,8 +134,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MOSDBOMItemComparisonTreeView",
-          "file": "MOSDBOMItemComparisonTreeView.sql"
+          "name": "MOSDBOMItemComparisonTreeView"
         }
       ],
       "pulled": {}
@@ -167,8 +153,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MOScheduleMOItemTreeView",
-          "file": "MOScheduleMOItemTreeView.sql"
+          "name": "MOScheduleMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -187,8 +172,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MOSchedulePickingListItemTreeView",
-          "file": "MOSchedulePickingListItemTreeView.sql"
+          "name": "MOSchedulePickingListItemTreeView"
         }
       ],
       "pulled": {}

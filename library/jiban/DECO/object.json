@@ -119,23 +119,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DefectCodeMainView",
-          "file": "DefectCodeMainView.sql"
+          "name": "DefectCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "DefectCodeTreeView",
-          "file": "DefectCodeTreeView.sql"
+          "name": "DefectCodeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DefectCodeSaveData",
-          "file": "DefectCodeSaveData.sql"
+          "name": "DefectCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DefectCodeDeleteData",
-          "file": "DefectCodeDeleteData.sql"
+          "name": "DefectCodeDeleteData"
         }
       ],
       "pulled": {
@@ -347,8 +343,7 @@
                   "acceptMainView": true,
                   "mainViewParameter": "DefectCodeType",
                   "accessCode": "",
-                  "print": true,
-                  "file": "Txn_DefectCodePrintDoMethod.sql"
+                  "print": true
                 }
               ]
             }

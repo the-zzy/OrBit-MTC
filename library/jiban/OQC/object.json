@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCOrderMainView",
-          "file": "OQCOrderMainView.sql"
+          "name": "OQCOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderTreeView",
-          "file": "OQCOrderTreeView.sql"
+          "name": "OQCOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQCOrderSaveData",
-          "file": "OQCOrderSaveData.sql"
+          "name": "OQCOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQCOrderDeleteData",
-          "file": "OQCOrderDeleteData.sql"
+          "name": "OQCOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCOrderItemMainView",
-          "file": "OQCOrderItemMainView.sql"
+          "name": "OQCOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderItemTreeView",
-          "file": "OQCOrderItemTreeView.sql"
+          "name": "OQCOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQCOrderItemSaveData",
-          "file": "OQCOrderItemSaveData.sql"
+          "name": "OQCOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQCOrderItemDeleteData",
-          "file": "OQCOrderItemDeleteData.sql"
+          "name": "OQCOrderItemDeleteData"
         }
       ],
       "pulled": {}

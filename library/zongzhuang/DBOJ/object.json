@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DashBoardGroupMainView",
-          "file": "DashBoardGroupMainView.sql"
+          "name": "DashBoardGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "DashBoardGroupTreeView",
-          "file": "DashBoardGroupTreeView.sql"
+          "name": "DashBoardGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DashBoardGroupSaveData",
-          "file": "DashBoardGroupSaveData.sql"
+          "name": "DashBoardGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DashBoardGroupDeleteData",
-          "file": "DashBoardGroupDeleteData.sql"
+          "name": "DashBoardGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DashBoardObjectMainView",
-          "file": "DashBoardObjectMainView.sql"
+          "name": "DashBoardObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "DashBoardObjectTreeView",
-          "file": "DashBoardObjectTreeView.sql"
+          "name": "DashBoardObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DashBoardObjectSaveData",
-          "file": "DashBoardObjectSaveData.sql"
+          "name": "DashBoardObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DashBoardObjectDeleteData",
-          "file": "DashBoardObjectDeleteData.sql"
+          "name": "DashBoardObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DashBoardFieldMainView",
-          "file": "DashBoardFieldMainView.sql"
+          "name": "DashBoardFieldMainView"
         },
         {
           "role": "TreeView",
-          "name": "DashBoardFieldTreeView",
-          "file": "DashBoardFieldTreeView.sql"
+          "name": "DashBoardFieldTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DashBoardFieldSaveData",
-          "file": "DashBoardFieldSaveData.sql"
+          "name": "DashBoardFieldSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DashBoardFieldDeleteData",
-          "file": "DashBoardFieldDeleteData.sql"
+          "name": "DashBoardFieldDeleteData"
         }
       ],
       "pulled": {}

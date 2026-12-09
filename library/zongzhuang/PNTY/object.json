@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCMatTypeMainView",
-          "file": "IQCMatTypeMainView.sql"
+          "name": "IQCMatTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCMatTypeTreeView",
-          "file": "IQCMatTypeTreeView.sql"
+          "name": "IQCMatTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCMatTypeSaveData",
-          "file": "IQCMatTypeSaveData.sql"
+          "name": "IQCMatTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCMatTypeDeleteData",
-          "file": "IQCMatTypeDeleteData.sql"
+          "name": "IQCMatTypeDeleteData"
         }
       ],
       "pulled": {}

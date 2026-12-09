@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderCheckSettingMainView",
-          "file": "OrderCheckSettingMainView.sql"
+          "name": "OrderCheckSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderCheckSettingTreeView",
-          "file": "OrderCheckSettingTreeView.sql"
+          "name": "OrderCheckSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderCheckSettingSaveData",
-          "file": "OrderCheckSettingSaveData.sql"
+          "name": "OrderCheckSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderCheckSettingDeleteData",
-          "file": "OrderCheckSettingDeleteData.sql"
+          "name": "OrderCheckSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderCheckSettingItemMainView",
-          "file": "OrderCheckSettingItemMainView.sql"
+          "name": "OrderCheckSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderCheckSettingItemTreeView",
-          "file": "OrderCheckSettingItemTreeView.sql"
+          "name": "OrderCheckSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderCheckSettingItemSaveData",
-          "file": "OrderCheckSettingItemSaveData.sql"
+          "name": "OrderCheckSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderCheckSettingItemDeleteData",
-          "file": "OrderCheckSettingItemDeleteData.sql"
+          "name": "OrderCheckSettingItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderCheckSettingItemRuleMainView",
-          "file": "OrderCheckSettingItemRuleMainView.sql"
+          "name": "OrderCheckSettingItemRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderCheckSettingItemRuleTreeView",
-          "file": "OrderCheckSettingItemRuleTreeView.sql"
+          "name": "OrderCheckSettingItemRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderCheckSettingItemRuleSaveData",
-          "file": "OrderCheckSettingItemRuleSaveData.sql"
+          "name": "OrderCheckSettingItemRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderCheckSettingItemRuleDeleteData",
-          "file": "OrderCheckSettingItemRuleDeleteData.sql"
+          "name": "OrderCheckSettingItemRuleDeleteData"
         }
       ],
       "pulled": {}

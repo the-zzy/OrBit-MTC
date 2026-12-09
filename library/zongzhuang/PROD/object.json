@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductMainView",
-          "file": "ProductMainView.sql"
+          "name": "ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductRootTreeView",
-          "file": "ProductRootTreeView.sql"
+          "name": "ProductRootTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductSaveData",
-          "file": "ProductSaveData.sql"
+          "name": "ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductDeleteData",
-          "file": "ProductDeleteData.sql"
+          "name": "ProductDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_LGORTMainView",
-          "file": "Product_LGORTMainView.sql"
+          "name": "Product_LGORTMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_LGORTTreeView",
-          "file": "Product_LGORTTreeView.sql"
+          "name": "Product_LGORTTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_LGORTMainView",
-          "file": "Product_LGORTMainView.sql"
+          "name": "Product_LGORTMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_LGORTTreeView",
-          "file": "Product_LGORTTreeView.sql"
+          "name": "Product_LGORTTreeView"
         }
       ],
       "pulled": {}
@@ -107,23 +99,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAPSParaMainView",
-          "file": "ProductAPSParaMainView.sql"
+          "name": "ProductAPSParaMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAPSParaTreeView",
-          "file": "ProductAPSParaTreeView.sql"
+          "name": "ProductAPSParaTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAPSParaSaveData",
-          "file": "ProductAPSParaSaveData.sql"
+          "name": "ProductAPSParaSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAPSParaDeleteData",
-          "file": "ProductAPSParaDeleteData.sql"
+          "name": "ProductAPSParaDeleteData"
         }
       ],
       "pulled": {}

@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PCS30BoxMainView",
-          "file": "PCS30BoxMainView.sql"
+          "name": "PCS30BoxMainView"
         },
         {
           "role": "TreeView",
-          "name": "PCS30BoxTreeView",
-          "file": "PCS30BoxTreeView.sql"
+          "name": "PCS30BoxTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PCS30OQCCheckMainView",
-          "file": "PCS30OQCCheckMainView.sql"
+          "name": "PCS30OQCCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "PCS30OQCCheckTreeView",
-          "file": "PCS30OQCCheckTreeView.sql"
+          "name": "PCS30OQCCheckTreeView"
         }
       ],
       "pulled": {}

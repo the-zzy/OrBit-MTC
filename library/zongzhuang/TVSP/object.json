@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVSparepartsInStorageMainView",
-          "file": "TVSparepartsInStorageMainView.sql"
+          "name": "TVSparepartsInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVSparepartsInStorageTreeView",
-          "file": "TVSparepartsInStorageTreeView.sql"
+          "name": "TVSparepartsInStorageTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVSparepartsItemsMainView",
-          "file": "TVSparepartsItemsMainView.sql"
+          "name": "TVSparepartsItemsMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVSparepartsItemsTreeView",
-          "file": "TVSparepartsItemsTreeView.sql"
+          "name": "TVSparepartsItemsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVSparepartsItemsSaveData",
-          "file": "TVSparepartsItemsSaveData.sql"
+          "name": "TVSparepartsItemsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVSparepartsItemsDeleteData",
-          "file": "TVSparepartsItemsDeleteData.sql"
+          "name": "TVSparepartsItemsDeleteData"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Interface_SparepartsInStorageMainView",
-          "file": "Interface_SparepartsInStorageMainView.sql"
+          "name": "Interface_SparepartsInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "Interface_SparepartsInStorageTreeView",
-          "file": "Interface_SparepartsInStorageTreeView.sql"
+          "name": "Interface_SparepartsInStorageTreeView"
         }
       ],
       "pulled": {}

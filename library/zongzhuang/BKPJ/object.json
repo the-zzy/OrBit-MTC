@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BackupProjectMainView",
-          "file": "BackupProjectMainView.sql"
+          "name": "BackupProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "BackupProjectTreeView",
-          "file": "BackupProjectTreeView.sql"
+          "name": "BackupProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BackupProjectSaveData",
-          "file": "BackupProjectSaveData.sql"
+          "name": "BackupProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BackupProjectDeleteData",
-          "file": "BackupProjectDeleteData.sql"
+          "name": "BackupProjectDeleteData"
         }
       ],
       "pulled": {}

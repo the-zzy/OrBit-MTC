@@ -135,23 +135,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataChainQueryMainView",
-          "file": "DataChainQueryMainView.sql"
+          "name": "DataChainQueryMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataChainQueryTreeView",
-          "file": "DataChainQueryTreeView.sql"
+          "name": "DataChainQueryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataChainQuerySaveData",
-          "file": "DataChainQuerySaveData.sql"
+          "name": "DataChainQuerySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataChainQueryDeleteData",
-          "file": "DataChainQueryDeleteData.sql"
+          "name": "DataChainQueryDeleteData"
         }
       ],
       "pulled": {
@@ -527,12 +523,10 @@
       "valueLists": [
         {
           "name": "SysMenuAccessList_ViewList",
-          "file": "SysMenuAccessList_ViewList.sql",
           "missing": false
         },
         {
           "name": "DataChainParentQuery_ViewList",
-          "file": "DataChainParentQuery_ViewList.sql",
           "missing": false
         }
       ]

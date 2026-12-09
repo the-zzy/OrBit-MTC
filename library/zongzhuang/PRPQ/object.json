@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PrePareOrderMainView",
-          "file": "PrePareOrderMainView.sql"
+          "name": "PrePareOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "PrePareOrderTreeView",
-          "file": "PrePareOrderTreeView.sql"
+          "name": "PrePareOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PrePareOrderSaveData",
-          "file": "PrePareOrderSaveData.sql"
+          "name": "PrePareOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PrePareOrderDeleteData",
-          "file": "PrePareOrderDeleteData.sql"
+          "name": "PrePareOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PrePareOrderItemMainView",
-          "file": "PrePareOrderItemMainView.sql"
+          "name": "PrePareOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PrePareOrderItemTreeView",
-          "file": "PrePareOrderItemTreeView.sql"
+          "name": "PrePareOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PrePareOrderItemSaveData",
-          "file": "PrePareOrderItemSaveData.sql"
+          "name": "PrePareOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PrePareOrderItemDeleteData",
-          "file": "PrePareOrderItemDeleteData.sql"
+          "name": "PrePareOrderItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PrepareOrderItemLotMainView",
-          "file": "PrepareOrderItemLotMainView.sql"
+          "name": "PrepareOrderItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PrepareOrderItemLotTreeView",
-          "file": "PrepareOrderItemLotTreeView.sql"
+          "name": "PrepareOrderItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PrepareOrderItemLotSaveData",
-          "file": "PrepareOrderItemLotSaveData.sql"
+          "name": "PrepareOrderItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PrepareOrderItemLotDeleteData",
-          "file": "PrepareOrderItemLotDeleteData.sql"
+          "name": "PrepareOrderItemLotDeleteData"
         }
       ],
       "pulled": {}

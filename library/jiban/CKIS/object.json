@@ -175,23 +175,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDShipPalletScanMainView",
-          "file": "KDShipPalletScanMainView.sql"
+          "name": "KDShipPalletScanMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDShipPalletScanTreeView",
-          "file": "KDShipPalletScanTreeView.sql"
+          "name": "KDShipPalletScanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDShipPalletScanSaveData",
-          "file": "KDShipPalletScanSaveData.sql"
+          "name": "KDShipPalletScanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDShipPalletScanDeleteData",
-          "file": "KDShipPalletScanDeleteData.sql"
+          "name": "KDShipPalletScanDeleteData"
         }
       ],
       "pulled": {
@@ -375,23 +371,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDShipPalletScanItemMainView",
-          "file": "KDShipPalletScanItemMainView.sql"
+          "name": "KDShipPalletScanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDShipPalletScanItemTreeView",
-          "file": "KDShipPalletScanItemTreeView.sql"
+          "name": "KDShipPalletScanItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDShipPalletScanItemSaveData",
-          "file": "KDShipPalletScanItemSaveData.sql"
+          "name": "KDShipPalletScanItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDShipPalletScanItemDeleteData",
-          "file": "KDShipPalletScanItemDeleteData.sql"
+          "name": "KDShipPalletScanItemDeleteData"
         }
       ],
       "pulled": {
@@ -601,8 +593,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CKDInStorageDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000020M",
@@ -617,8 +608,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationInStorageSelectPallSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000020N",
@@ -633,8 +623,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_InStorageSelectPallSNDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -770,13 +759,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Interface_MOInStorageMainView",
-          "file": "Interface_MOInStorageMainView.sql"
+          "name": "Interface_MOInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "Interface_MOInStorageCKDTreeView",
-          "file": "Interface_MOInStorageCKDTreeView.sql"
+          "name": "Interface_MOInStorageCKDTreeView"
         }
       ],
       "pulled": {
@@ -996,8 +983,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_PredictInStorageReAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000020P",
@@ -1012,8 +998,7 @@
                   "mainViewParameter": "CheckQty,SpiltQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_PredictInStorageReAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000020Q",
@@ -1028,8 +1013,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_PredictInStorageReAffirmDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -1453,13 +1437,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOtosapTreeView",
-          "file": "MOtosapTreeView.sql"
+          "name": "MOtosapTreeView"
         }
       ],
       "pulled": {
@@ -1861,8 +1843,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "MoToSapCovertDoMethod.sql"
+                  "columns": []
                 }
               ]
             }

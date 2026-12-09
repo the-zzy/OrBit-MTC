@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUserPrintMainView",
-          "file": "SysUserPrintMainView.sql"
+          "name": "SysUserPrintMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUserPrintTreeView",
-          "file": "SysUserPrintTreeView.sql"
+          "name": "SysUserPrintTreeView"
         }
       ],
       "pulled": {}

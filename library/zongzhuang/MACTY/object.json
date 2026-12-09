@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MacTypeSettingMainView",
-          "file": "MacTypeSettingMainView.sql"
+          "name": "MacTypeSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "MacTypeSettingTreeView",
-          "file": "MacTypeSettingTreeView.sql"
+          "name": "MacTypeSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MacTypeSettingSaveData",
-          "file": "MacTypeSettingSaveData.sql"
+          "name": "MacTypeSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MacTypeSettingDeleteData",
-          "file": "MacTypeSettingDeleteData.sql"
+          "name": "MacTypeSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MacTypeSettingItemMainView",
-          "file": "MacTypeSettingItemMainView.sql"
+          "name": "MacTypeSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MacTypeSettingItemTreeView",
-          "file": "MacTypeSettingItemTreeView.sql"
+          "name": "MacTypeSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MacTypeSettingItemSaveData",
-          "file": "MacTypeSettingItemSaveData.sql"
+          "name": "MacTypeSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MacTypeSettingItemDeleteData",
-          "file": "MacTypeSettingItemDeleteData.sql"
+          "name": "MacTypeSettingItemDeleteData"
         }
       ],
       "pulled": {}

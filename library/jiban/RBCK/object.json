@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RaspberryCheckMainView",
-          "file": "RaspberryCheckMainView.sql"
+          "name": "RaspberryCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "RaspberryCheckTreeView",
-          "file": "RaspberryCheckTreeView.sql"
+          "name": "RaspberryCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RaspberryCheckSaveData",
-          "file": "RaspberryCheckSaveData.sql"
+          "name": "RaspberryCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RaspberryCheckDeleteData",
-          "file": "RaspberryCheckDeleteData.sql"
+          "name": "RaspberryCheckDeleteData"
         }
       ],
       "pulled": {}

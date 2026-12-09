@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingPortMainView",
-          "file": "ShippingPortMainView.sql"
+          "name": "ShippingPortMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingPortTreeView",
-          "file": "ShippingPortTreeView.sql"
+          "name": "ShippingPortTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingPortSaveData",
-          "file": "ShippingPortSaveData.sql"
+          "name": "ShippingPortSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingPortDeleteData",
-          "file": "ShippingPortDeleteData.sql"
+          "name": "ShippingPortDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingPortQueueMainView",
-          "file": "ShippingPortQueueMainView.sql"
+          "name": "ShippingPortQueueMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingPortQueueTreeView",
-          "file": "ShippingPortQueueTreeView.sql"
+          "name": "ShippingPortQueueTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingPortQueueMainView",
-          "file": "ShippingPortQueueMainView.sql"
+          "name": "ShippingPortQueueMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingPortItemTreeView",
-          "file": "ShippingPortItemTreeView.sql"
+          "name": "ShippingPortItemTreeView"
         }
       ],
       "pulled": {}

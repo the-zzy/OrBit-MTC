@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanItemMainView",
-          "file": "KanBanItemMainView.sql"
+          "name": "KanBanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanItemTreeView",
-          "file": "KanBanItemTreeView.sql"
+          "name": "KanBanItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanItemSaveData",
-          "file": "KanBanItemSaveData.sql"
+          "name": "KanBanItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanItemDeleteData",
-          "file": "KanBanItemDeleteData.sql"
+          "name": "KanBanItemDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanITEM_EchartMainView",
-          "file": "KanBanITEM_EchartMainView.sql"
+          "name": "KanBanITEM_EchartMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanITEM_EchartTreeView",
-          "file": "KanBanITEM_EchartTreeView.sql"
+          "name": "KanBanITEM_EchartTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanITEM_EchartSaveData",
-          "file": "KanBanITEM_EchartSaveData.sql"
+          "name": "KanBanITEM_EchartSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanITEM_EchartDeleteData",
-          "file": "KanBanITEM_EchartDeleteData.sql"
+          "name": "KanBanITEM_EchartDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanItem_EditUserMainView",
-          "file": "KanBanItem_EditUserMainView.sql"
+          "name": "KanBanItem_EditUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanItem_EditUserTreeView",
-          "file": "KanBanItem_EditUserTreeView.sql"
+          "name": "KanBanItem_EditUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanItem_EditUserSaveData",
-          "file": "KanBanItem_EditUserSaveData.sql"
+          "name": "KanBanItem_EditUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanItem_EditUserDeleteData",
-          "file": "KanBanItem_EditUserDeleteData.sql"
+          "name": "KanBanItem_EditUserDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Kanban_CamerasMainView",
-          "file": "Kanban_CamerasMainView.sql"
+          "name": "Kanban_CamerasMainView"
         },
         {
           "role": "TreeView",
-          "name": "Kanban_CamerasTreeView",
-          "file": "Kanban_CamerasTreeView.sql"
+          "name": "Kanban_CamerasTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Kanban_CamerasSaveData",
-          "file": "Kanban_CamerasSaveData.sql"
+          "name": "Kanban_CamerasSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Kanban_CamerasDeleteData",
-          "file": "Kanban_CamerasDeleteData.sql"
+          "name": "Kanban_CamerasDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanIndexMainView",
-          "file": "KanBanIndexMainView.sql"
+          "name": "KanBanIndexMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanIndexTreeView",
-          "file": "KanBanIndexTreeView.sql"
+          "name": "KanBanIndexTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanIndexSaveData",
-          "file": "KanBanIndexSaveData.sql"
+          "name": "KanBanIndexSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanIndexDeleteData",
-          "file": "KanBanIndexDeleteData.sql"
+          "name": "KanBanIndexDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanItemTypeMainView",
-          "file": "KanBanItemTypeMainView.sql"
+          "name": "KanBanItemTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanItemTypeTreeView",
-          "file": "KanBanItemTypeTreeView.sql"
+          "name": "KanBanItemTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanItemTypeSaveData",
-          "file": "KanBanItemTypeSaveData.sql"
+          "name": "KanBanItemTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanItemTypeDeleteData",
-          "file": "KanBanItemTypeDeleteData.sql"
+          "name": "KanBanItemTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -232,23 +208,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanBaseTypeMainView",
-          "file": "KanBanBaseTypeMainView.sql"
+          "name": "KanBanBaseTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanBaseTypeTreeView",
-          "file": "KanBanBaseTypeTreeView.sql"
+          "name": "KanBanBaseTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanBaseTypeSaveData",
-          "file": "KanBanBaseTypeSaveData.sql"
+          "name": "KanBanBaseTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanBaseTypeDeleteData",
-          "file": "KanBanBaseTypeDeleteData.sql"
+          "name": "KanBanBaseTypeDeleteData"
         }
       ],
       "pulled": {}

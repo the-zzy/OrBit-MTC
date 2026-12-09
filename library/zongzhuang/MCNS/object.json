@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MConversionMainView",
-          "file": "MConversionMainView.sql"
+          "name": "MConversionMainView"
         },
         {
           "role": "TreeView",
-          "name": "MConversionTreeView",
-          "file": "MConversionTreeView.sql"
+          "name": "MConversionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MConversionSaveData",
-          "file": "MConversionSaveData.sql"
+          "name": "MConversionSaveData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversionMOTreeView",
-          "file": "MConversionMOTreeView.sql"
+          "name": "MConversionMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MConversionMOSaveData",
-          "file": "MConversionMOSaveData.sql"
+          "name": "MConversionMOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MConversionMODeleteData",
-          "file": "MConversionMODeleteData.sql"
+          "name": "MConversionMODeleteData"
         }
       ],
       "pulled": {}
@@ -82,8 +76,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversionItemTreeView",
-          "file": "MConversionItemTreeView.sql"
+          "name": "MConversionItemTreeView"
         }
       ],
       "pulled": {}
@@ -102,8 +95,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversionItemLotTreeView",
-          "file": "MConversionItemLotTreeView.sql"
+          "name": "MConversionItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -122,8 +114,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversion_ProductIssueMOItemTreeView",
-          "file": "MConversion_ProductIssueMOItemTreeView.sql"
+          "name": "MConversion_ProductIssueMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -142,8 +133,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversion_BackMOItemTreeView",
-          "file": "MConversion_BackMOItemTreeView.sql"
+          "name": "MConversion_BackMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -162,8 +152,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MConversion_MIssuanceItemTreeView",
-          "file": "MConversion_MIssuanceItemTreeView.sql"
+          "name": "MConversion_MIssuanceItemTreeView"
         }
       ],
       "pulled": {}
@@ -182,13 +171,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialIssuanceSAPMessageMainView",
-          "file": "MaterialIssuanceSAPMessageMainView.sql"
+          "name": "MaterialIssuanceSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "MConversion_MIssuanceSAPMessageTreeView",
-          "file": "MConversion_MIssuanceSAPMessageTreeView.sql"
+          "name": "MConversion_MIssuanceSAPMessageTreeView"
         }
       ],
       "pulled": {}

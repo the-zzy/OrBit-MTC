@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FactoryCalendarMainView",
-          "file": "FactoryCalendarMainView.sql"
+          "name": "FactoryCalendarMainView"
         },
         {
           "role": "TreeView",
-          "name": "FactoryCalendarTreeView",
-          "file": "FactoryCalendarTreeView.sql"
+          "name": "FactoryCalendarTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FactoryCalendarSaveData",
-          "file": "FactoryCalendarSaveData.sql"
+          "name": "FactoryCalendarSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FactoryCalendarDeleteData",
-          "file": "FactoryCalendarDeleteData.sql"
+          "name": "FactoryCalendarDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OaOrderMainView",
-          "file": "OaOrderMainView.sql"
+          "name": "OaOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "OaOrderTreeView",
-          "file": "OaOrderTreeView.sql"
+          "name": "OaOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OaOrderSaveData",
-          "file": "OaOrderSaveData.sql"
+          "name": "OaOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OaOrderDeleteData",
-          "file": "OaOrderDeleteData.sql"
+          "name": "OaOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OaOrderItemMainView",
-          "file": "OaOrderItemMainView.sql"
+          "name": "OaOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OaOrderItemTreeView",
-          "file": "OaOrderItemTreeView.sql"
+          "name": "OaOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OaOrderItemSaveData",
-          "file": "OaOrderItemSaveData.sql"
+          "name": "OaOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OaOrderItemDeleteData",
-          "file": "OaOrderItemDeleteData.sql"
+          "name": "OaOrderItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OaOrderItemResMainView",
-          "file": "OaOrderItemResMainView.sql"
+          "name": "OaOrderItemResMainView"
         },
         {
           "role": "TreeView",
-          "name": "OaOrderItemResTreeView",
-          "file": "OaOrderItemResTreeView.sql"
+          "name": "OaOrderItemResTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OaOrderItemResSaveData",
-          "file": "OaOrderItemResSaveData.sql"
+          "name": "OaOrderItemResSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OaOrderItemResDeleteData",
-          "file": "OaOrderItemResDeleteData.sql"
+          "name": "OaOrderItemResDeleteData"
         }
       ],
       "pulled": {}

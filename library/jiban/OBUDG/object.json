@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrBitUserDialogMainView",
-          "file": "OrBitUserDialogMainView.sql"
+          "name": "OrBitUserDialogMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrBitUserDialogTreeView",
-          "file": "OrBitUserDialogTreeView.sql"
+          "name": "OrBitUserDialogTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrBitUserDialogSaveData",
-          "file": "OrBitUserDialogSaveData.sql"
+          "name": "OrBitUserDialogSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrBitUserDialogDeleteData",
-          "file": "OrBitUserDialogDeleteData.sql"
+          "name": "OrBitUserDialogDeleteData"
         }
       ],
       "pulled": {}

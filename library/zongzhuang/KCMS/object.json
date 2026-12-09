@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftMaterialSpecMainView",
-          "file": "KDCraftMaterialSpecMainView.sql"
+          "name": "KDCraftMaterialSpecMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftMaterialSpecTreeView",
-          "file": "KDCraftMaterialSpecTreeView.sql"
+          "name": "KDCraftMaterialSpecTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftMaterialSpecSaveData",
-          "file": "KDCraftMaterialSpecSaveData.sql"
+          "name": "KDCraftMaterialSpecSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftMaterialSpecDeleteData",
-          "file": "KDCraftMaterialSpecDeleteData.sql"
+          "name": "KDCraftMaterialSpecDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AlarmObjectMainView",
-          "file": "AlarmObjectMainView.sql"
+          "name": "AlarmObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "AlarmObjectTreeView",
-          "file": "AlarmObjectTreeView.sql"
+          "name": "AlarmObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AlarmObjectSaveData",
-          "file": "AlarmObjectSaveData.sql"
+          "name": "AlarmObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AlarmObjectDeleteData",
-          "file": "AlarmObjectDeleteData.sql"
+          "name": "AlarmObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AlarmMainView",
-          "file": "AlarmMainView.sql"
+          "name": "AlarmMainView"
         },
         {
           "role": "TreeView",
-          "name": "AlarmTreeView",
-          "file": "AlarmTreeView.sql"
+          "name": "AlarmTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AlarmSaveData",
-          "file": "AlarmSaveData.sql"
+          "name": "AlarmSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AlarmDeleteData",
-          "file": "AlarmDeleteData.sql"
+          "name": "AlarmDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AlarmReceiveMemberMainView",
-          "file": "AlarmReceiveMemberMainView.sql"
+          "name": "AlarmReceiveMemberMainView"
         },
         {
           "role": "TreeView",
-          "name": "AlarmReceiveMemberTreeView",
-          "file": "AlarmReceiveMemberTreeView.sql"
+          "name": "AlarmReceiveMemberTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AlarmReceiveMemberSaveData",
-          "file": "AlarmReceiveMemberSaveData.sql"
+          "name": "AlarmReceiveMemberSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AlarmReceiveMemberDeleteData",
-          "file": "AlarmReceiveMemberDeleteData.sql"
+          "name": "AlarmReceiveMemberDeleteData"
         }
       ],
       "pulled": {}

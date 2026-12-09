@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FAInspectionMainView",
-          "file": "FAInspectionMainView.sql"
+          "name": "FAInspectionMainView"
         },
         {
           "role": "TreeView",
-          "name": "FAInspectionTreeView",
-          "file": "FAInspectionTreeView.sql"
+          "name": "FAInspectionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FAInspectionSaveData",
-          "file": "FAInspectionSaveData.sql"
+          "name": "FAInspectionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FAInspectionDeleteData",
-          "file": "FAInspectionDeleteData.sql"
+          "name": "FAInspectionDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FAInspectionItemMainView",
-          "file": "FAInspectionItemMainView.sql"
+          "name": "FAInspectionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "FAInspectionItemTreeView",
-          "file": "FAInspectionItemTreeView.sql"
+          "name": "FAInspectionItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FAInspectionItemSaveData",
-          "file": "FAInspectionItemSaveData.sql"
+          "name": "FAInspectionItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FAInspectionItemDeleteData",
-          "file": "FAInspectionItemDeleteData.sql"
+          "name": "FAInspectionItemDeleteData"
         }
       ],
       "pulled": {}

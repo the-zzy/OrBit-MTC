@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BoxMergePalletMainView",
-          "file": "BoxMergePalletMainView.sql"
+          "name": "BoxMergePalletMainView"
         },
         {
           "role": "TreeView",
-          "name": "BoxMergePalletTreeView",
-          "file": "BoxMergePalletTreeView.sql"
+          "name": "BoxMergePalletTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BoxMergePalletSaveData",
-          "file": "BoxMergePalletSaveData.sql"
+          "name": "BoxMergePalletSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BoxMergePalletDeleteData",
-          "file": "BoxMergePalletDeleteData.sql"
+          "name": "BoxMergePalletDeleteData"
         }
       ],
       "pulled": {}

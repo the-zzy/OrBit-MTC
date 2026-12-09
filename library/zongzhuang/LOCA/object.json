@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LocationMainView",
-          "file": "LocationMainView.sql"
+          "name": "LocationMainView"
         },
         {
           "role": "TreeView",
-          "name": "LocationTreeView",
-          "file": "LocationTreeView.sql"
+          "name": "LocationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LocationSaveData",
-          "file": "LocationSaveData.sql"
+          "name": "LocationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LocationDeleteData",
-          "file": "LocationDeleteData.sql"
+          "name": "LocationDeleteData"
         }
       ],
       "pulled": {}

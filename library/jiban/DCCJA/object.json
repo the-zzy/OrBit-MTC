@@ -4199,7 +4199,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCDefectScanShowAVNew.sql",
                   "missing": false
                 },
                 {
@@ -4366,7 +4365,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCDefectScanAVNew.sql",
                   "missing": false
                 },
                 {
@@ -4533,7 +4531,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCDefectScanSubmitAVNew.sql",
                   "missing": false
                 },
                 {
@@ -4700,7 +4697,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCDefectScanAVNew.sql",
                   "missing": false
                 }
               ]
@@ -4711,17 +4707,14 @@
       "valueLists": [
         {
           "name": "DefectWorkflowStep_ViewList",
-          "file": "DefectWorkflowStep_ViewList.sql",
           "missing": false
         },
         {
           "name": "DefectCodeTV_ViewListEx",
-          "file": "DefectCodeTV_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "DefectSourceArea_ViewList",
-          "file": "DefectSourceArea_ViewList.sql",
           "missing": false
         }
       ]
@@ -5947,7 +5940,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_RepairUnbindDoMethod.sql",
                   "missing": false
                 }
               ]

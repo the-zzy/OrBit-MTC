@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderInfoMainView",
-          "file": "KDOrderInfoMainView.sql"
+          "name": "KDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderInfoTreeView",
-          "file": "KDOrderInfoTreeView.sql"
+          "name": "KDOrderInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderInfoSaveData",
-          "file": "KDOrderInfoSaveData.sql"
+          "name": "KDOrderInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderInfoDeleteData",
-          "file": "KDOrderInfoDeleteData.sql"
+          "name": "KDOrderInfoDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDMOMainView",
-          "file": "KDMOMainView.sql"
+          "name": "KDMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDMOTreeView",
-          "file": "KDMOTreeView.sql"
+          "name": "KDMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDMOSaveData",
-          "file": "KDMOSaveData.sql"
+          "name": "KDMOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDMODeleteData",
-          "file": "KDMODeleteData.sql"
+          "name": "KDMODeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderItemMainView",
-          "file": "KDOrderItemMainView.sql"
+          "name": "KDOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderItemTreeView",
-          "file": "KDOrderItemTreeView.sql"
+          "name": "KDOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderItemSaveData",
-          "file": "KDOrderItemSaveData.sql"
+          "name": "KDOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderItemDeleteData",
-          "file": "KDOrderItemDeleteData.sql"
+          "name": "KDOrderItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderItemRuleMainView",
-          "file": "KDOrderItemRuleMainView.sql"
+          "name": "KDOrderItemRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderItemRuleTreeView",
-          "file": "KDOrderItemRuleTreeView.sql"
+          "name": "KDOrderItemRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderItemRuleSaveData",
-          "file": "KDOrderItemRuleSaveData.sql"
+          "name": "KDOrderItemRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderItemRuleDeleteData",
-          "file": "KDOrderItemRuleDeleteData.sql"
+          "name": "KDOrderItemRuleDeleteData"
         }
       ],
       "pulled": {}
@@ -162,13 +146,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCheckItemMainView",
-          "file": "KDCheckItemMainView.sql"
+          "name": "KDCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCheckItemTreeView",
-          "file": "KDCheckItemTreeView.sql"
+          "name": "KDCheckItemTreeView"
         }
       ],
       "pulled": {}
@@ -187,18 +169,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoMainView",
-          "file": "KDBoxInfoMainView.sql"
+          "name": "KDBoxInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoTreeView",
-          "file": "KDBoxInfoTreeView.sql"
+          "name": "KDBoxInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxInfoSaveData",
-          "file": "KDBoxInfoSaveData.sql"
+          "name": "KDBoxInfoSaveData"
         }
       ],
       "pulled": {}
@@ -217,18 +196,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoItemTreeView",
-          "file": "KDBoxInfoItemTreeView.sql"
+          "name": "KDBoxInfoItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxInfoItemSaveData",
-          "file": "KDBoxInfoItemSaveData.sql"
+          "name": "KDBoxInfoItemSaveData"
         }
       ],
       "pulled": {}
@@ -247,13 +223,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoItemProTreeView",
-          "file": "KDBoxInfoItemProTreeView.sql"
+          "name": "KDBoxInfoItemProTreeView"
         }
       ],
       "pulled": {}
@@ -272,13 +246,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDLoadBoxTreeView",
-          "file": "KDLoadBoxTreeView.sql"
+          "name": "KDLoadBoxTreeView"
         }
       ],
       "pulled": {}
@@ -297,13 +269,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPalletInfoMainView",
-          "file": "KDPalletInfoMainView.sql"
+          "name": "KDPalletInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPalletInfoTreeView",
-          "file": "KDPalletInfoTreeView.sql"
+          "name": "KDPalletInfoTreeView"
         }
       ],
       "pulled": {}
@@ -322,23 +292,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDModuleOrderMainView",
-          "file": "KDModuleOrderMainView.sql"
+          "name": "KDModuleOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDModuleOrderTreeView",
-          "file": "KDModuleOrderTreeView.sql"
+          "name": "KDModuleOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDModuleOrderSaveData",
-          "file": "KDModuleOrderSaveData.sql"
+          "name": "KDModuleOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDModuleOrderDeleteData",
-          "file": "KDModuleOrderDeleteData.sql"
+          "name": "KDModuleOrderDeleteData"
         }
       ],
       "pulled": {}

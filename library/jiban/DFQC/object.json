@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPFGLotQCConfirmMainView",
-          "file": "DIPFGLotQCConfirmMainView.sql"
+          "name": "DIPFGLotQCConfirmMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPFGLotQCConfirmTreeView",
-          "file": "DIPFGLotQCConfirmTreeView.sql"
+          "name": "DIPFGLotQCConfirmTreeView"
         }
       ],
       "pulled": {}

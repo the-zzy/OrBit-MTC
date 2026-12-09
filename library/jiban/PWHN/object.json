@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductWHPersonMainView",
-          "file": "ProductWHPersonMainView.sql"
+          "name": "ProductWHPersonMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductWHPersonTreeView",
-          "file": "ProductWHPersonTreeView.sql"
+          "name": "ProductWHPersonTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductWHPersonSaveData",
-          "file": "ProductWHPersonSaveData.sql"
+          "name": "ProductWHPersonSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductWHPersonDeleteData",
-          "file": "ProductWHPersonDeleteData.sql"
+          "name": "ProductWHPersonDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductWHPersonItemMainView",
-          "file": "ProductWHPersonItemMainView.sql"
+          "name": "ProductWHPersonItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductWHPersonItemTreeView",
-          "file": "ProductWHPersonItemTreeView.sql"
+          "name": "ProductWHPersonItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductWHPersonItemSaveData",
-          "file": "ProductWHPersonItemSaveData.sql"
+          "name": "ProductWHPersonItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductWHPersonItemDeleteData",
-          "file": "ProductWHPersonItemDeleteData.sql"
+          "name": "ProductWHPersonItemDeleteData"
         }
       ],
       "pulled": {}

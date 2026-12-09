@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDisassemblyMainView",
-          "file": "PreDisassemblyMainView.sql"
+          "name": "PreDisassemblyMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDisassemblyTreeView",
-          "file": "PreDisassemblyTreeView.sql"
+          "name": "PreDisassemblyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PreDisassemblySaveData",
-          "file": "PreDisassemblySaveData.sql"
+          "name": "PreDisassemblySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PreDisassemblyDeleteData",
-          "file": "PreDisassemblyDeleteData.sql"
+          "name": "PreDisassemblyDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemMainView",
-          "file": "PickingListItemMainView.sql"
+          "name": "PickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ChengPingFanGongPickingListItemTreeView",
-          "file": "ChengPingFanGongPickingListItemTreeView.sql"
+          "name": "ChengPingFanGongPickingListItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDisassemblyInfoMainView",
-          "file": "PreDisassemblyInfoMainView.sql"
+          "name": "PreDisassemblyInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDisassemblyInfoTreeView",
-          "file": "PreDisassemblyInfoTreeView.sql"
+          "name": "PreDisassemblyInfoTreeView"
         }
       ],
       "pulled": {}

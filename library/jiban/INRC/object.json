@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectionRecordMainView",
-          "file": "InspectionRecordMainView.sql"
+          "name": "InspectionRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectionRecordTreeView",
-          "file": "InspectionRecordTreeView.sql"
+          "name": "InspectionRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectionRecordSaveData",
-          "file": "InspectionRecordSaveData.sql"
+          "name": "InspectionRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectionRecordDeleteData",
-          "file": "InspectionRecordDeleteData.sql"
+          "name": "InspectionRecordDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectionRecordItemMainView",
-          "file": "InspectionRecordItemMainView.sql"
+          "name": "InspectionRecordItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectionRecordItemTreeView",
-          "file": "InspectionRecordItemTreeView.sql"
+          "name": "InspectionRecordItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectionRecordItemSaveData",
-          "file": "InspectionRecordItemSaveData.sql"
+          "name": "InspectionRecordItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectionRecordItemDeleteData",
-          "file": "InspectionRecordItemDeleteData.sql"
+          "name": "InspectionRecordItemDeleteData"
         }
       ],
       "pulled": {}

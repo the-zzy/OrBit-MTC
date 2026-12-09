@@ -383,23 +383,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderInfoMainView",
-          "file": "KDOrderInfoMainView.sql"
+          "name": "KDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderInfoTreeView",
-          "file": "KDOrderInfoTreeView.sql"
+          "name": "KDOrderInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderInfoSaveData",
-          "file": "KDOrderInfoSaveData.sql"
+          "name": "KDOrderInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderInfoDeleteData",
-          "file": "KDOrderInfoDeleteData.sql"
+          "name": "KDOrderInfoDeleteData"
         }
       ],
       "pulled": {
@@ -958,8 +954,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Query_SKDReportNewDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM100000211",
@@ -974,8 +969,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Export_SKDQRCodeDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM100000212",
@@ -990,8 +984,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Export_SKDQRCodeDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002SQ",
@@ -1006,8 +999,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Query_SKDSJReportOutDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002Z2",
@@ -1022,8 +1014,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Query_SKDSJReportForYNNewOutDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000035Q",
@@ -1038,8 +1029,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Query_SKDSJReportForMXGOutDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000035S",
@@ -1054,8 +1044,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Export_SKDQRCodeDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM100000370",
@@ -1070,8 +1059,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderFinishChangeDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM100000372",
@@ -1086,8 +1074,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderManualSyncDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -1097,12 +1084,10 @@
       "valueLists": [
         {
           "name": "ProductByKD_ViewList",
-          "file": "ProductByKD_ViewList.sql",
           "missing": false
         },
         {
           "name": "SKDBoxLabel_ViewList",
-          "file": "SKDBoxLabel_ViewList.sql",
           "missing": false
         }
       ]
@@ -1170,23 +1155,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDMOMainView",
-          "file": "KDMOMainView.sql"
+          "name": "KDMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDMOTreeView",
-          "file": "KDMOTreeView.sql"
+          "name": "KDMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDMOSaveData",
-          "file": "KDMOSaveData.sql"
+          "name": "KDMOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDMODeleteData",
-          "file": "KDMODeleteData.sql"
+          "name": "KDMODeleteData"
         }
       ],
       "pulled": {
@@ -1351,8 +1332,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderExpandItemDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000IT",
@@ -1367,8 +1347,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderClearItemDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000031A",
@@ -1383,8 +1362,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "SP_SyncMOItemToKDOrderDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000032J",
@@ -1399,8 +1377,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "CopyKDOrderInfoDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000032W",
@@ -1415,8 +1392,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderExpandItemFromTVDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -1426,7 +1402,6 @@
       "valueLists": [
         {
           "name": "MOByKDOrder_ViewListPK",
-          "file": "MOByKDOrder_ViewListPK.sql",
           "missing": false
         }
       ]
@@ -1654,23 +1629,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderItemMainView",
-          "file": "KDOrderItemMainView.sql"
+          "name": "KDOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderItemTreeView",
-          "file": "KDOrderItemTreeView.sql"
+          "name": "KDOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderItemSaveData",
-          "file": "KDOrderItemSaveData.sql"
+          "name": "KDOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderItemDeleteData",
-          "file": "KDOrderItemDeleteData.sql"
+          "name": "KDOrderItemDeleteData"
         }
       ],
       "pulled": {
@@ -2048,8 +2019,7 @@
                   "mainViewParameter": "CustomerNumber,ModuleName,EnglishDescription,FieldsA,FieldsB,QtyPack,SingleWeight",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderEditModuleDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000JV",
@@ -2064,8 +2034,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderIgnoreItemDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000029M",
@@ -2080,8 +2049,7 @@
                   "mainViewParameter": "BoxLevel,BoxType,Length,Width,Height,NWeight,GWeight,QtyByBox,ApplyQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDBoxSNDoMethod_New.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000KZ",
@@ -2096,8 +2064,7 @@
                   "mainViewParameter": "BoxLevel,BoxType,Length,Width,Height,NWeight,GWeight,QtyByBox,ApplyQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDBoxSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000R2",
@@ -2112,8 +2079,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDOrderValidityItemDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000034M",
@@ -2128,8 +2094,7 @@
                   "mainViewParameter": "BoxLevel,BoxType,Length,Width,Height,NWeight,GWeight,QtyByBox,ApplyQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDBoxSNAllDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000034P",
@@ -2144,8 +2109,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDBoxSNAllDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -2173,8 +2137,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000OX",
@@ -2189,8 +2152,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000P0",
@@ -2205,8 +2167,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -2234,8 +2195,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000OZ",
@@ -2250,8 +2210,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000P1",
@@ -2266,8 +2225,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_KDCheckAffirmDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -2277,7 +2235,6 @@
       "valueLists": [
         {
           "name": "KDProduct_ViewWindow",
-          "file": "KDProduct_ViewWindow.sql",
           "missing": false
         }
       ]
@@ -2393,23 +2350,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderItemRuleMainView",
-          "file": "KDOrderItemRuleMainView.sql"
+          "name": "KDOrderItemRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderItemRuleTreeView",
-          "file": "KDOrderItemRuleTreeView.sql"
+          "name": "KDOrderItemRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderItemRuleSaveData",
-          "file": "KDOrderItemRuleSaveData.sql"
+          "name": "KDOrderItemRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderItemRuleDeleteData",
-          "file": "KDOrderItemRuleDeleteData.sql"
+          "name": "KDOrderItemRuleDeleteData"
         }
       ],
       "pulled": {
@@ -2726,13 +2679,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCheckItemMainView",
-          "file": "KDCheckItemMainView.sql"
+          "name": "KDCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCheckItemTreeView",
-          "file": "KDCheckItemTreeView.sql"
+          "name": "KDCheckItemTreeView"
         }
       ],
       "pulled": {
@@ -3090,18 +3041,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoMainView",
-          "file": "KDBoxInfoMainView.sql"
+          "name": "KDBoxInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoTreeView",
-          "file": "KDBoxInfoTreeView.sql"
+          "name": "KDBoxInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxInfoSaveData",
-          "file": "KDBoxInfoSaveData.sql"
+          "name": "KDBoxInfoSaveData"
         }
       ],
       "pulled": {
@@ -3380,12 +3328,10 @@
       "valueLists": [
         {
           "name": "KDBoxType_ViewList",
-          "file": "KDBoxType_ViewList.sql",
           "missing": false
         },
         {
           "name": "KDLabelType_ViewList",
-          "file": "KDLabelType_ViewList.sql",
           "missing": false
         }
       ]
@@ -3589,18 +3535,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoItemTreeView",
-          "file": "KDBoxInfoItemTreeView.sql"
+          "name": "KDBoxInfoItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxInfoSaveData",
-          "file": "KDBoxInfoSaveData.sql"
+          "name": "KDBoxInfoSaveData"
         }
       ],
       "pulled": {
@@ -3810,8 +3753,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintBoxSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000O7",
@@ -3826,8 +3768,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDCancelBoxSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000M1",
@@ -3842,8 +3783,7 @@
                   "mainViewParameter": "OrderName,ImportQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDBoxLotImportDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000027T",
@@ -3858,8 +3798,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDBoxInfoItemProDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000029P",
@@ -3874,8 +3813,7 @@
                   "mainViewParameter": "NewStartBoxSN,NewEndBoxSN,BoxLabelName",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Txn_SKDBoxLabelPrintDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002Z9",
@@ -3890,8 +3828,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintBoxSNDetailDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -3919,8 +3856,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintInnerBoxSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000RA",
@@ -3935,8 +3871,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintMediumBoxSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000RB",
@@ -3951,8 +3886,7 @@
                   "mainViewParameter": "StartBoxSN,EndBoxSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintOuterBoxSNDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -4160,13 +4094,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoItemProTreeView",
-          "file": "KDBoxInfoItemProTreeView.sql"
+          "name": "KDBoxInfoItemProTreeView"
         }
       ],
       "pulled": {
@@ -4338,8 +4270,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "KDBoxInfoItemProDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -4547,13 +4478,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoItemMainView",
-          "file": "KDBoxInfoItemMainView.sql"
+          "name": "KDBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDLoadBoxTreeView",
-          "file": "KDLoadBoxTreeView.sql"
+          "name": "KDLoadBoxTreeView"
         }
       ],
       "pulled": {
@@ -4889,13 +4818,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPalletInfoMainView",
-          "file": "KDPalletInfoMainView.sql"
+          "name": "KDPalletInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPalletInfoTreeView",
-          "file": "KDPalletInfoTreeView.sql"
+          "name": "KDPalletInfoTreeView"
         }
       ],
       "pulled": {
@@ -5072,8 +4999,7 @@
                   "mainViewParameter": "ApplyQty,PalletQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000CY",
@@ -5088,8 +5014,7 @@
                   "mainViewParameter": "StartPalletSN,EndPalletSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002DR",
@@ -5104,8 +5029,7 @@
                   "mainViewParameter": "StartPalletSN,EndPalletSN",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "UpdateIsCancelKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000029O",
@@ -5120,8 +5044,7 @@
                   "mainViewParameter": "NewStartPalletSN,NewEndPalletSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintSNLableDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000034O",
@@ -5136,8 +5059,7 @@
                   "mainViewParameter": "PalletQty,QtyByBox,IsFirst",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDPalletSNAllDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000034Q",
@@ -5152,8 +5074,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDPalletSNAllDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -5233,23 +5154,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDModuleOrderMainView",
-          "file": "KDModuleOrderMainView.sql"
+          "name": "KDModuleOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDModuleOrderTreeView",
-          "file": "KDModuleOrderTreeView.sql"
+          "name": "KDModuleOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDModuleOrderSaveData",
-          "file": "KDModuleOrderSaveData.sql"
+          "name": "KDModuleOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDModuleOrderDeleteData",
-          "file": "KDModuleOrderDeleteData.sql"
+          "name": "KDModuleOrderDeleteData"
         }
       ],
       "pulled": {
@@ -5369,17 +5286,14 @@
       "valueLists": [
         {
           "name": "KDRelateOrderName_ViewListPK",
-          "file": "KDRelateOrderName_ViewListPK.sql",
           "missing": false
         },
         {
           "name": "KDBoxLevel_ViewList",
-          "file": "KDBoxLevel_ViewList.sql",
           "missing": false
         },
         {
           "name": "KDBoxType_ViewList",
-          "file": "KDBoxType_ViewList.sql",
           "missing": false
         }
       ]
@@ -5607,18 +5521,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPalletMainView",
-          "file": "KDPalletMainView.sql"
+          "name": "KDPalletMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPalletTreeView",
-          "file": "KDPalletTreeView.sql"
+          "name": "KDPalletTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDPalletSaveData",
-          "file": "KDPalletSaveData.sql"
+          "name": "KDPalletSaveData"
         }
       ],
       "pulled": {
@@ -5804,8 +5715,7 @@
                   "mainViewParameter": "ApplyQty,PalletQty",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "ApplyKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002Z4",
@@ -5820,8 +5730,7 @@
                   "mainViewParameter": "StartPalletSN,EndPalletSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002Z6",
@@ -5836,8 +5745,7 @@
                   "mainViewParameter": "StartPalletSN,EndPalletSN",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "UpdateIsCancelKDPalletSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002Z5",
@@ -5852,8 +5760,7 @@
                   "mainViewParameter": "NewStartPalletSN,NewEndPalletSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "KDPrintSNLableDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000030P",
@@ -5868,8 +5775,7 @@
                   "mainViewParameter": "StartPalletSN,EndPalletSN",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintKDPalletSNDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -5989,13 +5895,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOQACheckItemMainView",
-          "file": "SKDOQACheckItemMainView.sql"
+          "name": "SKDOQACheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOQACheckItemTreeView",
-          "file": "SKDOQACheckItemTreeView.sql"
+          "name": "SKDOQACheckItemTreeView"
         }
       ],
       "pulled": {

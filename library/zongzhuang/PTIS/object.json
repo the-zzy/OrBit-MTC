@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageMainView",
-          "file": "PredictInStorageMainView.sql"
+          "name": "PredictInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageTreeView",
-          "file": "PredictInStorageTreeView.sql"
+          "name": "PredictInStorageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PredictInStorageSaveData",
-          "file": "PredictInStorageSaveData.sql"
+          "name": "PredictInStorageSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PredictInStorageDeleteData",
-          "file": "PredictInStorageDeleteData.sql"
+          "name": "PredictInStorageDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemPalletSNMainView",
-          "file": "PredictInStorageItemPalletSNMainView.sql"
+          "name": "PredictInStorageItemPalletSNMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemPalletSNTreeView",
-          "file": "PredictInStorageItemPalletSNTreeView.sql"
+          "name": "PredictInStorageItemPalletSNTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PredictInStorageItemPalletSNSaveData",
-          "file": "PredictInStorageItemPalletSNSaveData.sql"
+          "name": "PredictInStorageItemPalletSNSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PredictInStorageItemPalletSNDeleteData",
-          "file": "PredictInStorageItemPalletSNDeleteData.sql"
+          "name": "PredictInStorageItemPalletSNDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemLotMainView",
-          "file": "PredictInStorageItemLotMainView.sql"
+          "name": "PredictInStorageItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemLotTreeView",
-          "file": "PredictInStorageItemLotTreeView.sql"
+          "name": "PredictInStorageItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PredictInStorageItemLotSaveData",
-          "file": "PredictInStorageItemLotSaveData.sql"
+          "name": "PredictInStorageItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PredictInStorageItemLotDeleteData",
-          "file": "PredictInStorageItemLotDeleteData.sql"
+          "name": "PredictInStorageItemLotDeleteData"
         }
       ],
       "pulled": {}

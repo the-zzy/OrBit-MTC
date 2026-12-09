@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryScanMainView",
-          "file": "InventoryScanMainView.sql"
+          "name": "InventoryScanMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryScanTreeView",
-          "file": "InventoryScanTreeView.sql"
+          "name": "InventoryScanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryScanSaveData",
-          "file": "InventoryScanSaveData.sql"
+          "name": "InventoryScanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryScanDeleteData",
-          "file": "InventoryScanDeleteData.sql"
+          "name": "InventoryScanDeleteData"
         }
       ],
       "pulled": {}

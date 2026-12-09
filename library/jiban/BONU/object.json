@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BonusallotMainView",
-          "file": "BonusallotMainView.sql"
+          "name": "BonusallotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BonusallotTreeView",
-          "file": "BonusallotTreeView.sql"
+          "name": "BonusallotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BonusallotSaveData",
-          "file": "BonusallotSaveData.sql"
+          "name": "BonusallotSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BonusAllotItemMainView",
-          "file": "BonusAllotItemMainView.sql"
+          "name": "BonusAllotItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BonusAllotItemTreeView",
-          "file": "BonusAllotItemTreeView.sql"
+          "name": "BonusAllotItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BonusAllotItemSaveData",
-          "file": "BonusAllotItemSaveData.sql"
+          "name": "BonusAllotItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BonusAllotItemDeleteData",
-          "file": "BonusAllotItemDeleteData.sql"
+          "name": "BonusAllotItemDeleteData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BonusAllotWorkDateMainView",
-          "file": "BonusAllotWorkDateMainView.sql"
+          "name": "BonusAllotWorkDateMainView"
         },
         {
           "role": "TreeView",
-          "name": "BonusAllotWorkDateTreeView",
-          "file": "BonusAllotWorkDateTreeView.sql"
+          "name": "BonusAllotWorkDateTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BonusAllotWorkDateSaveData",
-          "file": "BonusAllotWorkDateSaveData.sql"
+          "name": "BonusAllotWorkDateSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BonusAllotWorkDateDeleteData",
-          "file": "BonusAllotWorkDateDeleteData.sql"
+          "name": "BonusAllotWorkDateDeleteData"
         }
       ],
       "pulled": {}

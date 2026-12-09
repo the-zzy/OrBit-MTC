@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryReceiveMainView",
-          "file": "DeliveryReceiveMainView.sql"
+          "name": "DeliveryReceiveMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryReceiveTreeView",
-          "file": "DeliveryReceiveTreeView.sql"
+          "name": "DeliveryReceiveTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMinventoryQtyMainView",
-          "file": "WW_RMinventoryQtyMainView.sql"
+          "name": "WW_RMinventoryQtyMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMinventoryQtyTreeView",
-          "file": "WW_RMinventoryQtyTreeView.sql"
+          "name": "WW_RMinventoryQtyTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMinventoryReBackQtyMainView",
-          "file": "WW_RMinventoryReBackQtyMainView.sql"
+          "name": "WW_RMinventoryReBackQtyMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMinventoryReBackQtyTreeView",
-          "file": "WW_RMinventoryReBackQtyTreeView.sql"
+          "name": "WW_RMinventoryReBackQtyTreeView"
         }
       ],
       "pulled": {}
@@ -97,8 +91,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "WW_AGVinventoryQtyTreeView",
-          "file": "WW_AGVinventoryQtyTreeView.sql"
+          "name": "WW_AGVinventoryQtyTreeView"
         }
       ],
       "pulled": {}
@@ -117,8 +110,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "WW_RMinventorySumQtyTreeView",
-          "file": "WW_RMinventorySumQtyTreeView.sql"
+          "name": "WW_RMinventorySumQtyTreeView"
         }
       ],
       "pulled": {}
@@ -137,13 +129,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVTaskInstructItemMainView",
-          "file": "AGVTaskInstructItemMainView.sql"
+          "name": "AGVTaskInstructItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVTaskInstructItemTreeView",
-          "file": "AGVTaskInstructItemTreeView.sql"
+          "name": "AGVTaskInstructItemTreeView"
         }
       ],
       "pulled": {}
@@ -162,13 +152,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WMSCellCheckMainView",
-          "file": "WMSCellCheckMainView.sql"
+          "name": "WMSCellCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "WMSCellCheckTreeView",
-          "file": "WMSCellCheckTreeView.sql"
+          "name": "WMSCellCheckTreeView"
         }
       ],
       "pulled": {}
@@ -187,13 +175,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellMainView",
-          "file": "CellMainView.sql"
+          "name": "CellMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellStatusTreeView",
-          "file": "CellStatusTreeView.sql"
+          "name": "CellStatusTreeView"
         }
       ],
       "pulled": {}
@@ -212,13 +198,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellMainView",
-          "file": "CellMainView.sql"
+          "name": "CellMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellCountTreeView",
-          "file": "CellCountTreeView.sql"
+          "name": "CellCountTreeView"
         }
       ],
       "pulled": {}

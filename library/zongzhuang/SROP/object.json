@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOMainView",
-          "file": "SOMainView.sql"
+          "name": "SOMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOLabelTreeView",
-          "file": "SOLabelTreeView.sql"
+          "name": "SOLabelTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOItemMainView",
-          "file": "SOItemMainView.sql"
+          "name": "SOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOItemTreeView",
-          "file": "SOItemTreeView.sql"
+          "name": "SOItemTreeView"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCOrderTVMainView",
-          "file": "SPCOrderTVMainView.sql"
+          "name": "SPCOrderTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCOrderTVTreeView",
-          "file": "SPCOrderTVTreeView.sql"
+          "name": "SPCOrderTVTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "SPCOrderTVDeleteData",
-          "file": "SPCOrderTVDeleteData.sql"
+          "name": "SPCOrderTVDeleteData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCOrderTVItemMainView",
-          "file": "SPCOrderTVItemMainView.sql"
+          "name": "SPCOrderTVItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCOrderTVItemTreeView",
-          "file": "SPCOrderTVItemTreeView.sql"
+          "name": "SPCOrderTVItemTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCOrderTVItemLotMainView",
-          "file": "SPCOrderTVItemLotMainView.sql"
+          "name": "SPCOrderTVItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCOrderTVItemLotTreeView",
-          "file": "SPCOrderTVItemLotTreeView.sql"
+          "name": "SPCOrderTVItemLotTreeView"
         }
       ],
       "pulled": {}

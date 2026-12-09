@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysExcelUploadMainView",
-          "file": "SysExcelUploadMainView.sql"
+          "name": "SysExcelUploadMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysExcelUploadTreeView",
-          "file": "SysExcelUploadTreeView.sql"
+          "name": "SysExcelUploadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysExcelUploadSaveData",
-          "file": "SysExcelUploadSaveData.sql"
+          "name": "SysExcelUploadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysExcelUploadDeleteData",
-          "file": "SysExcelUploadDeleteData.sql"
+          "name": "SysExcelUploadDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysExcelUploadMethodMainView",
-          "file": "SysExcelUploadMethodMainView.sql"
+          "name": "SysExcelUploadMethodMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysExcelUploadMethodTreeView",
-          "file": "SysExcelUploadMethodTreeView.sql"
+          "name": "SysExcelUploadMethodTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysExcelUploadMethodSaveData",
-          "file": "SysExcelUploadMethodSaveData.sql"
+          "name": "SysExcelUploadMethodSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysExcelUploadMethodDeleteData",
-          "file": "SysExcelUploadMethodDeleteData.sql"
+          "name": "SysExcelUploadMethodDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysExcelUploadFieldMainView",
-          "file": "SysExcelUploadFieldMainView.sql"
+          "name": "SysExcelUploadFieldMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysExcelUploadFieldTreeView",
-          "file": "SysExcelUploadFieldTreeView.sql"
+          "name": "SysExcelUploadFieldTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysExcelUploadFieldSaveData",
-          "file": "SysExcelUploadFieldSaveData.sql"
+          "name": "SysExcelUploadFieldSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysExcelUploadFieldDeleteData",
-          "file": "SysExcelUploadFieldDeleteData.sql"
+          "name": "SysExcelUploadFieldDeleteData"
         }
       ],
       "pulled": {}

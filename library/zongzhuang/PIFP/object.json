@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PersonInfoPrintMainView",
-          "file": "PersonInfoPrintMainView.sql"
+          "name": "PersonInfoPrintMainView"
         },
         {
           "role": "TreeView",
-          "name": "PersonInfoPrintTreeView",
-          "file": "PersonInfoPrintTreeView.sql"
+          "name": "PersonInfoPrintTreeView"
         }
       ],
       "pulled": {}

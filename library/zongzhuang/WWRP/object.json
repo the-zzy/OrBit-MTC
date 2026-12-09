@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMDepositPrdMainView",
-          "file": "WW_RMDepositPrdMainView.sql"
+          "name": "WW_RMDepositPrdMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMDepositPrdTreeView",
-          "file": "WW_RMDepositPrdTreeView.sql"
+          "name": "WW_RMDepositPrdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WW_RMDepositPrdSaveData",
-          "file": "WW_RMDepositPrdSaveData.sql"
+          "name": "WW_RMDepositPrdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WW_RMDepositPrdDeleteData",
-          "file": "WW_RMDepositPrdDeleteData.sql"
+          "name": "WW_RMDepositPrdDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMDepositMainView",
-          "file": "WW_RMDepositMainView.sql"
+          "name": "WW_RMDepositMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMDepositTreeView",
-          "file": "WW_RMDepositTreeView.sql"
+          "name": "WW_RMDepositTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "WW_RMDepositDeleteData",
-          "file": "WW_RMDepositDeleteData.sql"
+          "name": "WW_RMDepositDeleteData"
         }
       ],
       "pulled": {}

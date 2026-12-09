@@ -4271,7 +4271,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4429,7 +4428,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCWeightCollectShow_BW.sql",
                   "missing": false
                 },
                 {
@@ -4596,7 +4594,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_SuppliedMaterialsWeighOutputExcel.sql",
                   "missing": false
                 },
                 {
@@ -4763,7 +4760,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4930,7 +4926,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -5097,7 +5092,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]

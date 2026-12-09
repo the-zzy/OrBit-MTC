@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartReworkPlanMainView",
-          "file": "SparePartReworkPlanMainView.sql"
+          "name": "SparePartReworkPlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartReworkPlanTreeView",
-          "file": "SparePartReworkPlanTreeView.sql"
+          "name": "SparePartReworkPlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartReworkPlanSaveData",
-          "file": "SparePartReworkPlanSaveData.sql"
+          "name": "SparePartReworkPlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartReworkPlanDeleteData",
-          "file": "SparePartReworkPlanDeleteData.sql"
+          "name": "SparePartReworkPlanDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartReworkPlanItemLotMainView",
-          "file": "SparePartReworkPlanItemLotMainView.sql"
+          "name": "SparePartReworkPlanItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartReworkPlanItemLotTreeView",
-          "file": "SparePartReworkPlanItemLotTreeView.sql"
+          "name": "SparePartReworkPlanItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -82,18 +76,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartReworkReportMainView",
-          "file": "SparePartReworkReportMainView.sql"
+          "name": "SparePartReworkReportMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartReworkReportTreeView",
-          "file": "SparePartReworkReportTreeView.sql"
+          "name": "SparePartReworkReportTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartReworkReportDeleteData",
-          "file": "SparePartReworkReportDeleteData.sql"
+          "name": "SparePartReworkReportDeleteData"
         }
       ],
       "pulled": {}
@@ -112,18 +103,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartReworkPlanItemMainView",
-          "file": "SparePartReworkPlanItemMainView.sql"
+          "name": "SparePartReworkPlanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartReworkPlanItemTreeView",
-          "file": "SparePartReworkPlanItemTreeView.sql"
+          "name": "SparePartReworkPlanItemTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartReworkPlanItemDeleteData",
-          "file": "SparePartReworkPlanItemDeleteData.sql"
+          "name": "SparePartReworkPlanItemDeleteData"
         }
       ],
       "pulled": {}

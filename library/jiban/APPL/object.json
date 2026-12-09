@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysApplicationMainView",
-          "file": "SysApplicationMainView.sql"
+          "name": "SysApplicationMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysApplicationTreeView",
-          "file": "SysApplicationTreeView.sql"
+          "name": "SysApplicationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysApplicationSaveData",
-          "file": "SysApplicationSaveData.sql"
+          "name": "SysApplicationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysApplicationDeleteData",
-          "file": "SysApplicationDeleteData.sql"
+          "name": "SysApplicationDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUserGroupMainView",
-          "file": "SysUserGroupMainView.sql"
+          "name": "SysUserGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUserGroupTreeView",
-          "file": "SysUserGroupTreeView.sql"
+          "name": "SysUserGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUserGroupSaveData",
-          "file": "SysUserGroupSaveData.sql"
+          "name": "SysUserGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUserGroupDeleteData",
-          "file": "SysUserGroupDeleteData.sql"
+          "name": "SysUserGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUser_UserGroup_UG_MainView",
-          "file": "SysUser_UserGroup_UG_MainView.sql"
+          "name": "SysUser_UserGroup_UG_MainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUser_UserGroup_UG_TreeView",
-          "file": "SysUser_UserGroup_UG_TreeView.sql"
+          "name": "SysUser_UserGroup_UG_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUser_UserGroup_UG_SaveData",
-          "file": "SysUser_UserGroup_UG_SaveData.sql"
+          "name": "SysUser_UserGroup_UG_SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUser_UserGroup_DeleteData",
-          "file": "SysUser_UserGroup_DeleteData.sql"
+          "name": "SysUser_UserGroup_DeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuGroupMainView",
-          "file": "SysMenuGroupMainView.sql"
+          "name": "SysMenuGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuGroupTreeView",
-          "file": "SysMenuGroupTreeView.sql"
+          "name": "SysMenuGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuGroupSaveData",
-          "file": "SysMenuGroupSaveData.sql"
+          "name": "SysMenuGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuGroupDeleteData",
-          "file": "SysMenuGroupDeleteData.sql"
+          "name": "SysMenuGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuODMainView",
-          "file": "SysMenuODMainView.sql"
+          "name": "SysMenuODMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuODTreeView",
-          "file": "SysMenuODTreeView.sql"
+          "name": "SysMenuODTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuODSaveData",
-          "file": "SysMenuODSaveData.sql"
+          "name": "SysMenuODSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuODDeleteData",
-          "file": "SysMenuODDeleteData.sql"
+          "name": "SysMenuODDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuMainView",
-          "file": "SysMenuMainView.sql"
+          "name": "SysMenuMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuTreeView",
-          "file": "SysMenuTreeView.sql"
+          "name": "SysMenuTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuSaveData",
-          "file": "SysMenuSaveData.sql"
+          "name": "SysMenuSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuDeleteData",
-          "file": "SysMenuDeleteData.sql"
+          "name": "SysMenuDeleteData"
         }
       ],
       "pulled": {}
@@ -232,23 +208,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserGroupAuthorizeMainView",
-          "file": "UserGroupAuthorizeMainView.sql"
+          "name": "UserGroupAuthorizeMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserGroupAuthorizeTreeView",
-          "file": "UserGroupAuthorizeTreeView.sql"
+          "name": "UserGroupAuthorizeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserGroupAuthorizeSaveData",
-          "file": "UserGroupAuthorizeSaveData.sql"
+          "name": "UserGroupAuthorizeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserGroupAuthorizeDeleteData",
-          "file": "UserGroupAuthorizeDeleteData.sql"
+          "name": "UserGroupAuthorizeDeleteData"
         }
       ],
       "pulled": {}

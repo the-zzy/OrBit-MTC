@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductBackMainView",
-          "file": "ProductBackMainView.sql"
+          "name": "ProductBackMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBackTreeView",
-          "file": "ProductBackTreeView.sql"
+          "name": "ProductBackTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductBackSaveData",
-          "file": "ProductBackSaveData.sql"
+          "name": "ProductBackSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductBackDeleteData",
-          "file": "ProductBackDeleteData.sql"
+          "name": "ProductBackDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductBackMOItemTreeView",
-          "file": "ProductBackMOItemTreeView.sql"
+          "name": "ProductBackMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductBackSAPMessageMainView",
-          "file": "ProductBackSAPMessageMainView.sql"
+          "name": "ProductBackSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBackSAPMessageTreeView",
-          "file": "ProductBackSAPMessageTreeView.sql"
+          "name": "ProductBackSAPMessageTreeView"
         }
       ],
       "pulled": {}
@@ -102,8 +95,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductBackItemTreeView",
-          "file": "ProductBackItemTreeView.sql"
+          "name": "ProductBackItemTreeView"
         }
       ],
       "pulled": {}
@@ -122,8 +114,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductBackItemLotTreeView",
-          "file": "ProductBackItemLotTreeView.sql"
+          "name": "ProductBackItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -142,23 +133,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductBackMOMainView",
-          "file": "ProductBackMOMainView.sql"
+          "name": "ProductBackMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBackMOTreeView",
-          "file": "ProductBackMOTreeView.sql"
+          "name": "ProductBackMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductBackMOSaveData",
-          "file": "ProductBackMOSaveData.sql"
+          "name": "ProductBackMOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductBackMODeleteData",
-          "file": "ProductBackMODeleteData.sql"
+          "name": "ProductBackMODeleteData"
         }
       ],
       "pulled": {}

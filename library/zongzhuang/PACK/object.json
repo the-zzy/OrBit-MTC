@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PackingListMainView",
-          "file": "PackingListMainView.sql"
+          "name": "PackingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "PackingListTreeView",
-          "file": "PackingListTreeView.sql"
+          "name": "PackingListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PackingListSaveData",
-          "file": "PackingListSaveData.sql"
+          "name": "PackingListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PackingListDeleteData",
-          "file": "PackingListDeleteData.sql"
+          "name": "PackingListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PackingListItemMainView",
-          "file": "PackingListItemMainView.sql"
+          "name": "PackingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PackingListItemTreeView",
-          "file": "PackingListItemTreeView.sql"
+          "name": "PackingListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PackingListItemSaveData",
-          "file": "PackingListItemSaveData.sql"
+          "name": "PackingListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PackingListItemDeleteData",
-          "file": "PackingListItemDeleteData.sql"
+          "name": "PackingListItemDeleteData"
         }
       ],
       "pulled": {}

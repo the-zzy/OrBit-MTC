@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMRMOSTDMainView",
-          "file": "EMRMOSTDMainView.sql"
+          "name": "EMRMOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMRMOSTDTreeView",
-          "file": "EMRMOSTDTreeView.sql"
+          "name": "EMRMOSTDTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemMainView",
-          "file": "MOItemMainView.sql"
+          "name": "MOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemTreeView",
-          "file": "MOItemTreeView.sql"
+          "name": "MOItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOItemSaveData",
-          "file": "MOItemSaveData.sql"
+          "name": "MOItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOItemDeleteData",
-          "file": "MOItemDeleteData.sql"
+          "name": "MOItemDeleteData"
         }
       ],
       "pulled": {}

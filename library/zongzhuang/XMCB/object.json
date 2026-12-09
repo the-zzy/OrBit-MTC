@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XiaomiProductPlanMainView",
-          "file": "XiaomiProductPlanMainView.sql"
+          "name": "XiaomiProductPlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "XiaomiProductPlanTreeView",
-          "file": "XiaomiProductPlanTreeView.sql"
+          "name": "XiaomiProductPlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "XiaomiProductPlanSaveData",
-          "file": "XiaomiProductPlanSaveData.sql"
+          "name": "XiaomiProductPlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "XiaomiProductPlanDeleteData",
-          "file": "XiaomiProductPlanDeleteData.sql"
+          "name": "XiaomiProductPlanDeleteData"
         }
       ],
       "pulled": {}

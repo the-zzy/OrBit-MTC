@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/query_meta.ps1 `
 先看上表对应路径有没有 `survey.md`：
 
 - **有**：直接读。用里面的流程图和要点回答本次问题。不要重新查库扒过程，除非用户明确说配置变了、要重梳，或旧稿写明说不清且这次能补上。
-- **有时效**：比较 `library/{plant}/{命令}/object.json` 和它引用的过程 `.sql` 的修改时间。它们比 `survey.md` 新，说明库里的配置动过而稿子没跟上，重新拉取核对后再答。缓存不比稿子新就直接用旧稿。
+- **有时效**：比较 `library/{plant}/{命令}/object.json` 和 `library/{plant}/_procedures/` 里过程的修改时间（`index.json` 有拉取时间和库里修改时间）。它们比 `survey.md` 新，说明库里的配置动过而稿子没跟上，重新拉取核对后再答。缓存不比稿子新就直接用旧稿。
 - **没有**：Read 对应梳理技能，按它的规范**第一次**写出 `survey.md`。必须有一张页面流程图，以及关键操作要点。写完再拿这份回答问题。
 
 `survey.md` 就在这个功能目录下。下次同一功能直接读它，不要再查库重梳。

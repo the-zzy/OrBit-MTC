@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaintenancePlanMainView",
-          "file": "MaintenancePlanMainView.sql"
+          "name": "MaintenancePlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaintenancePlanTreeView",
-          "file": "MaintenancePlanTreeView.sql"
+          "name": "MaintenancePlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaintenancePlanSaveData",
-          "file": "MaintenancePlanSaveData.sql"
+          "name": "MaintenancePlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaintenancePlanDeleteData",
-          "file": "MaintenancePlanDeleteData.sql"
+          "name": "MaintenancePlanDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaintenancePlanExeLogTreeView",
-          "file": "MaintenancePlanExeLogTreeView.sql"
+          "name": "MaintenancePlanExeLogTreeView"
         }
       ],
       "pulled": {}

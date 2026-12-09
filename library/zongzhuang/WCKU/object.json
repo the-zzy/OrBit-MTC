@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenter_UserMainView",
-          "file": "WorkCenter_UserMainView.sql"
+          "name": "WorkCenter_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenter_UserTreeView",
-          "file": "WorkCenter_UserTreeView.sql"
+          "name": "WorkCenter_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenter_UserSaveData",
-          "file": "WorkCenter_UserSaveData.sql"
+          "name": "WorkCenter_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenter_UserDeleteData",
-          "file": "WorkCenter_UserDeleteData.sql"
+          "name": "WorkCenter_UserDeleteData"
         }
       ],
       "pulled": {}

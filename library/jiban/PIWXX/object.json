@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueWMainView",
-          "file": "ProductIssueWMainView.sql"
+          "name": "ProductIssueWMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueWTreeView",
-          "file": "ProductIssueWTreeView.sql"
+          "name": "ProductIssueWTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductIssueWSaveData",
-          "file": "ProductIssueWSaveData.sql"
+          "name": "ProductIssueWSaveData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueWSAPMessageMainView",
-          "file": "ProductIssueWSAPMessageMainView.sql"
+          "name": "ProductIssueWSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueWSAPMessageTreeView",
-          "file": "ProductIssueWSAPMessageTreeView.sql"
+          "name": "ProductIssueWSAPMessageTreeView"
         }
       ],
       "pulled": {}
@@ -77,18 +72,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueWMOMainView",
-          "file": "ProductIssueWMOMainView.sql"
+          "name": "ProductIssueWMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueWMOTreeView",
-          "file": "ProductIssueWMOTreeView.sql"
+          "name": "ProductIssueWMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductIssueWMOSaveData",
-          "file": "ProductIssueWMOSaveData.sql"
+          "name": "ProductIssueWMOSaveData"
         }
       ],
       "pulled": {}
@@ -107,8 +99,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductIssueRequestListTreeView_test",
-          "file": "ProductIssueRequestListTreeView_test.sql"
+          "name": "ProductIssueRequestListTreeView_test"
         }
       ],
       "pulled": {}
@@ -127,13 +118,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueWMOItemMainView",
-          "file": "ProductIssueWMOItemMainView.sql"
+          "name": "ProductIssueWMOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueWMOItemTreeView",
-          "file": "ProductIssueWMOItemTreeView.sql"
+          "name": "ProductIssueWMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -152,8 +141,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductIssueWItemTreeView",
-          "file": "ProductIssueWItemTreeView.sql"
+          "name": "ProductIssueWItemTreeView"
         }
       ],
       "pulled": {}
@@ -172,8 +160,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductIssueWItemLotTreeView",
-          "file": "ProductIssueWItemLotTreeView.sql"
+          "name": "ProductIssueWItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -192,13 +179,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAllotItemMainView",
-          "file": "ProductAllotItemMainView.sql"
+          "name": "ProductAllotItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAllotItemTreeView",
-          "file": "ProductAllotItemTreeView.sql"
+          "name": "ProductAllotItemTreeView"
         }
       ],
       "pulled": {}

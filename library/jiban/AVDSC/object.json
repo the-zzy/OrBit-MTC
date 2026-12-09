@@ -1220,7 +1220,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCAVDefectReceivedScan.sql",
                   "missing": false
                 },
                 {
@@ -1378,7 +1377,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]

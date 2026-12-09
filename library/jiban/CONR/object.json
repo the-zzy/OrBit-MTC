@@ -793,7 +793,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConsignmentReceive.sql",
                   "missing": false
                 },
                 {
@@ -891,7 +890,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConsignmentReceive.sql",
                   "missing": false
                 }
               ]

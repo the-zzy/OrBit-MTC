@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BillOfCreditMainView",
-          "file": "BillOfCreditMainView.sql"
+          "name": "BillOfCreditMainView"
         },
         {
           "role": "TreeView",
-          "name": "BillOfCreditTreeView",
-          "file": "BillOfCreditTreeView.sql"
+          "name": "BillOfCreditTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BillOfCreditSaveData",
-          "file": "BillOfCreditSaveData.sql"
+          "name": "BillOfCreditSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BillOfCreditDeleteData",
-          "file": "BillOfCreditDeleteData.sql"
+          "name": "BillOfCreditDeleteData"
         }
       ],
       "pulled": {}

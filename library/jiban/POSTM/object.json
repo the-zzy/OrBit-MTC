@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PostManagementMainView",
-          "file": "PostManagementMainView.sql"
+          "name": "PostManagementMainView"
         },
         {
           "role": "TreeView",
-          "name": "PostManagementTreeView",
-          "file": "PostManagementTreeView.sql"
+          "name": "PostManagementTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PostManagementSaveData",
-          "file": "PostManagementSaveData.sql"
+          "name": "PostManagementSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PostManagementDeleteData",
-          "file": "PostManagementDeleteData.sql"
+          "name": "PostManagementDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUser_UserGroup_UR_MainView",
-          "file": "SysUser_UserGroup_UR_MainView.sql"
+          "name": "SysUser_UserGroup_UR_MainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUser_UserGroup_UR_TreeView",
-          "file": "SysUser_UserGroup_UR_TreeView.sql"
+          "name": "SysUser_UserGroup_UR_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserAuthorizeSaveData",
-          "file": "UserAuthorizeSaveData.sql"
+          "name": "UserAuthorizeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserAuthorizeDeleteData",
-          "file": "UserAuthorizeDeleteData.sql"
+          "name": "UserAuthorizeDeleteData"
         }
       ],
       "pulled": {}

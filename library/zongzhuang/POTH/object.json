@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POFor471MainView",
-          "file": "POFor471MainView.sql"
+          "name": "POFor471MainView"
         },
         {
           "role": "TreeView",
-          "name": "POFor471TreeView",
-          "file": "POFor471TreeView.sql"
+          "name": "POFor471TreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemFor471MainView",
-          "file": "POItemFor471MainView.sql"
+          "name": "POItemFor471MainView"
         },
         {
           "role": "TreeView",
-          "name": "POItemFor471TreeView",
-          "file": "POItemFor471TreeView.sql"
+          "name": "POItemFor471TreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemLotFor471MainView",
-          "file": "POItemLotFor471MainView.sql"
+          "name": "POItemLotFor471MainView"
         },
         {
           "role": "TreeView",
-          "name": "POItemLotFor471TreeView",
-          "file": "POItemLotFor471TreeView.sql"
+          "name": "POItemLotFor471TreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotFor471MainView",
-          "file": "IQCCheckinLotFor471MainView.sql"
+          "name": "IQCCheckinLotFor471MainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinlotFor471TreeView",
-          "file": "IQCCheckinlotFor471TreeView.sql"
+          "name": "IQCCheckinlotFor471TreeView"
         }
       ],
       "pulled": {}
@@ -122,13 +114,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMovePMCCheckMainView",
-          "file": "VendorMatMovePMCCheckMainView.sql"
+          "name": "VendorMatMovePMCCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMovePMCCheckTreeView",
-          "file": "VendorMatMovePMCCheckTreeView.sql"
+          "name": "VendorMatMovePMCCheckTreeView"
         }
       ],
       "pulled": {}

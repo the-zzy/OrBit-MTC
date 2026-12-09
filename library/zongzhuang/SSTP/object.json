@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SubstituteTrialProduceMainView",
-          "file": "SubstituteTrialProduceMainView.sql"
+          "name": "SubstituteTrialProduceMainView"
         },
         {
           "role": "TreeView",
-          "name": "SubstituteTrialProduceTreeView",
-          "file": "SubstituteTrialProduceTreeView.sql"
+          "name": "SubstituteTrialProduceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SubstituteTrialProduceSaveData",
-          "file": "SubstituteTrialProduceSaveData.sql"
+          "name": "SubstituteTrialProduceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SubstituteTrialProduceDeleteData",
-          "file": "SubstituteTrialProduceDeleteData.sql"
+          "name": "SubstituteTrialProduceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SubstituteTrialProduceItemMainView",
-          "file": "SubstituteTrialProduceItemMainView.sql"
+          "name": "SubstituteTrialProduceItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SubstituteTrialProduceItemTreeView",
-          "file": "SubstituteTrialProduceItemTreeView.sql"
+          "name": "SubstituteTrialProduceItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SubstituteTrialProduceItemSaveData",
-          "file": "SubstituteTrialProduceItemSaveData.sql"
+          "name": "SubstituteTrialProduceItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SubstituteTrialProduceItemDeleteData",
-          "file": "SubstituteTrialProduceItemDeleteData.sql"
+          "name": "SubstituteTrialProduceItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,18 +84,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SubstituteTrialProducelotMainView",
-          "file": "SubstituteTrialProducelotMainView.sql"
+          "name": "SubstituteTrialProducelotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SubstituteTrialProducelotTreeView",
-          "file": "SubstituteTrialProducelotTreeView.sql"
+          "name": "SubstituteTrialProducelotTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "SubstituteTrialProducelotDeleteData",
-          "file": "SubstituteTrialProducelotDeleteData.sql"
+          "name": "SubstituteTrialProducelotDeleteData"
         }
       ],
       "pulled": {}

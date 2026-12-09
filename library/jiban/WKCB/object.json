@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenterBindCustMainView",
-          "file": "WorkCenterBindCustMainView.sql"
+          "name": "WorkCenterBindCustMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenterBindCustTreeView",
-          "file": "WorkCenterBindCustTreeView.sql"
+          "name": "WorkCenterBindCustTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenterBindCustSaveData",
-          "file": "WorkCenterBindCustSaveData.sql"
+          "name": "WorkCenterBindCustSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenterBindCustDeleteData",
-          "file": "WorkCenterBindCustDeleteData.sql"
+          "name": "WorkCenterBindCustDeleteData"
         }
       ],
       "pulled": {}

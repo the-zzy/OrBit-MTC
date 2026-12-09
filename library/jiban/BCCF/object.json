@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BarCodeConfigurationMainView",
-          "file": "BarCodeConfigurationMainView.sql"
+          "name": "BarCodeConfigurationMainView"
         },
         {
           "role": "TreeView",
-          "name": "BarCodeConfigurationTreeView",
-          "file": "BarCodeConfigurationTreeView.sql"
+          "name": "BarCodeConfigurationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BarCodeConfigurationSaveData",
-          "file": "BarCodeConfigurationSaveData.sql"
+          "name": "BarCodeConfigurationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BarCodeConfigurationDeleteData",
-          "file": "BarCodeConfigurationDeleteData.sql"
+          "name": "BarCodeConfigurationDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BarCodeConfigurationItemMainView",
-          "file": "BarCodeConfigurationItemMainView.sql"
+          "name": "BarCodeConfigurationItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BarCodeConfigurationItemTreeView",
-          "file": "BarCodeConfigurationItemTreeView.sql"
+          "name": "BarCodeConfigurationItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BarCodeConfigurationItemSaveData",
-          "file": "BarCodeConfigurationItemSaveData.sql"
+          "name": "BarCodeConfigurationItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BarCodeConfigurationItemDeleteData",
-          "file": "BarCodeConfigurationItemDeleteData.sql"
+          "name": "BarCodeConfigurationItemDeleteData"
         }
       ],
       "pulled": {}

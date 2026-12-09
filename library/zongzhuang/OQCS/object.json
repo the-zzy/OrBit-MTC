@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCCheckSettingMainView",
-          "file": "OQCCheckSettingMainView.sql"
+          "name": "OQCCheckSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCCheckSettingTreeView",
-          "file": "OQCCheckSettingTreeView.sql"
+          "name": "OQCCheckSettingTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCCheckSettingItemMainView",
-          "file": "OQCCheckSettingItemMainView.sql"
+          "name": "OQCCheckSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCCheckSettingItemTreeView",
-          "file": "OQCCheckSettingItemTreeView.sql"
+          "name": "OQCCheckSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQCCheckSettingItemSaveData",
-          "file": "OQCCheckSettingItemSaveData.sql"
+          "name": "OQCCheckSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQCCheckSettingDeleteData",
-          "file": "OQCCheckSettingDeleteData.sql"
+          "name": "OQCCheckSettingDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXProductBackMainView",
-          "file": "LXProductBackMainView.sql"
+          "name": "LXProductBackMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXProductBackTreeView",
-          "file": "LXProductBackTreeView.sql"
+          "name": "LXProductBackTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXProductBackSaveData",
-          "file": "LXProductBackSaveData.sql"
+          "name": "LXProductBackSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXProductBackDeleteData",
-          "file": "LXProductBackDeleteData.sql"
+          "name": "LXProductBackDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXProductBackItemMainView",
-          "file": "LXProductBackItemMainView.sql"
+          "name": "LXProductBackItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXProductBackItemTreeView",
-          "file": "LXProductBackItemTreeView.sql"
+          "name": "LXProductBackItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXProductBackItemSaveData",
-          "file": "LXProductBackItemSaveData.sql"
+          "name": "LXProductBackItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXProductBackItemDeleteData",
-          "file": "LXProductBackItemDeleteData.sql"
+          "name": "LXProductBackItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXProductBackItemLotMainView",
-          "file": "LXProductBackItemLotMainView.sql"
+          "name": "LXProductBackItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXProductBackItemLotTreeView",
-          "file": "LXProductBackItemLotTreeView.sql"
+          "name": "LXProductBackItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXProductBackItemLotSaveData",
-          "file": "LXProductBackItemLotSaveData.sql"
+          "name": "LXProductBackItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXProductBackItemLotDeleteData",
-          "file": "LXProductBackItemLotDeleteData.sql"
+          "name": "LXProductBackItemLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXProductBackSAPMessageMainView",
-          "file": "LXProductBackSAPMessageMainView.sql"
+          "name": "LXProductBackSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXProductBackSAPMessageTreeView",
-          "file": "LXProductBackSAPMessageTreeView.sql"
+          "name": "LXProductBackSAPMessageTreeView"
         }
       ],
       "pulled": {}

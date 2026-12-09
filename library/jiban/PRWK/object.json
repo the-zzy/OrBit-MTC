@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PretreatmentReworkMainView",
-          "file": "PretreatmentReworkMainView.sql"
+          "name": "PretreatmentReworkMainView"
         },
         {
           "role": "TreeView",
-          "name": "PretreatmentReworkTreeView",
-          "file": "PretreatmentReworkTreeView.sql"
+          "name": "PretreatmentReworkTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PretreatmentReworkSaveData",
-          "file": "PretreatmentReworkSaveData.sql"
+          "name": "PretreatmentReworkSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PretreatmentReworkDeleteData",
-          "file": "PretreatmentReworkDeleteData.sql"
+          "name": "PretreatmentReworkDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PretreatmentReworkRejectsMainView",
-          "file": "PretreatmentReworkRejectsMainView.sql"
+          "name": "PretreatmentReworkRejectsMainView"
         },
         {
           "role": "TreeView",
-          "name": "PretreatmentReworkRejectsTreeView",
-          "file": "PretreatmentReworkRejectsTreeView.sql"
+          "name": "PretreatmentReworkRejectsTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PretreatmentReworkItemMainView",
-          "file": "PretreatmentReworkItemMainView.sql"
+          "name": "PretreatmentReworkItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PretreatmentReworkItemTreeView",
-          "file": "PretreatmentReworkItemTreeView.sql"
+          "name": "PretreatmentReworkItemTreeView"
         }
       ],
       "pulled": {}
@@ -107,23 +99,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PretreatmentReworkMOMainView",
-          "file": "PretreatmentReworkMOMainView.sql"
+          "name": "PretreatmentReworkMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "PretreatmentReworkMOTreeView",
-          "file": "PretreatmentReworkMOTreeView.sql"
+          "name": "PretreatmentReworkMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PretreatmentReworkMOSaveData",
-          "file": "PretreatmentReworkMOSaveData.sql"
+          "name": "PretreatmentReworkMOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PretreatmentReworkMODeleteData",
-          "file": "PretreatmentReworkMODeleteData.sql"
+          "name": "PretreatmentReworkMODeleteData"
         }
       ],
       "pulled": {}
@@ -142,13 +130,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PretreatmentReworkRejectsMainView",
-          "file": "PretreatmentReworkRejectsMainView.sql"
+          "name": "PretreatmentReworkRejectsMainView"
         },
         {
           "role": "TreeView",
-          "name": "PretreatmentReworkRejects2TreeView",
-          "file": "PretreatmentReworkRejects2TreeView.sql"
+          "name": "PretreatmentReworkRejects2TreeView"
         }
       ],
       "pulled": {}

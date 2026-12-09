@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOProductMainView",
-          "file": "MIPOProductMainView.sql"
+          "name": "MIPOProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPOProductTreeView",
-          "file": "MIPOProductTreeView.sql"
+          "name": "MIPOProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MIPOProductSaveData",
-          "file": "MIPOProductSaveData.sql"
+          "name": "MIPOProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MIPOProductDeleteData",
-          "file": "MIPOProductDeleteData.sql"
+          "name": "MIPOProductDeleteData"
         }
       ],
       "pulled": {}

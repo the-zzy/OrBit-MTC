@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectionConfigMainView",
-          "file": "InspectionConfigMainView.sql"
+          "name": "InspectionConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectionConfigTreeView",
-          "file": "InspectionConfigTreeView.sql"
+          "name": "InspectionConfigTreeView"
         }
       ],
       "pulled": {}
@@ -47,8 +45,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "InspectionConfigItemTreeView",
-          "file": "InspectionConfigItemTreeView.sql"
+          "name": "InspectionConfigItemTreeView"
         }
       ],
       "pulled": {}

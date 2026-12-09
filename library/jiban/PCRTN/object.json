@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessRouteMainView",
-          "file": "ProcessRouteMainView.sql"
+          "name": "ProcessRouteMainView"
         },
         {
           "role": "TreeView",
-          "name": "RGProcessRouteTreeView",
-          "file": "RGProcessRouteTreeView.sql"
+          "name": "RGProcessRouteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RGProcessRouteSaveData",
-          "file": "RGProcessRouteSaveData.sql"
+          "name": "RGProcessRouteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessRouteDeleteData",
-          "file": "ProcessRouteDeleteData.sql"
+          "name": "ProcessRouteDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessRouteItemMainView",
-          "file": "ProcessRouteItemMainView.sql"
+          "name": "ProcessRouteItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessRouteItemTreeView",
-          "file": "ProcessRouteItemTreeView.sql"
+          "name": "ProcessRouteItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessRouteAccessoriesMainView",
-          "file": "ProcessRouteAccessoriesMainView.sql"
+          "name": "ProcessRouteAccessoriesMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessRouteAccessoriesTreeView",
-          "file": "ProcessRouteAccessoriesTreeView.sql"
+          "name": "ProcessRouteAccessoriesTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessRouteAccessoriesSaveData",
-          "file": "ProcessRouteAccessoriesSaveData.sql"
+          "name": "ProcessRouteAccessoriesSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessRouteAccessoriesDeleteData",
-          "file": "ProcessRouteAccessoriesDeleteData.sql"
+          "name": "ProcessRouteAccessoriesDeleteData"
         }
       ],
       "pulled": {}

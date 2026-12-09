@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeMainView",
-          "file": "UserCodeMainView.sql"
+          "name": "UserCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserCodeShipmentWarningTreeView",
-          "file": "UserCodeShipmentWarningTreeView.sql"
+          "name": "UserCodeShipmentWarningTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeSaveData",
-          "file": "UserCodeSaveData.sql"
+          "name": "UserCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeDeleteData",
-          "file": "UserCodeDeleteData.sql"
+          "name": "UserCodeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeMainView",
-          "file": "UserCodeMainView.sql"
+          "name": "UserCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserCodeDetailShipmentWarningTreeView",
-          "file": "UserCodeDetailShipmentWarningTreeView.sql"
+          "name": "UserCodeDetailShipmentWarningTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeDetailShipmentWarningSaveData",
-          "file": "UserCodeDetailShipmentWarningSaveData.sql"
+          "name": "UserCodeDetailShipmentWarningSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeDetailShipmentWarningDeleteData",
-          "file": "UserCodeDetailShipmentWarningDeleteData.sql"
+          "name": "UserCodeDetailShipmentWarningDeleteData"
         }
       ],
       "pulled": {}

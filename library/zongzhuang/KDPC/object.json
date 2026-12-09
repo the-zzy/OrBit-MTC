@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDProcessSettingMainView",
-          "file": "KDProcessSettingMainView.sql"
+          "name": "KDProcessSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDProcessSettingTreeView",
-          "file": "KDProcessSettingTreeView.sql"
+          "name": "KDProcessSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDProcessSettingSaveData",
-          "file": "KDProcessSettingSaveData.sql"
+          "name": "KDProcessSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDProcessSettingDeleteData",
-          "file": "KDProcessSettingDeleteData.sql"
+          "name": "KDProcessSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDProcess_UserMainView",
-          "file": "KDProcess_UserMainView.sql"
+          "name": "KDProcess_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDProcess_UserTreeView",
-          "file": "KDProcess_UserTreeView.sql"
+          "name": "KDProcess_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDProcess_UserSaveData",
-          "file": "KDProcess_UserSaveData.sql"
+          "name": "KDProcess_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDProcess_UserDeleteData",
-          "file": "KDProcess_UserDeleteData.sql"
+          "name": "KDProcess_UserDeleteData"
         }
       ],
       "pulled": {}

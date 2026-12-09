@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeMainView",
-          "file": "UserCodeMainView.sql"
+          "name": "UserCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorBoxlevelTreeView",
-          "file": "VendorBoxlevelTreeView.sql"
+          "name": "VendorBoxlevelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeSaveData",
-          "file": "UserCodeSaveData.sql"
+          "name": "UserCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeDeleteData",
-          "file": "UserCodeDeleteData.sql"
+          "name": "UserCodeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BoxLevelProdMainView",
-          "file": "BoxLevelProdMainView.sql"
+          "name": "BoxLevelProdMainView"
         },
         {
           "role": "TreeView",
-          "name": "BoxLevelProdTreeView",
-          "file": "BoxLevelProdTreeView.sql"
+          "name": "BoxLevelProdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BoxLevelProdSaveData",
-          "file": "BoxLevelProdSaveData.sql"
+          "name": "BoxLevelProdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BoxLevelProdDeleteData",
-          "file": "BoxLevelProdDeleteData.sql"
+          "name": "BoxLevelProdDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RecyclePalletMainView",
-          "file": "RecyclePalletMainView.sql"
+          "name": "RecyclePalletMainView"
         },
         {
           "role": "TreeView",
-          "name": "RecyclePalletTreeView",
-          "file": "RecyclePalletTreeView.sql"
+          "name": "RecyclePalletTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RecyclePalletSaveData",
-          "file": "RecyclePalletSaveData.sql"
+          "name": "RecyclePalletSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RecyclePalletDeleteData",
-          "file": "RecyclePalletDeleteData.sql"
+          "name": "RecyclePalletDeleteData"
         }
       ],
       "pulled": {}

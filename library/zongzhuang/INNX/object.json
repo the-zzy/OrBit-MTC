@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InstrumentInfoMainView",
-          "file": "InstrumentInfoMainView.sql"
+          "name": "InstrumentInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "InstrumentInfoTreeView",
-          "file": "InstrumentInfoTreeView.sql"
+          "name": "InstrumentInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InstrumentInfoSaveData",
-          "file": "InstrumentInfoSaveData.sql"
+          "name": "InstrumentInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InstrumentInfoDeleteData",
-          "file": "InstrumentInfoDeleteData.sql"
+          "name": "InstrumentInfoDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InstrumentInfoItemMainView",
-          "file": "InstrumentInfoItemMainView.sql"
+          "name": "InstrumentInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InstrumentInfoItemTreeView",
-          "file": "InstrumentInfoItemTreeView.sql"
+          "name": "InstrumentInfoItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InstrumentInfoItemSaveData",
-          "file": "InstrumentInfoItemSaveData.sql"
+          "name": "InstrumentInfoItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InstrumentInfoItemDeleteData",
-          "file": "InstrumentInfoItemDeleteData.sql"
+          "name": "InstrumentInfoItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InstrumentSetContentMainView",
-          "file": "InstrumentSetContentMainView.sql"
+          "name": "InstrumentSetContentMainView"
         },
         {
           "role": "TreeView",
-          "name": "InstrumentSetContentTreeView",
-          "file": "InstrumentSetContentTreeView.sql"
+          "name": "InstrumentSetContentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InstrumentSetContentSaveData",
-          "file": "InstrumentSetContentSaveData.sql"
+          "name": "InstrumentSetContentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InstrumentSetContentDeleteData",
-          "file": "InstrumentSetContentDeleteData.sql"
+          "name": "InstrumentSetContentDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InstrumentTestItemMainView",
-          "file": "InstrumentTestItemMainView.sql"
+          "name": "InstrumentTestItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InstrumentTestItemTreeView",
-          "file": "InstrumentTestItemTreeView.sql"
+          "name": "InstrumentTestItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InstrumentTestItemSaveData",
-          "file": "InstrumentTestItemSaveData.sql"
+          "name": "InstrumentTestItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InstrumentTestItemDeleteData",
-          "file": "InstrumentTestItemDeleteData.sql"
+          "name": "InstrumentTestItemDeleteData"
         }
       ],
       "pulled": {}

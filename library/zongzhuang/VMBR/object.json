@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatBorrowMainView",
-          "file": "VendorMatBorrowMainView.sql"
+          "name": "VendorMatBorrowMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatBorrowTreeView",
-          "file": "VendorMatBorrowTreeView.sql"
+          "name": "VendorMatBorrowTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorMatBorrowSaveData",
-          "file": "VendorMatBorrowSaveData.sql"
+          "name": "VendorMatBorrowSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorMatBorrowDeleteData",
-          "file": "VendorMatBorrowDeleteData.sql"
+          "name": "VendorMatBorrowDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatBorrowItemMainView",
-          "file": "VendorMatBorrowItemMainView.sql"
+          "name": "VendorMatBorrowItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatBorrowItemTreeView",
-          "file": "VendorMatBorrowItemTreeView.sql"
+          "name": "VendorMatBorrowItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorMatBorrowItemSaveData",
-          "file": "VendorMatBorrowItemSaveData.sql"
+          "name": "VendorMatBorrowItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorMatBorrowItemDeleteData",
-          "file": "VendorMatBorrowItemDeleteData.sql"
+          "name": "VendorMatBorrowItemDeleteData"
         }
       ],
       "pulled": {}

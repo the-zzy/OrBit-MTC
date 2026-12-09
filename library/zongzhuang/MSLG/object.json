@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MSLGradeMainView",
-          "file": "MSLGradeMainView.sql"
+          "name": "MSLGradeMainView"
         },
         {
           "role": "TreeView",
-          "name": "MSLGradeTreeView",
-          "file": "MSLGradeTreeView.sql"
+          "name": "MSLGradeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MSLGradeSaveData",
-          "file": "MSLGradeSaveData.sql"
+          "name": "MSLGradeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MSLGradeDeleteData",
-          "file": "MSLGradeDeleteData.sql"
+          "name": "MSLGradeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MSLGradeItemMainView",
-          "file": "MSLGradeItemMainView.sql"
+          "name": "MSLGradeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MSLGradeItemTreeView",
-          "file": "MSLGradeItemTreeView.sql"
+          "name": "MSLGradeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MSLGradeItemSaveData",
-          "file": "MSLGradeItemSaveData.sql"
+          "name": "MSLGradeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MSLGradeItemDeleteData",
-          "file": "MSLGradeItemDeleteData.sql"
+          "name": "MSLGradeItemDeleteData"
         }
       ],
       "pulled": {}

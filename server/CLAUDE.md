@@ -14,3 +14,11 @@ FastAPI 工作台接口，监听 `127.0.0.1:8765`。
 - 附件只收文本文件（白名单在 `server/app.py` 的 `TEXT_FILE_EXTENSIONS`），图片走 base64；两种都按 UTF-8 校验，单个上限 1MB。
 - 不把 `secrets/` 内容打印到日志或接口响应。
 - 用 `.venv/Scripts/python.exe -m uvicorn` 启动；日志在 `var/api.out.log`、`var/api.err.log`。
+
+## 存储过程
+
+- 过程源码统一在 `library/{plant}/_procedures/`，功能目录 `library/{plant}/{command}/` 只留过程名（挂在参数或按钮上）。`server/procedure_store.py` 负责落盘和索引。
+- `_procedures/index.json` 每个过程记：拉取时间、库里修改时间（sys.objects.modify_date）、历史版本号（库里 dbo.SQLGitVersion，取每个过程最新一条）、内容 sha256、与现网是否一致、被哪些功能引用（usedBy）。
+- 各库的 `SQLGitVersion` 列不一样，代码先查列再拼 SQL；表不存在就当没有历史版本。
+- 接口：`GET /api/procedures/{plant}`（清单，可带 `keyword`）、`GET /api/procedures/{plant}/{name}`（带源码）、`GET /api/procedures/{plant}/{name}/history`（库里的历史版本）。
+- `scripts/migrate_library_procedures.py` 负责把旧的功能目录里的 `.sql` 搬进 `_procedures/`，可重复执行。

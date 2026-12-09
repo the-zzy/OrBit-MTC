@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderAddressInfoMainView",
-          "file": "OrderAddressInfoMainView.sql"
+          "name": "OrderAddressInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderAddressInfoTreeView",
-          "file": "OrderAddressInfoTreeView.sql"
+          "name": "OrderAddressInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderAddressInfoSaveData",
-          "file": "OrderAddressInfoSaveData.sql"
+          "name": "OrderAddressInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderAddressInfoDeleteData",
-          "file": "OrderAddressInfoDeleteData.sql"
+          "name": "OrderAddressInfoDeleteData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LCDPOMainView",
-          "file": "LCDPOMainView.sql"
+          "name": "LCDPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "LCDPOTreeView",
-          "file": "LCDPOTreeView.sql"
+          "name": "LCDPOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LCDPOSaveData",
-          "file": "LCDPOSaveData.sql"
+          "name": "LCDPOSaveData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LCDPOItemMainView",
-          "file": "LCDPOItemMainView.sql"
+          "name": "LCDPOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LCDPOItemTreeView",
-          "file": "LCDPOItemTreeView.sql"
+          "name": "LCDPOItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LCDPOItemSaveData",
-          "file": "LCDPOItemSaveData.sql"
+          "name": "LCDPOItemSaveData"
         }
       ],
       "pulled": {}

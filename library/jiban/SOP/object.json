@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPMainView",
-          "file": "SOPMainView.sql"
+          "name": "SOPMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPRootTreeView",
-          "file": "SOPRootTreeView.sql"
+          "name": "SOPRootTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPSaveData",
-          "file": "SOPSaveData.sql"
+          "name": "SOPSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPDeleteData",
-          "file": "SOPDeleteData.sql"
+          "name": "SOPDeleteData"
         }
       ],
       "pulled": {

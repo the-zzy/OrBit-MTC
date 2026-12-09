@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysPluginMainView",
-          "file": "SysPluginMainView.sql"
+          "name": "SysPluginMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysPluginTreeView",
-          "file": "SysPluginTreeView.sql"
+          "name": "SysPluginTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysPluginSaveData",
-          "file": "SysPluginSaveData.sql"
+          "name": "SysPluginSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysPluginDeleteData",
-          "file": "SysPluginDeleteData.sql"
+          "name": "SysPluginDeleteData"
         }
       ],
       "pulled": {}

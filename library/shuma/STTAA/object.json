@@ -135,23 +135,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeMainView",
-          "file": "StocktakeMainView.sql"
+          "name": "StocktakeMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeTreeView",
-          "file": "StocktakeTreeView.sql"
+          "name": "StocktakeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeSaveData",
-          "file": "StocktakeSaveData.sql"
+          "name": "StocktakeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeDeleteData",
-          "file": "StocktakeDeleteData.sql"
+          "name": "StocktakeDeleteData"
         }
       ],
       "pulled": {
@@ -475,8 +471,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "StocktakeDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -498,23 +493,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeCheckListMainView",
-          "file": "StocktakeCheckListMainView.sql"
+          "name": "StocktakeCheckListMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeCheckListTreeView",
-          "file": "StocktakeCheckListTreeView.sql"
+          "name": "StocktakeCheckListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeCheckListSaveData",
-          "file": "StocktakeCheckListSaveData.sql"
+          "name": "StocktakeCheckListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeCheckListDeleteData",
-          "file": "StocktakeCheckListDeleteData.sql"
+          "name": "StocktakeCheckListDeleteData"
         }
       ],
       "pulled": {}

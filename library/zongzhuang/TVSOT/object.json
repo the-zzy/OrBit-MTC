@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVScanDeliveryOrderMainView",
-          "file": "TVScanDeliveryOrderMainView.sql"
+          "name": "TVScanDeliveryOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVScanDeliveryOrderTreeView",
-          "file": "TVScanDeliveryOrderTreeView.sql"
+          "name": "TVScanDeliveryOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVScanDeliveryOrderSaveData",
-          "file": "TVScanDeliveryOrderSaveData.sql"
+          "name": "TVScanDeliveryOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVScanDeliveryOrderDeleteData",
-          "file": "TVScanDeliveryOrderDeleteData.sql"
+          "name": "TVScanDeliveryOrderDeleteData"
         }
       ],
       "pulled": {}

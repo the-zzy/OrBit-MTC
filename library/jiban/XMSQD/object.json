@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XMStockMoveApplyMasterMainView",
-          "file": "XMStockMoveApplyMasterMainView.sql"
+          "name": "XMStockMoveApplyMasterMainView"
         },
         {
           "role": "TreeView",
-          "name": "XMStockMoveApplyMasterTreeView",
-          "file": "XMStockMoveApplyMasterTreeView.sql"
+          "name": "XMStockMoveApplyMasterTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XMStockMoveApplyDetailMainView",
-          "file": "XMStockMoveApplyDetailMainView.sql"
+          "name": "XMStockMoveApplyDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "XMStockMoveApplyDetailTreeView",
-          "file": "XMStockMoveApplyDetailTreeView.sql"
+          "name": "XMStockMoveApplyDetailTreeView"
         }
       ],
       "pulled": {}

@@ -171,8 +171,7 @@
                       "name": "检验员",
                       "text": ""
                     }
-                  ],
-                  "file": "DIPInspectionKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM10000030L",
@@ -248,8 +247,7 @@
                       "name": "ColorControlId",
                       "text": ""
                     }
-                  ],
-                  "file": "DIPTestRaceKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM10000030N",
@@ -301,8 +299,7 @@
                       "name": "ColorControlId",
                       "text": ""
                     }
-                  ],
-                  "file": "DIPMaintenanceKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM10000030Z",
@@ -394,8 +391,7 @@
                       "name": "检验员",
                       "text": ""
                     }
-                  ],
-                  "file": "SMTInspectionKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM100000310",
@@ -559,8 +555,7 @@
                       "name": "ColorControlId",
                       "text": ""
                     }
-                  ],
-                  "file": "SMTMaintenanceKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM100000317",
@@ -616,8 +611,7 @@
                       "name": "IPQC",
                       "text": ""
                     }
-                  ],
-                  "file": "DIPCanShaTestKanBanDataDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM100000319",
@@ -673,8 +667,7 @@
                       "name": "IPQC",
                       "text": ""
                     }
-                  ],
-                  "file": "SMTCanShaTestKanBanDataDoMethod.sql"
+                  ]
                 }
               ]
             }

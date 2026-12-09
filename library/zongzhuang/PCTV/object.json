@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessRouteTVMainView",
-          "file": "ProcessRouteTVMainView.sql"
+          "name": "ProcessRouteTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessRouteTVTreeView",
-          "file": "ProcessRouteTVTreeView.sql"
+          "name": "ProcessRouteTVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessRouteTVSaveData",
-          "file": "ProcessRouteTVSaveData.sql"
+          "name": "ProcessRouteTVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessRouteTVDeleteData",
-          "file": "ProcessRouteTVDeleteData.sql"
+          "name": "ProcessRouteTVDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessRouteTVItemMainView",
-          "file": "ProcessRouteTVItemMainView.sql"
+          "name": "ProcessRouteTVItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessRouteItemTreeView",
-          "file": "ProcessRouteItemTreeView.sql"
+          "name": "ProcessRouteItemTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DivisionMainView",
-          "file": "DivisionMainView.sql"
+          "name": "DivisionMainView"
         },
         {
           "role": "TreeView",
-          "name": "DivisionTreeView",
-          "file": "DivisionTreeView.sql"
+          "name": "DivisionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DivisionSaveData",
-          "file": "DivisionSaveData.sql"
+          "name": "DivisionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DivisionDeleteData",
-          "file": "DivisionDeleteData.sql"
+          "name": "DivisionDeleteData"
         }
       ],
       "pulled": {}

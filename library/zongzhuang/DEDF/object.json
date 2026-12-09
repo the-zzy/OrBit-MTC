@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCDefectDeleteMainView",
-          "file": "DCDefectDeleteMainView.sql"
+          "name": "DCDefectDeleteMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCDefectDeleteTreeView",
-          "file": "DCDefectDeleteTreeView.sql"
+          "name": "DCDefectDeleteTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "DCDefectDeleteDeleteData",
-          "file": "DCDefectDeleteDeleteData.sql"
+          "name": "DCDefectDeleteDeleteData"
         }
       ],
       "pulled": {}

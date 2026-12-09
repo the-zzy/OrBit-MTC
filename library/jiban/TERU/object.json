@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestRuleMainView",
-          "file": "TestRuleMainView.sql"
+          "name": "TestRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestRuleTreeView",
-          "file": "TestRuleTreeView.sql"
+          "name": "TestRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestRuleSaveData",
-          "file": "TestRuleSaveData.sql"
+          "name": "TestRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestRuleDeleteData",
-          "file": "TestRuleDeleteData.sql"
+          "name": "TestRuleDeleteData"
         }
       ],
       "pulled": {}

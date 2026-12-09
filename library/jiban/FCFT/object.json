@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FirstConfirmMainView",
-          "file": "FirstConfirmMainView.sql"
+          "name": "FirstConfirmMainView"
         },
         {
           "role": "TreeView",
-          "name": "FirstConfirmTreeView",
-          "file": "FirstConfirmTreeView.sql"
+          "name": "FirstConfirmTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FirstConfirmSaveData",
-          "file": "FirstConfirmSaveData.sql"
+          "name": "FirstConfirmSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FirstConfirmDeleteData",
-          "file": "FirstConfirmDeleteData.sql"
+          "name": "FirstConfirmDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ConfirmObjectMainView",
-          "file": "ConfirmObjectMainView.sql"
+          "name": "ConfirmObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "ConfirmObjectTreeView",
-          "file": "ConfirmObjectTreeView.sql"
+          "name": "ConfirmObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ConfirmObjectSaveData",
-          "file": "ConfirmObjectSaveData.sql"
+          "name": "ConfirmObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ConfirmObjectDeleteData",
-          "file": "ConfirmObjectDeleteData.sql"
+          "name": "ConfirmObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -92,18 +84,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FirstConfirmObjectItemMainView",
-          "file": "FirstConfirmObjectItemMainView.sql"
+          "name": "FirstConfirmObjectItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "FirstConfirmObjectItemTreeView",
-          "file": "FirstConfirmObjectItemTreeView.sql"
+          "name": "FirstConfirmObjectItemTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "FirstConfirmObjectItemDeleteData",
-          "file": "FirstConfirmObjectItemDeleteData.sql"
+          "name": "FirstConfirmObjectItemDeleteData"
         }
       ],
       "pulled": {}

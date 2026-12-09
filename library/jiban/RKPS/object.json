@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RepairUserKPIMainView",
-          "file": "RepairUserKPIMainView.sql"
+          "name": "RepairUserKPIMainView"
         },
         {
           "role": "TreeView",
-          "name": "RepairUserKPITreeView",
-          "file": "RepairUserKPITreeView.sql"
+          "name": "RepairUserKPITreeView"
         },
         {
           "role": "SaveData",
-          "name": "RepairUserKPISaveData",
-          "file": "RepairUserKPISaveData.sql"
+          "name": "RepairUserKPISaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RepairUserKPIDeleteData",
-          "file": "RepairUserKPIDeleteData.sql"
+          "name": "RepairUserKPIDeleteData"
         }
       ],
       "pulled": {}

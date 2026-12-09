@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterStatus_AVMainView",
-          "file": "WorkcenterStatus_AVMainView.sql"
+          "name": "WorkcenterStatus_AVMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterStatus_AVTreeView",
-          "file": "WorkcenterStatus_AVTreeView.sql"
+          "name": "WorkcenterStatus_AVTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterStatusAVMainView",
-          "file": "WorkcenterStatusAVMainView.sql"
+          "name": "WorkcenterStatusAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterStatusAVTreeView",
-          "file": "WorkcenterStatusAVTreeView.sql"
+          "name": "WorkcenterStatusAVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkcenterStatusAVSaveData",
-          "file": "WorkcenterStatusAVSaveData.sql"
+          "name": "WorkcenterStatusAVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkcenterStatusDeleteData",
-          "file": "WorkcenterStatusDeleteData.sql"
+          "name": "WorkcenterStatusDeleteData"
         }
       ],
       "pulled": {}

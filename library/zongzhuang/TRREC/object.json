@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TrainingRecordMainView",
-          "file": "TrainingRecordMainView.sql"
+          "name": "TrainingRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "TrainingRecordTreeView",
-          "file": "TrainingRecordTreeView.sql"
+          "name": "TrainingRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TrainingRecordSaveData",
-          "file": "TrainingRecordSaveData.sql"
+          "name": "TrainingRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TrainingRecordDeleteData",
-          "file": "TrainingRecordDeleteData.sql"
+          "name": "TrainingRecordDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TrainingRecDetMainView",
-          "file": "TrainingRecDetMainView.sql"
+          "name": "TrainingRecDetMainView"
         },
         {
           "role": "TreeView",
-          "name": "TrainingRecDetTreeView",
-          "file": "TrainingRecDetTreeView.sql"
+          "name": "TrainingRecDetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TrainingRecDetSaveData",
-          "file": "TrainingRecDetSaveData.sql"
+          "name": "TrainingRecDetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TrainingRecDetDeleteData",
-          "file": "TrainingRecDetDeleteData.sql"
+          "name": "TrainingRecDetDeleteData"
         }
       ],
       "pulled": {}

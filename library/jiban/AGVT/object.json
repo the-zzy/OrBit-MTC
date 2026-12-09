@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVTaskInstructMainView",
-          "file": "AGVTaskInstructMainView.sql"
+          "name": "AGVTaskInstructMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVTaskInstructTreeView",
-          "file": "AGVTaskInstructTreeView.sql"
+          "name": "AGVTaskInstructTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AGVTaskInstructSaveData",
-          "file": "AGVTaskInstructSaveData.sql"
+          "name": "AGVTaskInstructSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AGVTaskInstructDeleteData",
-          "file": "AGVTaskInstructDeleteData.sql"
+          "name": "AGVTaskInstructDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVTaskInstructItemMainView",
-          "file": "AGVTaskInstructItemMainView.sql"
+          "name": "AGVTaskInstructItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVTaskInstructItemTreeView",
-          "file": "AGVTaskInstructItemTreeView.sql"
+          "name": "AGVTaskInstructItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVErrorFlowDetailMainView",
-          "file": "AGVErrorFlowDetailMainView.sql"
+          "name": "AGVErrorFlowDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVErrorFlowDetailTreeView",
-          "file": "AGVErrorFlowDetailTreeView.sql"
+          "name": "AGVErrorFlowDetailTreeView"
         }
       ],
       "pulled": {}
@@ -107,13 +99,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVErrorFlowMainView",
-          "file": "AGVErrorFlowMainView.sql"
+          "name": "AGVErrorFlowMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVErrorFlowTreeView",
-          "file": "AGVErrorFlowTreeView.sql"
+          "name": "AGVErrorFlowTreeView"
         }
       ],
       "pulled": {}
@@ -132,23 +122,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVCallRouteMainView",
-          "file": "AGVCallRouteMainView.sql"
+          "name": "AGVCallRouteMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVCallRouteTreeView",
-          "file": "AGVCallRouteTreeView.sql"
+          "name": "AGVCallRouteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AGVCallRouteSaveData",
-          "file": "AGVCallRouteSaveData.sql"
+          "name": "AGVCallRouteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AGVCallRouteDeleteData",
-          "file": "AGVCallRouteDeleteData.sql"
+          "name": "AGVCallRouteDeleteData"
         }
       ],
       "pulled": {}
@@ -167,23 +153,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVCARMainView",
-          "file": "AGVCARMainView.sql"
+          "name": "AGVCARMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVCARTreeView",
-          "file": "AGVCARTreeView.sql"
+          "name": "AGVCARTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AGVCARSaveData",
-          "file": "AGVCARSaveData.sql"
+          "name": "AGVCARSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AGVCARDeleteData",
-          "file": "AGVCARDeleteData.sql"
+          "name": "AGVCARDeleteData"
         }
       ],
       "pulled": {}

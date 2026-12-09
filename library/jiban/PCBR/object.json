@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PlacodeBorrowMainView",
-          "file": "PlacodeBorrowMainView.sql"
+          "name": "PlacodeBorrowMainView"
         },
         {
           "role": "TreeView",
-          "name": "PlacodeBorrowTreeView",
-          "file": "PlacodeBorrowTreeView.sql"
+          "name": "PlacodeBorrowTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "PlacodeBorrowDeleteData",
-          "file": "PlacodeBorrowDeleteData.sql"
+          "name": "PlacodeBorrowDeleteData"
         }
       ],
       "pulled": {}

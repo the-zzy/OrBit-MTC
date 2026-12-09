@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelKDMainView",
-          "file": "LabelKDMainView.sql"
+          "name": "LabelKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelKDTreeView",
-          "file": "LabelKDTreeView.sql"
+          "name": "LabelKDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelKDSaveData",
-          "file": "LabelKDSaveData.sql"
+          "name": "LabelKDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelKDDeleteData",
-          "file": "LabelKDDeleteData.sql"
+          "name": "LabelKDDeleteData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "QCMOSTDTreeView",
-          "file": "QCMOSTDTreeView.sql"
+          "name": "QCMOSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOSTDSaveData",
-          "file": "MOSTDSaveData.sql"
+          "name": "MOSTDSaveData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCCheckLastMainView",
-          "file": "OQCCheckLastMainView.sql"
+          "name": "OQCCheckLastMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCCheckLastTreeView",
-          "file": "OQCCheckLastTreeView.sql"
+          "name": "OQCCheckLastTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "OQCCheckLastDeleteData",
-          "file": "OQCCheckLastDeleteData.sql"
+          "name": "OQCCheckLastDeleteData"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCRepairRecordMainView",
-          "file": "DCRepairRecordMainView.sql"
+          "name": "DCRepairRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCRepairRecordTreeView",
-          "file": "DCRepairRecordTreeView.sql"
+          "name": "DCRepairRecordTreeView"
         }
       ],
       "pulled": {}

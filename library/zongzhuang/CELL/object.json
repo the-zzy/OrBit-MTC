@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellMainView",
-          "file": "CellMainView.sql"
+          "name": "CellMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellTreeView",
-          "file": "CellTreeView.sql"
+          "name": "CellTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CellSaveData",
-          "file": "CellSaveData.sql"
+          "name": "CellSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CellDeleteData",
-          "file": "CellDeleteData.sql"
+          "name": "CellDeleteData"
         }
       ],
       "pulled": {}

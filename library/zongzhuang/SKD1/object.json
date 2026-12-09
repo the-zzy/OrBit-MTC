@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDPackageKindMainView",
-          "file": "SKDPackageKindMainView.sql"
+          "name": "SKDPackageKindMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDPackageKindTreeView",
-          "file": "SKDPackageKindTreeView.sql"
+          "name": "SKDPackageKindTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDPackageKindSaveData",
-          "file": "SKDPackageKindSaveData.sql"
+          "name": "SKDPackageKindSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDPackageKindDeleteData",
-          "file": "SKDPackageKindDeleteData.sql"
+          "name": "SKDPackageKindDeleteData"
         }
       ],
       "pulled": {}

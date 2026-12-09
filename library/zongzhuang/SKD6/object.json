@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ContainerInfoMainView",
-          "file": "ContainerInfoMainView.sql"
+          "name": "ContainerInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "ContainerInfoTreeView",
-          "file": "ContainerInfoTreeView.sql"
+          "name": "ContainerInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ContainerInfoSaveData",
-          "file": "ContainerInfoSaveData.sql"
+          "name": "ContainerInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ContainerInfoDeleteData",
-          "file": "ContainerInfoDeleteData.sql"
+          "name": "ContainerInfoDeleteData"
         }
       ],
       "pulled": {}
@@ -146,23 +142,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ContainerItemMainView",
-          "file": "ContainerItemMainView.sql"
+          "name": "ContainerItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ContainerItemTreeView",
-          "file": "ContainerItemTreeView.sql"
+          "name": "ContainerItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ContainerItemSaveData",
-          "file": "ContainerItemSaveData.sql"
+          "name": "ContainerItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ContainerItemDeleteData",
-          "file": "ContainerItemDeleteData.sql"
+          "name": "ContainerItemDeleteData"
         }
       ],
       "pulled": {
@@ -185,13 +177,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ContainerKDOrderInfoMainView",
-          "file": "ContainerKDOrderInfoMainView.sql"
+          "name": "ContainerKDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "ContainerKDOrderInfoTreeView",
-          "file": "ContainerKDOrderInfoTreeView.sql"
+          "name": "ContainerKDOrderInfoTreeView"
         }
       ],
       "pulled": {}
@@ -210,18 +200,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ContainerMaterialMainView",
-          "file": "ContainerMaterialMainView.sql"
+          "name": "ContainerMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "ContainerMaterialTreeView",
-          "file": "ContainerMaterialTreeView.sql"
+          "name": "ContainerMaterialTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ContainerMaterialSaveData",
-          "file": "ContainerMaterialSaveData.sql"
+          "name": "ContainerMaterialSaveData"
         }
       ],
       "pulled": {}
@@ -240,8 +227,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "UnContainerMaterialTreeView",
-          "file": "UnContainerMaterialTreeView.sql"
+          "name": "UnContainerMaterialTreeView"
         }
       ],
       "pulled": {}
@@ -260,8 +246,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ContainerMaterialKGTreeView",
-          "file": "ContainerMaterialKGTreeView.sql"
+          "name": "ContainerMaterialKGTreeView"
         }
       ],
       "pulled": {}

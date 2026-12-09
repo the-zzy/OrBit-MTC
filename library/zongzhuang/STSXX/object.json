@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeStdMainView",
-          "file": "StocktakeStdMainView.sql"
+          "name": "StocktakeStdMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeStdTreeView",
-          "file": "StocktakeStdTreeView.sql"
+          "name": "StocktakeStdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeStdSaveData",
-          "file": "StocktakeStdSaveData.sql"
+          "name": "StocktakeStdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeDeleteData",
-          "file": "StocktakeDeleteData.sql"
+          "name": "StocktakeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeItemStdMainView",
-          "file": "StocktakeItemStdMainView.sql"
+          "name": "StocktakeItemStdMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeItemStdTreeView",
-          "file": "StocktakeItemStdTreeView.sql"
+          "name": "StocktakeItemStdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeItemStdSaveData",
-          "file": "StocktakeItemStdSaveData.sql"
+          "name": "StocktakeItemStdSaveData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeItemLotStdMainView",
-          "file": "StocktakeItemLotStdMainView.sql"
+          "name": "StocktakeItemLotStdMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeItemLotStdTreeView",
-          "file": "StocktakeItemLotStdTreeView.sql"
+          "name": "StocktakeItemLotStdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeItemLotStdSaveData",
-          "file": "StocktakeItemLotStdSaveData.sql"
+          "name": "StocktakeItemLotStdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeItemLotDeleteData",
-          "file": "StocktakeItemLotDeleteData.sql"
+          "name": "StocktakeItemLotDeleteData"
         }
       ],
       "pulled": {}

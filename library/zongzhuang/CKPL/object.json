@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckPlanMainView",
-          "file": "CheckPlanMainView.sql"
+          "name": "CheckPlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckPlanTreeView",
-          "file": "CheckPlanTreeView.sql"
+          "name": "CheckPlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckPlanSaveData",
-          "file": "CheckPlanSaveData.sql"
+          "name": "CheckPlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckPlanDeleteData",
-          "file": "CheckPlanDeleteData.sql"
+          "name": "CheckPlanDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckPlanItemLotMainView",
-          "file": "CheckPlanItemLotMainView.sql"
+          "name": "CheckPlanItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckPlanItemLotTreeView",
-          "file": "CheckPlanItemLotTreeView.sql"
+          "name": "CheckPlanItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckPlanItemLotSaveData",
-          "file": "CheckPlanItemLotSaveData.sql"
+          "name": "CheckPlanItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckPlanItemLotDeleteData",
-          "file": "CheckPlanItemLotDeleteData.sql"
+          "name": "CheckPlanItemLotDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckScanLotMainView",
-          "file": "CheckScanLotMainView.sql"
+          "name": "CheckScanLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckScanLotTreeView",
-          "file": "CheckScanLotTreeView.sql"
+          "name": "CheckScanLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckScanLotSaveData",
-          "file": "CheckScanLotSaveData.sql"
+          "name": "CheckScanLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckScanLotDeleteData",
-          "file": "CheckScanLotDeleteData.sql"
+          "name": "CheckScanLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckPlanItemMainView",
-          "file": "CheckPlanItemMainView.sql"
+          "name": "CheckPlanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckPlanItemTreeView",
-          "file": "CheckPlanItemTreeView.sql"
+          "name": "CheckPlanItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckPlanItemSaveData",
-          "file": "CheckPlanItemSaveData.sql"
+          "name": "CheckPlanItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckPlanItemDeleteData",
-          "file": "CheckPlanItemDeleteData.sql"
+          "name": "CheckPlanItemDeleteData"
         }
       ],
       "pulled": {}

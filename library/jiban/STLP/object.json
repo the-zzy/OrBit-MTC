@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockIssuedOrderMainView",
-          "file": "StockIssuedOrderMainView.sql"
+          "name": "StockIssuedOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockIssuedOrderTreeView",
-          "file": "StockIssuedOrderTreeView.sql"
+          "name": "StockIssuedOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockIssuedOrderSaveData",
-          "file": "StockIssuedOrderSaveData.sql"
+          "name": "StockIssuedOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockIssuedOrderDeleteData",
-          "file": "StockIssuedOrderDeleteData.sql"
+          "name": "StockIssuedOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockIssuedOrderItemMainView",
-          "file": "StockIssuedOrderItemMainView.sql"
+          "name": "StockIssuedOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockIssuedOrderItemTreeView",
-          "file": "StockIssuedOrderItemTreeView.sql"
+          "name": "StockIssuedOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockIssuedOrderItemSaveData",
-          "file": "StockIssuedOrderItemSaveData.sql"
+          "name": "StockIssuedOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockIssuedOrderItemDeleteData",
-          "file": "StockIssuedOrderItemDeleteData.sql"
+          "name": "StockIssuedOrderItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockIssuedOrderDetailMainView",
-          "file": "StockIssuedOrderDetailMainView.sql"
+          "name": "StockIssuedOrderDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockIssuedOrderDetailTreeView",
-          "file": "StockIssuedOrderDetailTreeView.sql"
+          "name": "StockIssuedOrderDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockIssuedOrderDetailSaveData",
-          "file": "StockIssuedOrderDetailSaveData.sql"
+          "name": "StockIssuedOrderDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockIssuedOrderDetailDeleteData",
-          "file": "StockIssuedOrderDetailDeleteData.sql"
+          "name": "StockIssuedOrderDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockIssuedOrderItemLotMainView",
-          "file": "StockIssuedOrderItemLotMainView.sql"
+          "name": "StockIssuedOrderItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockIssuedOrderItemLotTreeView",
-          "file": "StockIssuedOrderItemLotTreeView.sql"
+          "name": "StockIssuedOrderItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockIssuedOrderItemLotSaveData",
-          "file": "StockIssuedOrderItemLotSaveData.sql"
+          "name": "StockIssuedOrderItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockIssuedOrderItemLotDeleteData",
-          "file": "StockIssuedOrderItemLotDeleteData.sql"
+          "name": "StockIssuedOrderItemLotDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ExceptionRecordMainView",
-          "file": "ExceptionRecordMainView.sql"
+          "name": "ExceptionRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "ExceptionRecordTreeView",
-          "file": "ExceptionRecordTreeView.sql"
+          "name": "ExceptionRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ExceptionRecordSaveData",
-          "file": "ExceptionRecordSaveData.sql"
+          "name": "ExceptionRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ExceptionRecordDeleteData",
-          "file": "ExceptionRecordDeleteData.sql"
+          "name": "ExceptionRecordDeleteData"
         }
       ],
       "pulled": {}

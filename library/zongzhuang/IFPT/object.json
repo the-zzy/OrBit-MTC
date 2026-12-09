@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InterfaceProjectMainView",
-          "file": "InterfaceProjectMainView.sql"
+          "name": "InterfaceProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "InterfaceProjectTreeView",
-          "file": "InterfaceProjectTreeView.sql"
+          "name": "InterfaceProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InterfaceProjectSaveData",
-          "file": "InterfaceProjectSaveData.sql"
+          "name": "InterfaceProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InterfaceProjectDeleteData",
-          "file": "InterfaceProjectDeleteData.sql"
+          "name": "InterfaceProjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "InterfaceProjectExeReocrdTreeView",
-          "file": "InterfaceProjectExeReocrdTreeView.sql"
+          "name": "InterfaceProjectExeReocrdTreeView"
         }
       ],
       "pulled": {}
@@ -77,23 +72,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InterfaceProjectItemMainView",
-          "file": "InterfaceProjectItemMainView.sql"
+          "name": "InterfaceProjectItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InterfaceProjectItemTreeView",
-          "file": "InterfaceProjectItemTreeView.sql"
+          "name": "InterfaceProjectItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InterfaceProjectItemSaveData",
-          "file": "InterfaceProjectItemSaveData.sql"
+          "name": "InterfaceProjectItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InterfaceProjectItemDeleteData",
-          "file": "InterfaceProjectItemDeleteData.sql"
+          "name": "InterfaceProjectItemDeleteData"
         }
       ],
       "pulled": {}

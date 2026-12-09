@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QCRejectsSiteMainView",
-          "file": "QCRejectsSiteMainView.sql"
+          "name": "QCRejectsSiteMainView"
         },
         {
           "role": "TreeView",
-          "name": "QCRejectsSiteTreeView",
-          "file": "QCRejectsSiteTreeView.sql"
+          "name": "QCRejectsSiteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QCRejectsSiteSaveData",
-          "file": "QCRejectsSiteSaveData.sql"
+          "name": "QCRejectsSiteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QCRejectsSiteDeleteData",
-          "file": "QCRejectsSiteDeleteData.sql"
+          "name": "QCRejectsSiteDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QCRejectsSiteDetailMainView",
-          "file": "QCRejectsSiteDetailMainView.sql"
+          "name": "QCRejectsSiteDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "QCRejectsSiteDetailTreeView",
-          "file": "QCRejectsSiteDetailTreeView.sql"
+          "name": "QCRejectsSiteDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QCRejectsSiteDetailSaveData",
-          "file": "QCRejectsSiteDetailSaveData.sql"
+          "name": "QCRejectsSiteDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QCRejectsSiteDetailDeleteData",
-          "file": "QCRejectsSiteDetailDeleteData.sql"
+          "name": "QCRejectsSiteDetailDeleteData"
         }
       ],
       "pulled": {}

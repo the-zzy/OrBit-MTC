@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ECNMainView",
-          "file": "ECNMainView.sql"
+          "name": "ECNMainView"
         },
         {
           "role": "TreeView",
-          "name": "ECNTreeView",
-          "file": "ECNTreeView.sql"
+          "name": "ECNTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ECNSaveData",
-          "file": "ECNSaveData.sql"
+          "name": "ECNSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ECNDeleteData",
-          "file": "ECNDeleteData.sql"
+          "name": "ECNDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ECNItemMainView",
-          "file": "ECNItemMainView.sql"
+          "name": "ECNItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ECNItemTreeView",
-          "file": "ECNItemTreeView.sql"
+          "name": "ECNItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ECNItemSaveData",
-          "file": "ECNItemSaveData.sql"
+          "name": "ECNItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ECNItemDeleteData",
-          "file": "ECNItemDeleteData.sql"
+          "name": "ECNItemDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UnFinshMoMainView",
-          "file": "UnFinshMoMainView.sql"
+          "name": "UnFinshMoMainView"
         },
         {
           "role": "TreeView",
-          "name": "unfinishmoTreeView",
-          "file": "unfinishmoTreeView.sql"
+          "name": "unfinishmoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UnFinshMoSaveData",
-          "file": "UnFinshMoSaveData.sql"
+          "name": "UnFinshMoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UnFinshMoDeleteData",
-          "file": "UnFinshMoDeleteData.sql"
+          "name": "UnFinshMoDeleteData"
         }
       ],
       "pulled": {}

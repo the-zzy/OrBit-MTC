@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "_SampleProjectTaskMainView",
-          "file": "_SampleProjectTaskMainView.sql"
+          "name": "_SampleProjectTaskMainView"
         },
         {
           "role": "TreeView",
-          "name": "_SampleProjectTaskTreeView",
-          "file": "_SampleProjectTaskTreeView.sql"
+          "name": "_SampleProjectTaskTreeView"
         },
         {
           "role": "SaveData",
-          "name": "_SampleProjectTaskSaveData",
-          "file": "_SampleProjectTaskSaveData.sql"
+          "name": "_SampleProjectTaskSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "_SampleProjectTaskDeleteData",
-          "file": "_SampleProjectTaskDeleteData.sql"
+          "name": "_SampleProjectTaskDeleteData"
         }
       ],
       "pulled": {}

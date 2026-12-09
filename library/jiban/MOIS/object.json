@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOInStockSeqMainView",
-          "file": "MOInStockSeqMainView.sql"
+          "name": "MOInStockSeqMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOInStockSeqTreeView",
-          "file": "MOInStockSeqTreeView.sql"
+          "name": "MOInStockSeqTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOInStockSeqSaveData",
-          "file": "MOInStockSeqSaveData.sql"
+          "name": "MOInStockSeqSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOInStockSeqDeleteData",
-          "file": "MOInStockSeqDeleteData.sql"
+          "name": "MOInStockSeqDeleteData"
         }
       ],
       "pulled": {}

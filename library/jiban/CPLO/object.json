@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellPlotMainView",
-          "file": "CellPlotMainView.sql"
+          "name": "CellPlotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellPlotTreeView",
-          "file": "CellPlotTreeView.sql"
+          "name": "CellPlotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CellPlotSaveData",
-          "file": "CellPlotSaveData.sql"
+          "name": "CellPlotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CellPlotDeleteData",
-          "file": "CellPlotDeleteData.sql"
+          "name": "CellPlotDeleteData"
         }
       ],
       "pulled": {}

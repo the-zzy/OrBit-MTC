@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToAGVMoveMainView",
-          "file": "ToAGVMoveMainView.sql"
+          "name": "ToAGVMoveMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToAGVMoveTreeView",
-          "file": "ToAGVMoveTreeView.sql"
+          "name": "ToAGVMoveTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToAGVMoveSaveData",
-          "file": "ToAGVMoveSaveData.sql"
+          "name": "ToAGVMoveSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToAGVMoveDeleteData",
-          "file": "ToAGVMoveDeleteData.sql"
+          "name": "ToAGVMoveDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToAGVMoveItemMainView",
-          "file": "ToAGVMoveItemMainView.sql"
+          "name": "ToAGVMoveItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToAGVMoveItemTreeView",
-          "file": "ToAGVMoveItemTreeView.sql"
+          "name": "ToAGVMoveItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToAGVMoveItemSaveData",
-          "file": "ToAGVMoveItemSaveData.sql"
+          "name": "ToAGVMoveItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToAGVMoveItemDeleteData",
-          "file": "ToAGVMoveItemDeleteData.sql"
+          "name": "ToAGVMoveItemDeleteData"
         }
       ],
       "pulled": {}

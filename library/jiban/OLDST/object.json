@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OldStockMainView",
-          "file": "OldStockMainView.sql"
+          "name": "OldStockMainView"
         },
         {
           "role": "TreeView",
-          "name": "OldStockTreeView",
-          "file": "OldStockTreeView.sql"
+          "name": "OldStockTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OldStockSaveData",
-          "file": "OldStockSaveData.sql"
+          "name": "OldStockSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OldStockDeleteData",
-          "file": "OldStockDeleteData.sql"
+          "name": "OldStockDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PalletStockMainView",
-          "file": "PalletStockMainView.sql"
+          "name": "PalletStockMainView"
         },
         {
           "role": "TreeView",
-          "name": "PalletStockTreeView",
-          "file": "PalletStockTreeView.sql"
+          "name": "PalletStockTreeView"
         }
       ],
       "pulled": {}
@@ -82,18 +76,15 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "OldStockItemTreeView",
-          "file": "OldStockItemTreeView.sql"
+          "name": "OldStockItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OldStockItemSaveData",
-          "file": "OldStockItemSaveData.sql"
+          "name": "OldStockItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OldStockItemDeleteData",
-          "file": "OldStockItemDeleteData.sql"
+          "name": "OldStockItemDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UndoOutStorageAffirmMainView",
-          "file": "UndoOutStorageAffirmMainView.sql"
+          "name": "UndoOutStorageAffirmMainView"
         },
         {
           "role": "TreeView",
-          "name": "UndoOutStorageAffirmTreeView",
-          "file": "UndoOutStorageAffirmTreeView.sql"
+          "name": "UndoOutStorageAffirmTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UndoOutStorageAffirmSaveData",
-          "file": "UndoOutStorageAffirmSaveData.sql"
+          "name": "UndoOutStorageAffirmSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UndoOutStorageAffirmDeleteData",
-          "file": "UndoOutStorageAffirmDeleteData.sql"
+          "name": "UndoOutStorageAffirmDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UndoOutStorageAffirmItemMainView",
-          "file": "UndoOutStorageAffirmItemMainView.sql"
+          "name": "UndoOutStorageAffirmItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "UndoOutStorageAffirmItemTreeView",
-          "file": "UndoOutStorageAffirmItemTreeView.sql"
+          "name": "UndoOutStorageAffirmItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UndoOutStorageAffirmItemSaveData",
-          "file": "UndoOutStorageAffirmItemSaveData.sql"
+          "name": "UndoOutStorageAffirmItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UndoOutStorageAffirmItemDeleteData",
-          "file": "UndoOutStorageAffirmItemDeleteData.sql"
+          "name": "UndoOutStorageAffirmItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UndoOutStorageAffirmItemLotMainView",
-          "file": "UndoOutStorageAffirmItemLotMainView.sql"
+          "name": "UndoOutStorageAffirmItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "UndoOutStorageAffirmItemLotTreeView",
-          "file": "UndoOutStorageAffirmItemLotTreeView.sql"
+          "name": "UndoOutStorageAffirmItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UndoOutStorageAffirmItemLotSaveData",
-          "file": "UndoOutStorageAffirmItemLotSaveData.sql"
+          "name": "UndoOutStorageAffirmItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UndoOutStorageAffirmItemLotDeleteData",
-          "file": "UndoOutStorageAffirmItemLotDeleteData.sql"
+          "name": "UndoOutStorageAffirmItemLotDeleteData"
         }
       ],
       "pulled": {}

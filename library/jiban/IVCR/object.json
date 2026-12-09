@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryCovertMainView",
-          "file": "InventoryCovertMainView.sql"
+          "name": "InventoryCovertMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryCovertTreeView",
-          "file": "InventoryCovertTreeView.sql"
+          "name": "InventoryCovertTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryCovertSaveData",
-          "file": "InventoryCovertSaveData.sql"
+          "name": "InventoryCovertSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryCovertDeleteData",
-          "file": "InventoryCovertDeleteData.sql"
+          "name": "InventoryCovertDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RMIvendoryRepLaceMainView",
-          "file": "RMIvendoryRepLaceMainView.sql"
+          "name": "RMIvendoryRepLaceMainView"
         },
         {
           "role": "TreeView",
-          "name": "RMIvendoryRepLaceTreeView",
-          "file": "RMIvendoryRepLaceTreeView.sql"
+          "name": "RMIvendoryRepLaceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RMIvendoryRepLaceSaveData",
-          "file": "RMIvendoryRepLaceSaveData.sql"
+          "name": "RMIvendoryRepLaceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RMIvendoryRepLaceDeleteData",
-          "file": "RMIvendoryRepLaceDeleteData.sql"
+          "name": "RMIvendoryRepLaceDeleteData"
         }
       ],
       "pulled": {}

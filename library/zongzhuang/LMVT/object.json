@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatVendorTypeMainView",
-          "file": "LineMatVendorTypeMainView.sql"
+          "name": "LineMatVendorTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatVendorTypeTreeView",
-          "file": "LineMatVendorTypeTreeView.sql"
+          "name": "LineMatVendorTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatVendorTypeSaveData",
-          "file": "LineMatVendorTypeSaveData.sql"
+          "name": "LineMatVendorTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatVendorTypeDeleteData",
-          "file": "LineMatVendorTypeDeleteData.sql"
+          "name": "LineMatVendorTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatVendorTypeItemMainView",
-          "file": "LineMatVendorTypeItemMainView.sql"
+          "name": "LineMatVendorTypeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatVendorTypeItemTreeView",
-          "file": "LineMatVendorTypeItemTreeView.sql"
+          "name": "LineMatVendorTypeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatVendorTypeItemSaveData",
-          "file": "LineMatVendorTypeItemSaveData.sql"
+          "name": "LineMatVendorTypeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatVendorTypeItemDeleteData",
-          "file": "LineMatVendorTypeItemDeleteData.sql"
+          "name": "LineMatVendorTypeItemDeleteData"
         }
       ],
       "pulled": {}

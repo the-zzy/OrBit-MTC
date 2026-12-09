@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverDueOrderMainView",
-          "file": "OverDueOrderMainView.sql"
+          "name": "OverDueOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverDueOrderTreeView",
-          "file": "OverDueOrderTreeView.sql"
+          "name": "OverDueOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverDueOrderSaveData",
-          "file": "OverDueOrderSaveData.sql"
+          "name": "OverDueOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OverDueOrderDeleteData",
-          "file": "OverDueOrderDeleteData.sql"
+          "name": "OverDueOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverDueOrderDetailMainView",
-          "file": "OverDueOrderDetailMainView.sql"
+          "name": "OverDueOrderDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverDueOrderDetailTreeView",
-          "file": "OverDueOrderDetailTreeView.sql"
+          "name": "OverDueOrderDetailTreeView"
         }
       ],
       "pulled": {}

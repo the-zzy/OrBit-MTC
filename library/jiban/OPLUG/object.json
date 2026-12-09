@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrDroidPluginMainView",
-          "file": "OrDroidPluginMainView.sql"
+          "name": "OrDroidPluginMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrDroidPluginTreeView",
-          "file": "OrDroidPluginTreeView.sql"
+          "name": "OrDroidPluginTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrDroidPluginSaveData",
-          "file": "OrDroidPluginSaveData.sql"
+          "name": "OrDroidPluginSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrDroidPluginDeleteData",
-          "file": "OrDroidPluginDeleteData.sql"
+          "name": "OrDroidPluginDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrDroidPluginSpecificationMainView",
-          "file": "OrDroidPluginSpecificationMainView.sql"
+          "name": "OrDroidPluginSpecificationMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrDroidPluginSpecificationTreeView",
-          "file": "OrDroidPluginSpecificationTreeView.sql"
+          "name": "OrDroidPluginSpecificationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrDroidPluginSpecificationSaveData",
-          "file": "OrDroidPluginSpecificationSaveData.sql"
+          "name": "OrDroidPluginSpecificationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrDroidPluginSpecificationDeleteData",
-          "file": "OrDroidPluginSpecificationDeleteData.sql"
+          "name": "OrDroidPluginSpecificationDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrDroid_MobileObjectMainView",
-          "file": "OrDroid_MobileObjectMainView.sql"
+          "name": "OrDroid_MobileObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrDroid_MobileObjectTreeView",
-          "file": "OrDroid_MobileObjectTreeView.sql"
+          "name": "OrDroid_MobileObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrDroid_MobileObjectSaveData",
-          "file": "OrDroid_MobileObjectSaveData.sql"
+          "name": "OrDroid_MobileObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrDroid_MobileObjectDeleteData",
-          "file": "OrDroid_MobileObjectDeleteData.sql"
+          "name": "OrDroid_MobileObjectDeleteData"
         }
       ],
       "pulled": {}

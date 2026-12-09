@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysObjectMainView",
-          "file": "SysObjectMainView.sql"
+          "name": "SysObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysObjectTreeView",
-          "file": "SysObjectTreeView.sql"
+          "name": "SysObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysObjectSaveData",
-          "file": "SysObjectSaveData.sql"
+          "name": "SysObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysObjectDeleteData",
-          "file": "SysObjectDeleteData.sql"
+          "name": "SysObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysObjectColumnMainView",
-          "file": "SysObjectColumnMainView.sql"
+          "name": "SysObjectColumnMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysObjectColumnTreeView",
-          "file": "SysObjectColumnTreeView.sql"
+          "name": "SysObjectColumnTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysObjectChangedRowMainView",
-          "file": "SysObjectChangedRowMainView.sql"
+          "name": "SysObjectChangedRowMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysObjectChangedRowTreeView",
-          "file": "SysObjectChangedRowTreeView.sql"
+          "name": "SysObjectChangedRowTreeView"
         }
       ],
       "pulled": {}

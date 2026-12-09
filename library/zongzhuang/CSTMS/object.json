@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomsPlanNoMainView",
-          "file": "CustomsPlanNoMainView.sql"
+          "name": "CustomsPlanNoMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomsPlanNoTreeView",
-          "file": "CustomsPlanNoTreeView.sql"
+          "name": "CustomsPlanNoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomsPlanNoSaveData",
-          "file": "CustomsPlanNoSaveData.sql"
+          "name": "CustomsPlanNoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomsPlanNoDeleteData",
-          "file": "CustomsPlanNoDeleteData.sql"
+          "name": "CustomsPlanNoDeleteData"
         }
       ],
       "pulled": {}

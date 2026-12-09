@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EnterpriseMainView",
-          "file": "EnterpriseMainView.sql"
+          "name": "EnterpriseMainView"
         },
         {
           "role": "TreeView",
-          "name": "EnterpriseTreeView",
-          "file": "EnterpriseTreeView.sql"
+          "name": "EnterpriseTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EnterpriseSaveData",
-          "file": "EnterpriseSaveData.sql"
+          "name": "EnterpriseSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EnterpriseDeleteData",
-          "file": "EnterpriseDeleteData.sql"
+          "name": "EnterpriseDeleteData"
         }
       ],
       "pulled": {}

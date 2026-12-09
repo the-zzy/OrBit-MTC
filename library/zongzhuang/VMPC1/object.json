@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMovePMCCheckMainView",
-          "file": "VendorMatMovePMCCheckMainView.sql"
+          "name": "VendorMatMovePMCCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMovePMCCheckTreeView",
-          "file": "VendorMatMovePMCCheckTreeView.sql"
+          "name": "VendorMatMovePMCCheckTreeView"
         }
       ],
       "pulled": {}

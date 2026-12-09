@@ -191,13 +191,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageAVMainView",
-          "file": "PredictInStorageAVMainView.sql"
+          "name": "PredictInStorageAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageAVTreeView",
-          "file": "PredictInStorageAVTreeView.sql"
+          "name": "PredictInStorageAVTreeView"
         }
       ],
       "pulled": {
@@ -490,13 +488,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemPalletSNAVMainView",
-          "file": "PredictInStorageItemPalletSNAVMainView.sql"
+          "name": "PredictInStorageItemPalletSNAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemPalletSNAVTreeView",
-          "file": "PredictInStorageItemPalletSNAVTreeView.sql"
+          "name": "PredictInStorageItemPalletSNAVTreeView"
         }
       ],
       "pulled": {
@@ -689,8 +685,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_PredictInStorageSelectPallSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000L7",
@@ -705,8 +700,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationPredictInStorageSelectPallSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000L8",
@@ -721,8 +715,7 @@
                   "mainViewParameter": "WareHouseName,CellName,PersonNumber",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_AVPredictInStorageAffirmDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -850,13 +843,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemLotAVMainView",
-          "file": "PredictInStorageItemLotAVMainView.sql"
+          "name": "PredictInStorageItemLotAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemLotAVTreeView",
-          "file": "PredictInStorageItemLotAVTreeView.sql"
+          "name": "PredictInStorageItemLotAVTreeView"
         }
       ],
       "pulled": {

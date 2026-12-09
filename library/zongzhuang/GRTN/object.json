@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageReturnMainView",
-          "file": "GageReturnMainView.sql"
+          "name": "GageReturnMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageReturnTreeView",
-          "file": "GageReturnTreeView.sql"
+          "name": "GageReturnTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageReturnSaveData",
-          "file": "GageReturnSaveData.sql"
+          "name": "GageReturnSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageReturnDeleteData",
-          "file": "GageReturnDeleteData.sql"
+          "name": "GageReturnDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageReturnDetailMainView",
-          "file": "GageReturnDetailMainView.sql"
+          "name": "GageReturnDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageReturnDetailTreeView",
-          "file": "GageReturnDetailTreeView.sql"
+          "name": "GageReturnDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageReturnDetailSaveData",
-          "file": "GageReturnDetailSaveData.sql"
+          "name": "GageReturnDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageReturnDetailDeleteData",
-          "file": "GageReturnDetailDeleteData.sql"
+          "name": "GageReturnDetailDeleteData"
         }
       ],
       "pulled": {}

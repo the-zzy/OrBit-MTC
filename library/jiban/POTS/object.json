@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PortSettingMainView",
-          "file": "PortSettingMainView.sql"
+          "name": "PortSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "PortSettingTreeView",
-          "file": "PortSettingTreeView.sql"
+          "name": "PortSettingTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PortSettingItemMainView",
-          "file": "PortSettingItemMainView.sql"
+          "name": "PortSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PortSettingItemTreeView",
-          "file": "PortSettingItemTreeView.sql"
+          "name": "PortSettingItemTreeView"
         }
       ],
       "pulled": {}

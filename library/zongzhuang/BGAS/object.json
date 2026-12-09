@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BGASplitMainView",
-          "file": "BGASplitMainView.sql"
+          "name": "BGASplitMainView"
         },
         {
           "role": "TreeView",
-          "name": "BGASplitTreeView",
-          "file": "BGASplitTreeView.sql"
+          "name": "BGASplitTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "BGASplitDeleteData",
-          "file": "BGASplitDeleteData.sql"
+          "name": "BGASplitDeleteData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BGASplitItemMainView",
-          "file": "BGASplitItemMainView.sql"
+          "name": "BGASplitItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BGASplitItemTreeView",
-          "file": "BGASplitItemTreeView.sql"
+          "name": "BGASplitItemTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "BGASplitItemDeleteData",
-          "file": "BGASplitItemDeleteData.sql"
+          "name": "BGASplitItemDeleteData"
         }
       ],
       "pulled": {}

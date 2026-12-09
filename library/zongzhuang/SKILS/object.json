@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUserMainView",
-          "file": "SysUserMainView.sql"
+          "name": "SysUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUserTreeView",
-          "file": "SysUserTreeView.sql"
+          "name": "SysUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUserSaveData",
-          "file": "SysUserSaveData.sql"
+          "name": "SysUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUserDeleteData",
-          "file": "SysUserDeleteData.sql"
+          "name": "SysUserDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUser_UserGroup_UR_MainView",
-          "file": "SysUser_UserGroup_UR_MainView.sql"
+          "name": "SysUser_UserGroup_UR_MainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUser_UserGroup_UR_TreeView",
-          "file": "SysUser_UserGroup_UR_TreeView.sql"
+          "name": "SysUser_UserGroup_UR_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUser_UserGroup_UR_SaveData",
-          "file": "SysUser_UserGroup_UR_SaveData.sql"
+          "name": "SysUser_UserGroup_UR_SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUser_UserGroup_DeleteData",
-          "file": "SysUser_UserGroup_DeleteData.sql"
+          "name": "SysUser_UserGroup_DeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUser_FactoryMainView",
-          "file": "SysUser_FactoryMainView.sql"
+          "name": "SysUser_FactoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUser_FactoryTreeView",
-          "file": "SysUser_FactoryTreeView.sql"
+          "name": "SysUser_FactoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUser_FactorySaveData",
-          "file": "SysUser_FactorySaveData.sql"
+          "name": "SysUser_FactorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUser_FactoryDeleteData",
-          "file": "SysUser_FactoryDeleteData.sql"
+          "name": "SysUser_FactoryDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductTypeMainView",
-          "file": "ProductTypeMainView.sql"
+          "name": "ProductTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductTypeTreeView",
-          "file": "ProductTypeTreeView.sql"
+          "name": "ProductTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductTypeSaveData",
-          "file": "ProductTypeSaveData.sql"
+          "name": "ProductTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductTypeDeleteData",
-          "file": "ProductTypeDeleteData.sql"
+          "name": "ProductTypeDeleteData"
         }
       ],
       "pulled": {}

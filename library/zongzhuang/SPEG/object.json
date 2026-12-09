@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SpecificationGroupMainView",
-          "file": "SpecificationGroupMainView.sql"
+          "name": "SpecificationGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "SpecificationGroupTreeView",
-          "file": "SpecificationGroupTreeView.sql"
+          "name": "SpecificationGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SpecificationGroupSaveData",
-          "file": "SpecificationGroupSaveData.sql"
+          "name": "SpecificationGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SpecificationGroupDeleteData",
-          "file": "SpecificationGroupDeleteData.sql"
+          "name": "SpecificationGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SpecificationGroup_SpecMainView",
-          "file": "SpecificationGroup_SpecMainView.sql"
+          "name": "SpecificationGroup_SpecMainView"
         },
         {
           "role": "TreeView",
-          "name": "SpecificationGroup_SpecTreeView",
-          "file": "SpecificationGroup_SpecTreeView.sql"
+          "name": "SpecificationGroup_SpecTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SpecificationGroup_SpecSaveData",
-          "file": "SpecificationGroup_SpecSaveData.sql"
+          "name": "SpecificationGroup_SpecSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SpecificationGroup_SpecDeleteData",
-          "file": "SpecificationGroup_SpecDeleteData.sql"
+          "name": "SpecificationGroup_SpecDeleteData"
         }
       ],
       "pulled": {}

@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_FirstBoardCheckMainView",
-          "file": "Man_FirstBoardCheckMainView.sql"
+          "name": "Man_FirstBoardCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_FirstBoardCheckTreeView",
-          "file": "Man_FirstBoardCheckTreeView.sql"
+          "name": "Man_FirstBoardCheckTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_FirstBoardCheckItemMainView",
-          "file": "Man_FirstBoardCheckItemMainView.sql"
+          "name": "Man_FirstBoardCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_FirstBoardCheckItemTreeView",
-          "file": "Man_FirstBoardCheckItemTreeView.sql"
+          "name": "Man_FirstBoardCheckItemTreeView"
         }
       ],
       "pulled": {}

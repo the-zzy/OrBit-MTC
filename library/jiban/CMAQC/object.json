@@ -212,8 +212,7 @@
                       "name": "对应首件检验单结果",
                       "text": ""
                     }
-                  ],
-                  "file": "ConvertMOAndQCResultDoMethod.sql"
+                  ]
                 }
               ]
             }
@@ -223,7 +222,6 @@
       "valueLists": [
         {
           "name": "SMTWorkcenter_ViewList",
-          "file": "SMTWorkcenter_ViewList.sql",
           "missing": false
         }
       ]

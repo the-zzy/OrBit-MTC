@@ -116,8 +116,7 @@
                   "mainViewParameter": "LineNum,MoName,FromDate,ToDate",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "AOIUploadQueryDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -271,8 +270,7 @@
                       "name": "产品名",
                       "text": ""
                     }
-                  ],
-                  "file": "SMTCoverQueryDoMethod.sql"
+                  ]
                 }
               ]
             },
@@ -371,8 +369,7 @@
                       "name": "CreateDate",
                       "text": "创建时间"
                     }
-                  ],
-                  "file": "HandPasteQueryDoMethod.sql"
+                  ]
                 }
               ]
             }

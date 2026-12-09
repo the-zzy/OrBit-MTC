@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XZCVendorDeliveryMainView",
-          "file": "XZCVendorDeliveryMainView.sql"
+          "name": "XZCVendorDeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "XZCVendorDeliveryTreeView",
-          "file": "XZCVendorDeliveryTreeView.sql"
+          "name": "XZCVendorDeliveryTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XZCVendorDeliveryItemMainView",
-          "file": "XZCVendorDeliveryItemMainView.sql"
+          "name": "XZCVendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "XZCVendorDeliveryItemTreeView",
-          "file": "XZCVendorDeliveryItemTreeView.sql"
+          "name": "XZCVendorDeliveryItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XZCVendorDeliveryItemLotMainView",
-          "file": "XZCVendorDeliveryItemLotMainView.sql"
+          "name": "XZCVendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "XZCVendorDeliveryItemLotTreeView",
-          "file": "XZCVendorDeliveryItemLotTreeView.sql"
+          "name": "XZCVendorDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UOMMainView",
-          "file": "UOMMainView.sql"
+          "name": "UOMMainView"
         },
         {
           "role": "TreeView",
-          "name": "UOMTreeView",
-          "file": "UOMTreeView.sql"
+          "name": "UOMTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UOMSaveData",
-          "file": "UOMSaveData.sql"
+          "name": "UOMSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UOMDeleteData",
-          "file": "UOMDeleteData.sql"
+          "name": "UOMDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UOMConversion_MainView",
-          "file": "UOMConversion_MainView.sql"
+          "name": "UOMConversion_MainView"
         },
         {
           "role": "TreeView",
-          "name": "UOMConversion_TreeView",
-          "file": "UOMConversion_TreeView.sql"
+          "name": "UOMConversion_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "UOMConversion_SaveData",
-          "file": "UOMConversion_SaveData.sql"
+          "name": "UOMConversion_SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UOMConversion_DeleteData",
-          "file": "UOMConversion_DeleteData.sql"
+          "name": "UOMConversion_DeleteData"
         }
       ],
       "pulled": {}

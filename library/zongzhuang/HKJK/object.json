@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HKResourceRegionsMainView",
-          "file": "HKResourceRegionsMainView.sql"
+          "name": "HKResourceRegionsMainView"
         },
         {
           "role": "TreeView",
-          "name": "HKResourceRegionsTreeView",
-          "file": "HKResourceRegionsTreeView.sql"
+          "name": "HKResourceRegionsTreeView"
         }
       ],
       "pulled": {}
@@ -47,8 +45,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "HKResourceRegionsItemTreeView",
-          "file": "HKResourceRegionsItemTreeView.sql"
+          "name": "HKResourceRegionsItemTreeView"
         }
       ],
       "pulled": {}
@@ -67,23 +64,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Kanban_CamerasSetMainView",
-          "file": "Kanban_CamerasSetMainView.sql"
+          "name": "Kanban_CamerasSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "Kanban_CamerasSetTreeView",
-          "file": "Kanban_CamerasSetTreeView.sql"
+          "name": "Kanban_CamerasSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Kanban_CamerasSetSaveData",
-          "file": "Kanban_CamerasSetSaveData.sql"
+          "name": "Kanban_CamerasSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Kanban_CamerasDeleteData",
-          "file": "Kanban_CamerasDeleteData.sql"
+          "name": "Kanban_CamerasDeleteData"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HKResourceRegionsItemLotMainView",
-          "file": "HKResourceRegionsItemLotMainView.sql"
+          "name": "HKResourceRegionsItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "HKResourceRegionsItemLotTreeView",
-          "file": "HKResourceRegionsItemLotTreeView.sql"
+          "name": "HKResourceRegionsItemLotTreeView"
         }
       ],
       "pulled": {}

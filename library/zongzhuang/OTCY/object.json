@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ObjectCategoryMainView",
-          "file": "ObjectCategoryMainView.sql"
+          "name": "ObjectCategoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "ObjectCategoryTreeView",
-          "file": "ObjectCategoryTreeView.sql"
+          "name": "ObjectCategoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ObjectCategorySaveData",
-          "file": "ObjectCategorySaveData.sql"
+          "name": "ObjectCategorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ObjectCategoryDeleteData",
-          "file": "ObjectCategoryDeleteData.sql"
+          "name": "ObjectCategoryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ObjectCategoryItemMainView",
-          "file": "ObjectCategoryItemMainView.sql"
+          "name": "ObjectCategoryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ObjectCategoryItemTreeView",
-          "file": "ObjectCategoryItemTreeView.sql"
+          "name": "ObjectCategoryItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ObjectCategoryItemSaveData",
-          "file": "ObjectCategoryItemSaveData.sql"
+          "name": "ObjectCategoryItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ObjectCategoryItemDeleteData",
-          "file": "ObjectCategoryItemDeleteData.sql"
+          "name": "ObjectCategoryItemDeleteData"
         }
       ],
       "pulled": {}

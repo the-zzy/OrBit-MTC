@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorktimeRangeMainView",
-          "file": "WorktimeRangeMainView.sql"
+          "name": "WorktimeRangeMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorktimeRangeTreeView",
-          "file": "WorktimeRangeTreeView.sql"
+          "name": "WorktimeRangeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorktimeRangeSaveData",
-          "file": "WorktimeRangeSaveData.sql"
+          "name": "WorktimeRangeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorktimeRangeDeleteData",
-          "file": "WorktimeRangeDeleteData.sql"
+          "name": "WorktimeRangeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorktimeRangeItemMainView",
-          "file": "WorktimeRangeItemMainView.sql"
+          "name": "WorktimeRangeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorktimeRangeItemTreeView",
-          "file": "WorktimeRangeItemTreeView.sql"
+          "name": "WorktimeRangeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorktimeRangeItemSaveData",
-          "file": "WorktimeRangeItemSaveData.sql"
+          "name": "WorktimeRangeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorktimeRangeItemDeleteData",
-          "file": "WorktimeRangeItemDeleteData.sql"
+          "name": "WorktimeRangeItemDeleteData"
         }
       ],
       "pulled": {}

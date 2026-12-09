@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EnclosureRegCommodityMainView",
-          "file": "EnclosureRegCommodityMainView.sql"
+          "name": "EnclosureRegCommodityMainView"
         },
         {
           "role": "TreeView",
-          "name": "EnclosureRegCommodityTreeView",
-          "file": "EnclosureRegCommodityTreeView.sql"
+          "name": "EnclosureRegCommodityTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EnclosureRegMainView",
-          "file": "EnclosureRegMainView.sql"
+          "name": "EnclosureRegMainView"
         },
         {
           "role": "TreeView",
-          "name": "EnclosureRegTreeView",
-          "file": "EnclosureRegTreeView.sql"
+          "name": "EnclosureRegTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EnclosureRegSaveData",
-          "file": "EnclosureRegSaveData.sql"
+          "name": "EnclosureRegSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EnclosureRegDeleteData",
-          "file": "EnclosureRegDeleteData.sql"
+          "name": "EnclosureRegDeleteData"
         }
       ],
       "pulled": {}

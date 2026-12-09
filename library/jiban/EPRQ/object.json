@@ -22,8 +22,7 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairLogQueryMainView",
-          "file": "EquipmentRepairLogQueryMainView.sql"
+          "name": "EquipmentRepairLogQueryMainView"
         }
       ],
       "pulled": {}

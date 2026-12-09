@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCOrderTVMainView",
-          "file": "OQCOrderTVMainView.sql"
+          "name": "OQCOrderTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderTVTreeView",
-          "file": "OQCOrderTVTreeView.sql"
+          "name": "OQCOrderTVTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "OQCOrderTVDeleteData",
-          "file": "OQCOrderTVDeleteData.sql"
+          "name": "OQCOrderTVDeleteData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCOrderTVItemMainView",
-          "file": "OQCOrderTVItemMainView.sql"
+          "name": "OQCOrderTVItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderTVPalletTreeView",
-          "file": "OQCOrderTVPalletTreeView.sql"
+          "name": "OQCOrderTVPalletTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCOrderTVItemMainView",
-          "file": "OQCOrderTVItemMainView.sql"
+          "name": "OQCOrderTVItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderTVItemTreeView",
-          "file": "OQCOrderTVItemTreeView.sql"
+          "name": "OQCOrderTVItemTreeView"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCCheckItemMainView",
-          "file": "OQCCheckItemMainView.sql"
+          "name": "OQCCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCOrderTVItemLotTreeView",
-          "file": "OQCOrderTVItemLotTreeView.sql"
+          "name": "OQCOrderTVItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -127,23 +118,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQCCheckItemMainView",
-          "file": "OQCCheckItemMainView.sql"
+          "name": "OQCCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQCCheckItemTreeView",
-          "file": "OQCCheckItemTreeView.sql"
+          "name": "OQCCheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQCCheckItemSaveData",
-          "file": "OQCCheckItemSaveData.sql"
+          "name": "OQCCheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQCCheckItemDeleteData",
-          "file": "OQCCheckItemDeleteData.sql"
+          "name": "OQCCheckItemDeleteData"
         }
       ],
       "pulled": {}

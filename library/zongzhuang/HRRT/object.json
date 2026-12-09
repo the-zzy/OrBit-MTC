@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HaierProdReturnTaskMainView",
-          "file": "HaierProdReturnTaskMainView.sql"
+          "name": "HaierProdReturnTaskMainView"
         },
         {
           "role": "TreeView",
-          "name": "HaierProdReturnTaskTreeView",
-          "file": "HaierProdReturnTaskTreeView.sql"
+          "name": "HaierProdReturnTaskTreeView"
         },
         {
           "role": "SaveData",
-          "name": "HaierProdReturnTaskSaveData",
-          "file": "HaierProdReturnTaskSaveData.sql"
+          "name": "HaierProdReturnTaskSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "HaierProdReturnTaskDeleteData",
-          "file": "HaierProdReturnTaskDeleteData.sql"
+          "name": "HaierProdReturnTaskDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HaierProdReturnTaskDetailMainView",
-          "file": "HaierProdReturnTaskDetailMainView.sql"
+          "name": "HaierProdReturnTaskDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "HaierProdReturnTaskDetailTreeView",
-          "file": "HaierProdReturnTaskDetailTreeView.sql"
+          "name": "HaierProdReturnTaskDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "HaierProdReturnTaskDetailSaveData",
-          "file": "HaierProdReturnTaskDetailSaveData.sql"
+          "name": "HaierProdReturnTaskDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "HaierProdReturnTaskDetailDeleteData",
-          "file": "HaierProdReturnTaskDetailDeleteData.sql"
+          "name": "HaierProdReturnTaskDetailDeleteData"
         }
       ],
       "pulled": {}

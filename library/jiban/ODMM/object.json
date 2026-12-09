@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueMaterialMasterMainView",
-          "file": "OverdueMaterialMasterMainView.sql"
+          "name": "OverdueMaterialMasterMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueMaterialMasterTreeView",
-          "file": "OverdueMaterialMasterTreeView.sql"
+          "name": "OverdueMaterialMasterTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueMaterialItemMainView",
-          "file": "OverdueMaterialItemMainView.sql"
+          "name": "OverdueMaterialItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueMaterialItemTreeView",
-          "file": "OverdueMaterialItemTreeView.sql"
+          "name": "OverdueMaterialItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueMaterialLotMainView",
-          "file": "OverdueMaterialLotMainView.sql"
+          "name": "OverdueMaterialLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueMaterialLotTreeView",
-          "file": "OverdueMaterialLotTreeView.sql"
+          "name": "OverdueMaterialLotTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDisassemblyInfoCJMainView",
-          "file": "PreDisassemblyInfoCJMainView.sql"
+          "name": "PreDisassemblyInfoCJMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDisassemblyInfoCJTreeView",
-          "file": "PreDisassemblyInfoCJTreeView.sql"
+          "name": "PreDisassemblyInfoCJTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PreDisassemblyInfoCJSaveData",
-          "file": "PreDisassemblyInfoCJSaveData.sql"
+          "name": "PreDisassemblyInfoCJSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PreDisassemblyInfoCJDeleteData",
-          "file": "PreDisassemblyInfoCJDeleteData.sql"
+          "name": "PreDisassemblyInfoCJDeleteData"
         }
       ],
       "pulled": {
@@ -206,8 +202,7 @@
                   "mainViewParameter": "fromdate,todate,personnumber,soname,prename",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "PreDisassemblyQuery103DoMethod.sql"
+                  "columns": []
                 }
               ]
             }

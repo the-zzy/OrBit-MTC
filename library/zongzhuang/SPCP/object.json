@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCProjectMainView",
-          "file": "SPCProjectMainView.sql"
+          "name": "SPCProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCProjectTreeView",
-          "file": "SPCProjectTreeView.sql"
+          "name": "SPCProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPCProjectSaveData",
-          "file": "SPCProjectSaveData.sql"
+          "name": "SPCProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPCProjectDeleteData",
-          "file": "SPCProjectDeleteData.sql"
+          "name": "SPCProjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCTaskMainView",
-          "file": "SPCTaskMainView.sql"
+          "name": "SPCTaskMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCTaskTreeView",
-          "file": "SPCTaskTreeView.sql"
+          "name": "SPCTaskTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPCTaskSaveData",
-          "file": "SPCTaskSaveData.sql"
+          "name": "SPCTaskSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPCTaskDeleteData",
-          "file": "SPCTaskDeleteData.sql"
+          "name": "SPCTaskDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCTask_UserMainView",
-          "file": "SPCTask_UserMainView.sql"
+          "name": "SPCTask_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCTask_UserTreeView",
-          "file": "SPCTask_UserTreeView.sql"
+          "name": "SPCTask_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPCTask_UserSaveData",
-          "file": "SPCTask_UserSaveData.sql"
+          "name": "SPCTask_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPCTask_UserDeleteData",
-          "file": "SPCTask_UserDeleteData.sql"
+          "name": "SPCTask_UserDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCTaskParameterMainView",
-          "file": "SPCTaskParameterMainView.sql"
+          "name": "SPCTaskParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCTaskParameterTreeView",
-          "file": "SPCTaskParameterTreeView.sql"
+          "name": "SPCTaskParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPCTaskParameterSaveData",
-          "file": "SPCTaskParameterSaveData.sql"
+          "name": "SPCTaskParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPCTaskParameterDeleteData",
-          "file": "SPCTaskParameterDeleteData.sql"
+          "name": "SPCTaskParameterDeleteData"
         }
       ],
       "pulled": {}

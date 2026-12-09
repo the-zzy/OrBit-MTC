@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductFamilyMainView",
-          "file": "ProductFamilyMainView.sql"
+          "name": "ProductFamilyMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductFamilyTreeView",
-          "file": "ProductFamilyTreeView.sql"
+          "name": "ProductFamilyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductFamilySaveData",
-          "file": "ProductFamilySaveData.sql"
+          "name": "ProductFamilySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductFamilyDeleteData",
-          "file": "ProductFamilyDeleteData.sql"
+          "name": "ProductFamilyDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductFamily_UserMainView",
-          "file": "ProductFamily_UserMainView.sql"
+          "name": "ProductFamily_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductFamily_UserTreeView",
-          "file": "ProductFamily_UserTreeView.sql"
+          "name": "ProductFamily_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductFamily_UserSaveData",
-          "file": "ProductFamily_UserSaveData.sql"
+          "name": "ProductFamily_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductFamily_UserDeleteData",
-          "file": "ProductFamily_UserDeleteData.sql"
+          "name": "ProductFamily_UserDeleteData"
         }
       ],
       "pulled": {}

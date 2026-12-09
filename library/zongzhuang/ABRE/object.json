@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalRecordMainView",
-          "file": "AbnormalRecordMainView.sql"
+          "name": "AbnormalRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalRecordTreeView",
-          "file": "AbnormalRecordTreeView.sql"
+          "name": "AbnormalRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalRecordSaveData",
-          "file": "AbnormalRecordSaveData.sql"
+          "name": "AbnormalRecordSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalRecordMainView",
-          "file": "AbnormalRecordMainView.sql"
+          "name": "AbnormalRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalRecordQueryTreeView",
-          "file": "AbnormalRecordQueryTreeView.sql"
+          "name": "AbnormalRecordQueryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalRecordSaveData",
-          "file": "AbnormalRecordSaveData.sql"
+          "name": "AbnormalRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AbnormalRecordDeleteData",
-          "file": "AbnormalRecordDeleteData.sql"
+          "name": "AbnormalRecordDeleteData"
         }
       ],
       "pulled": {}

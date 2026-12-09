@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MACManagementMainView",
-          "file": "MACManagementMainView.sql"
+          "name": "MACManagementMainView"
         },
         {
           "role": "TreeView",
-          "name": "MACManagementTreeView",
-          "file": "MACManagementTreeView.sql"
+          "name": "MACManagementTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MACManagementSaveData",
-          "file": "MACManagementSaveData.sql"
+          "name": "MACManagementSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MACManagementDeleteData",
-          "file": "MACManagementDeleteData.sql"
+          "name": "MACManagementDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MACAddressMainView",
-          "file": "MACAddressMainView.sql"
+          "name": "MACAddressMainView"
         },
         {
           "role": "TreeView",
-          "name": "MACAddressTreeView",
-          "file": "MACAddressTreeView.sql"
+          "name": "MACAddressTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MACAddressSaveData",
-          "file": "MACAddressSaveData.sql"
+          "name": "MACAddressSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MACAddressDeleteData",
-          "file": "MACAddressDeleteData.sql"
+          "name": "MACAddressDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MACManagementItemMainView",
-          "file": "MACManagementItemMainView.sql"
+          "name": "MACManagementItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MACManagementItemTreeView",
-          "file": "MACManagementItemTreeView.sql"
+          "name": "MACManagementItemTreeView"
         }
       ],
       "pulled": {}

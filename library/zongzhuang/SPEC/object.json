@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SpecificationMainView",
-          "file": "SpecificationMainView.sql"
+          "name": "SpecificationMainView"
         },
         {
           "role": "TreeView",
-          "name": "SpecificationRootTreeView",
-          "file": "SpecificationRootTreeView.sql"
+          "name": "SpecificationRootTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SpecificationSaveData",
-          "file": "SpecificationSaveData.sql"
+          "name": "SpecificationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SpecificationDeleteData",
-          "file": "SpecificationDeleteData.sql"
+          "name": "SpecificationDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Specification_UserMainView",
-          "file": "Specification_UserMainView.sql"
+          "name": "Specification_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Specification_UserTreeView",
-          "file": "Specification_UserTreeView.sql"
+          "name": "Specification_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Specification_UserSaveData",
-          "file": "Specification_UserSaveData.sql"
+          "name": "Specification_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Specification_UserDeleteData",
-          "file": "Specification_UserDeleteData.sql"
+          "name": "Specification_UserDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Specification_ResourceMainView",
-          "file": "Specification_ResourceMainView.sql"
+          "name": "Specification_ResourceMainView"
         },
         {
           "role": "TreeView",
-          "name": "Specification_ResourceTreeView",
-          "file": "Specification_ResourceTreeView.sql"
+          "name": "Specification_ResourceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Specification_ResourceSaveData",
-          "file": "Specification_ResourceSaveData.sql"
+          "name": "Specification_ResourceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Specification_ResourceDeleteData",
-          "file": "Specification_ResourceDeleteData.sql"
+          "name": "Specification_ResourceDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Specification_MESTxnObjectMainView",
-          "file": "Specification_MESTxnObjectMainView.sql"
+          "name": "Specification_MESTxnObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "Specification_MESTxnObjectTreeView",
-          "file": "Specification_MESTxnObjectTreeView.sql"
+          "name": "Specification_MESTxnObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Specification_MESTxnObjectSaveData",
-          "file": "Specification_MESTxnObjectSaveData.sql"
+          "name": "Specification_MESTxnObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Specification_MESTxnObjectDeleteData",
-          "file": "Specification_MESTxnObjectDeleteData.sql"
+          "name": "Specification_MESTxnObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Specification_MESTxnObjectSelectorMainView",
-          "file": "Specification_MESTxnObjectSelectorMainView.sql"
+          "name": "Specification_MESTxnObjectSelectorMainView"
         },
         {
           "role": "TreeView",
-          "name": "Specification_MESTxnObjectSelectorTreeView",
-          "file": "Specification_MESTxnObjectSelectorTreeView.sql"
+          "name": "Specification_MESTxnObjectSelectorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Specification_MESTxnObjectSelectorSaveData",
-          "file": "Specification_MESTxnObjectSelectorSaveData.sql"
+          "name": "Specification_MESTxnObjectSelectorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Specification_MESTxnObjectSelectorDeleteData",
-          "file": "Specification_MESTxnObjectSelectorDeleteData.sql"
+          "name": "Specification_MESTxnObjectSelectorDeleteData"
         }
       ],
       "pulled": {}

@@ -175,23 +175,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AcceptanceListMainView",
-          "file": "AcceptanceListMainView.sql"
+          "name": "AcceptanceListMainView"
         },
         {
           "role": "TreeView",
-          "name": "AcceptanceListTreeView",
-          "file": "AcceptanceListTreeView.sql"
+          "name": "AcceptanceListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AcceptanceListSaveData",
-          "file": "AcceptanceListSaveData.sql"
+          "name": "AcceptanceListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AcceptanceListDeleteData",
-          "file": "AcceptanceListDeleteData.sql"
+          "name": "AcceptanceListDeleteData"
         }
       ],
       "pulled": {
@@ -598,8 +594,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintYanShouOrderDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000007C",
@@ -614,8 +609,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "yanshouCloseDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -625,17 +619,14 @@
       "valueLists": [
         {
           "name": "GetAcceptanceList_ViewList",
-          "file": "GetAcceptanceList_ViewList.sql",
           "missing": false
         },
         {
           "name": "YanHuoDan_ViewList",
-          "file": "YanHuoDan_ViewList.sql",
           "missing": false
         },
         {
           "name": "[viewlist_Answer]",
-          "file": "",
           "missing": true
         }
       ]

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PalletPrintMethodMainView",
-          "file": "PalletPrintMethodMainView.sql"
+          "name": "PalletPrintMethodMainView"
         },
         {
           "role": "TreeView",
-          "name": "PalletPrintMethodTreeView",
-          "file": "PalletPrintMethodTreeView.sql"
+          "name": "PalletPrintMethodTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PalletPrintMethodSaveData",
-          "file": "PalletPrintMethodSaveData.sql"
+          "name": "PalletPrintMethodSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PalletPrintMethodDeleteData",
-          "file": "PalletPrintMethodDeleteData.sql"
+          "name": "PalletPrintMethodDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PalletPrintMethodItemMainView",
-          "file": "PalletPrintMethodItemMainView.sql"
+          "name": "PalletPrintMethodItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PalletPrintMethodItemTreeView",
-          "file": "PalletPrintMethodItemTreeView.sql"
+          "name": "PalletPrintMethodItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PalletPrintMethodItemSaveData",
-          "file": "PalletPrintMethodItemSaveData.sql"
+          "name": "PalletPrintMethodItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PalletPrintMethodItemDeleteData",
-          "file": "PalletPrintMethodItemDeleteData.sql"
+          "name": "PalletPrintMethodItemDeleteData"
         }
       ],
       "pulled": {}

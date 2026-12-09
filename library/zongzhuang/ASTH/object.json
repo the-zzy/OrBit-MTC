@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetHeadMainView",
-          "file": "AssetHeadMainView.sql"
+          "name": "AssetHeadMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetHeadTreeView",
-          "file": "AssetHeadTreeView.sql"
+          "name": "AssetHeadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetHeadSaveData",
-          "file": "AssetHeadSaveData.sql"
+          "name": "AssetHeadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetHeadDeleteData",
-          "file": "AssetHeadDeleteData.sql"
+          "name": "AssetHeadDeleteData"
         }
       ],
       "pulled": {
@@ -192,23 +188,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetTypeObjectMainView",
-          "file": "AssetTypeObjectMainView.sql"
+          "name": "AssetTypeObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetTypeObjectTreeView",
-          "file": "AssetTypeObjectTreeView.sql"
+          "name": "AssetTypeObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetTypeObjectSaveData",
-          "file": "AssetTypeObjectSaveData.sql"
+          "name": "AssetTypeObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetTypeObjectDeleteData",
-          "file": "AssetTypeObjectDeleteData.sql"
+          "name": "AssetTypeObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -227,23 +219,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetDetailMainView",
-          "file": "AssetDetailMainView.sql"
+          "name": "AssetDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetDetailTreeView",
-          "file": "AssetDetailTreeView.sql"
+          "name": "AssetDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetDetailSaveData",
-          "file": "AssetDetailSaveData.sql"
+          "name": "AssetDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetDetailDeleteData",
-          "file": "AssetDetailDeleteData.sql"
+          "name": "AssetDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -262,13 +250,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetCheckMainView",
-          "file": "AssetCheckMainView.sql"
+          "name": "AssetCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetCheckTreeView",
-          "file": "AssetCheckTreeView.sql"
+          "name": "AssetCheckTreeView"
         }
       ],
       "pulled": {}
@@ -287,23 +273,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetDetailMainView",
-          "file": "AssetDetailMainView.sql"
+          "name": "AssetDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetDetailModifyTreeView",
-          "file": "AssetDetailModifyTreeView.sql"
+          "name": "AssetDetailModifyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetDetailSaveData",
-          "file": "AssetDetailSaveData.sql"
+          "name": "AssetDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetDetailDeleteData",
-          "file": "AssetDetailDeleteData.sql"
+          "name": "AssetDetailDeleteData"
         }
       ],
       "pulled": {}

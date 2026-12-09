@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ContainerCheckRecordMainView",
-          "file": "ContainerCheckRecordMainView.sql"
+          "name": "ContainerCheckRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "ContainerCheckRecordTreeView",
-          "file": "ContainerCheckRecordTreeView.sql"
+          "name": "ContainerCheckRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ContainerCheckRecordSaveData",
-          "file": "ContainerCheckRecordSaveData.sql"
+          "name": "ContainerCheckRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ContainerCheckRecordDeleteData",
-          "file": "ContainerCheckRecordDeleteData.sql"
+          "name": "ContainerCheckRecordDeleteData"
         }
       ],
       "pulled": {}

@@ -197,8 +197,8 @@ class MobileTxnTests(unittest.TestCase):
             self.assertEqual(group["methods"][0]["definition"], "CREATE PROC MobileReceiveSubmit AS SELECT 1")
             self.assertEqual(target["valueLists"][0]["sql"], "CREATE PROC MobileLotValueList AS SELECT 1")
             self.assertEqual(len(document["mobile"]["objects"]), 2)
-            self.assertTrue((library / "MobileReceiveSubmit.sql").is_file())
-            self.assertTrue((library / "MobileLotValueList.sql").is_file())
+            self.assertTrue((library.parent / "_procedures" / "MobileReceiveSubmit.sql").is_file())
+            self.assertTrue((library.parent / "_procedures" / "MobileLotValueList.sql").is_file())
 
     def test_missing_ordroid_document_does_not_look_up_pc_or_sysmetadata(self):
         class Cursor:

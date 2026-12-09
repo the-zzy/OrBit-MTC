@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuGroupMainView",
-          "file": "SysMenuGroupMainView.sql"
+          "name": "SysMenuGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuGroupTreeView",
-          "file": "SysMenuGroupTreeView.sql"
+          "name": "SysMenuGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuGroupSaveData",
-          "file": "SysMenuGroupSaveData.sql"
+          "name": "SysMenuGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuGroupDeleteData",
-          "file": "SysMenuGroupDeleteData.sql"
+          "name": "SysMenuGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuODMainView",
-          "file": "SysMenuODMainView.sql"
+          "name": "SysMenuODMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuODTreeView",
-          "file": "SysMenuODTreeView.sql"
+          "name": "SysMenuODTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuODSaveData",
-          "file": "SysMenuODSaveData.sql"
+          "name": "SysMenuODSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuODDeleteData",
-          "file": "SysMenuODDeleteData.sql"
+          "name": "SysMenuODDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysMenuMainView",
-          "file": "SysMenuMainView.sql"
+          "name": "SysMenuMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysMenuTreeView",
-          "file": "SysMenuTreeView.sql"
+          "name": "SysMenuTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysMenuSaveData",
-          "file": "SysMenuSaveData.sql"
+          "name": "SysMenuSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysMenuDeleteData",
-          "file": "SysMenuDeleteData.sql"
+          "name": "SysMenuDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CollectItemMainView",
-          "file": "CollectItemMainView.sql"
+          "name": "CollectItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CollectItemTreeView",
-          "file": "CollectItemTreeView.sql"
+          "name": "CollectItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CollectItemSaveData",
-          "file": "CollectItemSaveData.sql"
+          "name": "CollectItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CollectItemDeleteData",
-          "file": "CollectItemDeleteData.sql"
+          "name": "CollectItemDeleteData"
         }
       ],
       "pulled": {}

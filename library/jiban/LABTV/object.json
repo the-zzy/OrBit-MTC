@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelTVMainView",
-          "file": "LabelTVMainView.sql"
+          "name": "LabelTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelTVTreeView",
-          "file": "LabelTVTreeView.sql"
+          "name": "LabelTVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelTVSaveData",
-          "file": "LabelTVSaveData.sql"
+          "name": "LabelTVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelTVDeleteData",
-          "file": "LabelTVDeleteData.sql"
+          "name": "LabelTVDeleteData"
         }
       ],
       "pulled": {}

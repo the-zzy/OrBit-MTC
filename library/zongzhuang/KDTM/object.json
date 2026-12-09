@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDMaterialMainView",
-          "file": "KDMaterialMainView.sql"
+          "name": "KDMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDMaterialRootTreeView",
-          "file": "KDMaterialRootTreeView.sql"
+          "name": "KDMaterialRootTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDMaterialSaveData",
-          "file": "KDMaterialSaveData.sql"
+          "name": "KDMaterialSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductDeleteData",
-          "file": "ProductDeleteData.sql"
+          "name": "ProductDeleteData"
         }
       ],
       "pulled": {}

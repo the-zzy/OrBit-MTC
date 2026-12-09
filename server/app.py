@@ -50,6 +50,7 @@ from agent import runner as agent_runner
 from server import conversation_memory
 from server.deployment_review import AGENT_SUBMIT, make_router as make_deployment_router, queue as deployment_queue
 from server.memory_graph import router as memory_graph_router
+from server import procedure_store
 from server.scheduled_tasks import DailySchedule
 from server.tool_statistics import build_tool_statistics
 CATALOG = ROOT / "db" / "catalog"
@@ -659,35 +660,23 @@ def function_pack(plant: str, command: str, channel: str = "") -> dict:
     for item in objects:
         procedures = []
         for proc in item.get("procedures") or []:
-            file_name = str(proc.get("file") or "")
-            sql = ""
-            if re.fullmatch(r"[A-Za-z0-9_]+\.sql", file_name):
-                sql_path = folder / file_name
-                if sql_path.is_file():
-                    sql = sql_path.read_text(encoding="utf-8")
+            name = str(proc.get("name") or "")
+            sql = procedure_store.read_procedure(plant, name) if name else ""
             procedures.append({**proc, "sql": sql})
         item["procedures"] = procedures
         value_lists = []
         for entry in item.get("valueLists") or []:
-            file_name = str(entry.get("file") or "")
-            sql = ""
-            if re.fullmatch(r"[A-Za-z0-9_]+\.sql", file_name):
-                sql_path = folder / file_name
-                if sql_path.is_file():
-                    sql = sql_path.read_text(encoding="utf-8")
+            name = str(entry.get("name") or "")
+            sql = procedure_store.read_procedure(plant, name) if name else ""
             value_lists.append({**entry, "sql": sql})
         item["valueLists"] = value_lists
         style = item.get("style")
         if isinstance(style, dict):
             for group in (style.get("main") or {}).get("groups") or []:
                 for method in group.get("methods") or []:
-                    file_name = str(method.get("file") or "")
-                    definition = ""
-                    if re.fullmatch(r"[A-Za-z0-9_]+\.sql", file_name):
-                        sql_path = folder / file_name
-                        if sql_path.is_file():
-                            definition = sql_path.read_text(encoding="utf-8")
-                    method["definition"] = definition
+                    name = str(method.get("sql") or "").strip()
+                    method.pop("file", None)
+                    method["definition"] = procedure_store.read_procedure(plant, name) if name else ""
     data["objects"] = objects
     data.pop("table", None)
     data.pop("procedures", None)
@@ -1074,6 +1063,59 @@ def function_document(plant: str, command: str, channel: str = Query("")) -> dic
     return function_pack(plant, command, channel)
 
 
+@app.get("/api/procedures/{plant}")
+def procedure_list(plant: str, keyword: str = Query("")) -> dict:
+    """这套库的存储过程清单：拉取时间、库里的修改时间、历史版本号、被哪些功能引用。"""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", plant):
+        raise HTTPException(status_code=404, detail="没有这套库")
+    rows = procedure_store.list_procedures(plant)
+    needle = keyword.strip().lower()
+    if needle:
+        rows = [row for row in rows if needle in str(row.get("name") or "").lower()]
+    index = procedure_store.load_index(plant)
+    return {
+        "plant": plant,
+        "generatedAt": str(index.get("generatedAt") or ""),
+        "total": len(rows),
+        "procedures": rows,
+    }
+
+
+@app.get("/api/procedures/{plant}/{name}")
+def procedure_detail(plant: str, name: str) -> dict:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", plant):
+        raise HTTPException(status_code=404, detail="没有这套库")
+    entry = next(
+        (row for row in procedure_store.list_procedures(plant) if row.get("name") == name),
+        None,
+    )
+    if not entry:
+        raise HTTPException(status_code=404, detail="没有这个过程")
+    return {**entry, "definition": procedure_store.read_procedure(plant, name)}
+
+
+@app.get("/api/procedures/{plant}/{name}/history")
+def procedure_history(plant: str, name: str) -> dict:
+    """库里 dbo.SQLGitVersion 存的过程历史版本。"""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", plant):
+        raise HTTPException(status_code=404, detail="没有这套库")
+    index = procedure_store.load_index(plant)
+    entry = (index.get("procedures") or {}).get(name)
+    source = str((entry or {}).get("source") or f"{plant}-mes-prod")
+    connection = open_database(source)
+    try:
+        cursor = connection.cursor(as_dict=True)
+        rows = procedure_store.history(cursor, name, top=50)
+    finally:
+        connection.close()
+    return {
+        "plant": plant,
+        "name": name,
+        "source": source,
+        "versions": rows,
+    }
+
+
 PLUGIN_KINDS = {
     "Plugin Standard.dll": "标准元对象",
     "Plugin Query.dll": "查询元对象",
@@ -1313,7 +1355,7 @@ def metadata_object(row: dict, plugin: dict) -> dict:
     for role, column in PROCEDURE_ROLES:
         name = str(row.get(column) or "").strip()
         if name:
-            procedures.append({"role": role, "name": name, "file": f"{name}.sql"})
+            procedures.append({"role": role, "name": name})
     return {
         "id": row["MetadataId"],
         "name": str(row.get("MetadataName") or "").strip(),
@@ -1347,13 +1389,6 @@ def merge_objects(folder: Path, data: dict, rows: list[dict], plugin: dict) -> l
                 entry["pulled"] = old["pulled"]
             if isinstance(old.get("valueLists"), list):
                 entry["valueLists"] = old["valueLists"]
-            old_by_role = {str(item.get("role")): item for item in old.get("procedures") or []}
-            new_roles = {str(item.get("role")): item for item in entry["procedures"]}
-            for role, item in old_by_role.items():
-                file_name = str(item.get("file") or "")
-                fresh = new_roles.get(role)
-                if file_name and (not fresh or fresh["file"] != file_name) and re.fullmatch(r"[A-Za-z0-9_]+\.sql", file_name):
-                    (folder / file_name).unlink(missing_ok=True)
         objects.append(entry)
     return objects
 
@@ -1397,6 +1432,7 @@ def write_object(folder: Path, data: dict) -> None:
     data.pop("table", None)
     data.pop("procedures", None)
     (folder / "object.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    procedure_store.sync_usage(folder.parent.name, folder.name, procedure_store.referenced_names(data))
 
 
 def mark_pulled(data: dict, key: str) -> None:
@@ -1553,23 +1589,19 @@ def pull_procedure(
         if not found:
             raise HTTPException(status_code=404, detail=f"库里没有 {name} 这个过程")
         definition = found[0]["definition"] or ""
+        procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
         sync_plugin(data, plant, command, source, plugin, str((data["objects"] or [{}])[0].get("name") or ""))
     finally:
         connection.close()
 
-    old = next((item for item in target.get("procedures", []) if item.get("role") == role), None)
-    if old and str(old.get("file") or "") not in {"", f"{name}.sql"}:
-        (folder / str(old.get("file"))).unlink(missing_ok=True)
-
     procedures = [item for item in target.get("procedures", []) if item.get("role") != role]
-    procedures.append({"role": role, "name": name, "file": f"{name}.sql"})
+    procedures.append({"role": role, "name": name})
     target["procedures"] = [
         next(item for item in procedures if item.get("role") == item_role)
         for item_role, _column in PROCEDURE_ROLES
         if any(item.get("role") == item_role for item in procedures)
     ]
 
-    write_sql_file(folder / f"{name}.sql", definition)
     mark_pulled(target, role)
     write_object(folder, data)
     return function_pack(plant, command)
@@ -2024,11 +2056,10 @@ def pull_style(
             for method in group.get("methods") or []:
                 name = str(method.get("sql") or "").strip()
                 definition = procedure_definition(cursor, name) if name else None
-                file_name = ""
+                method.pop("file", None)
+                method["missing"] = bool(name and definition is None)
                 if definition is not None:
-                    file_name = f"{name}.sql"
-                    write_sql_file(folder / file_name, definition)
-                method["file"] = file_name
+                    procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
     finally:
         connection.close()
 
@@ -2045,12 +2076,7 @@ def pull_style(
                     "methods": [
                         {
                             **method,
-                            "definition": (
-                                (folder / str(method.get("file") or "")).read_text(encoding="utf-8")
-                                if re.fullmatch(r"[A-Za-z0-9_]+\.sql", str(method.get("file") or ""))
-                                and (folder / str(method.get("file") or "")).is_file()
-                                else ""
-                            ),
+                            "definition": procedure_store.read_procedure(plant, str(method.get("sql") or "").strip()),
                         }
                         for method in group.get("methods") or []
                     ],
@@ -2373,7 +2399,7 @@ def static_txn_object_summaries(cursor, plugin: dict) -> list[dict]:
     return objects
 
 
-def build_static_txn_object(cursor, folder: Path, requested_name: str) -> tuple[dict, dict]:
+def build_static_txn_object(cursor, folder: Path, requested_name: str, plant: str, source: str) -> tuple[dict, dict]:
     root = read_static_txn_table(cursor, "object", requested_name)
     if not root["rows"]:
         raise HTTPException(status_code=404, detail=f"库里没有 {requested_name} 这个 MES 事务对象")
@@ -2401,21 +2427,19 @@ def build_static_txn_object(cursor, folder: Path, requested_name: str) -> tuple[
     for method in target["style"]["main"]["groups"][0]["methods"]:
         name = str(method.get("sql") or "")
         definition = procedure_definition(cursor, name) if name else None
-        method["file"] = ""
+        method.pop("file", None)
         method["missing"] = bool(name and definition is None)
         if definition is not None:
-            method["file"] = f"{name}.sql"
-            write_sql_file(folder / method["file"], definition)
+            procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
 
     entries = []
     for name in value_list_names(target["style"]["main"]):
         definition = procedure_definition(cursor, name)
         if definition is None:
-            entries.append({"name": name, "file": "", "missing": True})
+            entries.append({"name": name, "missing": True})
             continue
-        file_name = f"{name}.sql"
-        write_sql_file(folder / file_name, definition)
-        entries.append({"name": name, "file": file_name, "missing": False})
+        procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
+        entries.append({"name": name, "missing": False})
     target["valueLists"] = entries
     return target, {"objectId": object_id, "objectName": object_name, "sections": sections}
 
@@ -2427,7 +2451,7 @@ def pull_static_txn(folder: Path, data: dict, source: str, plant: str, command: 
     targets = []
     analyses = []
     for requested_name in requested_names:
-        target, analysis = build_static_txn_object(cursor, folder, requested_name)
+        target, analysis = build_static_txn_object(cursor, folder, requested_name, plant, source)
         old = previous.get(target["id"]) or previous_by_name.get(target["name"], {})
         if isinstance(old.get("pulled"), dict):
             target["pulled"] = old["pulled"]
@@ -2566,7 +2590,7 @@ def mobile_txn_object_summaries(cursor, plugin: dict) -> list[dict]:
     return objects
 
 
-def build_mobile_txn_object(cursor, folder: Path, requested_name: str) -> tuple[dict, dict]:
+def build_mobile_txn_object(cursor, folder: Path, requested_name: str, plant: str, source: str) -> tuple[dict, dict]:
     root = read_mobile_txn_root(cursor, requested_name)
     root_row = root["rows"][0]
     object_name = str(row_value(root_row, "MobileObjectName") or "").strip()
@@ -2593,21 +2617,19 @@ def build_mobile_txn_object(cursor, folder: Path, requested_name: str) -> tuple[
     for method in target["style"]["main"]["groups"][0]["methods"]:
         name = str(method.get("sql") or "")
         definition = procedure_definition(cursor, name) if name else None
-        method["file"] = ""
+        method.pop("file", None)
         method["missing"] = bool(name and definition is None)
         if definition is not None:
-            method["file"] = f"{name}.sql"
-            write_sql_file(folder / method["file"], definition)
+            procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
 
     entries = []
     for name in value_list_names(target["style"]["main"]):
         definition = procedure_definition(cursor, name)
         if definition is None:
-            entries.append({"name": name, "file": "", "missing": True})
+            entries.append({"name": name, "missing": True})
             continue
-        file_name = f"{name}.sql"
-        write_sql_file(folder / file_name, definition)
-        entries.append({"name": name, "file": file_name, "missing": False})
+        procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
+        entries.append({"name": name, "missing": False})
     target["valueLists"] = entries
     return target, {"objectId": object_id, "objectName": object_name, "sections": sections}
 
@@ -2619,7 +2641,7 @@ def pull_mobile_txn(folder: Path, data: dict, source: str, plant: str, command: 
     targets = []
     analyses = []
     for requested_name in requested_names:
-        target, analysis = build_mobile_txn_object(cursor, folder, requested_name)
+        target, analysis = build_mobile_txn_object(cursor, folder, requested_name, plant, source)
         old = previous.get(target["id"]) or previous_by_name.get(target["name"], {})
         if isinstance(old.get("pulled"), dict):
             target["pulled"] = old["pulled"]
@@ -2665,17 +2687,10 @@ def pull_value_lists(
         for name in value_list_names(document):
             definition = procedure_definition(cursor, name)
             if definition is None:
-                entries.append({"name": name, "file": "", "missing": True})
+                entries.append({"name": name, "missing": True})
                 continue
-            file_name = f"{name}.sql"
-            write_sql_file(folder / file_name, definition)
-            entries.append({"name": name, "file": file_name, "missing": False})
-        used_files = {str(entry.get("file") or "") for entry in entries}
-        keep_files = {str(item.get("file") or "") for item in target.get("procedures") or []}
-        for entry in target.get("valueLists") or []:
-            file_name = str(entry.get("file") or "")
-            if file_name and file_name not in used_files and file_name not in keep_files and re.fullmatch(r"[A-Za-z0-9_]+\.sql", file_name):
-                (folder / file_name).unlink(missing_ok=True)
+            procedure_store.store_procedure(plant, source, name, definition, cursor=cursor)
+            entries.append({"name": name, "missing": False})
     finally:
         connection.close()
 

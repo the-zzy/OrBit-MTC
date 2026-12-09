@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelAVMainView",
-          "file": "LabelAVMainView.sql"
+          "name": "LabelAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelAVTreeView",
-          "file": "LabelAVTreeView.sql"
+          "name": "LabelAVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelAVSaveData",
-          "file": "LabelAVSaveData.sql"
+          "name": "LabelAVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelAVDeleteData",
-          "file": "LabelAVDeleteData.sql"
+          "name": "LabelAVDeleteData"
         }
       ],
       "pulled": {}

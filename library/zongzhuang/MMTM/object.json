@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOTransferMaterialMainView",
-          "file": "MOTransferMaterialMainView.sql"
+          "name": "MOTransferMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOTransferMaterialTreeView",
-          "file": "MOTransferMaterialTreeView.sql"
+          "name": "MOTransferMaterialTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOTransferMaterialSaveData",
-          "file": "MOTransferMaterialSaveData.sql"
+          "name": "MOTransferMaterialSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOTransferMaterialDeleteData",
-          "file": "MOTransferMaterialDeleteData.sql"
+          "name": "MOTransferMaterialDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOTransferMaterialItemMainView",
-          "file": "MOTransferMaterialItemMainView.sql"
+          "name": "MOTransferMaterialItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOTransferMaterialItemTreeView",
-          "file": "MOTransferMaterialItemTreeView.sql"
+          "name": "MOTransferMaterialItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOTransferMaterialItemLotMainView",
-          "file": "MOTransferMaterialItemLotMainView.sql"
+          "name": "MOTransferMaterialItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOTransferMaterialItemLotTreeView",
-          "file": "MOTransferMaterialItemLotTreeView.sql"
+          "name": "MOTransferMaterialItemLotTreeView"
         }
       ],
       "pulled": {}

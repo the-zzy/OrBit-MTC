@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialMainView",
-          "file": "MaterialMainView.sql"
+          "name": "MaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialRootTreeView",
-          "file": "MaterialRootTreeView.sql"
+          "name": "MaterialRootTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_LGORTMainView",
-          "file": "Product_LGORTMainView.sql"
+          "name": "Product_LGORTMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_LGORTTreeView",
-          "file": "Product_LGORTTreeView.sql"
+          "name": "Product_LGORTTreeView"
         }
       ],
       "pulled": {}

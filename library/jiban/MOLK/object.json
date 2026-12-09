@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOLinkMainMainView",
-          "file": "MOLinkMainMainView.sql"
+          "name": "MOLinkMainMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOLinkMainTreeView",
-          "file": "MOLinkMainTreeView.sql"
+          "name": "MOLinkMainTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOLinkSaveData",
-          "file": "MOLinkSaveData.sql"
+          "name": "MOLinkSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOLinkDeleteData",
-          "file": "MOLinkDeleteData.sql"
+          "name": "MOLinkDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOLinkMainView",
-          "file": "MOLinkMainView.sql"
+          "name": "MOLinkMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOLinkTreeView",
-          "file": "MOLinkTreeView.sql"
+          "name": "MOLinkTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOLinkSaveData",
-          "file": "MOLinkSaveData.sql"
+          "name": "MOLinkSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOLinkDeleteData",
-          "file": "MOLinkDeleteData.sql"
+          "name": "MOLinkDeleteData"
         }
       ],
       "pulled": {}

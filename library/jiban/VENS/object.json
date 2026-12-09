@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMainView",
-          "file": "VendorMainView.sql"
+          "name": "VendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorTreeView",
-          "file": "VendorTreeView.sql"
+          "name": "VendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorSaveData",
-          "file": "VendorSaveData.sql"
+          "name": "VendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeleteData",
-          "file": "VendorDeleteData.sql"
+          "name": "VendorDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorManufacturerMainView",
-          "file": "VendorManufacturerMainView.sql"
+          "name": "VendorManufacturerMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorManufacturerTreeView",
-          "file": "VendorManufacturerTreeView.sql"
+          "name": "VendorManufacturerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorManufacturerSaveData",
-          "file": "VendorManufacturerSaveData.sql"
+          "name": "VendorManufacturerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorManufacturerDeleteData",
-          "file": "VendorManufacturerDeleteData.sql"
+          "name": "VendorManufacturerDeleteData"
         }
       ],
       "pulled": {}

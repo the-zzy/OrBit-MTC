@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVToolListMainView",
-          "file": "TVToolListMainView.sql"
+          "name": "TVToolListMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVToolListTreeView",
-          "file": "TVToolListTreeView.sql"
+          "name": "TVToolListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVToolListSaveData",
-          "file": "TVToolListSaveData.sql"
+          "name": "TVToolListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVToolListDeleteData",
-          "file": "TVToolListDeleteData.sql"
+          "name": "TVToolListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVToolListItemMainView",
-          "file": "TVToolListItemMainView.sql"
+          "name": "TVToolListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVToolListItemTreeView",
-          "file": "TVToolListItemTreeView.sql"
+          "name": "TVToolListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVToolListItemSaveData",
-          "file": "TVToolListItemSaveData.sql"
+          "name": "TVToolListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVToolListItemDeleteData",
-          "file": "TVToolListItemDeleteData.sql"
+          "name": "TVToolListItemDeleteData"
         }
       ],
       "pulled": {}

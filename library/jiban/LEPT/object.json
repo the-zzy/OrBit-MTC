@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineExceptionConfigMainView",
-          "file": "LineExceptionConfigMainView.sql"
+          "name": "LineExceptionConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineExceptionConfigTreeView",
-          "file": "LineExceptionConfigTreeView.sql"
+          "name": "LineExceptionConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineExceptionConfigSaveData",
-          "file": "LineExceptionConfigSaveData.sql"
+          "name": "LineExceptionConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineExceptionConfigDeleteData",
-          "file": "LineExceptionConfigDeleteData.sql"
+          "name": "LineExceptionConfigDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineExceptionMainView",
-          "file": "LineExceptionMainView.sql"
+          "name": "LineExceptionMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineExceptionTreeView",
-          "file": "LineExceptionTreeView.sql"
+          "name": "LineExceptionTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "LineExceptionDeleteData",
-          "file": "LineExceptionDeleteData.sql"
+          "name": "LineExceptionDeleteData"
         }
       ],
       "pulled": {}

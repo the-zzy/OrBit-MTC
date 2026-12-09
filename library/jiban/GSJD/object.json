@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageSongJianDingMainView",
-          "file": "GageSongJianDingMainView.sql"
+          "name": "GageSongJianDingMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageSongJianDingTreeView",
-          "file": "GageSongJianDingTreeView.sql"
+          "name": "GageSongJianDingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageSongJianDingSaveData",
-          "file": "GageSongJianDingSaveData.sql"
+          "name": "GageSongJianDingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageSongJianDingDeleteData",
-          "file": "GageSongJianDingDeleteData.sql"
+          "name": "GageSongJianDingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageSongJianDingDetailMainView",
-          "file": "GageSongJianDingDetailMainView.sql"
+          "name": "GageSongJianDingDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageSongJianDingDetailTreeView",
-          "file": "GageSongJianDingDetailTreeView.sql"
+          "name": "GageSongJianDingDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageSongJianDingDetailSaveData",
-          "file": "GageSongJianDingDetailSaveData.sql"
+          "name": "GageSongJianDingDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageSongJianDingDetailDeleteData",
-          "file": "GageSongJianDingDetailDeleteData.sql"
+          "name": "GageSongJianDingDetailDeleteData"
         }
       ],
       "pulled": {}

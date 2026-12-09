@@ -271,23 +271,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellMainView",
-          "file": "CellMainView.sql"
+          "name": "CellMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellTreeView",
-          "file": "CellTreeView.sql"
+          "name": "CellTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CellSaveData",
-          "file": "CellSaveData.sql"
+          "name": "CellSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CellDeleteData",
-          "file": "CellDeleteData.sql"
+          "name": "CellDeleteData"
         }
       ],
       "pulled": {
@@ -632,8 +628,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Cell_CreateCell_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002PK",
@@ -648,8 +643,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM10000028F",
@@ -664,8 +658,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Cell_AddToWareHouse_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002BW",
@@ -680,8 +673,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintCellName_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002D6",
@@ -696,8 +688,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintCellNameStable_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002L0",
@@ -712,8 +703,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "PrintCellNameStable_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002LF",
@@ -728,8 +718,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "PrintCellNameStable_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002RS",
@@ -744,8 +733,7 @@
                   "mainViewParameter": "CellArea",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002SM",
@@ -760,8 +748,7 @@
                   "mainViewParameter": "IsSpiltBox",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Cell_CreateAGVCell_DoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -771,12 +758,10 @@
       "valueLists": [
         {
           "name": "LightControlBarCode_Viewwindow",
-          "file": "LightControlBarCode_Viewwindow.sql",
           "missing": false
         },
         {
           "name": "ItemNumber_Viewwindow",
-          "file": "ItemNumber_Viewwindow.sql",
           "missing": false
         }
       ]
@@ -820,23 +805,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Cell_ProductMainView",
-          "file": "Cell_ProductMainView.sql"
+          "name": "Cell_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "Cell_ProductTreeView",
-          "file": "Cell_ProductTreeView.sql"
+          "name": "Cell_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Cell_ProductSaveData",
-          "file": "Cell_ProductSaveData.sql"
+          "name": "Cell_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Cell_ProductDeleteData",
-          "file": "Cell_ProductDeleteData.sql"
+          "name": "Cell_ProductDeleteData"
         }
       ],
       "pulled": {
@@ -1014,23 +995,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellPlotMainView",
-          "file": "CellPlotMainView.sql"
+          "name": "CellPlotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellPlotTreeView",
-          "file": "CellPlotTreeView.sql"
+          "name": "CellPlotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CellPlotSaveData",
-          "file": "CellPlotSaveData.sql"
+          "name": "CellPlotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CellPlotDeleteData",
-          "file": "CellPlotDeleteData.sql"
+          "name": "CellPlotDeleteData"
         }
       ],
       "pulled": {
@@ -1214,23 +1191,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenterCellStdMainView",
-          "file": "WorkCenterCellStdMainView.sql"
+          "name": "WorkCenterCellStdMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenterCellStdTreeView",
-          "file": "WorkCenterCellStdTreeView.sql"
+          "name": "WorkCenterCellStdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenterCellStdSaveData",
-          "file": "WorkCenterCellStdSaveData.sql"
+          "name": "WorkCenterCellStdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenterCellDeleteData",
-          "file": "WorkCenterCellDeleteData.sql"
+          "name": "WorkCenterCellDeleteData"
         }
       ],
       "pulled": {
@@ -1331,7 +1304,6 @@
       "valueLists": [
         {
           "name": "Workcenter_ViewListPK",
-          "file": "Workcenter_ViewListPK.sql",
           "missing": false
         }
       ]

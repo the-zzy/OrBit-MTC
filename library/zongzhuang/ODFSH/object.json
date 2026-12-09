@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPOrderSetItemMainView",
-          "file": "DIPOrderSetItemMainView.sql"
+          "name": "DIPOrderSetItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPOrderSetItemTreeView",
-          "file": "DIPOrderSetItemTreeView.sql"
+          "name": "DIPOrderSetItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPOrderSetItemSaveData",
-          "file": "DIPOrderSetItemSaveData.sql"
+          "name": "DIPOrderSetItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPOrderSetItemDeleteData",
-          "file": "DIPOrderSetItemDeleteData.sql"
+          "name": "DIPOrderSetItemDeleteData"
         }
       ],
       "pulled": {}

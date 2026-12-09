@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOCloseMainView",
-          "file": "MOCloseMainView.sql"
+          "name": "MOCloseMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOCloseTreeView",
-          "file": "MOCloseTreeView.sql"
+          "name": "MOCloseTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOCloseSaveData",
-          "file": "MOCloseSaveData.sql"
+          "name": "MOCloseSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOCloseDeleteData",
-          "file": "MOCloseDeleteData.sql"
+          "name": "MOCloseDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOCloseMailMainView",
-          "file": "MOCloseMailMainView.sql"
+          "name": "MOCloseMailMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOCloseMailTreeView",
-          "file": "MOCloseMailTreeView.sql"
+          "name": "MOCloseMailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOCloseMailSaveData",
-          "file": "MOCloseMailSaveData.sql"
+          "name": "MOCloseMailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOCloseMailDeleteData",
-          "file": "MOCloseMailDeleteData.sql"
+          "name": "MOCloseMailDeleteData"
         }
       ],
       "pulled": {}

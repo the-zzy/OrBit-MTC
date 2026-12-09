@@ -1313,7 +1313,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_MaterialToStockListLotKG.sql",
                   "missing": false
                 },
                 {
@@ -1411,7 +1410,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_MaterialToStockListLotKG.sql",
                   "missing": false
                 },
                 {
@@ -1509,7 +1507,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_MaterialToStockListLotKG.sql",
                   "missing": false
                 },
                 {
@@ -1607,7 +1604,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_MaterialToStockListLotKG.sql",
                   "missing": false
                 }
               ]
@@ -1618,7 +1614,6 @@
       "valueLists": [
         {
           "name": "StockList_ViewList",
-          "file": "StockList_ViewList.sql",
           "missing": false
         }
       ]

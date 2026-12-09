@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolManageMainView",
-          "file": "ToolManageMainView.sql"
+          "name": "ToolManageMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolManageTreeView",
-          "file": "ToolManageTreeView.sql"
+          "name": "ToolManageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolManageSaveData",
-          "file": "ToolManageSaveData.sql"
+          "name": "ToolManageSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolManageDeleteData",
-          "file": "ToolManageDeleteData.sql"
+          "name": "ToolManageDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StencilInspectionUploadMainView",
-          "file": "StencilInspectionUploadMainView.sql"
+          "name": "StencilInspectionUploadMainView"
         },
         {
           "role": "TreeView",
-          "name": "StencilInspectionUploadTreeView",
-          "file": "StencilInspectionUploadTreeView.sql"
+          "name": "StencilInspectionUploadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StencilInspectionUploadSaveData",
-          "file": "StencilInspectionUploadSaveData.sql"
+          "name": "StencilInspectionUploadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StencilInspectionUploadDeleteData",
-          "file": "StencilInspectionUploadDeleteData.sql"
+          "name": "StencilInspectionUploadDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolLendRecordMainView",
-          "file": "ToolLendRecordMainView.sql"
+          "name": "ToolLendRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolLendRecordTreeView",
-          "file": "ToolLendRecordTreeView.sql"
+          "name": "ToolLendRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolLendRecordSaveData",
-          "file": "ToolLendRecordSaveData.sql"
+          "name": "ToolLendRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolLendRecordDeleteData",
-          "file": "ToolLendRecordDeleteData.sql"
+          "name": "ToolLendRecordDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTPalletFixtureAcceptMainView",
-          "file": "SMTPalletFixtureAcceptMainView.sql"
+          "name": "SMTPalletFixtureAcceptMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTPalletFixtureAcceptTreeView",
-          "file": "SMTPalletFixtureAcceptTreeView.sql"
+          "name": "SMTPalletFixtureAcceptTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTPalletFixtureAcceptSaveData",
-          "file": "SMTPalletFixtureAcceptSaveData.sql"
+          "name": "SMTPalletFixtureAcceptSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTPalletFixtureAcceptDeleteData",
-          "file": "SMTPalletFixtureAcceptDeleteData.sql"
+          "name": "SMTPalletFixtureAcceptDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolMaintainRecordMainView",
-          "file": "ToolMaintainRecordMainView.sql"
+          "name": "ToolMaintainRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolMaintainRecordTreeView",
-          "file": "ToolMaintainRecordTreeView.sql"
+          "name": "ToolMaintainRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolMaintainRecordSaveData",
-          "file": "ToolMaintainRecordSaveData.sql"
+          "name": "ToolMaintainRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolMaintainRecordDeleteData",
-          "file": "ToolMaintainRecordDeleteData.sql"
+          "name": "ToolMaintainRecordDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolManageItemMainView",
-          "file": "ToolManageItemMainView.sql"
+          "name": "ToolManageItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolManageItemTreeView",
-          "file": "ToolManageItemTreeView.sql"
+          "name": "ToolManageItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolManageItemSaveData",
-          "file": "ToolManageItemSaveData.sql"
+          "name": "ToolManageItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolManageItemDeleteData",
-          "file": "ToolManageItemDeleteData.sql"
+          "name": "ToolManageItemDeleteData"
         }
       ],
       "pulled": {}
@@ -232,23 +208,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolSpecialSettingMainView",
-          "file": "ToolSpecialSettingMainView.sql"
+          "name": "ToolSpecialSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolSpecialSettingTreeView",
-          "file": "ToolSpecialSettingTreeView.sql"
+          "name": "ToolSpecialSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolSpecialSettingSaveData",
-          "file": "ToolSpecialSettingSaveData.sql"
+          "name": "ToolSpecialSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolSpecialSettingDeleteData",
-          "file": "ToolSpecialSettingDeleteData.sql"
+          "name": "ToolSpecialSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -267,23 +239,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Tool_ProductMainView",
-          "file": "Tool_ProductMainView.sql"
+          "name": "Tool_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "Tool_ProductTreeView",
-          "file": "Tool_ProductTreeView.sql"
+          "name": "Tool_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Tool_ProductSaveData",
-          "file": "Tool_ProductSaveData.sql"
+          "name": "Tool_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Tool_ProductDeleteData",
-          "file": "Tool_ProductDeleteData.sql"
+          "name": "Tool_ProductDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingScheduleMainView",
-          "file": "ShippingScheduleMainView.sql"
+          "name": "ShippingScheduleMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingScheduleTreeView",
-          "file": "ShippingScheduleTreeView.sql"
+          "name": "ShippingScheduleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingScheduleSaveData",
-          "file": "ShippingScheduleSaveData.sql"
+          "name": "ShippingScheduleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingScheduleDeleteData",
-          "file": "ShippingScheduleDeleteData.sql"
+          "name": "ShippingScheduleDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingScheduleDetailMainView",
-          "file": "ShippingScheduleDetailMainView.sql"
+          "name": "ShippingScheduleDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingScheduleDetailTreeView",
-          "file": "ShippingScheduleDetailTreeView.sql"
+          "name": "ShippingScheduleDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingScheduleDetailSaveData",
-          "file": "ShippingScheduleDetailSaveData.sql"
+          "name": "ShippingScheduleDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingScheduleDetailDeleteData",
-          "file": "ShippingScheduleDetailDeleteData.sql"
+          "name": "ShippingScheduleDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingScheduleCabinetMainView",
-          "file": "ShippingScheduleCabinetMainView.sql"
+          "name": "ShippingScheduleCabinetMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingScheduleCabinetTreeView",
-          "file": "ShippingScheduleCabinetTreeView.sql"
+          "name": "ShippingScheduleCabinetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingScheduleCabinetSaveData",
-          "file": "ShippingScheduleCabinetSaveData.sql"
+          "name": "ShippingScheduleCabinetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingScheduleCabinetDeleteData",
-          "file": "ShippingScheduleCabinetDeleteData.sql"
+          "name": "ShippingScheduleCabinetDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingScheduleTransitMainView",
-          "file": "ShippingScheduleTransitMainView.sql"
+          "name": "ShippingScheduleTransitMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingScheduleTransitTreeView",
-          "file": "ShippingScheduleTransitTreeView.sql"
+          "name": "ShippingScheduleTransitTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingScheduleTransitSaveData",
-          "file": "ShippingScheduleTransitSaveData.sql"
+          "name": "ShippingScheduleTransitSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingScheduleTransitDeleteData",
-          "file": "ShippingScheduleTransitDeleteData.sql"
+          "name": "ShippingScheduleTransitDeleteData"
         }
       ],
       "pulled": {}
@@ -162,8 +146,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ShippingTruckTreeView",
-          "file": "ShippingTruckTreeView.sql"
+          "name": "ShippingTruckTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReprintLotMainView",
-          "file": "ReprintLotMainView.sql"
+          "name": "ReprintLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReprintLotTreeView",
-          "file": "ReprintLotTreeView.sql"
+          "name": "ReprintLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReprintLotSaveData",
-          "file": "ReprintLotSaveData.sql"
+          "name": "ReprintLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReprintLotDeleteData",
-          "file": "ReprintLotDeleteData.sql"
+          "name": "ReprintLotDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReprintLotDetailMainView",
-          "file": "ReprintLotDetailMainView.sql"
+          "name": "ReprintLotDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReprintLotDetailTreeView",
-          "file": "ReprintLotDetailTreeView.sql"
+          "name": "ReprintLotDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReprintLotDetailSaveData",
-          "file": "ReprintLotDetailSaveData.sql"
+          "name": "ReprintLotDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReprintLotDetailDeleteData",
-          "file": "ReprintLotDetailDeleteData.sql"
+          "name": "ReprintLotDetailDeleteData"
         }
       ],
       "pulled": {}

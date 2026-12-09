@@ -119,23 +119,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FeederMainView",
-          "file": "FeederMainView.sql"
+          "name": "FeederMainView"
         },
         {
           "role": "TreeView",
-          "name": "FeederTreeView",
-          "file": "FeederTreeView.sql"
+          "name": "FeederTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FeederSaveData",
-          "file": "FeederSaveData.sql"
+          "name": "FeederSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FeederDeleteData",
-          "file": "FeederDeleteData.sql"
+          "name": "FeederDeleteData"
         }
       ],
       "pulled": {

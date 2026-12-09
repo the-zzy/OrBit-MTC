@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageSongJianingMainView",
-          "file": "GageSongJianingMainView.sql"
+          "name": "GageSongJianingMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageSongJianingTreeView",
-          "file": "GageSongJianingTreeView.sql"
+          "name": "GageSongJianingTreeView"
         }
       ],
       "pulled": {}

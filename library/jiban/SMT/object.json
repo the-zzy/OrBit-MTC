@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTMountMainView",
-          "file": "SMTMountMainView.sql"
+          "name": "SMTMountMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTMountTreeView",
-          "file": "SMTMountTreeView.sql"
+          "name": "SMTMountTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTMountSaveData",
-          "file": "SMTMountSaveData.sql"
+          "name": "SMTMountSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTMountDeleteData",
-          "file": "SMTMountDeleteData.sql"
+          "name": "SMTMountDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTMountItemMainView",
-          "file": "SMTMountItemMainView.sql"
+          "name": "SMTMountItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTMountItemTreeView",
-          "file": "SMTMountItemTreeView.sql"
+          "name": "SMTMountItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTMountItemReplaceMainView",
-          "file": "SMTMountItemReplaceMainView.sql"
+          "name": "SMTMountItemReplaceMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTMountItemReplaceTreeView",
-          "file": "SMTMountItemReplaceTreeView.sql"
+          "name": "SMTMountItemReplaceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTMountItemReplaceSaveData",
-          "file": "SMTMountItemReplaceSaveData.sql"
+          "name": "SMTMountItemReplaceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTMountItemReplaceDeleteData",
-          "file": "SMTMountItemReplaceDeleteData.sql"
+          "name": "SMTMountItemReplaceDeleteData"
         }
       ],
       "pulled": {}

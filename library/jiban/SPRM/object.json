@@ -663,7 +663,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ShipPalletRemoveDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -938,7 +937,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ShipPalletCombineQueryDoMethod.sql",
                   "missing": false
                 }
               ]

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShiftMainView",
-          "file": "ShiftMainView.sql"
+          "name": "ShiftMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShiftTreeView",
-          "file": "ShiftTreeView.sql"
+          "name": "ShiftTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShiftSaveData",
-          "file": "ShiftSaveData.sql"
+          "name": "ShiftSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShiftDeleteData",
-          "file": "ShiftDeleteData.sql"
+          "name": "ShiftDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Shift_UserMainView",
-          "file": "Shift_UserMainView.sql"
+          "name": "Shift_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Shift_UserTreeView",
-          "file": "Shift_UserTreeView.sql"
+          "name": "Shift_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Shift_UserSaveData",
-          "file": "Shift_UserSaveData.sql"
+          "name": "Shift_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Shift_UserDeleteData",
-          "file": "Shift_UserDeleteData.sql"
+          "name": "Shift_UserDeleteData"
         }
       ],
       "pulled": {}

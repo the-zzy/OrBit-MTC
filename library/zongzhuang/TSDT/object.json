@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TransireDocTypeMainView",
-          "file": "TransireDocTypeMainView.sql"
+          "name": "TransireDocTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "TransireDocTypeTreeView",
-          "file": "TransireDocTypeTreeView.sql"
+          "name": "TransireDocTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TransireDocTypeSaveData",
-          "file": "TransireDocTypeSaveData.sql"
+          "name": "TransireDocTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TransireDocTypeDeleteData",
-          "file": "TransireDocTypeDeleteData.sql"
+          "name": "TransireDocTypeDeleteData"
         }
       ],
       "pulled": {}

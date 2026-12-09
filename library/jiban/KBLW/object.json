@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Kanban_DIP_Setting_MainView",
-          "file": "Kanban_DIP_Setting_MainView.sql"
+          "name": "Kanban_DIP_Setting_MainView"
         },
         {
           "role": "TreeView",
-          "name": "Kanban_DIP_Setting_TreeView",
-          "file": "Kanban_DIP_Setting_TreeView.sql"
+          "name": "Kanban_DIP_Setting_TreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanBanItem_DIP_Setting_MainView",
-          "file": "KanBanItem_DIP_Setting_MainView.sql"
+          "name": "KanBanItem_DIP_Setting_MainView"
         },
         {
           "role": "TreeView",
-          "name": "KanBanItem_DIP_Setting_TreeView",
-          "file": "KanBanItem_DIP_Setting_TreeView.sql"
+          "name": "KanBanItem_DIP_Setting_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanBanItem_DIP_Setting_SaveData",
-          "file": "KanBanItem_DIP_Setting_SaveData.sql"
+          "name": "KanBanItem_DIP_Setting_SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanBanItem_DIP_Setting_DeleteData",
-          "file": "KanBanItem_DIP_Setting_DeleteData.sql"
+          "name": "KanBanItem_DIP_Setting_DeleteData"
         }
       ],
       "pulled": {}

@@ -4211,7 +4211,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4369,7 +4368,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ConsecutiveNumbersCollect.sql",
                   "missing": false
                 },
                 {
@@ -4527,7 +4525,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ConsecutiveNumbersCollectShow.sql",
                   "missing": false
                 },
                 {
@@ -4685,7 +4682,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ConsecutiveNumbersScanPersonInfo.sql",
                   "missing": false
                 }
               ]

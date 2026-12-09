@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTLineEquipmentMainView",
-          "file": "SMTLineEquipmentMainView.sql"
+          "name": "SMTLineEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTLineEquipmentTreeView",
-          "file": "SMTLineEquipmentTreeView.sql"
+          "name": "SMTLineEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTLineEquipmentSaveData",
-          "file": "SMTLineEquipmentSaveData.sql"
+          "name": "SMTLineEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTLineEquipmentDeleteData",
-          "file": "SMTLineEquipmentDeleteData.sql"
+          "name": "SMTLineEquipmentDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AIWorkshopEquipmentMainView",
-          "file": "AIWorkshopEquipmentMainView.sql"
+          "name": "AIWorkshopEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "AIWorkshopEquipmentTreeView",
-          "file": "AIWorkshopEquipmentTreeView.sql"
+          "name": "AIWorkshopEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AIWorkshopEquipmentSaveData",
-          "file": "AIWorkshopEquipmentSaveData.sql"
+          "name": "AIWorkshopEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AIWorkshopEquipmentDeleteData",
-          "file": "AIWorkshopEquipmentDeleteData.sql"
+          "name": "AIWorkshopEquipmentDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTOutsideEquipmentMainView",
-          "file": "SMTOutsideEquipmentMainView.sql"
+          "name": "SMTOutsideEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTOutsideEquipmentTreeView",
-          "file": "SMTOutsideEquipmentTreeView.sql"
+          "name": "SMTOutsideEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTOutsideEquipmentSaveData",
-          "file": "SMTOutsideEquipmentSaveData.sql"
+          "name": "SMTOutsideEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTOutsideEquipmentDeleteData",
-          "file": "SMTOutsideEquipmentDeleteData.sql"
+          "name": "SMTOutsideEquipmentDeleteData"
         }
       ],
       "pulled": {}

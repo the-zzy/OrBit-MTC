@@ -89,7 +89,7 @@ const objectIndex = computed(() => objects.value.map((item) => ({
 const dataProcedures = computed(() => {
   const procedures = activeObject.value?.procedures || []
   return PROCEDURE_ROLES.map((role) => {
-    return procedures.find((proc) => proc.role === role) || { role, name: role, file: '', sql: '' }
+    return procedures.find((proc) => proc.role === role) || { role, name: role, sql: '' }
   })
 })
 const activeDataProcedure = computed(() => {
@@ -236,7 +236,6 @@ const valueLists = computed(() => {
     const entry = storedByName.get(key) || {}
     return {
       name,
-      file: entry.file || `${name}.sql`,
       sql: entry.sql || '',
       missing: !!entry.missing,
       fields: fieldsByName.get(key) || [],
@@ -579,7 +578,7 @@ defineExpose({ getActiveSql, getName })
               <SqlView
                 v-if="activeDataProcedure && activeDataProcedure.sql"
                 :key="activeDataProcedure.role"
-                :name="activeDataProcedure.file"
+                :name="activeDataProcedure.name"
                 :code="activeDataProcedure.sql"
                 :source="functionDoc.source"
               />
@@ -788,7 +787,7 @@ defineExpose({ getActiveSql, getName })
             </section>
             <div class="divider" role="separator" aria-orientation="vertical" @pointerdown="startListResize" @pointermove="moveListResize" @pointerup="endListResize" @pointercancel="endListResize"></div>
             <section class="value-list-code">
-              <SqlView v-if="activeValueList && activeValueList.sql" :key="activeValueList.name" :name="activeValueList.file" :code="activeValueList.sql" :source="functionDoc.source" />
+              <SqlView v-if="activeValueList && activeValueList.sql" :key="activeValueList.name" :name="activeValueList.name" :code="activeValueList.sql" :source="functionDoc.source" />
               <p v-else-if="activeValueList && activeValueList.missing" class="empty">库里没有 {{ activeValueList.name }} 这个过程。</p>
               <p v-else-if="activeValueList" class="empty">还没拉取 {{ activeValueList.name }}，点右上角「拉取当前页」。</p>
               <p v-else class="empty">还没有值列表过程。</p>
@@ -823,7 +822,7 @@ defineExpose({ getActiveSql, getName })
             </section>
             <div class="divider" role="separator" aria-orientation="vertical" @pointerdown="startListResize" @pointermove="moveListResize" @pointerup="endListResize" @pointercancel="endListResize"></div>
             <section class="value-list-code">
-              <SqlView v-if="activeMethod && activeMethod.definition" :key="activeMethod.id" :name="activeMethod.file || activeMethod.sql" :code="activeMethod.definition" :source="functionDoc.source" />
+              <SqlView v-if="activeMethod && activeMethod.definition" :key="activeMethod.id" :name="activeMethod.sql" :code="activeMethod.definition" :source="functionDoc.source" />
               <p v-else-if="activeMethod && activeMethod.sql" class="empty">还没拉取 {{ activeMethod.sql }}，点右上角「拉取当前页」。</p>
               <p v-else-if="activeMethod" class="empty">这个方法没有配置存储过程。</p>
               <p v-else class="empty">还没有元对象方法。</p>

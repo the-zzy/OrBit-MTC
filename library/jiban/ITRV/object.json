@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectTemplateMainView",
-          "file": "InspectTemplateMainView.sql"
+          "name": "InspectTemplateMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectTemplateTreeView",
-          "file": "InspectTemplateTreeView.sql"
+          "name": "InspectTemplateTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectTemplateSaveData",
-          "file": "InspectTemplateSaveData.sql"
+          "name": "InspectTemplateSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectTemplateDeleteData",
-          "file": "InspectTemplateDeleteData.sql"
+          "name": "InspectTemplateDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectTemplateItemMainView",
-          "file": "InspectTemplateItemMainView.sql"
+          "name": "InspectTemplateItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectTemplateItemTreeView",
-          "file": "InspectTemplateItemTreeView.sql"
+          "name": "InspectTemplateItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectTemplateItemSaveData",
-          "file": "InspectTemplateItemSaveData.sql"
+          "name": "InspectTemplateItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectTemplateItemDeleteData",
-          "file": "InspectTemplateItemDeleteData.sql"
+          "name": "InspectTemplateItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectTemplateReviewerMainView",
-          "file": "InspectTemplateReviewerMainView.sql"
+          "name": "InspectTemplateReviewerMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectTemplateReviewerTreeView",
-          "file": "InspectTemplateReviewerTreeView.sql"
+          "name": "InspectTemplateReviewerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectTemplateReviewerSaveData",
-          "file": "InspectTemplateReviewerSaveData.sql"
+          "name": "InspectTemplateReviewerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectTemplateReviewerDeleteData",
-          "file": "InspectTemplateReviewerDeleteData.sql"
+          "name": "InspectTemplateReviewerDeleteData"
         }
       ],
       "pulled": {}

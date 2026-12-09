@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ExcelObjectMainView",
-          "file": "ExcelObjectMainView.sql"
+          "name": "ExcelObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "ExcelObjectTreeView",
-          "file": "ExcelObjectTreeView.sql"
+          "name": "ExcelObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ExcelObjectSaveData",
-          "file": "ExcelObjectSaveData.sql"
+          "name": "ExcelObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ExcelObjectDeleteData",
-          "file": "ExcelObjectDeleteData.sql"
+          "name": "ExcelObjectDeleteData"
         }
       ],
       "pulled": {}

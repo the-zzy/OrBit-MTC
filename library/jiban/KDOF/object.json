@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDOrderInfoMainView",
-          "file": "KDOrderInfoMainView.sql"
+          "name": "KDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDOrderInfoTreeView",
-          "file": "KDOrderInfoTreeView.sql"
+          "name": "KDOrderInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDOrderInfoSaveData",
-          "file": "KDOrderInfoSaveData.sql"
+          "name": "KDOrderInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDOrderInfoDeleteData",
-          "file": "KDOrderInfoDeleteData.sql"
+          "name": "KDOrderInfoDeleteData"
         }
       ],
       "pulled": {}

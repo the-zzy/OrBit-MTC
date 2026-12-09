@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RMNumberMainView",
-          "file": "RMNumberMainView.sql"
+          "name": "RMNumberMainView"
         },
         {
           "role": "TreeView",
-          "name": "RMNumberTreeView",
-          "file": "RMNumberTreeView.sql"
+          "name": "RMNumberTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RMNumberSaveData",
-          "file": "RMNumberSaveData.sql"
+          "name": "RMNumberSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RMNumberDeleteData",
-          "file": "RMNumberDeleteData.sql"
+          "name": "RMNumberDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RMNumberItemMainView",
-          "file": "RMNumberItemMainView.sql"
+          "name": "RMNumberItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "RMNumberItemTreeView",
-          "file": "RMNumberItemTreeView.sql"
+          "name": "RMNumberItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RMNumberItemSaveData",
-          "file": "RMNumberItemSaveData.sql"
+          "name": "RMNumberItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RMNumberItemDeleteData",
-          "file": "RMNumberItemDeleteData.sql"
+          "name": "RMNumberItemDeleteData"
         }
       ],
       "pulled": {}

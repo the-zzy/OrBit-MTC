@@ -3855,7 +3855,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CommodityInspectionTestDGY.sql",
                   "missing": false
                 },
                 {
@@ -4022,7 +4021,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CommodityInspectionTestDGY.sql",
                   "missing": false
                 },
                 {
@@ -4189,7 +4187,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CommodityInspectionTestDGY.sql",
                   "missing": false
                 },
                 {
@@ -4356,7 +4353,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CommodityInspectionTestDGY.sql",
                   "missing": false
                 }
               ]
@@ -4367,7 +4363,6 @@
       "valueLists": [
         {
           "name": "CommodityConfigureAdOpOptionsName_ViewListEx",
-          "file": "CommodityConfigureAdOpOptionsName_ViewListEx.sql",
           "missing": false
         }
       ]

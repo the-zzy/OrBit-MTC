@@ -132,8 +132,7 @@
                       "name": "CreateTime",
                       "text": "创建时间"
                     }
-                  ],
-                  "file": "Query_CleanroomEnvironmentDoMethod.sql"
+                  ]
                 }
               ]
             }

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IsolationItemMainView",
-          "file": "IsolationItemMainView.sql"
+          "name": "IsolationItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "IsolationItemTreeView",
-          "file": "IsolationItemTreeView.sql"
+          "name": "IsolationItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IsolationItemSaveData",
-          "file": "IsolationItemSaveData.sql"
+          "name": "IsolationItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IsolationItemDeleteData",
-          "file": "IsolationItemDeleteData.sql"
+          "name": "IsolationItemDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IsolationItemMainView",
-          "file": "IsolationItemMainView.sql"
+          "name": "IsolationItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "IsolationItemLotTreeView",
-          "file": "IsolationItemLotTreeView.sql"
+          "name": "IsolationItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IsolationItemSaveData",
-          "file": "IsolationItemSaveData.sql"
+          "name": "IsolationItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IsolationItemDeleteData",
-          "file": "IsolationItemDeleteData.sql"
+          "name": "IsolationItemDeleteData"
         }
       ],
       "pulled": {}

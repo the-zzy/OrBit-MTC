@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotEmptyApplyMainView",
-          "file": "LotEmptyApplyMainView.sql"
+          "name": "LotEmptyApplyMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotEmptyApplyTreeView",
-          "file": "LotEmptyApplyTreeView.sql"
+          "name": "LotEmptyApplyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LotEmptyApplySaveData",
-          "file": "LotEmptyApplySaveData.sql"
+          "name": "LotEmptyApplySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LotEmptyApplyDeleteData",
-          "file": "LotEmptyApplyDeleteData.sql"
+          "name": "LotEmptyApplyDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotEmptyMainView",
-          "file": "LotEmptyMainView.sql"
+          "name": "LotEmptyMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotEmptyTreeView",
-          "file": "LotEmptyTreeView.sql"
+          "name": "LotEmptyTreeView"
         }
       ],
       "pulled": {}

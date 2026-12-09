@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QuestionDCMainView",
-          "file": "QuestionDCMainView.sql"
+          "name": "QuestionDCMainView"
         },
         {
           "role": "TreeView",
-          "name": "QuestionDCTreeView",
-          "file": "QuestionDCTreeView.sql"
+          "name": "QuestionDCTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QuestionDCSaveData",
-          "file": "QuestionDCSaveData.sql"
+          "name": "QuestionDCSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QuestionDCDeleteData",
-          "file": "QuestionDCDeleteData.sql"
+          "name": "QuestionDCDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OffLinePrintManageMainView",
-          "file": "OffLinePrintManageMainView.sql"
+          "name": "OffLinePrintManageMainView"
         },
         {
           "role": "TreeView",
-          "name": "OffLinePrintManageTreeView",
-          "file": "OffLinePrintManageTreeView.sql"
+          "name": "OffLinePrintManageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OffLinePrintManageSaveData",
-          "file": "OffLinePrintManageSaveData.sql"
+          "name": "OffLinePrintManageSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OffLinePrintManageDeleteData",
-          "file": "OffLinePrintManageDeleteData.sql"
+          "name": "OffLinePrintManageDeleteData"
         }
       ],
       "pulled": {}

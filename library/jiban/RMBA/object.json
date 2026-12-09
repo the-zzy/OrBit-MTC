@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RawMaterialBomAlertMainView",
-          "file": "RawMaterialBomAlertMainView.sql"
+          "name": "RawMaterialBomAlertMainView"
         },
         {
           "role": "TreeView",
-          "name": "RawMaterialBomAlertTreeView",
-          "file": "RawMaterialBomAlertTreeView.sql"
+          "name": "RawMaterialBomAlertTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RawMaterialBomAlertSaveData",
-          "file": "RawMaterialBomAlertSaveData.sql"
+          "name": "RawMaterialBomAlertSaveData"
         }
       ],
       "pulled": {}

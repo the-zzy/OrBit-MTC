@@ -111,23 +111,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkflowMainView",
-          "file": "WorkflowMainView.sql"
+          "name": "WorkflowMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkflowRootTreeView",
-          "file": "WorkflowRootTreeView.sql"
+          "name": "WorkflowRootTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkflowSaveData",
-          "file": "WorkflowSaveData.sql"
+          "name": "WorkflowSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkflowDeleteData",
-          "file": "WorkflowDeleteData.sql"
+          "name": "WorkflowDeleteData"
         }
       ],
       "pulled": {

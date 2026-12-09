@@ -33,9 +33,9 @@ def source_file(path: str) -> Path:
         raise ValueError("SQL 路径必须在当前仓库内")
     parts = file.relative_to(ROOT).parts
     if len(parts) != 4 or parts[0] != "library" or file.suffix.lower() != ".sql":
-        raise ValueError("使用 library/库/功能/过程名.sql 或对应的仓库内绝对路径")
+        raise ValueError("使用 library/库/_procedures/过程名.sql 或对应的仓库内绝对路径")
     if file.resolve() != file or not file.parent.is_dir():
-        raise ValueError("功能目录必须已存在，且路径不能指向其他位置")
+        raise ValueError("存储过程目录必须已存在，且路径不能指向其他位置")
     return file
 
 
@@ -53,7 +53,7 @@ def procedure_name(sql: str, file: Path, *, creating: bool = False) -> str:
 
 @server.tool()
 def edit_procedure_source(path: str, old_text: str, new_text: str, apply: bool = False) -> dict:
-    """Replace one exact, unique block in library/plant/feature/name.sql. Preview the diff by default; apply=true edits the same source file. Does not deploy SQL."""
+    """Replace one exact, unique block in library/plant/_procedures/name.sql. Preview the diff by default; apply=true edits the same source file. Does not deploy SQL."""
     file = source_file(path)
     raw = file.read_bytes()
     sql = raw.decode("utf-8-sig")
@@ -85,7 +85,7 @@ def edit_procedure_source(path: str, old_text: str, new_text: str, apply: bool =
 
 @server.tool()
 def add_procedure_source(path: str, sql: str, apply: bool = False) -> dict:
-    """Preview or add a procedure's source file in library/plant/feature/. Use CREATE or CREATE OR ALTER. apply=true saves it; never deploys or overwrites existing source."""
+    """Preview or add a procedure's source file in library/plant/_procedures/. Use CREATE or CREATE OR ALTER. apply=true saves it; never deploys or overwrites existing source."""
     file = source_file(path)
     name = procedure_name(sql, file, creating=True)
     for candidate in file.parent.parent.glob("*/*.sql"):

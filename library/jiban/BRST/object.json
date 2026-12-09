@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnSetMainView",
-          "file": "BurnSetMainView.sql"
+          "name": "BurnSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnSetTreeView",
-          "file": "BurnSetTreeView.sql"
+          "name": "BurnSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnSetSaveData",
-          "file": "BurnSetSaveData.sql"
+          "name": "BurnSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnSetDeleteData",
-          "file": "BurnSetDeleteData.sql"
+          "name": "BurnSetDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnSetItemMainView",
-          "file": "BurnSetItemMainView.sql"
+          "name": "BurnSetItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnSetItemTreeView",
-          "file": "BurnSetItemTreeView.sql"
+          "name": "BurnSetItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnSetItemSaveData",
-          "file": "BurnSetItemSaveData.sql"
+          "name": "BurnSetItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnSetItemDeleteData",
-          "file": "BurnSetItemDeleteData.sql"
+          "name": "BurnSetItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnSetNGItemMainView",
-          "file": "BurnSetNGItemMainView.sql"
+          "name": "BurnSetNGItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnSetNGItemTreeView",
-          "file": "BurnSetNGItemTreeView.sql"
+          "name": "BurnSetNGItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnSetNGItemSaveData",
-          "file": "BurnSetNGItemSaveData.sql"
+          "name": "BurnSetNGItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnSetNGItemDeleteData",
-          "file": "BurnSetNGItemDeleteData.sql"
+          "name": "BurnSetNGItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnSetItemMoMainView",
-          "file": "BurnSetItemMoMainView.sql"
+          "name": "BurnSetItemMoMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnSetItemMoTreeView",
-          "file": "BurnSetItemMoTreeView.sql"
+          "name": "BurnSetItemMoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnSetItemMoSaveData",
-          "file": "BurnSetItemMoSaveData.sql"
+          "name": "BurnSetItemMoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnSetItemMoDeleteData",
-          "file": "BurnSetItemMoDeleteData.sql"
+          "name": "BurnSetItemMoDeleteData"
         }
       ],
       "pulled": {}

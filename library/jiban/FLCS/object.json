@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeFLDCSSendEmailMainView",
-          "file": "UserCodeFLDCSSendEmailMainView.sql"
+          "name": "UserCodeFLDCSSendEmailMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserCodeFLDCSSendEmailTreeView",
-          "file": "UserCodeFLDCSSendEmailTreeView.sql"
+          "name": "UserCodeFLDCSSendEmailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeFLDCSSendEmailSaveData",
-          "file": "UserCodeFLDCSSendEmailSaveData.sql"
+          "name": "UserCodeFLDCSSendEmailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeDeleteData",
-          "file": "UserCodeDeleteData.sql"
+          "name": "UserCodeDeleteData"
         }
       ],
       "pulled": {}

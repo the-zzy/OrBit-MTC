@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestBoardMonitorMainView",
-          "file": "TestBoardMonitorMainView.sql"
+          "name": "TestBoardMonitorMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestBoardMonitorTreeView",
-          "file": "TestBoardMonitorTreeView.sql"
+          "name": "TestBoardMonitorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestBoardMonitorSaveData",
-          "file": "TestBoardMonitorSaveData.sql"
+          "name": "TestBoardMonitorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestBoardMonitorDeleteData",
-          "file": "TestBoardMonitorDeleteData.sql"
+          "name": "TestBoardMonitorDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestBoardMonitorItemMainView",
-          "file": "TestBoardMonitorItemMainView.sql"
+          "name": "TestBoardMonitorItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestBoardMonitorItemTreeView",
-          "file": "TestBoardMonitorItemTreeView.sql"
+          "name": "TestBoardMonitorItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestBoardMonitorItemSaveData",
-          "file": "TestBoardMonitorItemSaveData.sql"
+          "name": "TestBoardMonitorItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestBoardMonitorItemDeleteData",
-          "file": "TestBoardMonitorItemDeleteData.sql"
+          "name": "TestBoardMonitorItemDeleteData"
         }
       ],
       "pulled": {}

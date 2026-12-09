@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentUpkeepMainView",
-          "file": "EquipmentUpkeepMainView.sql"
+          "name": "EquipmentUpkeepMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentUpkeepTreeView",
-          "file": "EquipmentUpkeepTreeView.sql"
+          "name": "EquipmentUpkeepTreeView"
         }
       ],
       "pulled": {}

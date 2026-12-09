@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SampleSigningRecordsMainView",
-          "file": "SampleSigningRecordsMainView.sql"
+          "name": "SampleSigningRecordsMainView"
         },
         {
           "role": "TreeView",
-          "name": "SampleSigningRecordsTreeView",
-          "file": "SampleSigningRecordsTreeView.sql"
+          "name": "SampleSigningRecordsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SampleSigningRecordsSaveData",
-          "file": "SampleSigningRecordsSaveData.sql"
+          "name": "SampleSigningRecordsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SampleSigningRecordsDeleteData",
-          "file": "SampleSigningRecordsDeleteData.sql"
+          "name": "SampleSigningRecordsDeleteData"
         }
       ],
       "pulled": {}

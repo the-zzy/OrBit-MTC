@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESDeliveryOrderMainView",
-          "file": "MESDeliveryOrderMainView.sql"
+          "name": "MESDeliveryOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "MESDeliveryOrderTreeView",
-          "file": "MESDeliveryOrderTreeView.sql"
+          "name": "MESDeliveryOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MESDeliveryOrderSaveData",
-          "file": "MESDeliveryOrderSaveData.sql"
+          "name": "MESDeliveryOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MESDeliveryOrderDeleteData",
-          "file": "MESDeliveryOrderDeleteData.sql"
+          "name": "MESDeliveryOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryOrderItemMainView",
-          "file": "DeliveryOrderItemMainView.sql"
+          "name": "DeliveryOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemTreeView",
-          "file": "DeliveryOrderItemTreeView.sql"
+          "name": "DeliveryOrderItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,8 +76,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemLotTreeView",
-          "file": "DeliveryOrderItemLotTreeView.sql"
+          "name": "DeliveryOrderItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -102,23 +95,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryCheckMainView",
-          "file": "DeliveryCheckMainView.sql"
+          "name": "DeliveryCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryCheckTreeView",
-          "file": "DeliveryCheckTreeView.sql"
+          "name": "DeliveryCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DeliveryCheckSaveData",
-          "file": "DeliveryCheckSaveData.sql"
+          "name": "DeliveryCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DeliveryCheckDeleteData",
-          "file": "DeliveryCheckDeleteData.sql"
+          "name": "DeliveryCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -137,23 +126,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryAdditionInfoMainView",
-          "file": "DeliveryAdditionInfoMainView.sql"
+          "name": "DeliveryAdditionInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryAdditionInfoTreeView",
-          "file": "DeliveryAdditionInfoTreeView.sql"
+          "name": "DeliveryAdditionInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DeliveryAdditionInfoSaveData",
-          "file": "DeliveryAdditionInfoSaveData.sql"
+          "name": "DeliveryAdditionInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DeliveryAdditionInfoDeleteData",
-          "file": "DeliveryAdditionInfoDeleteData.sql"
+          "name": "DeliveryAdditionInfoDeleteData"
         }
       ],
       "pulled": {}

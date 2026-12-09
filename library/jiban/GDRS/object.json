@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbroadPresetMainView",
-          "file": "AbroadPresetMainView.sql"
+          "name": "AbroadPresetMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbroadPresetTreeView",
-          "file": "AbroadPresetTreeView.sql"
+          "name": "AbroadPresetTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GoodsRuleMainView",
-          "file": "GoodsRuleMainView.sql"
+          "name": "GoodsRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "GoodsRuleTreeView",
-          "file": "GoodsRuleTreeView.sql"
+          "name": "GoodsRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GoodsRuleSaveData",
-          "file": "GoodsRuleSaveData.sql"
+          "name": "GoodsRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GoodsRuleDeleteData",
-          "file": "GoodsRuleDeleteData.sql"
+          "name": "GoodsRuleDeleteData"
         }
       ],
       "pulled": {}
@@ -82,8 +76,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "GoodsStockTreeView",
-          "file": "GoodsStockTreeView.sql"
+          "name": "GoodsStockTreeView"
         }
       ],
       "pulled": {}
@@ -102,8 +95,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "GoodsMoveRecordTreeView",
-          "file": "GoodsMoveRecordTreeView.sql"
+          "name": "GoodsMoveRecordTreeView"
         }
       ],
       "pulled": {}

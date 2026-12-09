@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNSOPOContrastMainView",
-          "file": "VNSOPOContrastMainView.sql"
+          "name": "VNSOPOContrastMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNSOPOContrastTreeView",
-          "file": "VNSOPOContrastTreeView.sql"
+          "name": "VNSOPOContrastTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNSOPOContrastSaveData",
-          "file": "VNSOPOContrastSaveData.sql"
+          "name": "VNSOPOContrastSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNSOPOContrastDeleteData",
-          "file": "VNSOPOContrastDeleteData.sql"
+          "name": "VNSOPOContrastDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductBarcodeMainView",
-          "file": "ProductBarcodeMainView.sql"
+          "name": "ProductBarcodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBarcodeTreeView",
-          "file": "ProductBarcodeTreeView.sql"
+          "name": "ProductBarcodeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductBarcodeSaveData",
-          "file": "ProductBarcodeSaveData.sql"
+          "name": "ProductBarcodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductBarcodeDeleteData",
-          "file": "ProductBarcodeDeleteData.sql"
+          "name": "ProductBarcodeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductBarcodeDCMainView",
-          "file": "ProductBarcodeDCMainView.sql"
+          "name": "ProductBarcodeDCMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBarcodeDCTreeView",
-          "file": "ProductBarcodeDCTreeView.sql"
+          "name": "ProductBarcodeDCTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductBarcodeDCSaveData",
-          "file": "ProductBarcodeDCSaveData.sql"
+          "name": "ProductBarcodeDCSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductBarcodeDCDeleteData",
-          "file": "ProductBarcodeDCDeleteData.sql"
+          "name": "ProductBarcodeDCDeleteData"
         }
       ],
       "pulled": {}

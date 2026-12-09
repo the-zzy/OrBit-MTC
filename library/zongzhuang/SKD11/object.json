@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOrderInfoMainView",
-          "file": "SKDOrderInfoMainView.sql"
+          "name": "SKDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOrderInfoTreeView",
-          "file": "SKDOrderInfoTreeView.sql"
+          "name": "SKDOrderInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDOrderInfoSaveData",
-          "file": "SKDOrderInfoSaveData.sql"
+          "name": "SKDOrderInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDOrderInfoDeleteData",
-          "file": "SKDOrderInfoDeleteData.sql"
+          "name": "SKDOrderInfoDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOrderItemMainView",
-          "file": "SKDOrderItemMainView.sql"
+          "name": "SKDOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOrderItemTreeView",
-          "file": "SKDOrderItemTreeView.sql"
+          "name": "SKDOrderItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDOrderItemSaveData",
-          "file": "SKDOrderItemSaveData.sql"
+          "name": "SKDOrderItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDOrderItemDeleteData",
-          "file": "SKDOrderItemDeleteData.sql"
+          "name": "SKDOrderItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOCompareMainView",
-          "file": "MOCompareMainView.sql"
+          "name": "MOCompareMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOCompareTreeView",
-          "file": "MOCompareTreeView.sql"
+          "name": "MOCompareTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOCompareSaveData",
-          "file": "MOCompareSaveData.sql"
+          "name": "MOCompareSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOCompareDeleteData",
-          "file": "MOCompareDeleteData.sql"
+          "name": "MOCompareDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDBOMItemMainView",
-          "file": "SKDBOMItemMainView.sql"
+          "name": "SKDBOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDBOMItemComparisonOrderTreeView",
-          "file": "SKDBOMItemComparisonOrderTreeView.sql"
+          "name": "SKDBOMItemComparisonOrderTreeView"
         }
       ],
       "pulled": {}
@@ -152,13 +138,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOrderBoxInfoMainView",
-          "file": "SKDOrderBoxInfoMainView.sql"
+          "name": "SKDOrderBoxInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOrderBoxInfoTreeView",
-          "file": "SKDOrderBoxInfoTreeView.sql"
+          "name": "SKDOrderBoxInfoTreeView"
         }
       ],
       "pulled": {}
@@ -177,13 +161,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOrderBoxInfoItemMainView",
-          "file": "SKDOrderBoxInfoItemMainView.sql"
+          "name": "SKDOrderBoxInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOrderBoxInfoItemTreeView",
-          "file": "SKDOrderBoxInfoItemTreeView.sql"
+          "name": "SKDOrderBoxInfoItemTreeView"
         }
       ],
       "pulled": {}
@@ -202,13 +184,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDPalletInfoMainView",
-          "file": "SKDPalletInfoMainView.sql"
+          "name": "SKDPalletInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDPalletInfoTreeView",
-          "file": "SKDPalletInfoTreeView.sql"
+          "name": "SKDPalletInfoTreeView"
         }
       ],
       "pulled": {}
@@ -227,23 +207,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDModuleOrderMainView",
-          "file": "SKDModuleOrderMainView.sql"
+          "name": "SKDModuleOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDModuleOrderTreeView",
-          "file": "SKDModuleOrderTreeView.sql"
+          "name": "SKDModuleOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDModuleOrderSaveData",
-          "file": "SKDModuleOrderSaveData.sql"
+          "name": "SKDModuleOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDModuleOrderDeleteData",
-          "file": "SKDModuleOrderDeleteData.sql"
+          "name": "SKDModuleOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -262,23 +238,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDPackingListVerifyMainView",
-          "file": "SKDPackingListVerifyMainView.sql"
+          "name": "SKDPackingListVerifyMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDPackingListVerifyTreeView",
-          "file": "SKDPackingListVerifyTreeView.sql"
+          "name": "SKDPackingListVerifyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDPackingListVerifySaveData",
-          "file": "SKDPackingListVerifySaveData.sql"
+          "name": "SKDPackingListVerifySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDPackingListVerifyDeleteData",
-          "file": "SKDPackingListVerifyDeleteData.sql"
+          "name": "SKDPackingListVerifyDeleteData"
         }
       ],
       "pulled": {}

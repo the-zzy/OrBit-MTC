@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TMSLogisticsPlanningOrderMainView",
-          "file": "TMSLogisticsPlanningOrderMainView.sql"
+          "name": "TMSLogisticsPlanningOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "TMSLogisticsPlanningOrderTreeView",
-          "file": "TMSLogisticsPlanningOrderTreeView.sql"
+          "name": "TMSLogisticsPlanningOrderTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TMSLogisticsPlanningOrderItemMainView",
-          "file": "TMSLogisticsPlanningOrderItemMainView.sql"
+          "name": "TMSLogisticsPlanningOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TMSLogisticsPlanningOrderItemTreeView",
-          "file": "TMSLogisticsPlanningOrderItemTreeView.sql"
+          "name": "TMSLogisticsPlanningOrderItemTreeView"
         }
       ],
       "pulled": {}

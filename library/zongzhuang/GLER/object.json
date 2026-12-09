@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageLedgerMainView",
-          "file": "GageLedgerMainView.sql"
+          "name": "GageLedgerMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageLedgerTreeView",
-          "file": "GageLedgerTreeView.sql"
+          "name": "GageLedgerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageLedgerSaveData",
-          "file": "GageLedgerSaveData.sql"
+          "name": "GageLedgerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageLedgerDeleteData",
-          "file": "GageLedgerDeleteData.sql"
+          "name": "GageLedgerDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageCertificateMainView",
-          "file": "GageCertificateMainView.sql"
+          "name": "GageCertificateMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageCertificateTreeView",
-          "file": "GageCertificateTreeView.sql"
+          "name": "GageCertificateTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageCertificateSaveData",
-          "file": "GageCertificateSaveData.sql"
+          "name": "GageCertificateSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageCertificateDeleteData",
-          "file": "GageCertificateDeleteData.sql"
+          "name": "GageCertificateDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageLentReturnHistoryMainView",
-          "file": "GageLentReturnHistoryMainView.sql"
+          "name": "GageLentReturnHistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageLentReturnHistoryTreeView",
-          "file": "GageLentReturnHistoryTreeView.sql"
+          "name": "GageLentReturnHistoryTreeView"
         }
       ],
       "pulled": {}

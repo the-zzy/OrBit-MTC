@@ -162,8 +162,7 @@
                   "mainViewParameter": "SoName,MoName,PrdName,LotSN,BurnNO,StartDate,EndDate",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "BurningVehicleInfoQueryDoMethod.sql"
+                  "columns": []
                 }
               ]
             }

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProMaterialMasterMainView",
-          "file": "ProMaterialMasterMainView.sql"
+          "name": "ProMaterialMasterMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProMaterialMasterTreeView",
-          "file": "ProMaterialMasterTreeView.sql"
+          "name": "ProMaterialMasterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProMaterialMasterSaveData",
-          "file": "ProMaterialMasterSaveData.sql"
+          "name": "ProMaterialMasterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProMaterialMasterDeleteData",
-          "file": "ProMaterialMasterDeleteData.sql"
+          "name": "ProMaterialMasterDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProMaterialMasterItemMainView",
-          "file": "ProMaterialMasterItemMainView.sql"
+          "name": "ProMaterialMasterItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProMaterialMasterItemTreeView",
-          "file": "ProMaterialMasterItemTreeView.sql"
+          "name": "ProMaterialMasterItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProMaterialMasterItemSaveData",
-          "file": "ProMaterialMasterItemSaveData.sql"
+          "name": "ProMaterialMasterItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProMaterialMasterDeleteData",
-          "file": "ProMaterialMasterDeleteData.sql"
+          "name": "ProMaterialMasterDeleteData"
         }
       ],
       "pulled": {}

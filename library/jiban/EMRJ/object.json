@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMRProjectMainView",
-          "file": "EMRProjectMainView.sql"
+          "name": "EMRProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMRProjectTreeView",
-          "file": "EMRProjectTreeView.sql"
+          "name": "EMRProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EMRProjectSaveData",
-          "file": "EMRProjectSaveData.sql"
+          "name": "EMRProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EMRProjectDeleteData",
-          "file": "EMRProjectDeleteData.sql"
+          "name": "EMRProjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMRProjectItemMainView",
-          "file": "EMRProjectItemMainView.sql"
+          "name": "EMRProjectItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMRProjectItemTreeView",
-          "file": "EMRProjectItemTreeView.sql"
+          "name": "EMRProjectItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EMRProjectItemSaveData",
-          "file": "EMRProjectItemSaveData.sql"
+          "name": "EMRProjectItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EMRProjectItemDeleteData",
-          "file": "EMRProjectItemDeleteData.sql"
+          "name": "EMRProjectItemDeleteData"
         }
       ],
       "pulled": {}

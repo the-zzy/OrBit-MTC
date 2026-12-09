@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShipmentSchedulingMainView",
-          "file": "ShipmentSchedulingMainView.sql"
+          "name": "ShipmentSchedulingMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShipmentSchedulingTreeView",
-          "file": "ShipmentSchedulingTreeView.sql"
+          "name": "ShipmentSchedulingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShipmentSchedulingSaveData",
-          "file": "ShipmentSchedulingSaveData.sql"
+          "name": "ShipmentSchedulingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShipmentSchedulingDeleteData",
-          "file": "ShipmentSchedulingDeleteData.sql"
+          "name": "ShipmentSchedulingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ShipmentSchedulingItemSTDTreeView",
-          "file": "ShipmentSchedulingItemSTDTreeView.sql"
+          "name": "ShipmentSchedulingItemSTDTreeView"
         }
       ],
       "pulled": {}

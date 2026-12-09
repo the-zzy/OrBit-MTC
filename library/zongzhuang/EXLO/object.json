@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ExceptionLotMainView",
-          "file": "ExceptionLotMainView.sql"
+          "name": "ExceptionLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ExceptionLotTreeView",
-          "file": "ExceptionLotTreeView.sql"
+          "name": "ExceptionLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ExceptionLotSaveData",
-          "file": "ExceptionLotSaveData.sql"
+          "name": "ExceptionLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ExceptionLotDeleteData",
-          "file": "ExceptionLotDeleteData.sql"
+          "name": "ExceptionLotDeleteData"
         }
       ],
       "pulled": {}

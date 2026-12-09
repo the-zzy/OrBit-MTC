@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectBillMainView",
-          "file": "InspectBillMainView.sql"
+          "name": "InspectBillMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectBillTreeView",
-          "file": "InspectBillTreeView.sql"
+          "name": "InspectBillTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectBillSaveData",
-          "file": "InspectBillSaveData.sql"
+          "name": "InspectBillSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InspectBillDeleteData",
-          "file": "InspectBillDeleteData.sql"
+          "name": "InspectBillDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InspectBillItemMainView",
-          "file": "InspectBillItemMainView.sql"
+          "name": "InspectBillItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InspectBillItemTreeView",
-          "file": "InspectBillItemTreeView.sql"
+          "name": "InspectBillItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InspectBillItemSaveData",
-          "file": "InspectBillItemSaveData.sql"
+          "name": "InspectBillItemSaveData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VDItemLotMainView",
-          "file": "VDItemLotMainView.sql"
+          "name": "VDItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "VDItemLotTreeView",
-          "file": "VDItemLotTreeView.sql"
+          "name": "VDItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VDItemLotSaveData",
-          "file": "VDItemLotSaveData.sql"
+          "name": "VDItemLotSaveData"
         }
       ],
       "pulled": {}
@@ -52,8 +49,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "VDItemLotCellTreeView",
-          "file": "VDItemLotCellTreeView.sql"
+          "name": "VDItemLotCellTreeView"
         }
       ],
       "pulled": {}

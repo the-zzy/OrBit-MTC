@@ -124,8 +124,7 @@
                       "name": "装车时间分钟",
                       "text": ""
                     }
-                  ],
-                  "file": "CheQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000000UI",
@@ -177,8 +176,7 @@
                       "name": "装车时间分钟",
                       "text": ""
                     }
-                  ],
-                  "file": "CheQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000000UJ",
@@ -230,8 +228,7 @@
                       "name": "装车时间分钟",
                       "text": ""
                     }
-                  ],
-                  "file": "CheQueryDoMethod.sql"
+                  ]
                 }
               ]
             }

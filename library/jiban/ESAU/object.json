@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ESDEquipmentCheckMainView",
-          "file": "ESDEquipmentCheckMainView.sql"
+          "name": "ESDEquipmentCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "ESDEquipmentCheckTreeView",
-          "file": "ESDEquipmentCheckTreeView.sql"
+          "name": "ESDEquipmentCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ESDEquipmentCheckSaveData",
-          "file": "ESDEquipmentCheckSaveData.sql"
+          "name": "ESDEquipmentCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ESDEquipmentCheckDeleteData",
-          "file": "ESDEquipmentCheckDeleteData.sql"
+          "name": "ESDEquipmentCheckDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "NGGoodsMainView",
-          "file": "NGGoodsMainView.sql"
+          "name": "NGGoodsMainView"
         },
         {
           "role": "TreeView",
-          "name": "NGGoodsTreeView",
-          "file": "NGGoodsTreeView.sql"
+          "name": "NGGoodsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "NGGoodsSaveData",
-          "file": "NGGoodsSaveData.sql"
+          "name": "NGGoodsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "NGGoodsDeleteData",
-          "file": "NGGoodsDeleteData.sql"
+          "name": "NGGoodsDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "NGGoodsLotMainView",
-          "file": "NGGoodsLotMainView.sql"
+          "name": "NGGoodsLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "NGGoodsLotTreeView",
-          "file": "NGGoodsLotTreeView.sql"
+          "name": "NGGoodsLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "NGGoodsLotSaveData",
-          "file": "NGGoodsLotSaveData.sql"
+          "name": "NGGoodsLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "NGGoodsLotDeleteData",
-          "file": "NGGoodsLotDeleteData.sql"
+          "name": "NGGoodsLotDeleteData"
         }
       ],
       "pulled": {}

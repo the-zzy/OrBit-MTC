@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AutoReadingCodeSettingMainView",
-          "file": "AutoReadingCodeSettingMainView.sql"
+          "name": "AutoReadingCodeSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "AutoReadingCodeSettingTreeView",
-          "file": "AutoReadingCodeSettingTreeView.sql"
+          "name": "AutoReadingCodeSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AutoReadingCodeSettingSaveData",
-          "file": "AutoReadingCodeSettingSaveData.sql"
+          "name": "AutoReadingCodeSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AutoReadingCodeSettingDeleteData",
-          "file": "AutoReadingCodeSettingDeleteData.sql"
+          "name": "AutoReadingCodeSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AutoReadingCodeSettingItemMainView",
-          "file": "AutoReadingCodeSettingItemMainView.sql"
+          "name": "AutoReadingCodeSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "AutoReadingCodeSettingItemTreeView",
-          "file": "AutoReadingCodeSettingItemTreeView.sql"
+          "name": "AutoReadingCodeSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AutoReadingCodeSettingItemSaveData",
-          "file": "AutoReadingCodeSettingItemSaveData.sql"
+          "name": "AutoReadingCodeSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AutoReadingCodeSettingItemDeleteData",
-          "file": "AutoReadingCodeSettingItemDeleteData.sql"
+          "name": "AutoReadingCodeSettingItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AutoReadingCodePrdSettingMainView",
-          "file": "AutoReadingCodePrdSettingMainView.sql"
+          "name": "AutoReadingCodePrdSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "AutoReadingCodePrdSettingTreeView",
-          "file": "AutoReadingCodePrdSettingTreeView.sql"
+          "name": "AutoReadingCodePrdSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AutoReadingCodePrdSettingSaveData",
-          "file": "AutoReadingCodePrdSettingSaveData.sql"
+          "name": "AutoReadingCodePrdSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AutoReadingCodePrdSettingDeleteData",
-          "file": "AutoReadingCodePrdSettingDeleteData.sql"
+          "name": "AutoReadingCodePrdSettingDeleteData"
         }
       ],
       "pulled": {}

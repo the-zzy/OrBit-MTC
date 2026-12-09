@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingTVMainView",
-          "file": "OrderFieldSettingTVMainView.sql"
+          "name": "OrderFieldSettingTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingTVTreeView",
-          "file": "OrderFieldSettingTVTreeView.sql"
+          "name": "OrderFieldSettingTVTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotJMBNameSetMainView",
-          "file": "LotJMBNameSetMainView.sql"
+          "name": "LotJMBNameSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotJMBNameSetTreeView",
-          "file": "LotJMBNameSetTreeView.sql"
+          "name": "LotJMBNameSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LotJMBNameSetSaveData",
-          "file": "LotJMBNameSetSaveData.sql"
+          "name": "LotJMBNameSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LotJMBNameSetDeleteData",
-          "file": "LotJMBNameSetDeleteData.sql"
+          "name": "LotJMBNameSetDeleteData"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotPONameSetMainView",
-          "file": "LotPONameSetMainView.sql"
+          "name": "LotPONameSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotPONameSetTreeView",
-          "file": "LotPONameSetTreeView.sql"
+          "name": "LotPONameSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LotPONameSetSaveData",
-          "file": "LotPONameSetSaveData.sql"
+          "name": "LotPONameSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LotPONameSetDeleteData",
-          "file": "LotPONameSetDeleteData.sql"
+          "name": "LotPONameSetDeleteData"
         }
       ],
       "pulled": {}

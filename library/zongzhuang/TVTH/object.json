@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVTestHistoryMainView",
-          "file": "TVTestHistoryMainView.sql"
+          "name": "TVTestHistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVTestHistoryTreeView",
-          "file": "TVTestHistoryTreeView.sql"
+          "name": "TVTestHistoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVTestHistorySaveData",
-          "file": "TVTestHistorySaveData.sql"
+          "name": "TVTestHistorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVTestHistoryDeleteData",
-          "file": "TVTestHistoryDeleteData.sql"
+          "name": "TVTestHistoryDeleteData"
         }
       ],
       "pulled": {}

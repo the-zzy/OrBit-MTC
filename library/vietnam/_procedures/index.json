@@ -1,0 +1,51 @@
+{
+  "plant": "vietnam",
+  "procedures": {
+    "OrderNamePallet_ViewList": {
+      "file": "OrderNamePallet_ViewList.sql",
+      "path": "library/vietnam/_procedures/OrderNamePallet_ViewList.sql",
+      "source": "vietnam-mes-prod",
+      "pulledAt": "2026-12-05T17:40:07+08:00",
+      "sha256": "55ca59b1352aa0854c91b3e3505681dc14178a711fe03d9fb644f9d7967a2119",
+      "size": 880,
+      "usedBy": [
+        "DCPZ"
+      ],
+      "dbCreatedAt": "2017-11-04T08:51:09+08:00",
+      "dbModifiedAt": "2019-12-26T20:53:08+08:00",
+      "liveSha256": "55ca59b1352aa0854c91b3e3505681dc14178a711fe03d9fb644f9d7967a2119",
+      "upToDate": true
+    },
+    "PrintCopies_ViewList": {
+      "file": "PrintCopies_ViewList.sql",
+      "path": "library/vietnam/_procedures/PrintCopies_ViewList.sql",
+      "source": "vietnam-mes-prod",
+      "pulledAt": "2026-12-05T17:40:08+08:00",
+      "sha256": "38f1a3c9fa4c8d0c7fd156fc27c7f40f7d097f846e855db2f2381755a78414ef",
+      "size": 746,
+      "usedBy": [
+        "DCPZ"
+      ],
+      "dbCreatedAt": "2020-08-04T14:31:26+08:00",
+      "dbModifiedAt": "2020-08-04T14:31:26+08:00",
+      "liveSha256": "38f1a3c9fa4c8d0c7fd156fc27c7f40f7d097f846e855db2f2381755a78414ef",
+      "upToDate": true
+    },
+    "Txn_DCPalletALLOffLinePrint": {
+      "file": "Txn_DCPalletALLOffLinePrint.sql",
+      "path": "library/vietnam/_procedures/Txn_DCPalletALLOffLinePrint.sql",
+      "source": "vietnam-mes-prod",
+      "pulledAt": "2026-12-05T17:40:07+08:00",
+      "sha256": "31cbeb8b7f132944610eb678888709c76ae2b2053dad8dce403bd50cc518d01d",
+      "size": 30907,
+      "usedBy": [
+        "DCPZ"
+      ],
+      "dbCreatedAt": "2017-11-04T08:34:19+08:00",
+      "dbModifiedAt": "2020-09-01T21:17:55+08:00",
+      "liveSha256": "31cbeb8b7f132944610eb678888709c76ae2b2053dad8dce403bd50cc518d01d",
+      "upToDate": true
+    }
+  },
+  "generatedAt": "2026-12-09T08:42:28+08:00"
+}

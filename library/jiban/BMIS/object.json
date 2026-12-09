@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueMainView",
-          "file": "BrazilMatIssueMainView.sql"
+          "name": "BrazilMatIssueMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueTreeView",
-          "file": "BrazilMatIssueTreeView.sql"
+          "name": "BrazilMatIssueTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BrazilMatIssueSaveData",
-          "file": "BrazilMatIssueSaveData.sql"
+          "name": "BrazilMatIssueSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BrazilMatIssueDeleteData",
-          "file": "BrazilMatIssueDeleteData.sql"
+          "name": "BrazilMatIssueDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListItemLotMainView",
-          "file": "BrazilMatPickingListItemLotMainView.sql"
+          "name": "BrazilMatPickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatPickingListItemLotTreeView",
-          "file": "BrazilMatPickingListItemLotTreeView.sql"
+          "name": "BrazilMatPickingListItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -82,18 +76,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CKDPackingBoxMainView",
-          "file": "CKDPackingBoxMainView.sql"
+          "name": "CKDPackingBoxMainView"
         },
         {
           "role": "TreeView",
-          "name": "CKDPackingBoxTreeView",
-          "file": "CKDPackingBoxTreeView.sql"
+          "name": "CKDPackingBoxTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CKDPackingBoxSaveData",
-          "file": "CKDPackingBoxSaveData.sql"
+          "name": "CKDPackingBoxSaveData"
         }
       ],
       "pulled": {}
@@ -112,18 +103,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CKDPackingMainView",
-          "file": "CKDPackingMainView.sql"
+          "name": "CKDPackingMainView"
         },
         {
           "role": "TreeView",
-          "name": "CKDPackingTreeView",
-          "file": "CKDPackingTreeView.sql"
+          "name": "CKDPackingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CKDPackingSaveData",
-          "file": "CKDPackingSaveData.sql"
+          "name": "CKDPackingSaveData"
         }
       ],
       "pulled": {}
@@ -142,18 +130,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPalletInfoMainView",
-          "file": "KDPalletInfoMainView.sql"
+          "name": "KDPalletInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPalletInfoTreeView",
-          "file": "KDPalletInfoTreeView.sql"
+          "name": "KDPalletInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDPalletInfoSaveData",
-          "file": "KDPalletInfoSaveData.sql"
+          "name": "KDPalletInfoSaveData"
         }
       ],
       "pulled": {}
@@ -172,13 +157,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueSplitMainView",
-          "file": "BrazilMatIssueSplitMainView.sql"
+          "name": "BrazilMatIssueSplitMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueSplitTreeView",
-          "file": "BrazilMatIssueSplitTreeView.sql"
+          "name": "BrazilMatIssueSplitTreeView"
         }
       ],
       "pulled": {}
@@ -197,23 +180,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueItemMainView",
-          "file": "BrazilMatIssueItemMainView.sql"
+          "name": "BrazilMatIssueItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueItemTreeView",
-          "file": "BrazilMatIssueItemTreeView.sql"
+          "name": "BrazilMatIssueItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BrazilMatIssueItemSaveData",
-          "file": "BrazilMatIssueItemSaveData.sql"
+          "name": "BrazilMatIssueItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BrazilMatIssueItemDeleteData",
-          "file": "BrazilMatIssueItemDeleteData.sql"
+          "name": "BrazilMatIssueItemDeleteData"
         }
       ],
       "pulled": {}
@@ -232,13 +211,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueListMainView",
-          "file": "BrazilMatIssueListMainView.sql"
+          "name": "BrazilMatIssueListMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueListTreeView",
-          "file": "BrazilMatIssueListTreeView.sql"
+          "name": "BrazilMatIssueListTreeView"
         }
       ],
       "pulled": {}
@@ -257,13 +234,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueSumListMainView",
-          "file": "BrazilMatIssueSumListMainView.sql"
+          "name": "BrazilMatIssueSumListMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueSumListTreeView",
-          "file": "BrazilMatIssueSumListTreeView.sql"
+          "name": "BrazilMatIssueSumListTreeView"
         }
       ],
       "pulled": {}
@@ -282,13 +257,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatIssueSplitLotMainView",
-          "file": "BrazilMatIssueSplitLotMainView.sql"
+          "name": "BrazilMatIssueSplitLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatIssueSplitLotTreeView",
-          "file": "BrazilMatIssueSplitLotTreeView.sql"
+          "name": "BrazilMatIssueSplitLotTreeView"
         }
       ],
       "pulled": {}

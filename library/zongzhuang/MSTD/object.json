@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOSTDTreeView",
-          "file": "MOSTDTreeView.sql"
+          "name": "MOSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOSTDSaveData",
-          "file": "MOSTDSaveData.sql"
+          "name": "MOSTDSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MO_SpecificationGroupMainView",
-          "file": "MO_SpecificationGroupMainView.sql"
+          "name": "MO_SpecificationGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "MO_SpecificationGroupTreeView",
-          "file": "MO_SpecificationGroupTreeView.sql"
+          "name": "MO_SpecificationGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MO_SpecificationGroupSaveData",
-          "file": "MO_SpecificationGroupSaveData.sql"
+          "name": "MO_SpecificationGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MO_SpecificationGroupDeleteData",
-          "file": "MO_SpecificationGroupDeleteData.sql"
+          "name": "MO_SpecificationGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MO_TestRuleMainView",
-          "file": "MO_TestRuleMainView.sql"
+          "name": "MO_TestRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "MO_TestRuleTreeView",
-          "file": "MO_TestRuleTreeView.sql"
+          "name": "MO_TestRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MO_TestRuleSaveData",
-          "file": "MO_TestRuleSaveData.sql"
+          "name": "MO_TestRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MO_TestRuleDeleteData",
-          "file": "MO_TestRuleDeleteData.sql"
+          "name": "MO_TestRuleDeleteData"
         }
       ],
       "pulled": {}

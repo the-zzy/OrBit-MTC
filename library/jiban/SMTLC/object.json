@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTLineConfigMainView",
-          "file": "SMTLineConfigMainView.sql"
+          "name": "SMTLineConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTLineConfigTreeView",
-          "file": "SMTLineConfigTreeView.sql"
+          "name": "SMTLineConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTLineConfigSaveData",
-          "file": "SMTLineConfigSaveData.sql"
+          "name": "SMTLineConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTLineConfigDeleteData",
-          "file": "SMTLineConfigDeleteData.sql"
+          "name": "SMTLineConfigDeleteData"
         }
       ],
       "pulled": {}

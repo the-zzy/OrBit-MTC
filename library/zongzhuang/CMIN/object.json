@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionMainView",
-          "file": "CustomerInspectionMainView.sql"
+          "name": "CustomerInspectionMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionTreeView",
-          "file": "CustomerInspectionTreeView.sql"
+          "name": "CustomerInspectionTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionItemMainView",
-          "file": "CustomerInspectionItemMainView.sql"
+          "name": "CustomerInspectionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionItemTreeView",
-          "file": "CustomerInspectionItemTreeView.sql"
+          "name": "CustomerInspectionItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionLotSNMainView",
-          "file": "CustomerInspectionLotSNMainView.sql"
+          "name": "CustomerInspectionLotSNMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionLotSNTreeView",
-          "file": "CustomerInspectionLotSNTreeView.sql"
+          "name": "CustomerInspectionLotSNTreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionCheckItemMainView",
-          "file": "CustomerInspectionCheckItemMainView.sql"
+          "name": "CustomerInspectionCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionCheckItemTreeView",
-          "file": "CustomerInspectionCheckItemTreeView.sql"
+          "name": "CustomerInspectionCheckItemTreeView"
         }
       ],
       "pulled": {}

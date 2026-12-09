@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMainView",
-          "file": "AbnormalMainView.sql"
+          "name": "AbnormalMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalTreeView",
-          "file": "AbnormalTreeView.sql"
+          "name": "AbnormalTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalSaveData",
-          "file": "AbnormalSaveData.sql"
+          "name": "AbnormalSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AbnormalDeleteData",
-          "file": "AbnormalDeleteData.sql"
+          "name": "AbnormalDeleteData"
         }
       ],
       "pulled": {}

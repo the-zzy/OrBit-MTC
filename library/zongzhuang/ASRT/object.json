@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetRegisterMainView",
-          "file": "AssetRegisterMainView.sql"
+          "name": "AssetRegisterMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetRegisterTreeView",
-          "file": "AssetRegisterTreeView.sql"
+          "name": "AssetRegisterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetRegisterSaveData",
-          "file": "AssetRegisterSaveData.sql"
+          "name": "AssetRegisterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetRegisterDeleteData",
-          "file": "AssetRegisterDeleteData.sql"
+          "name": "AssetRegisterDeleteData"
         }
       ],
       "pulled": {}

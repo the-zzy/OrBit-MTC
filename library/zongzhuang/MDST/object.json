@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ModelSettingMainView",
-          "file": "ModelSettingMainView.sql"
+          "name": "ModelSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "ModelSettingTreeView",
-          "file": "ModelSettingTreeView.sql"
+          "name": "ModelSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ModelSettingSaveData",
-          "file": "ModelSettingSaveData.sql"
+          "name": "ModelSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ModelSettingDeleteData",
-          "file": "ModelSettingDeleteData.sql"
+          "name": "ModelSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ModelFieldSettingMainView",
-          "file": "ModelFieldSettingMainView.sql"
+          "name": "ModelFieldSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "ModelFieldSettingTreeView",
-          "file": "ModelFieldSettingTreeView.sql"
+          "name": "ModelFieldSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ModelFieldSettingSaveData",
-          "file": "ModelFieldSettingSaveData.sql"
+          "name": "ModelFieldSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ModelFieldSettingDeleteData",
-          "file": "ModelFieldSettingDeleteData.sql"
+          "name": "ModelFieldSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ModelFieldFilterMainView",
-          "file": "ModelFieldFilterMainView.sql"
+          "name": "ModelFieldFilterMainView"
         },
         {
           "role": "TreeView",
-          "name": "ModelFieldFilterTreeView",
-          "file": "ModelFieldFilterTreeView.sql"
+          "name": "ModelFieldFilterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ModelFieldFilterSaveData",
-          "file": "ModelFieldFilterSaveData.sql"
+          "name": "ModelFieldFilterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ModelFieldFilterDeleteData",
-          "file": "ModelFieldFilterDeleteData.sql"
+          "name": "ModelFieldFilterDeleteData"
         }
       ],
       "pulled": {}

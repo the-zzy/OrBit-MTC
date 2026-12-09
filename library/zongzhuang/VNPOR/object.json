@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNProductionOrderRunNodeOwnerConfigMainView",
-          "file": "VNProductionOrderRunNodeOwnerConfigMainView.sql"
+          "name": "VNProductionOrderRunNodeOwnerConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNProductionOrderRunNodeOwnerConfigTreeView",
-          "file": "VNProductionOrderRunNodeOwnerConfigTreeView.sql"
+          "name": "VNProductionOrderRunNodeOwnerConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNProductionOrderRunNodeOwnerConfigSaveData",
-          "file": "VNProductionOrderRunNodeOwnerConfigSaveData.sql"
+          "name": "VNProductionOrderRunNodeOwnerConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNProductionOrderRunNodeOwnerConfigDeleteData",
-          "file": "VNProductionOrderRunNodeOwnerConfigDeleteData.sql"
+          "name": "VNProductionOrderRunNodeOwnerConfigDeleteData"
         }
       ],
       "pulled": {}

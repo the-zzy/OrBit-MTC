@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairOrder1MainView",
-          "file": "EquipmentRepairOrder1MainView.sql"
+          "name": "EquipmentRepairOrder1MainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentRepairOrder1TreeView",
-          "file": "EquipmentRepairOrder1TreeView.sql"
+          "name": "EquipmentRepairOrder1TreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentRepairOrder1SaveData",
-          "file": "EquipmentRepairOrder1SaveData.sql"
+          "name": "EquipmentRepairOrder1SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentRepairOrder1DeleteData",
-          "file": "EquipmentRepairOrder1DeleteData.sql"
+          "name": "EquipmentRepairOrder1DeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsChangeListMainView",
-          "file": "SparePartsChangeListMainView.sql"
+          "name": "SparePartsChangeListMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsChangeListTreeView",
-          "file": "SparePartsChangeListTreeView.sql"
+          "name": "SparePartsChangeListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsChangeListSaveData",
-          "file": "SparePartsChangeListSaveData.sql"
+          "name": "SparePartsChangeListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsChangeListDeleteData",
-          "file": "SparePartsChangeListDeleteData.sql"
+          "name": "SparePartsChangeListDeleteData"
         }
       ],
       "pulled": {}

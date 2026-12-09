@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_CapacityMainView",
-          "file": "Product_CapacityMainView.sql"
+          "name": "Product_CapacityMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_CapacityTreeView",
-          "file": "Product_CapacityTreeView.sql"
+          "name": "Product_CapacityTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductCapacityMainView",
-          "file": "ProductCapacityMainView.sql"
+          "name": "ProductCapacityMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductCapacityTreeView",
-          "file": "ProductCapacityTreeView.sql"
+          "name": "ProductCapacityTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductCapacitySaveData",
-          "file": "ProductCapacitySaveData.sql"
+          "name": "ProductCapacitySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductCapacityDeleteData",
-          "file": "ProductCapacityDeleteData.sql"
+          "name": "ProductCapacityDeleteData"
         }
       ],
       "pulled": {}

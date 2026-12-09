@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestPersonMainView",
-          "file": "TestPersonMainView.sql"
+          "name": "TestPersonMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestPersonTreeView",
-          "file": "TestPersonTreeView.sql"
+          "name": "TestPersonTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestPersonSaveData",
-          "file": "TestPersonSaveData.sql"
+          "name": "TestPersonSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestPersonDeleteData",
-          "file": "TestPersonDeleteData.sql"
+          "name": "TestPersonDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestPersonExceptionMainView",
-          "file": "TestPersonExceptionMainView.sql"
+          "name": "TestPersonExceptionMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestPersonExceptionTreeView",
-          "file": "TestPersonExceptionTreeView.sql"
+          "name": "TestPersonExceptionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestPersonExceptionSaveData",
-          "file": "TestPersonExceptionSaveData.sql"
+          "name": "TestPersonExceptionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestPersonExceptionDeleteData",
-          "file": "TestPersonExceptionDeleteData.sql"
+          "name": "TestPersonExceptionDeleteData"
         }
       ],
       "pulled": {}

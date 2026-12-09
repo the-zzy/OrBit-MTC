@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ScreenDamagedPunishMainView",
-          "file": "ScreenDamagedPunishMainView.sql"
+          "name": "ScreenDamagedPunishMainView"
         },
         {
           "role": "TreeView",
-          "name": "ScreenDamagedPunishTreeView",
-          "file": "ScreenDamagedPunishTreeView.sql"
+          "name": "ScreenDamagedPunishTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ScreenDamagedPunishSaveData",
-          "file": "ScreenDamagedPunishSaveData.sql"
+          "name": "ScreenDamagedPunishSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ScreenDamagedPunishDeleteData",
-          "file": "ScreenDamagedPunishDeleteData.sql"
+          "name": "ScreenDamagedPunishDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ScreenDamagedPunishItemMainView",
-          "file": "ScreenDamagedPunishItemMainView.sql"
+          "name": "ScreenDamagedPunishItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ScreenDamagedPunishItemTreeView",
-          "file": "ScreenDamagedPunishItemTreeView.sql"
+          "name": "ScreenDamagedPunishItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ScreenDamagedPunishItemSaveData",
-          "file": "ScreenDamagedPunishItemSaveData.sql"
+          "name": "ScreenDamagedPunishItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ScreenDamagedPunishItemDeleteData",
-          "file": "ScreenDamagedPunishItemDeleteData.sql"
+          "name": "ScreenDamagedPunishItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ScreenDamagedPunishItemDetailsMainView",
-          "file": "ScreenDamagedPunishItemDetailsMainView.sql"
+          "name": "ScreenDamagedPunishItemDetailsMainView"
         },
         {
           "role": "TreeView",
-          "name": "ScreenDamagedPunishItemDetailsTreeView",
-          "file": "ScreenDamagedPunishItemDetailsTreeView.sql"
+          "name": "ScreenDamagedPunishItemDetailsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ScreenDamagedPunishItemDetailsSaveData",
-          "file": "ScreenDamagedPunishItemDetailsSaveData.sql"
+          "name": "ScreenDamagedPunishItemDetailsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ScreenDamagedPunishItemDetailsDeleteData",
-          "file": "ScreenDamagedPunishItemDetailsDeleteData.sql"
+          "name": "ScreenDamagedPunishItemDetailsDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatReturnTotalMainView",
-          "file": "LineMatReturnTotalMainView.sql"
+          "name": "LineMatReturnTotalMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatReturnTotalTreeView",
-          "file": "LineMatReturnTotalTreeView.sql"
+          "name": "LineMatReturnTotalTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatReturnTotalSaveData",
-          "file": "LineMatReturnTotalSaveData.sql"
+          "name": "LineMatReturnTotalSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatReturnTotalDeleteData",
-          "file": "LineMatReturnTotalDeleteData.sql"
+          "name": "LineMatReturnTotalDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ScreenDamagedPunishAmountMainView",
-          "file": "ScreenDamagedPunishAmountMainView.sql"
+          "name": "ScreenDamagedPunishAmountMainView"
         },
         {
           "role": "TreeView",
-          "name": "ScreenDamagedPunishAmountTreeView",
-          "file": "ScreenDamagedPunishAmountTreeView.sql"
+          "name": "ScreenDamagedPunishAmountTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ScreenDamagedPunishAmountSaveData",
-          "file": "ScreenDamagedPunishAmountSaveData.sql"
+          "name": "ScreenDamagedPunishAmountSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ScreenDamagedPunishAmountDeleteData",
-          "file": "ScreenDamagedPunishAmountDeleteData.sql"
+          "name": "ScreenDamagedPunishAmountDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineTotalOAMainView",
-          "file": "LineTotalOAMainView.sql"
+          "name": "LineTotalOAMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineTotalOATreeView",
-          "file": "LineTotalOATreeView.sql"
+          "name": "LineTotalOATreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineTotalOASaveData",
-          "file": "LineTotalOASaveData.sql"
+          "name": "LineTotalOASaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineTotalOADeleteData",
-          "file": "LineTotalOADeleteData.sql"
+          "name": "LineTotalOADeleteData"
         }
       ],
       "pulled": {}

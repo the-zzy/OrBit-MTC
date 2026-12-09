@@ -1823,7 +1823,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_PanDianScanOpreatorDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -1921,7 +1920,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_PanDianScanOpreatorDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -2019,7 +2017,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_PanDianScanOpreatorDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -2117,7 +2114,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_PanDianScanOpreatorDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -2128,12 +2124,10 @@
       "valueLists": [
         {
           "name": "StocktakePdtype_ViewList",
-          "file": "StocktakePdtype_ViewList.sql",
           "missing": false
         },
         {
           "name": "SelectPanDianPlan_ViewList",
-          "file": "SelectPanDianPlan_ViewList.sql",
           "missing": false
         }
       ]
@@ -2413,7 +2407,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetPanDianRefListDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -2511,7 +2504,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetPanDianRefListDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -3076,7 +3068,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetPanDianRefListDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3174,7 +3165,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetPanDianRefListDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3272,7 +3262,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetPanDianRefListDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -3283,7 +3272,6 @@
       "valueLists": [
         {
           "name": "AssetDepart_ViewList",
-          "file": "AssetDepart_ViewList.sql",
           "missing": false
         }
       ]

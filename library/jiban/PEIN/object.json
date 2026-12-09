@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PersonInfoMainView",
-          "file": "PersonInfoMainView.sql"
+          "name": "PersonInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "PersonInfoTreeView",
-          "file": "PersonInfoTreeView.sql"
+          "name": "PersonInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PersonInfoSaveData",
-          "file": "PersonInfoSaveData.sql"
+          "name": "PersonInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PersonInfoDeleteData",
-          "file": "PersonInfoDeleteData.sql"
+          "name": "PersonInfoDeleteData"
         }
       ],
       "pulled": {}

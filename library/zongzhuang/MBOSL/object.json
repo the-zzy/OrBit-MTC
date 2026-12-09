@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPFGLotOutStorageMainView",
-          "file": "DIPFGLotOutStorageMainView.sql"
+          "name": "DIPFGLotOutStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPFGLotOutStorageTreeView",
-          "file": "DIPFGLotOutStorageTreeView.sql"
+          "name": "DIPFGLotOutStorageTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemMainView",
-          "file": "PickingListItemMainView.sql"
+          "name": "PickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemTreeView",
-          "file": "PickingListItemTreeView.sql"
+          "name": "PickingListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPPickingListItemSaveData",
-          "file": "DIPPickingListItemSaveData.sql"
+          "name": "DIPPickingListItemSaveData"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemLotMainView",
-          "file": "PickingListItemLotMainView.sql"
+          "name": "PickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemLotTreeView",
-          "file": "PickingListItemLotTreeView.sql"
+          "name": "PickingListItemLotTreeView"
         }
       ],
       "pulled": {}

@@ -923,7 +923,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CustomerInspectionCheckScan.sql",
                   "missing": false
                 }
               ]
@@ -934,7 +933,6 @@
       "valueLists": [
         {
           "name": "QCInspecition_ViewList",
-          "file": "QCInspecition_ViewList.sql",
           "missing": false
         }
       ]
@@ -1204,7 +1202,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SetDataChainQuery.sql",
                   "missing": false
                 }
               ]

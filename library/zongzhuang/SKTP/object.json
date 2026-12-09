@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakePlanMainView",
-          "file": "StocktakePlanMainView.sql"
+          "name": "StocktakePlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakePlanTreeView",
-          "file": "StocktakePlanTreeView.sql"
+          "name": "StocktakePlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakePlanSaveData",
-          "file": "StocktakePlanSaveData.sql"
+          "name": "StocktakePlanSaveData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakePlanSAPMainView",
-          "file": "StocktakePlanSAPMainView.sql"
+          "name": "StocktakePlanSAPMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakePlanSAPTreeView",
-          "file": "StocktakePlanSAPTreeView.sql"
+          "name": "StocktakePlanSAPTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakePlanDiffMainView",
-          "file": "StocktakePlanDiffMainView.sql"
+          "name": "StocktakePlanDiffMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakePlanDiffTreeView",
-          "file": "StocktakePlanDiffTreeView.sql"
+          "name": "StocktakePlanDiffTreeView"
         }
       ],
       "pulled": {}
@@ -102,18 +95,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakePlanBaseMainView",
-          "file": "StocktakePlanBaseMainView.sql"
+          "name": "StocktakePlanBaseMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakePlanBaseTreeView",
-          "file": "StocktakePlanBaseTreeView.sql"
+          "name": "StocktakePlanBaseTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakePlanBaseDeleteData",
-          "file": "StocktakePlanBaseDeleteData.sql"
+          "name": "StocktakePlanBaseDeleteData"
         }
       ],
       "pulled": {}
@@ -132,23 +122,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryCheckTypeMainView",
-          "file": "InventoryCheckTypeMainView.sql"
+          "name": "InventoryCheckTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryCheckTypeTreeView",
-          "file": "InventoryCheckTypeTreeView.sql"
+          "name": "InventoryCheckTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryCheckTypeSaveData",
-          "file": "InventoryCheckTypeSaveData.sql"
+          "name": "InventoryCheckTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryCheckTypeDeleteData",
-          "file": "InventoryCheckTypeDeleteData.sql"
+          "name": "InventoryCheckTypeDeleteData"
         }
       ],
       "pulled": {}

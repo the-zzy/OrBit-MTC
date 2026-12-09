@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDMaterialsBasicInfoMainView",
-          "file": "SKDMaterialsBasicInfoMainView.sql"
+          "name": "SKDMaterialsBasicInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDMaterialsBasicInfoTreeView",
-          "file": "SKDMaterialsBasicInfoTreeView.sql"
+          "name": "SKDMaterialsBasicInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDMaterialsBasicInfoSaveData",
-          "file": "SKDMaterialsBasicInfoSaveData.sql"
+          "name": "SKDMaterialsBasicInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDMaterialsBasicInfoDeleteData",
-          "file": "SKDMaterialsBasicInfoDeleteData.sql"
+          "name": "SKDMaterialsBasicInfoDeleteData"
         }
       ],
       "pulled": {}

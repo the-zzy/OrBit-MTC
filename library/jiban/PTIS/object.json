@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageMainView",
-          "file": "PredictInStorageMainView.sql"
+          "name": "PredictInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageTreeView",
-          "file": "PredictInStorageTreeView.sql"
+          "name": "PredictInStorageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PredictInStorageSaveData",
-          "file": "PredictInStorageSaveData.sql"
+          "name": "PredictInStorageSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PredictInStorageDeleteData",
-          "file": "PredictInStorageDeleteData.sql"
+          "name": "PredictInStorageDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Interface_MOInStorageMainView",
-          "file": "Interface_MOInStorageMainView.sql"
+          "name": "Interface_MOInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "Interface_MOInStorageTreeView",
-          "file": "Interface_MOInStorageTreeView.sql"
+          "name": "Interface_MOInStorageTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOtosapTreeView",
-          "file": "MOtosapTreeView.sql"
+          "name": "MOtosapTreeView"
         }
       ],
       "pulled": {}
@@ -107,13 +99,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_FGInventoryMainView",
-          "file": "WW_FGInventoryMainView.sql"
+          "name": "WW_FGInventoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_FGInventoryTreeView",
-          "file": "WW_FGInventoryTreeView.sql"
+          "name": "WW_FGInventoryTreeView"
         }
       ],
       "pulled": {}

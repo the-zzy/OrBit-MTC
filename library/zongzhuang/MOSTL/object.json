@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOSTDTreeView",
-          "file": "MOSTDTreeView.sql"
+          "name": "MOSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOSTDSaveData",
-          "file": "MOSTDSaveData.sql"
+          "name": "MOSTDSaveData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemLotMainView",
-          "file": "MOItemLotMainView.sql"
+          "name": "MOItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemLotTreeView",
-          "file": "MOItemLotTreeView.sql"
+          "name": "MOItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxInfoGXMainView",
-          "file": "KDBoxInfoGXMainView.sql"
+          "name": "KDBoxInfoGXMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxInfoGXTreeView",
-          "file": "KDBoxInfoGXTreeView.sql"
+          "name": "KDBoxInfoGXTreeView"
         }
       ],
       "pulled": {}
@@ -102,18 +95,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataChainTESTMainView",
-          "file": "DataChainTESTMainView.sql"
+          "name": "DataChainTESTMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataChainTESTTreeView",
-          "file": "DataChainTESTTreeView.sql"
+          "name": "DataChainTESTTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataChainTESTSaveData",
-          "file": "DataChainTESTSaveData.sql"
+          "name": "DataChainTESTSaveData"
         }
       ],
       "pulled": {}
@@ -132,13 +122,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPalletInfoGXMainView",
-          "file": "KDPalletInfoGXMainView.sql"
+          "name": "KDPalletInfoGXMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPalletInfoGXTreeView",
-          "file": "KDPalletInfoGXTreeView.sql"
+          "name": "KDPalletInfoGXTreeView"
         }
       ],
       "pulled": {}

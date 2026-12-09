@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PONODeliveryMainView",
-          "file": "PONODeliveryMainView.sql"
+          "name": "PONODeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "PONODeliveryTreeView",
-          "file": "PONODeliveryTreeView.sql"
+          "name": "PONODeliveryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PONODeliverySaveData",
-          "file": "PONODeliverySaveData.sql"
+          "name": "PONODeliverySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PONODeliveryDeleteData",
-          "file": "PONODeliveryDeleteData.sql"
+          "name": "PONODeliveryDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageRepairListMainView",
-          "file": "GageRepairListMainView.sql"
+          "name": "GageRepairListMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageRepairListTreeView",
-          "file": "GageRepairListTreeView.sql"
+          "name": "GageRepairListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageRepairListSaveData",
-          "file": "GageRepairListSaveData.sql"
+          "name": "GageRepairListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageRepairListDeleteData",
-          "file": "GageRepairListDeleteData.sql"
+          "name": "GageRepairListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageRepairListDetailMainView",
-          "file": "GageRepairListDetailMainView.sql"
+          "name": "GageRepairListDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageRepairListDetailTreeView",
-          "file": "GageRepairListDetailTreeView.sql"
+          "name": "GageRepairListDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageRepairListDetailSaveData",
-          "file": "GageRepairListDetailSaveData.sql"
+          "name": "GageRepairListDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageRepairListDetailDeleteData",
-          "file": "GageRepairListDetailDeleteData.sql"
+          "name": "GageRepairListDetailDeleteData"
         }
       ],
       "pulled": {}

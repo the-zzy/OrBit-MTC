@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingKDMainView",
-          "file": "OrderFieldSettingKDMainView.sql"
+          "name": "OrderFieldSettingKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingKDTreeView",
-          "file": "OrderFieldSettingKDTreeView.sql"
+          "name": "OrderFieldSettingKDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingKDSaveData",
-          "file": "OrderFieldSettingKDSaveData.sql"
+          "name": "OrderFieldSettingKDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingKDDeleteData",
-          "file": "OrderFieldSettingKDDeleteData.sql"
+          "name": "OrderFieldSettingKDDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingItemKDMainView",
-          "file": "OrderFieldSettingItemKDMainView.sql"
+          "name": "OrderFieldSettingItemKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingItemKDTreeView",
-          "file": "OrderFieldSettingItemKDTreeView.sql"
+          "name": "OrderFieldSettingItemKDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingItemKDSaveData",
-          "file": "OrderFieldSettingItemKDSaveData.sql"
+          "name": "OrderFieldSettingItemKDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingItemKDDeleteData",
-          "file": "OrderFieldSettingItemKDDeleteData.sql"
+          "name": "OrderFieldSettingItemKDDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderSetItemKDMainView",
-          "file": "OrderSetItemKDMainView.sql"
+          "name": "OrderSetItemKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderSetItemKDTreeView",
-          "file": "OrderSetItemKDTreeView.sql"
+          "name": "OrderSetItemKDTreeView"
         }
       ],
       "pulled": {}
@@ -117,13 +107,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BoxInfoKDMainView",
-          "file": "BoxInfoKDMainView.sql"
+          "name": "BoxInfoKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "BoxInfoKDTreeView",
-          "file": "BoxInfoKDTreeView.sql"
+          "name": "BoxInfoKDTreeView"
         }
       ],
       "pulled": {}
@@ -142,13 +130,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PalletInfoKDMainView",
-          "file": "PalletInfoKDMainView.sql"
+          "name": "PalletInfoKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "PalletInfoKDTreeView",
-          "file": "PalletInfoKDTreeView.sql"
+          "name": "PalletInfoKDTreeView"
         }
       ],
       "pulled": {}
@@ -167,13 +153,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Order_CollectSettingMainView",
-          "file": "Order_CollectSettingMainView.sql"
+          "name": "Order_CollectSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "Order_CollectSettingTreeView",
-          "file": "Order_CollectSettingTreeView.sql"
+          "name": "Order_CollectSettingTreeView"
         }
       ],
       "pulled": {}
@@ -192,23 +176,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Order_CollectSettingCheckMainView",
-          "file": "Order_CollectSettingCheckMainView.sql"
+          "name": "Order_CollectSettingCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "Order_CollectSettingCheckTreeView",
-          "file": "Order_CollectSettingCheckTreeView.sql"
+          "name": "Order_CollectSettingCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Order_CollectSettingCheckSaveData",
-          "file": "Order_CollectSettingCheckSaveData.sql"
+          "name": "Order_CollectSettingCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Order_CollectSettingCheckDeleteData",
-          "file": "Order_CollectSettingCheckDeleteData.sql"
+          "name": "Order_CollectSettingCheckDeleteData"
         }
       ],
       "pulled": {}

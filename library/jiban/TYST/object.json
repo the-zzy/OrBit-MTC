@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TypeSettingMainView",
-          "file": "TypeSettingMainView.sql"
+          "name": "TypeSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "TypeSettingTreeView",
-          "file": "TypeSettingTreeView.sql"
+          "name": "TypeSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TypeSettingSaveData",
-          "file": "TypeSettingSaveData.sql"
+          "name": "TypeSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TypeSettingDeleteData",
-          "file": "TypeSettingDeleteData.sql"
+          "name": "TypeSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TypeSettingItemMainView",
-          "file": "TypeSettingItemMainView.sql"
+          "name": "TypeSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TypeSettingItemTreeView",
-          "file": "TypeSettingItemTreeView.sql"
+          "name": "TypeSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TypeSettingItemSaveData",
-          "file": "TypeSettingItemSaveData.sql"
+          "name": "TypeSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TypeSettingItemDeleteData",
-          "file": "TypeSettingItemDeleteData.sql"
+          "name": "TypeSettingItemDeleteData"
         }
       ],
       "pulled": {}

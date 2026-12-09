@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SRMVendorDeliveryMainView",
-          "file": "SRMVendorDeliveryMainView.sql"
+          "name": "SRMVendorDeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "SRMVendorDeliveryTreeView",
-          "file": "SRMVendorDeliveryTreeView.sql"
+          "name": "SRMVendorDeliveryTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SRMVendorDeliveryItemMainView",
-          "file": "SRMVendorDeliveryItemMainView.sql"
+          "name": "SRMVendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SRMVendorDeliveryItemTreeView",
-          "file": "SRMVendorDeliveryItemTreeView.sql"
+          "name": "SRMVendorDeliveryItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SrmVendorDeliveryItemSaveData",
-          "file": "SrmVendorDeliveryItemSaveData.sql"
+          "name": "SrmVendorDeliveryItemSaveData"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SRMVendorDeliveryItemLotMainView",
-          "file": "SRMVendorDeliveryItemLotMainView.sql"
+          "name": "SRMVendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SRMVendorDeliveryItemLotTreeView",
-          "file": "SRMVendorDeliveryItemLotTreeView.sql"
+          "name": "SRMVendorDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "POItem_DeliveryListTreeView",
-          "file": "POItem_DeliveryListTreeView.sql"
+          "name": "POItem_DeliveryListTreeView"
         }
       ],
       "pulled": {}
@@ -127,13 +118,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryBoxInfoMainView",
-          "file": "VendorDeliveryBoxInfoMainView.sql"
+          "name": "VendorDeliveryBoxInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryBoxInfoTreeView",
-          "file": "VendorDeliveryBoxInfoTreeView.sql"
+          "name": "VendorDeliveryBoxInfoTreeView"
         }
       ],
       "pulled": {}
@@ -152,13 +141,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SRMVendorDeliveryItemMainView",
-          "file": "SRMVendorDeliveryItemMainView.sql"
+          "name": "SRMVendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCOrderSrmTreeView",
-          "file": "IQCOrderSrmTreeView.sql"
+          "name": "IQCOrderSrmTreeView"
         }
       ],
       "pulled": {}
@@ -177,18 +164,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotTreeView",
-          "file": "IQCCheckinLotTreeView.sql"
+          "name": "IQCCheckinLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -207,13 +191,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "POItem_Convert_srmTreeView",
-          "file": "POItem_Convert_srmTreeView.sql"
+          "name": "POItem_Convert_srmTreeView"
         }
       ],
       "pulled": {}
@@ -232,23 +214,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMinventoryExtMainView",
-          "file": "WW_RMinventoryExtMainView.sql"
+          "name": "WW_RMinventoryExtMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMinventoryExtTreeView",
-          "file": "WW_RMinventoryExtTreeView.sql"
+          "name": "WW_RMinventoryExtTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WW_RMinventoryExtSaveData",
-          "file": "WW_RMinventoryExtSaveData.sql"
+          "name": "WW_RMinventoryExtSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WW_RMinventoryExtDeleteData",
-          "file": "WW_RMinventoryExtDeleteData.sql"
+          "name": "WW_RMinventoryExtDeleteData"
         }
       ],
       "pulled": {}

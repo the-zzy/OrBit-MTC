@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryResMainView",
-          "file": "VendorDeliveryResMainView.sql"
+          "name": "VendorDeliveryResMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryResiqcTreeView",
-          "file": "VendorDeliveryResiqcTreeView.sql"
+          "name": "VendorDeliveryResiqcTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendordeliveryresitemMainView",
-          "file": "VendordeliveryresitemMainView.sql"
+          "name": "VendordeliveryresitemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendordeliveryresitemTreeView",
-          "file": "VendordeliveryresitemTreeView.sql"
+          "name": "VendordeliveryresitemTreeView"
         }
       ],
       "pulled": {}

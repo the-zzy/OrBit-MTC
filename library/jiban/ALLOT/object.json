@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAllotMainView",
-          "file": "ProductAllotMainView.sql"
+          "name": "ProductAllotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAllotTreeView",
-          "file": "ProductAllotTreeView.sql"
+          "name": "ProductAllotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAllotSaveData",
-          "file": "ProductAllotSaveData.sql"
+          "name": "ProductAllotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAllotDeleteData",
-          "file": "ProductAllotDeleteData.sql"
+          "name": "ProductAllotDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAllotItemMainView",
-          "file": "ProductAllotItemMainView.sql"
+          "name": "ProductAllotItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAllotItemTreeView",
-          "file": "ProductAllotItemTreeView.sql"
+          "name": "ProductAllotItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAllotItemSaveData",
-          "file": "ProductAllotItemSaveData.sql"
+          "name": "ProductAllotItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAllotItemDeleteData",
-          "file": "ProductAllotItemDeleteData.sql"
+          "name": "ProductAllotItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,8 +84,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductAllotItemLotTreeView",
-          "file": "ProductAllotItemLotTreeView.sql"
+          "name": "ProductAllotItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -112,13 +103,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAllotSAPMseeageMainView",
-          "file": "ProductAllotSAPMseeageMainView.sql"
+          "name": "ProductAllotSAPMseeageMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAllotSAPMessageTreeView",
-          "file": "ProductAllotSAPMessageTreeView.sql"
+          "name": "ProductAllotSAPMessageTreeView"
         }
       ],
       "pulled": {}

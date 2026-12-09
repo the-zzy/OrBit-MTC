@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDOrderInfoMainView",
-          "file": "SKDOrderInfoMainView.sql"
+          "name": "SKDOrderInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDOrderInfoTreeView",
-          "file": "SKDOrderInfoTreeView.sql"
+          "name": "SKDOrderInfoTreeView"
         }
       ],
       "pulled": {}
@@ -47,8 +45,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "SKDInOutStorageTreeView",
-          "file": "SKDInOutStorageTreeView.sql"
+          "name": "SKDInOutStorageTreeView"
         }
       ],
       "pulled": {}

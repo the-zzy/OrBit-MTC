@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_RMinventoryMainView",
-          "file": "WW_RMinventoryMainView.sql"
+          "name": "WW_RMinventoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_RMinventoryTreeView",
-          "file": "WW_RMinventoryTreeView.sql"
+          "name": "WW_RMinventoryTreeView"
         }
       ],
       "pulled": {}

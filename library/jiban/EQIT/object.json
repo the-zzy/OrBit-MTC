@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentInventoryMainView",
-          "file": "EquipmentInventoryMainView.sql"
+          "name": "EquipmentInventoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentInventoryTreeView",
-          "file": "EquipmentInventoryTreeView.sql"
+          "name": "EquipmentInventoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentInventorySaveData",
-          "file": "EquipmentInventorySaveData.sql"
+          "name": "EquipmentInventorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentInventoryDeleteData",
-          "file": "EquipmentInventoryDeleteData.sql"
+          "name": "EquipmentInventoryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentInventoryDetailMainView",
-          "file": "EquipmentInventoryDetailMainView.sql"
+          "name": "EquipmentInventoryDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentInventoryDetailTreeView",
-          "file": "EquipmentInventoryDetailTreeView.sql"
+          "name": "EquipmentInventoryDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentInventoryDetailSaveData",
-          "file": "EquipmentInventoryDetailSaveData.sql"
+          "name": "EquipmentInventoryDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentInventoryDetailDeleteData",
-          "file": "EquipmentInventoryDetailDeleteData.sql"
+          "name": "EquipmentInventoryDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PanDianResultMainView",
-          "file": "PanDianResultMainView.sql"
+          "name": "PanDianResultMainView"
         },
         {
           "role": "TreeView",
-          "name": "PanDianResultTreeView",
-          "file": "PanDianResultTreeView.sql"
+          "name": "PanDianResultTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PanDianResultSaveData",
-          "file": "PanDianResultSaveData.sql"
+          "name": "PanDianResultSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PanDianResultDeleteData",
-          "file": "PanDianResultDeleteData.sql"
+          "name": "PanDianResultDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductionScheduleDivisionMainView",
-          "file": "ProductionScheduleDivisionMainView.sql"
+          "name": "ProductionScheduleDivisionMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductionScheduleDivisionTreeView",
-          "file": "ProductionScheduleDivisionTreeView.sql"
+          "name": "ProductionScheduleDivisionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductionScheduleDivisionSaveData",
-          "file": "ProductionScheduleDivisionSaveData.sql"
+          "name": "ProductionScheduleDivisionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductionScheduleDivisionDeleteData",
-          "file": "ProductionScheduleDivisionDeleteData.sql"
+          "name": "ProductionScheduleDivisionDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductionScheduleMainView",
-          "file": "ProductionScheduleMainView.sql"
+          "name": "ProductionScheduleMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductionScheduleTreeView",
-          "file": "ProductionScheduleTreeView.sql"
+          "name": "ProductionScheduleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductionScheduleSaveData",
-          "file": "ProductionScheduleSaveData.sql"
+          "name": "ProductionScheduleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductionScheduleDeleteData",
-          "file": "ProductionScheduleDeleteData.sql"
+          "name": "ProductionScheduleDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductionScheduleItemMainView",
-          "file": "ProductionScheduleItemMainView.sql"
+          "name": "ProductionScheduleItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductionScheduleItemTreeView",
-          "file": "ProductionScheduleItemTreeView.sql"
+          "name": "ProductionScheduleItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductionScheduleItemSaveData",
-          "file": "ProductionScheduleItemSaveData.sql"
+          "name": "ProductionScheduleItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductionScheduleItemDeleteData",
-          "file": "ProductionScheduleItemDeleteData.sql"
+          "name": "ProductionScheduleItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductionScheduleItemTMainView",
-          "file": "ProductionScheduleItemTMainView.sql"
+          "name": "ProductionScheduleItemTMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductionScheduleItemTTreeView",
-          "file": "ProductionScheduleItemTTreeView.sql"
+          "name": "ProductionScheduleItemTTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductionScheduleItemTSaveData",
-          "file": "ProductionScheduleItemTSaveData.sql"
+          "name": "ProductionScheduleItemTSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductionScheduleItemTDeleteData",
-          "file": "ProductionScheduleItemTDeleteData.sql"
+          "name": "ProductionScheduleItemTDeleteData"
         }
       ],
       "pulled": {}

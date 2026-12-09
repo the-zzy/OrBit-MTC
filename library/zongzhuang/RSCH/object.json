@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVRelationMainView",
-          "file": "TVRelationMainView.sql"
+          "name": "TVRelationMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVRelationTreeView",
-          "file": "TVRelationTreeView.sql"
+          "name": "TVRelationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVRelationSaveData",
-          "file": "TVRelationSaveData.sql"
+          "name": "TVRelationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVRelationDeleteData",
-          "file": "TVRelationDeleteData.sql"
+          "name": "TVRelationDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportProjectMainView",
-          "file": "ReportExportProjectMainView.sql"
+          "name": "ReportExportProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportProjectTreeView",
-          "file": "ReportExportProjectTreeView.sql"
+          "name": "ReportExportProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReportExportProjectSaveData",
-          "file": "ReportExportProjectSaveData.sql"
+          "name": "ReportExportProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReportExportProjectDeleteData",
-          "file": "ReportExportProjectDeleteData.sql"
+          "name": "ReportExportProjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportSheetMainView",
-          "file": "ReportExportSheetMainView.sql"
+          "name": "ReportExportSheetMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportSheetTreeView",
-          "file": "ReportExportSheetTreeView.sql"
+          "name": "ReportExportSheetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReportExportSheetSaveData",
-          "file": "ReportExportSheetSaveData.sql"
+          "name": "ReportExportSheetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReportExportSheetDeleteData",
-          "file": "ReportExportSheetDeleteData.sql"
+          "name": "ReportExportSheetDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportContentMainView",
-          "file": "ReportExportContentMainView.sql"
+          "name": "ReportExportContentMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportContentTreeView",
-          "file": "ReportExportContentTreeView.sql"
+          "name": "ReportExportContentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReportExportContentSaveData",
-          "file": "ReportExportContentSaveData.sql"
+          "name": "ReportExportContentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReportExportContentDeleteData",
-          "file": "ReportExportContentDeleteData.sql"
+          "name": "ReportExportContentDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportParameterMainView",
-          "file": "ReportExportParameterMainView.sql"
+          "name": "ReportExportParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportParameterTreeView",
-          "file": "ReportExportParameterTreeView.sql"
+          "name": "ReportExportParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReportExportParameterSaveData",
-          "file": "ReportExportParameterSaveData.sql"
+          "name": "ReportExportParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReportExportParameterDeleteData",
-          "file": "ReportExportParameterDeleteData.sql"
+          "name": "ReportExportParameterDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportUserMainView",
-          "file": "ReportExportUserMainView.sql"
+          "name": "ReportExportUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportUserTreeView",
-          "file": "ReportExportUserTreeView.sql"
+          "name": "ReportExportUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReportExportUserSaveData",
-          "file": "ReportExportUserSaveData.sql"
+          "name": "ReportExportUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReportExportUserDeleteData",
-          "file": "ReportExportUserDeleteData.sql"
+          "name": "ReportExportUserDeleteData"
         }
       ],
       "pulled": {}
@@ -197,13 +177,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReportExportLogMainView",
-          "file": "ReportExportLogMainView.sql"
+          "name": "ReportExportLogMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReportExportLogTreeView",
-          "file": "ReportExportLogTreeView.sql"
+          "name": "ReportExportLogTreeView"
         }
       ],
       "pulled": {}

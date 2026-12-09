@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustBOMMainView",
-          "file": "CustBOMMainView.sql"
+          "name": "CustBOMMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustBOMTreeView",
-          "file": "CustBOMTreeView.sql"
+          "name": "CustBOMTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustBOMSaveData",
-          "file": "CustBOMSaveData.sql"
+          "name": "CustBOMSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustBOMDeleteData",
-          "file": "CustBOMDeleteData.sql"
+          "name": "CustBOMDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustBOMItemMainView",
-          "file": "CustBOMItemMainView.sql"
+          "name": "CustBOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustBOMItemTreeView",
-          "file": "CustBOMItemTreeView.sql"
+          "name": "CustBOMItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustBOMItemSaveData",
-          "file": "CustBOMItemSaveData.sql"
+          "name": "CustBOMItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustBOMItemDeleteData",
-          "file": "CustBOMItemDeleteData.sql"
+          "name": "CustBOMItemDeleteData"
         }
       ],
       "pulled": {}

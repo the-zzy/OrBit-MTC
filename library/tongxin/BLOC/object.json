@@ -55,23 +55,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BlocMainView",
-          "file": "BlocMainView.sql"
+          "name": "BlocMainView"
         },
         {
           "role": "TreeView",
-          "name": "BlocTreeView",
-          "file": "BlocTreeView.sql"
+          "name": "BlocTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BlocSaveData",
-          "file": "BlocSaveData.sql"
+          "name": "BlocSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BlocDeleteData",
-          "file": "BlocDeleteData.sql"
+          "name": "BlocDeleteData"
         }
       ],
       "pulled": {

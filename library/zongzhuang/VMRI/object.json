@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMoveReCheckMainView",
-          "file": "VendorMatMoveReCheckMainView.sql"
+          "name": "VendorMatMoveReCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMoveReCheckTreeView",
-          "file": "VendorMatMoveReCheckTreeView.sql"
+          "name": "VendorMatMoveReCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorMatMoveReCheckSaveData",
-          "file": "VendorMatMoveReCheckSaveData.sql"
+          "name": "VendorMatMoveReCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorMatMoveReCheckDeleteData",
-          "file": "VendorMatMoveReCheckDeleteData.sql"
+          "name": "VendorMatMoveReCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMoveItemReCheckMainView",
-          "file": "VendorMatMoveItemReCheckMainView.sql"
+          "name": "VendorMatMoveItemReCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMoveItemReCheckTreeView",
-          "file": "VendorMatMoveItemReCheckTreeView.sql"
+          "name": "VendorMatMoveItemReCheckTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "VendorMatMoveItemReCheckDeleteData",
-          "file": "VendorMatMoveItemReCheckDeleteData.sql"
+          "name": "VendorMatMoveItemReCheckDeleteData"
         }
       ],
       "pulled": {}

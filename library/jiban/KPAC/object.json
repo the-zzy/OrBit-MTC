@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KpiAssessmentConfigMainView",
-          "file": "KpiAssessmentConfigMainView.sql"
+          "name": "KpiAssessmentConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "KpiAssessmentConfigTreeView",
-          "file": "KpiAssessmentConfigTreeView.sql"
+          "name": "KpiAssessmentConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KpiAssessmentConfigSaveData",
-          "file": "KpiAssessmentConfigSaveData.sql"
+          "name": "KpiAssessmentConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KpiAssessmentConfigDeleteData",
-          "file": "KpiAssessmentConfigDeleteData.sql"
+          "name": "KpiAssessmentConfigDeleteData"
         }
       ],
       "pulled": {}

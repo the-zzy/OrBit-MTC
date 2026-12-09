@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPMacAllotMainView",
-          "file": "DIPMacAllotMainView.sql"
+          "name": "DIPMacAllotMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPMacAllotTreeView",
-          "file": "DIPMacAllotTreeView.sql"
+          "name": "DIPMacAllotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPMacAllotSaveData",
-          "file": "DIPMacAllotSaveData.sql"
+          "name": "DIPMacAllotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPMacAllotDeleteData",
-          "file": "DIPMacAllotDeleteData.sql"
+          "name": "DIPMacAllotDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPMacAllotItemMainView",
-          "file": "DIPMacAllotItemMainView.sql"
+          "name": "DIPMacAllotItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPMacAllotItemTreeView",
-          "file": "DIPMacAllotItemTreeView.sql"
+          "name": "DIPMacAllotItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPMacAllotItemSaveData",
-          "file": "DIPMacAllotItemSaveData.sql"
+          "name": "DIPMacAllotItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPMacAllotItemDeleteData",
-          "file": "DIPMacAllotItemDeleteData.sql"
+          "name": "DIPMacAllotItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SyncDIPMacInfoMainView",
-          "file": "SyncDIPMacInfoMainView.sql"
+          "name": "SyncDIPMacInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SyncDIPMacInfoTreeView",
-          "file": "SyncDIPMacInfoTreeView.sql"
+          "name": "SyncDIPMacInfoTreeView"
         }
       ],
       "pulled": {}
@@ -117,13 +107,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SyncDIPCustSNMainView",
-          "file": "SyncDIPCustSNMainView.sql"
+          "name": "SyncDIPCustSNMainView"
         },
         {
           "role": "TreeView",
-          "name": "SyncDIPCustSNTreeView",
-          "file": "SyncDIPCustSNTreeView.sql"
+          "name": "SyncDIPCustSNTreeView"
         }
       ],
       "pulled": {}

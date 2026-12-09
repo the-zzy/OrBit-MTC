@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SkillMainView",
-          "file": "SkillMainView.sql"
+          "name": "SkillMainView"
         },
         {
           "role": "TreeView",
-          "name": "SkillTreeView",
-          "file": "SkillTreeView.sql"
+          "name": "SkillTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SkillSaveData",
-          "file": "SkillSaveData.sql"
+          "name": "SkillSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SkillDeleteData",
-          "file": "SkillDeleteData.sql"
+          "name": "SkillDeleteData"
         }
       ],
       "pulled": {}

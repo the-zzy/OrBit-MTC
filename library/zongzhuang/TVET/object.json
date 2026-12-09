@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVEquipmentMainView",
-          "file": "TVEquipmentMainView.sql"
+          "name": "TVEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVEquipmentTreeView",
-          "file": "TVEquipmentTreeView.sql"
+          "name": "TVEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVEquipmentSaveData",
-          "file": "TVEquipmentSaveData.sql"
+          "name": "TVEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVEquipmentDeleteData",
-          "file": "TVEquipmentDeleteData.sql"
+          "name": "TVEquipmentDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVEquipmentItemMainView",
-          "file": "TVEquipmentItemMainView.sql"
+          "name": "TVEquipmentItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVEquipmentItemTreeView",
-          "file": "TVEquipmentItemTreeView.sql"
+          "name": "TVEquipmentItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVEquipmentItemSaveData",
-          "file": "TVEquipmentItemSaveData.sql"
+          "name": "TVEquipmentItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVEquipmentItemDeleteData",
-          "file": "TVEquipmentItemDeleteData.sql"
+          "name": "TVEquipmentItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVEquipmentCheckItemMainView",
-          "file": "TVEquipmentCheckItemMainView.sql"
+          "name": "TVEquipmentCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVEquipmentCheckItemTreeView",
-          "file": "TVEquipmentCheckItemTreeView.sql"
+          "name": "TVEquipmentCheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVEquipmentCheckItemSaveData",
-          "file": "TVEquipmentCheckItemSaveData.sql"
+          "name": "TVEquipmentCheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVEquipmentCheckItemDeleteData",
-          "file": "TVEquipmentCheckItemDeleteData.sql"
+          "name": "TVEquipmentCheckItemDeleteData"
         }
       ],
       "pulled": {}

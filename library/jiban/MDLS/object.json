@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ModelMainView",
-          "file": "ModelMainView.sql"
+          "name": "ModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "ModelTreeView",
-          "file": "ModelTreeView.sql"
+          "name": "ModelTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionModelMainView",
-          "file": "CommodityInspectionModelMainView.sql"
+          "name": "CommodityInspectionModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionModelTreeView",
-          "file": "CommodityInspectionModelTreeView.sql"
+          "name": "CommodityInspectionModelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityInspectionModelSaveData",
-          "file": "CommodityInspectionModelSaveData.sql"
+          "name": "CommodityInspectionModelSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CommodityInspectionModelDeleteData",
-          "file": "CommodityInspectionModelDeleteData.sql"
+          "name": "CommodityInspectionModelDeleteData"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionModelDetailMainView",
-          "file": "CommodityInspectionModelDetailMainView.sql"
+          "name": "CommodityInspectionModelDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionModelDetailTreeView",
-          "file": "CommodityInspectionModelDetailTreeView.sql"
+          "name": "CommodityInspectionModelDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityInspectionModelDetailSaveData",
-          "file": "CommodityInspectionModelDetailSaveData.sql"
+          "name": "CommodityInspectionModelDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CommodityInspectionModelDeleteData",
-          "file": "CommodityInspectionModelDeleteData.sql"
+          "name": "CommodityInspectionModelDeleteData"
         }
       ],
       "pulled": {}
@@ -117,18 +107,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_ModelMainView",
-          "file": "Product_ModelMainView.sql"
+          "name": "Product_ModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_ModelDefineTreeView",
-          "file": "Product_ModelDefineTreeView.sql"
+          "name": "Product_ModelDefineTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_ModelSaveData",
-          "file": "Product_ModelSaveData.sql"
+          "name": "Product_ModelSaveData"
         }
       ],
       "pulled": {}
@@ -147,18 +134,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_ModelMainView",
-          "file": "Product_ModelMainView.sql"
+          "name": "Product_ModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_ModelTreeView",
-          "file": "Product_ModelTreeView.sql"
+          "name": "Product_ModelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_ModelSaveData",
-          "file": "Product_ModelSaveData.sql"
+          "name": "Product_ModelSaveData"
         }
       ],
       "pulled": {}

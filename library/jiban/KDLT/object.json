@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDLabelTypeMainView",
-          "file": "KDLabelTypeMainView.sql"
+          "name": "KDLabelTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDLabelTypeTreeView",
-          "file": "KDLabelTypeTreeView.sql"
+          "name": "KDLabelTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDLabelTypeSaveData",
-          "file": "KDLabelTypeSaveData.sql"
+          "name": "KDLabelTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDLabelTypeDeleteData",
-          "file": "KDLabelTypeDeleteData.sql"
+          "name": "KDLabelTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDLabelItemMainView",
-          "file": "KDLabelItemMainView.sql"
+          "name": "KDLabelItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDLabelItemTreeView",
-          "file": "KDLabelItemTreeView.sql"
+          "name": "KDLabelItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDLabelItemSaveData",
-          "file": "KDLabelItemSaveData.sql"
+          "name": "KDLabelItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDLabelItemDeleteData",
-          "file": "KDLabelItemDeleteData.sql"
+          "name": "KDLabelItemDeleteData"
         }
       ],
       "pulled": {}

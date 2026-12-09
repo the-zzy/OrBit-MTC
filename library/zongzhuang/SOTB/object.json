@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SONameTbMainView",
-          "file": "SONameTbMainView.sql"
+          "name": "SONameTbMainView"
         },
         {
           "role": "TreeView",
-          "name": "SONameTbTreeView",
-          "file": "SONameTbTreeView.sql"
+          "name": "SONameTbTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SONameTbSaveData",
-          "file": "SONameTbSaveData.sql"
+          "name": "SONameTbSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SONameTbDeleteData",
-          "file": "SONameTbDeleteData.sql"
+          "name": "SONameTbDeleteData"
         }
       ],
       "pulled": {}

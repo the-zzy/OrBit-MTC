@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageLentMainView",
-          "file": "GageLentMainView.sql"
+          "name": "GageLentMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageLentTreeView",
-          "file": "GageLentTreeView.sql"
+          "name": "GageLentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageLentSaveData",
-          "file": "GageLentSaveData.sql"
+          "name": "GageLentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageLentDeleteData",
-          "file": "GageLentDeleteData.sql"
+          "name": "GageLentDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageLentDetailMainView",
-          "file": "GageLentDetailMainView.sql"
+          "name": "GageLentDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageLentDetailTreeView",
-          "file": "GageLentDetailTreeView.sql"
+          "name": "GageLentDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageLentDetailSaveData",
-          "file": "GageLentDetailSaveData.sql"
+          "name": "GageLentDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageLentDetailDeleteData",
-          "file": "GageLentDetailDeleteData.sql"
+          "name": "GageLentDetailDeleteData"
         }
       ],
       "pulled": {}

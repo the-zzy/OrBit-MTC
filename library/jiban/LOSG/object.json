@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReasonGroupMainView",
-          "file": "ReasonGroupMainView.sql"
+          "name": "ReasonGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReasonGroupTreeView",
-          "file": "ReasonGroupTreeView.sql"
+          "name": "ReasonGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReasonGroupSaveData",
-          "file": "ReasonGroupSaveData.sql"
+          "name": "ReasonGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReasonGroupDeleteData",
-          "file": "ReasonGroupDeleteData.sql"
+          "name": "ReasonGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReasonGroup_UserCode_MainView",
-          "file": "ReasonGroup_UserCode_MainView.sql"
+          "name": "ReasonGroup_UserCode_MainView"
         },
         {
           "role": "TreeView",
-          "name": "ReasonGroup_UserCode_TreeView",
-          "file": "ReasonGroup_UserCode_TreeView.sql"
+          "name": "ReasonGroup_UserCode_TreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReasonGroup_UserCode_SaveData",
-          "file": "ReasonGroup_UserCode_SaveData.sql"
+          "name": "ReasonGroup_UserCode_SaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReasonGroup_UserCode_DeleteData",
-          "file": "ReasonGroup_UserCode_DeleteData.sql"
+          "name": "ReasonGroup_UserCode_DeleteData"
         }
       ],
       "pulled": {}

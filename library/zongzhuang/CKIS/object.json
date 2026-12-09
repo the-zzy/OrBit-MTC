@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDShipPalletScanMainView",
-          "file": "KDShipPalletScanMainView.sql"
+          "name": "KDShipPalletScanMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDShipPalletScanTreeView",
-          "file": "KDShipPalletScanTreeView.sql"
+          "name": "KDShipPalletScanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDShipPalletScanSaveData",
-          "file": "KDShipPalletScanSaveData.sql"
+          "name": "KDShipPalletScanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDShipPalletScanDeleteData",
-          "file": "KDShipPalletScanDeleteData.sql"
+          "name": "KDShipPalletScanDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDShipPalletScanItemMainView",
-          "file": "KDShipPalletScanItemMainView.sql"
+          "name": "KDShipPalletScanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDShipPalletScanItemTreeView",
-          "file": "KDShipPalletScanItemTreeView.sql"
+          "name": "KDShipPalletScanItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDShipPalletScanItemSaveData",
-          "file": "KDShipPalletScanItemSaveData.sql"
+          "name": "KDShipPalletScanItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDShipPalletScanItemDeleteData",
-          "file": "KDShipPalletScanItemDeleteData.sql"
+          "name": "KDShipPalletScanItemDeleteData"
         }
       ],
       "pulled": {}

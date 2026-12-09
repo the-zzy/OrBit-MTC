@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KanbanGroupTypeMainView",
-          "file": "KanbanGroupTypeMainView.sql"
+          "name": "KanbanGroupTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "KanbanGroupTypeTreeView",
-          "file": "KanbanGroupTypeTreeView.sql"
+          "name": "KanbanGroupTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KanbanGroupTypeSaveData",
-          "file": "KanbanGroupTypeSaveData.sql"
+          "name": "KanbanGroupTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KanbanGroupTypeDeleteData",
-          "file": "KanbanGroupTypeDeleteData.sql"
+          "name": "KanbanGroupTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenterForKanbanMainView",
-          "file": "WorkCenterForKanbanMainView.sql"
+          "name": "WorkCenterForKanbanMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenterForKanbanTreeView",
-          "file": "WorkCenterForKanbanTreeView.sql"
+          "name": "WorkCenterForKanbanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenterForKanbanSaveData",
-          "file": "WorkCenterForKanbanSaveData.sql"
+          "name": "WorkCenterForKanbanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenterForKanbanDeleteData",
-          "file": "WorkCenterForKanbanDeleteData.sql"
+          "name": "WorkCenterForKanbanDeleteData"
         }
       ],
       "pulled": {}

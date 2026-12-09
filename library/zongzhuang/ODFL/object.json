@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingAVMainView",
-          "file": "OrderFieldSettingAVMainView.sql"
+          "name": "OrderFieldSettingAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingAVTreeView",
-          "file": "OrderFieldSettingAVTreeView.sql"
+          "name": "OrderFieldSettingAVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingAVSaveData",
-          "file": "OrderFieldSettingAVSaveData.sql"
+          "name": "OrderFieldSettingAVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingAVDeleteData",
-          "file": "OrderFieldSettingAVDeleteData.sql"
+          "name": "OrderFieldSettingAVDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingItemAVMainView",
-          "file": "OrderFieldSettingItemAVMainView.sql"
+          "name": "OrderFieldSettingItemAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingItemAVTreeView",
-          "file": "OrderFieldSettingItemAVTreeView.sql"
+          "name": "OrderFieldSettingItemAVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingItemAVSaveData",
-          "file": "OrderFieldSettingItemAVSaveData.sql"
+          "name": "OrderFieldSettingItemAVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingItemAVDeleteData",
-          "file": "OrderFieldSettingItemAVDeleteData.sql"
+          "name": "OrderFieldSettingItemAVDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderSetItemAVMainView",
-          "file": "OrderSetItemAVMainView.sql"
+          "name": "OrderSetItemAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderSetItemAVTreeView",
-          "file": "OrderSetItemAVTreeView.sql"
+          "name": "OrderSetItemAVTreeView"
         }
       ],
       "pulled": {}
@@ -117,13 +107,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BoxInfoAVMainView",
-          "file": "BoxInfoAVMainView.sql"
+          "name": "BoxInfoAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "BoxInfoAVTreeView",
-          "file": "BoxInfoAVTreeView.sql"
+          "name": "BoxInfoAVTreeView"
         }
       ],
       "pulled": {}
@@ -142,13 +130,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PalletInfoAVMainView",
-          "file": "PalletInfoAVMainView.sql"
+          "name": "PalletInfoAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PalletInfoAVTreeView",
-          "file": "PalletInfoAVTreeView.sql"
+          "name": "PalletInfoAVTreeView"
         }
       ],
       "pulled": {}
@@ -167,23 +153,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderStepLabelMainView",
-          "file": "OrderStepLabelMainView.sql"
+          "name": "OrderStepLabelMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderStepLabelTreeView",
-          "file": "OrderStepLabelTreeView.sql"
+          "name": "OrderStepLabelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderStepLabelSaveData",
-          "file": "OrderStepLabelSaveData.sql"
+          "name": "OrderStepLabelSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderStepLabelDeleteData",
-          "file": "OrderStepLabelDeleteData.sql"
+          "name": "OrderStepLabelDeleteData"
         }
       ],
       "pulled": {}
@@ -202,23 +184,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderAdditionInfoMainView",
-          "file": "OrderAdditionInfoMainView.sql"
+          "name": "OrderAdditionInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderAdditionInfoTreeView",
-          "file": "OrderAdditionInfoTreeView.sql"
+          "name": "OrderAdditionInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderAdditionInfoSaveData",
-          "file": "OrderAdditionInfoSaveData.sql"
+          "name": "OrderAdditionInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderAdditionInfoDeleteData",
-          "file": "OrderAdditionInfoDeleteData.sql"
+          "name": "OrderAdditionInfoDeleteData"
         }
       ],
       "pulled": {}
@@ -237,23 +215,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingUserMainView",
-          "file": "OrderFieldSettingUserMainView.sql"
+          "name": "OrderFieldSettingUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingUserTreeView",
-          "file": "OrderFieldSettingUserTreeView.sql"
+          "name": "OrderFieldSettingUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingUserSaveData",
-          "file": "OrderFieldSettingUserSaveData.sql"
+          "name": "OrderFieldSettingUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingUserDeleteData",
-          "file": "OrderFieldSettingUserDeleteData.sql"
+          "name": "OrderFieldSettingUserDeleteData"
         }
       ],
       "pulled": {}
@@ -272,23 +246,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderRelateMainView",
-          "file": "OrderRelateMainView.sql"
+          "name": "OrderRelateMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderRelateTreeView",
-          "file": "OrderRelateTreeView.sql"
+          "name": "OrderRelateTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderRelateSaveData",
-          "file": "OrderRelateSaveData.sql"
+          "name": "OrderRelateSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderRelateDeleteData",
-          "file": "OrderRelateDeleteData.sql"
+          "name": "OrderRelateDeleteData"
         }
       ],
       "pulled": {}
@@ -307,13 +277,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Order_CollectSettingMainView",
-          "file": "Order_CollectSettingMainView.sql"
+          "name": "Order_CollectSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "Order_CollectSettingTreeView",
-          "file": "Order_CollectSettingTreeView.sql"
+          "name": "Order_CollectSettingTreeView"
         }
       ],
       "pulled": {}
@@ -332,23 +300,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Order_CollectSettingCheckMainView",
-          "file": "Order_CollectSettingCheckMainView.sql"
+          "name": "Order_CollectSettingCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "Order_CollectSettingCheckTreeView",
-          "file": "Order_CollectSettingCheckTreeView.sql"
+          "name": "Order_CollectSettingCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Order_CollectSettingCheckSaveData",
-          "file": "Order_CollectSettingCheckSaveData.sql"
+          "name": "Order_CollectSettingCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Order_CollectSettingCheckDeleteData",
-          "file": "Order_CollectSettingCheckDeleteData.sql"
+          "name": "Order_CollectSettingCheckDeleteData"
         }
       ],
       "pulled": {}

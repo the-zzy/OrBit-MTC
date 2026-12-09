@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTDiscardRecordMainView",
-          "file": "SMTDiscardRecordMainView.sql"
+          "name": "SMTDiscardRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTDiscardRecordTreeView",
-          "file": "SMTDiscardRecordTreeView.sql"
+          "name": "SMTDiscardRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTDiscardRecordSaveData",
-          "file": "SMTDiscardRecordSaveData.sql"
+          "name": "SMTDiscardRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTDiscardRecordDeleteData",
-          "file": "SMTDiscardRecordDeleteData.sql"
+          "name": "SMTDiscardRecordDeleteData"
         }
       ],
       "pulled": {}

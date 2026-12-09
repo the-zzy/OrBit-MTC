@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMT_SRTA_ScheduleMainView",
-          "file": "SMT_SRTA_ScheduleMainView.sql"
+          "name": "SMT_SRTA_ScheduleMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMT_SRTA_ScheduleTreeView",
-          "file": "SMT_SRTA_ScheduleTreeView.sql"
+          "name": "SMT_SRTA_ScheduleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMT_SRTA_ScheduleSaveData",
-          "file": "SMT_SRTA_ScheduleSaveData.sql"
+          "name": "SMT_SRTA_ScheduleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMT_SRTA_ScheduleDeleteData",
-          "file": "SMT_SRTA_ScheduleDeleteData.sql"
+          "name": "SMT_SRTA_ScheduleDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMT_SRTA_FGScheduleMainView",
-          "file": "SMT_SRTA_FGScheduleMainView.sql"
+          "name": "SMT_SRTA_FGScheduleMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMT_SRTA_FGScheduleTreeView",
-          "file": "SMT_SRTA_FGScheduleTreeView.sql"
+          "name": "SMT_SRTA_FGScheduleTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMT_SRTA_OpenStockMainView",
-          "file": "SMT_SRTA_OpenStockMainView.sql"
+          "name": "SMT_SRTA_OpenStockMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMT_SRTA_OpenStockTreeView",
-          "file": "SMT_SRTA_OpenStockTreeView.sql"
+          "name": "SMT_SRTA_OpenStockTreeView"
         }
       ],
       "pulled": {}
@@ -107,13 +99,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMT_SRTA_ShortageMainView",
-          "file": "SMT_SRTA_ShortageMainView.sql"
+          "name": "SMT_SRTA_ShortageMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMT_SRTA_ShortageTreeView",
-          "file": "SMT_SRTA_ShortageTreeView.sql"
+          "name": "SMT_SRTA_ShortageTreeView"
         }
       ],
       "pulled": {}

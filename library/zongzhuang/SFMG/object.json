@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SoftwareManagementMainView",
-          "file": "SoftwareManagementMainView.sql"
+          "name": "SoftwareManagementMainView"
         },
         {
           "role": "TreeView",
-          "name": "SoftwareManagementTreeView",
-          "file": "SoftwareManagementTreeView.sql"
+          "name": "SoftwareManagementTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SoftwareManagementSaveData",
-          "file": "SoftwareManagementSaveData.sql"
+          "name": "SoftwareManagementSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SoftwareManagementDeleteData",
-          "file": "SoftwareManagementDeleteData.sql"
+          "name": "SoftwareManagementDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SoftwareManagementItemMainView",
-          "file": "SoftwareManagementItemMainView.sql"
+          "name": "SoftwareManagementItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SoftwareManagementItemTreeView",
-          "file": "SoftwareManagementItemTreeView.sql"
+          "name": "SoftwareManagementItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SoftwareManagementItemSaveData",
-          "file": "SoftwareManagementItemSaveData.sql"
+          "name": "SoftwareManagementItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SoftwareManagementItemDeleteData",
-          "file": "SoftwareManagementItemDeleteData.sql"
+          "name": "SoftwareManagementItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SoftwareManagementItemLotMainView",
-          "file": "SoftwareManagementItemLotMainView.sql"
+          "name": "SoftwareManagementItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SoftwareManagementItemLotTreeView",
-          "file": "SoftwareManagementItemLotTreeView.sql"
+          "name": "SoftwareManagementItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SoftwareManagementItemLotSaveData",
-          "file": "SoftwareManagementItemLotSaveData.sql"
+          "name": "SoftwareManagementItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SoftwareManagementItemLotDeleteData",
-          "file": "SoftwareManagementItemLotDeleteData.sql"
+          "name": "SoftwareManagementItemLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,8 +115,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "SoftwareManagementModifyLogTreeView",
-          "file": "SoftwareManagementModifyLogTreeView.sql"
+          "name": "SoftwareManagementModifyLogTreeView"
         }
       ],
       "pulled": {}

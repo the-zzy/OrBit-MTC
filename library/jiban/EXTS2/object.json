@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ExceptionTimeSetMainView",
-          "file": "ExceptionTimeSetMainView.sql"
+          "name": "ExceptionTimeSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "ExceptionTimeSetTreeView2",
-          "file": "ExceptionTimeSetTreeView2.sql"
+          "name": "ExceptionTimeSetTreeView2"
         },
         {
           "role": "SaveData",
-          "name": "ExceptionTimeSetSaveData2",
-          "file": "ExceptionTimeSetSaveData2.sql"
+          "name": "ExceptionTimeSetSaveData2"
         },
         {
           "role": "DeleteView",
-          "name": "ExceptionTimeSetDeleteData",
-          "file": "ExceptionTimeSetDeleteData.sql"
+          "name": "ExceptionTimeSetDeleteData"
         }
       ],
       "pulled": {}

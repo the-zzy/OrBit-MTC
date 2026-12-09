@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryMainView",
-          "file": "VendorDeliveryMainView.sql"
+          "name": "VendorDeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryTreeView",
-          "file": "VendorDeliveryTreeView.sql"
+          "name": "VendorDeliveryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorDeliverySaveData",
-          "file": "VendorDeliverySaveData.sql"
+          "name": "VendorDeliverySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeliveryDeleteData",
-          "file": "VendorDeliveryDeleteData.sql"
+          "name": "VendorDeliveryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryItemMainView",
-          "file": "VendorDeliveryItemMainView.sql"
+          "name": "VendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryItemTreeView",
-          "file": "VendorDeliveryItemTreeView.sql"
+          "name": "VendorDeliveryItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorDeliveryItemSaveData",
-          "file": "VendorDeliveryItemSaveData.sql"
+          "name": "VendorDeliveryItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeliveryItemDeleteData",
-          "file": "VendorDeliveryItemDeleteData.sql"
+          "name": "VendorDeliveryItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryItemLotMainView",
-          "file": "VendorDeliveryItemLotMainView.sql"
+          "name": "VendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryItemLotTreeView",
-          "file": "VendorDeliveryItemLotTreeView.sql"
+          "name": "VendorDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}

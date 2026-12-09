@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QualityDefectRecordMainView",
-          "file": "QualityDefectRecordMainView.sql"
+          "name": "QualityDefectRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "QualityDefectRecordTreeView",
-          "file": "QualityDefectRecordTreeView.sql"
+          "name": "QualityDefectRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QualityDefectRecordSaveData",
-          "file": "QualityDefectRecordSaveData.sql"
+          "name": "QualityDefectRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QualityDefectRecordDeleteData",
-          "file": "QualityDefectRecordDeleteData.sql"
+          "name": "QualityDefectRecordDeleteData"
         }
       ],
       "pulled": {}

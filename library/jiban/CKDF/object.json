@@ -1963,7 +1963,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPacking_Forein.sql",
                   "missing": false
                 },
                 {
@@ -2061,7 +2060,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPacking_Forein.sql",
                   "missing": false
                 }
               ]
@@ -2072,7 +2070,6 @@
       "valueLists": [
         {
           "name": "BrazilPickingList_ViewList",
-          "file": "BrazilPickingList_ViewList.sql",
           "missing": false
         }
       ]
@@ -3122,7 +3119,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_BoxRelieveScan.sql",
                   "missing": false
                 },
                 {
@@ -3220,7 +3216,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_BoxRelieveScan.sql",
                   "missing": false
                 }
               ]
@@ -4145,7 +4140,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_KDPalletScanForien.sql",
                   "missing": false
                 },
                 {
@@ -4243,7 +4237,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_KDPalletScanForien.sql",
                   "missing": false
                 }
               ]
@@ -5168,7 +5161,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPacking_Merge.sql",
                   "missing": false
                 }
               ]

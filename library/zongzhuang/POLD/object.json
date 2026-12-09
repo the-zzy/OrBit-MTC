@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOMainView",
-          "file": "MIPOMainView.sql"
+          "name": "MIPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "PODeliveryTreeView",
-          "file": "PODeliveryTreeView.sql"
+          "name": "PODeliveryTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOItemMainView",
-          "file": "MIPOItemMainView.sql"
+          "name": "MIPOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryPOItemTreeView",
-          "file": "DeliveryPOItemTreeView.sql"
+          "name": "DeliveryPOItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPODeliveryMainView",
-          "file": "MIPODeliveryMainView.sql"
+          "name": "MIPODeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderPOTreeView",
-          "file": "DeliveryOrderPOTreeView.sql"
+          "name": "DeliveryOrderPOTreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOItemLotMainView",
-          "file": "MIPOItemLotMainView.sql"
+          "name": "MIPOItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPOItemLotTreeView",
-          "file": "MIPOItemLotTreeView.sql"
+          "name": "MIPOItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -122,18 +114,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotPOLDTreeView",
-          "file": "IQCCheckinLotPOLDTreeView.sql"
+          "name": "IQCCheckinLotPOLDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestGroupMainView",
-          "file": "TestGroupMainView.sql"
+          "name": "TestGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestGroupTreeView",
-          "file": "TestGroupTreeView.sql"
+          "name": "TestGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestGroupSaveData",
-          "file": "TestGroupSaveData.sql"
+          "name": "TestGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestGroupDeleteData",
-          "file": "TestGroupDeleteData.sql"
+          "name": "TestGroupDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WarningPersonnelInfoMainView",
-          "file": "WarningPersonnelInfoMainView.sql"
+          "name": "WarningPersonnelInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "WarningPersonnelInfoTreeView",
-          "file": "WarningPersonnelInfoTreeView.sql"
+          "name": "WarningPersonnelInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WarningPersonnelInfoSaveData",
-          "file": "WarningPersonnelInfoSaveData.sql"
+          "name": "WarningPersonnelInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WarningPersonnelInfoDeleteData",
-          "file": "WarningPersonnelInfoDeleteData.sql"
+          "name": "WarningPersonnelInfoDeleteData"
         }
       ],
       "pulled": {}

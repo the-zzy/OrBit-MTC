@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsStorageMainView",
-          "file": "SparePartsStorageMainView.sql"
+          "name": "SparePartsStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsStorageTreeView",
-          "file": "SparePartsStorageTreeView.sql"
+          "name": "SparePartsStorageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsStorageSaveData",
-          "file": "SparePartsStorageSaveData.sql"
+          "name": "SparePartsStorageSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsStorageDeleteData",
-          "file": "SparePartsStorageDeleteData.sql"
+          "name": "SparePartsStorageDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsStorageDetailMainView",
-          "file": "SparePartsStorageDetailMainView.sql"
+          "name": "SparePartsStorageDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsStorageDetailTreeView",
-          "file": "SparePartsStorageDetailTreeView.sql"
+          "name": "SparePartsStorageDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsStorageDetailSaveData",
-          "file": "SparePartsStorageDetailSaveData.sql"
+          "name": "SparePartsStorageDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsStorageDetailDeleteData",
-          "file": "SparePartsStorageDetailDeleteData.sql"
+          "name": "SparePartsStorageDetailDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ZPPT_MPSMainView",
-          "file": "ZPPT_MPSMainView.sql"
+          "name": "ZPPT_MPSMainView"
         },
         {
           "role": "TreeView",
-          "name": "ZPPT_MPSTreeView",
-          "file": "ZPPT_MPSTreeView.sql"
+          "name": "ZPPT_MPSTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ZPPT_MPSSaveData",
-          "file": "ZPPT_MPSSaveData.sql"
+          "name": "ZPPT_MPSSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ZPPT_MPSDeleteData",
-          "file": "ZPPT_MPSDeleteData.sql"
+          "name": "ZPPT_MPSDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ZPPT_MPSKMainView",
-          "file": "ZPPT_MPSKMainView.sql"
+          "name": "ZPPT_MPSKMainView"
         },
         {
           "role": "TreeView",
-          "name": "ZPPT_MPSKTreeView",
-          "file": "ZPPT_MPSKTreeView.sql"
+          "name": "ZPPT_MPSKTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ZPPT_MPSKSaveData",
-          "file": "ZPPT_MPSKSaveData.sql"
+          "name": "ZPPT_MPSKSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ZPPT_MPSKDeleteData",
-          "file": "ZPPT_MPSKDeleteData.sql"
+          "name": "ZPPT_MPSKDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ZPPT_MPSPMainView",
-          "file": "ZPPT_MPSPMainView.sql"
+          "name": "ZPPT_MPSPMainView"
         },
         {
           "role": "TreeView",
-          "name": "ZPPT_MPSPTreeView",
-          "file": "ZPPT_MPSPTreeView.sql"
+          "name": "ZPPT_MPSPTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ZPPT_MPSPSaveData",
-          "file": "ZPPT_MPSPSaveData.sql"
+          "name": "ZPPT_MPSPSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ZPPT_MPSPDeleteData",
-          "file": "ZPPT_MPSPDeleteData.sql"
+          "name": "ZPPT_MPSPDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListMainView",
-          "file": "StockListMainView.sql"
+          "name": "StockListMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListTreeView",
-          "file": "StockListTreeView.sql"
+          "name": "StockListTreeView"
         }
       ],
       "pulled": {}
@@ -152,18 +138,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockList_MOMainView",
-          "file": "StockList_MOMainView.sql"
+          "name": "StockList_MOMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockList_MOTreeView",
-          "file": "StockList_MOTreeView.sql"
+          "name": "StockList_MOTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "StockList_MODeleteData",
-          "file": "StockList_MODeleteData.sql"
+          "name": "StockList_MODeleteData"
         }
       ],
       "pulled": {}
@@ -182,13 +165,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ZPPT_MPSMainView",
-          "file": "ZPPT_MPSMainView.sql"
+          "name": "ZPPT_MPSMainView"
         },
         {
           "role": "TreeView",
-          "name": "ZPPT_MPS_SAP_TreeView",
-          "file": "ZPPT_MPS_SAP_TreeView.sql"
+          "name": "ZPPT_MPS_SAP_TreeView"
         }
       ],
       "pulled": {}

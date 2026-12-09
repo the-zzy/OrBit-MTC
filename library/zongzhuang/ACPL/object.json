@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AcceptanceListMainView",
-          "file": "AcceptanceListMainView.sql"
+          "name": "AcceptanceListMainView"
         },
         {
           "role": "TreeView",
-          "name": "AcceptanceListTreeView",
-          "file": "AcceptanceListTreeView.sql"
+          "name": "AcceptanceListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AcceptanceListSaveData",
-          "file": "AcceptanceListSaveData.sql"
+          "name": "AcceptanceListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AcceptanceListDeleteData",
-          "file": "AcceptanceListDeleteData.sql"
+          "name": "AcceptanceListDeleteData"
         }
       ],
       "pulled": {}

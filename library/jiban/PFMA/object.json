@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessFileMaintenanceMainView",
-          "file": "ProcessFileMaintenanceMainView.sql"
+          "name": "ProcessFileMaintenanceMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessFileMaintenanceTreeView",
-          "file": "ProcessFileMaintenanceTreeView.sql"
+          "name": "ProcessFileMaintenanceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessFileMaintenanceSaveData",
-          "file": "ProcessFileMaintenanceSaveData.sql"
+          "name": "ProcessFileMaintenanceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessFileMaintenanceDeleteData",
-          "file": "ProcessFileMaintenanceDeleteData.sql"
+          "name": "ProcessFileMaintenanceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessFileMaintenanceItemMainView",
-          "file": "ProcessFileMaintenanceItemMainView.sql"
+          "name": "ProcessFileMaintenanceItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessFileMaintenanceItemTreeView",
-          "file": "ProcessFileMaintenanceItemTreeView.sql"
+          "name": "ProcessFileMaintenanceItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessFileMaintenanceItemSaveData",
-          "file": "ProcessFileMaintenanceItemSaveData.sql"
+          "name": "ProcessFileMaintenanceItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessFileMaintenanceItemDeleteData",
-          "file": "ProcessFileMaintenanceItemDeleteData.sql"
+          "name": "ProcessFileMaintenanceItemDeleteData"
         }
       ],
       "pulled": {}

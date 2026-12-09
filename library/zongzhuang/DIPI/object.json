@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPCapacityMainView",
-          "file": "DIPCapacityMainView.sql"
+          "name": "DIPCapacityMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPCapacityTreeView",
-          "file": "DIPCapacityTreeView.sql"
+          "name": "DIPCapacityTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPCapacitySaveData",
-          "file": "DIPCapacitySaveData.sql"
+          "name": "DIPCapacitySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPCapacityDeleteData",
-          "file": "DIPCapacityDeleteData.sql"
+          "name": "DIPCapacityDeleteData"
         }
       ],
       "pulled": {}

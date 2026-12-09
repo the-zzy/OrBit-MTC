@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCTaskViewMainView",
-          "file": "SPCTaskViewMainView.sql"
+          "name": "SPCTaskViewMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCTaskViewTreeView",
-          "file": "SPCTaskViewTreeView.sql"
+          "name": "SPCTaskViewTreeView"
         }
       ],
       "pulled": {}
@@ -47,8 +45,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "SPCTaskData_TreeView",
-          "file": "SPCTaskData_TreeView.sql"
+          "name": "SPCTaskData_TreeView"
         }
       ],
       "pulled": {}
@@ -67,23 +64,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPCTaskAlarmMainView",
-          "file": "SPCTaskAlarmMainView.sql"
+          "name": "SPCTaskAlarmMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPCTaskAlarmTreeView",
-          "file": "SPCTaskAlarmTreeView.sql"
+          "name": "SPCTaskAlarmTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPCTaskAlarmSaveData",
-          "file": "SPCTaskAlarmSaveData.sql"
+          "name": "SPCTaskAlarmSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPCTaskAlarmDeleteData",
-          "file": "SPCTaskAlarmDeleteData.sql"
+          "name": "SPCTaskAlarmDeleteData"
         }
       ],
       "pulled": {}

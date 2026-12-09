@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductinvMainView",
-          "file": "ProductinvMainView.sql"
+          "name": "ProductinvMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductRootinvTreeView",
-          "file": "ProductRootinvTreeView.sql"
+          "name": "ProductRootinvTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductInvSaveData",
-          "file": "ProductInvSaveData.sql"
+          "name": "ProductInvSaveData"
         }
       ],
       "pulled": {}
@@ -66,23 +63,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LocationMainView",
-          "file": "LocationMainView.sql"
+          "name": "LocationMainView"
         },
         {
           "role": "TreeView",
-          "name": "LocationTreeView",
-          "file": "LocationTreeView.sql"
+          "name": "LocationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LocationSaveData",
-          "file": "LocationSaveData.sql"
+          "name": "LocationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LocationDeleteData",
-          "file": "LocationDeleteData.sql"
+          "name": "LocationDeleteData"
         }
       ],
       "pulled": {}
@@ -101,23 +94,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductScrapLgortMainView",
-          "file": "ProductScrapLgortMainView.sql"
+          "name": "ProductScrapLgortMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductScrapLgortTreeView",
-          "file": "ProductScrapLgortTreeView.sql"
+          "name": "ProductScrapLgortTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductScrapLgortSaveData",
-          "file": "ProductScrapLgortSaveData.sql"
+          "name": "ProductScrapLgortSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductScrapLgortDeleteData",
-          "file": "ProductScrapLgortDeleteData.sql"
+          "name": "ProductScrapLgortDeleteData"
         }
       ],
       "pulled": {}

@@ -71,18 +71,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityConfigureMainView",
-          "file": "CommodityConfigureMainView.sql"
+          "name": "CommodityConfigureMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityConfigureTreeView",
-          "file": "CommodityConfigureTreeView.sql"
+          "name": "CommodityConfigureTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityConfigureSaveData",
-          "file": "CommodityConfigureSaveData.sql"
+          "name": "CommodityConfigureSaveData"
         }
       ],
       "pulled": {
@@ -238,23 +235,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityConfigureAdOpMainView",
-          "file": "CommodityConfigureAdOpMainView.sql"
+          "name": "CommodityConfigureAdOpMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityConfigureAdOpTreeView",
-          "file": "CommodityConfigureAdOpTreeView.sql"
+          "name": "CommodityConfigureAdOpTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityConfigureAdOpSaveData",
-          "file": "CommodityConfigureAdOpSaveData.sql"
+          "name": "CommodityConfigureAdOpSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CommodityConfigureAdOpDeleteData",
-          "file": "CommodityConfigureAdOpDeleteData.sql"
+          "name": "CommodityConfigureAdOpDeleteData"
         }
       ],
       "pulled": {
@@ -465,23 +458,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityConfigureObOpMainView",
-          "file": "CommodityConfigureObOpMainView.sql"
+          "name": "CommodityConfigureObOpMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityConfigureObOpTreeView",
-          "file": "CommodityConfigureObOpTreeView.sql"
+          "name": "CommodityConfigureObOpTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityConfigureObOpSaveData",
-          "file": "CommodityConfigureObOpSaveData.sql"
+          "name": "CommodityConfigureObOpSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CommodityConfigureObOpDeleteData",
-          "file": "CommodityConfigureObOpDeleteData.sql"
+          "name": "CommodityConfigureObOpDeleteData"
         }
       ],
       "pulled": {
@@ -676,8 +665,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_UpdateRealNameDoMethod.sql"
+                  "columns": []
                 }
               ]
             }

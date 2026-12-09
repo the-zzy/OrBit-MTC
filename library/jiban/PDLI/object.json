@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDeliveryorderInstockMainView",
-          "file": "PreDeliveryorderInstockMainView.sql"
+          "name": "PreDeliveryorderInstockMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDeliveryorderInstockTreeView",
-          "file": "PreDeliveryorderInstockTreeView.sql"
+          "name": "PreDeliveryorderInstockTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PreDeliveryorderInstockSaveData",
-          "file": "PreDeliveryorderInstockSaveData.sql"
+          "name": "PreDeliveryorderInstockSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PreDeliveryorderInstockDeleteData",
-          "file": "PreDeliveryorderInstockDeleteData.sql"
+          "name": "PreDeliveryorderInstockDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDeliveryorderInstockItemMainView",
-          "file": "PreDeliveryorderInstockItemMainView.sql"
+          "name": "PreDeliveryorderInstockItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDeliveryorderInstockItemTreeView",
-          "file": "PreDeliveryorderInstockItemTreeView.sql"
+          "name": "PreDeliveryorderInstockItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PreDeliveryorderInstockItemSaveData",
-          "file": "PreDeliveryorderInstockItemSaveData.sql"
+          "name": "PreDeliveryorderInstockItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PreDeliveryorderInstockItemDeleteData",
-          "file": "PreDeliveryorderInstockItemDeleteData.sql"
+          "name": "PreDeliveryorderInstockItemDeleteData"
         }
       ],
       "pulled": {}

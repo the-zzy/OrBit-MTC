@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FtpFileMainView",
-          "file": "FtpFileMainView.sql"
+          "name": "FtpFileMainView"
         },
         {
           "role": "TreeView",
-          "name": "FtpFileTreeView",
-          "file": "FtpFileTreeView.sql"
+          "name": "FtpFileTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FtpFileSaveData",
-          "file": "FtpFileSaveData.sql"
+          "name": "FtpFileSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FtpFileDeleteData",
-          "file": "FtpFileDeleteData.sql"
+          "name": "FtpFileDeleteData"
         }
       ],
       "pulled": {}

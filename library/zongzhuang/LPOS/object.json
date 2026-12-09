@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingTVMainView",
-          "file": "OrderFieldSettingTVMainView.sql"
+          "name": "OrderFieldSettingTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingTVTreeView",
-          "file": "OrderFieldSettingTVTreeView.sql"
+          "name": "OrderFieldSettingTVTreeView"
         }
       ],
       "pulled": {}

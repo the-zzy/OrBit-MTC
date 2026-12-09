@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntrySTDMainView",
-          "file": "ProductEntrySTDMainView.sql"
+          "name": "ProductEntrySTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntrySTDTreeView",
-          "file": "ProductEntrySTDTreeView.sql"
+          "name": "ProductEntrySTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductEntrySTDSaveData",
-          "file": "ProductEntrySTDSaveData.sql"
+          "name": "ProductEntrySTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntrySTDDeleteData",
-          "file": "ProductEntrySTDDeleteData.sql"
+          "name": "ProductEntrySTDDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryItemSTDMainView",
-          "file": "ProductEntryItemSTDMainView.sql"
+          "name": "ProductEntryItemSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryItemSTDTreeView",
-          "file": "ProductEntryItemSTDTreeView.sql"
+          "name": "ProductEntryItemSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductEntryItemSTDSaveData",
-          "file": "ProductEntryItemSTDSaveData.sql"
+          "name": "ProductEntryItemSTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryItemSTDDeleteData",
-          "file": "ProductEntryItemSTDDeleteData.sql"
+          "name": "ProductEntryItemSTDDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryItemLotSTDMainView",
-          "file": "ProductEntryItemLotSTDMainView.sql"
+          "name": "ProductEntryItemLotSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryItemLotSTDTreeView",
-          "file": "ProductEntryItemLotSTDTreeView.sql"
+          "name": "ProductEntryItemLotSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductEntryItemLotSTDSaveData",
-          "file": "ProductEntryItemLotSTDSaveData.sql"
+          "name": "ProductEntryItemLotSTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryItemLotSTDDeleteData",
-          "file": "ProductEntryItemLotSTDDeleteData.sql"
+          "name": "ProductEntryItemLotSTDDeleteData"
         }
       ],
       "pulled": {}

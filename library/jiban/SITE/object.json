@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SiteMainView",
-          "file": "SiteMainView.sql"
+          "name": "SiteMainView"
         },
         {
           "role": "TreeView",
-          "name": "SiteTreeView",
-          "file": "SiteTreeView.sql"
+          "name": "SiteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SiteSaveData",
-          "file": "SiteSaveData.sql"
+          "name": "SiteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SiteDeleteData",
-          "file": "SiteDeleteData.sql"
+          "name": "SiteDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Site_UserMainView",
-          "file": "Site_UserMainView.sql"
+          "name": "Site_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Site_UserTreeView",
-          "file": "Site_UserTreeView.sql"
+          "name": "Site_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Site_UserSaveData",
-          "file": "Site_UserSaveData.sql"
+          "name": "Site_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Site_UserDeleteData",
-          "file": "Site_UserDeleteData.sql"
+          "name": "Site_UserDeleteData"
         }
       ],
       "pulled": {}

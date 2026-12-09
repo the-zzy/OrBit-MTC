@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LightInspectionMainView",
-          "file": "LightInspectionMainView.sql"
+          "name": "LightInspectionMainView"
         },
         {
           "role": "TreeView",
-          "name": "LightInspectionTreeView",
-          "file": "LightInspectionTreeView.sql"
+          "name": "LightInspectionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LightInspectionSaveData",
-          "file": "LightInspectionSaveData.sql"
+          "name": "LightInspectionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LightInspectionDeleteData",
-          "file": "LightInspectionDeleteData.sql"
+          "name": "LightInspectionDeleteData"
         }
       ],
       "pulled": {}

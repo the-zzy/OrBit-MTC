@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FactoryMainView",
-          "file": "FactoryMainView.sql"
+          "name": "FactoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "FactoryTreeView",
-          "file": "FactoryTreeView.sql"
+          "name": "FactoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FactorySaveData",
-          "file": "FactorySaveData.sql"
+          "name": "FactorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FactoryDeleteData",
-          "file": "FactoryDeleteData.sql"
+          "name": "FactoryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Factory_UserMainView",
-          "file": "Factory_UserMainView.sql"
+          "name": "Factory_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Factory_UserTreeView",
-          "file": "Factory_UserTreeView.sql"
+          "name": "Factory_UserTreeView"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FactoryCalendorMainView",
-          "file": "FactoryCalendorMainView.sql"
+          "name": "FactoryCalendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "FactoryCalendorTreeView",
-          "file": "FactoryCalendorTreeView.sql"
+          "name": "FactoryCalendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FactoryCalendorSaveData",
-          "file": "FactoryCalendorSaveData.sql"
+          "name": "FactoryCalendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FactoryCalendorDeleteData",
-          "file": "FactoryCalendorDeleteData.sql"
+          "name": "FactoryCalendorDeleteData"
         }
       ],
       "pulled": {}

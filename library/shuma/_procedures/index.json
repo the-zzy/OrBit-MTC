@@ -1,0 +1,216 @@
+{
+  "plant": "shuma",
+  "procedures": {
+    "AssetDepart_ViewList": {
+      "file": "AssetDepart_ViewList.sql",
+      "path": "library/shuma/_procedures/AssetDepart_ViewList.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "cf8a990c4a6c99266b8ba7964303e743a5756d2e4434497aa25361d92dd91ba4",
+      "size": 600,
+      "usedBy": [
+        "PDOT"
+      ],
+      "dbCreatedAt": "2020-05-11T18:15:00+08:00",
+      "dbModifiedAt": "2020-05-11T18:15:12+08:00",
+      "version": 1,
+      "versionAt": "2024-01-23T11:51:38+08:00",
+      "versionBy": "",
+      "versionEvent": "",
+      "versionSha256": "cf8a990c4a6c99266b8ba7964303e743a5756d2e4434497aa25361d92dd91ba4",
+      "liveSha256": "cf8a990c4a6c99266b8ba7964303e743a5756d2e4434497aa25361d92dd91ba4",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "MOByAssyTV_ViewListEx": {
+      "file": "MOByAssyTV_ViewListEx.sql",
+      "path": "library/shuma/_procedures/MOByAssyTV_ViewListEx.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "ad8d7aea50397c67e803833f18fe77d40dffd032c23e642ef9cbc9ee2ad3b020",
+      "size": 2414,
+      "usedBy": [
+        "DACT"
+      ],
+      "dbCreatedAt": "2016-10-13T15:57:43+08:00",
+      "dbModifiedAt": "2017-03-19T21:29:34+08:00",
+      "version": 1,
+      "versionAt": "2024-01-23T11:51:37+08:00",
+      "versionBy": "",
+      "versionEvent": "",
+      "versionSha256": "ad8d7aea50397c67e803833f18fe77d40dffd032c23e642ef9cbc9ee2ad3b020",
+      "liveSha256": "ad8d7aea50397c67e803833f18fe77d40dffd032c23e642ef9cbc9ee2ad3b020",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "OrderName_ViewList": {
+      "file": "OrderName_ViewList.sql",
+      "path": "library/shuma/_procedures/OrderName_ViewList.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "5999da19a29ce969b2ebde06a4ff30c38ecf8b381b316104f353496192a5cf2f",
+      "size": 702,
+      "usedBy": [
+        "DACT"
+      ],
+      "dbCreatedAt": "2020-10-14T17:30:40+08:00",
+      "dbModifiedAt": "2020-11-14T11:14:51+08:00",
+      "version": 1,
+      "versionAt": "2024-01-23T11:51:37+08:00",
+      "versionBy": "",
+      "versionEvent": "",
+      "versionSha256": "5999da19a29ce969b2ebde06a4ff30c38ecf8b381b316104f353496192a5cf2f",
+      "liveSha256": "5999da19a29ce969b2ebde06a4ff30c38ecf8b381b316104f353496192a5cf2f",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "PDA_GetPanDianRefListDoMethod": {
+      "file": "PDA_GetPanDianRefListDoMethod.sql",
+      "path": "library/shuma/_procedures/PDA_GetPanDianRefListDoMethod.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "0dde5ebf1b0afb70c19feecd5ec90a6ab9637c4c53894fa6839f3d5a7a95d81c",
+      "size": 3823,
+      "usedBy": [
+        "PDOT"
+      ],
+      "dbCreatedAt": "2015-12-18T09:50:13+08:00",
+      "dbModifiedAt": "2020-10-27T20:52:54+08:00",
+      "version": 1,
+      "versionAt": "2024-01-23T11:51:38+08:00",
+      "versionBy": "",
+      "versionEvent": "",
+      "versionSha256": "0dde5ebf1b0afb70c19feecd5ec90a6ab9637c4c53894fa6839f3d5a7a95d81c",
+      "liveSha256": "0dde5ebf1b0afb70c19feecd5ec90a6ab9637c4c53894fa6839f3d5a7a95d81c",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "PDA_PanDianScanOpreatorDoMethod": {
+      "file": "PDA_PanDianScanOpreatorDoMethod.sql",
+      "path": "library/shuma/_procedures/PDA_PanDianScanOpreatorDoMethod.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "729ed25a2f0875b7e7b2232aee18f5edea55daa79c41976752c37175e95df730",
+      "size": 13046,
+      "usedBy": [
+        "PDOT"
+      ],
+      "dbCreatedAt": "2024-11-14T10:01:31+08:00",
+      "dbModifiedAt": "2025-06-11T18:26:13+08:00",
+      "version": 23,
+      "versionAt": "2025-06-11T18:26:13+08:00",
+      "versionBy": "饶友明",
+      "versionEvent": "",
+      "versionSha256": "4074b2b612a22cf87d46510312e56fa54e27712d418e0cdc9b3e7c4a221425f9",
+      "liveSha256": "729ed25a2f0875b7e7b2232aee18f5edea55daa79c41976752c37175e95df730",
+      "upToDate": true,
+      "matchesVersion": false
+    },
+    "SelectPanDianPlan_ViewList": {
+      "file": "SelectPanDianPlan_ViewList.sql",
+      "path": "library/shuma/_procedures/SelectPanDianPlan_ViewList.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "8ada49811c2b64e4d8443ac4d477f0ff4530ef3c9fa299e4fd6996f70f5244aa",
+      "size": 386,
+      "usedBy": [
+        "PDOT"
+      ],
+      "dbCreatedAt": "2024-11-14T10:01:30+08:00",
+      "dbModifiedAt": "2024-11-14T10:01:30+08:00",
+      "version": 4,
+      "versionAt": "2024-11-14T10:01:30+08:00",
+      "versionBy": "王锐涛",
+      "versionEvent": "",
+      "versionSha256": "8ada49811c2b64e4d8443ac4d477f0ff4530ef3c9fa299e4fd6996f70f5244aa",
+      "liveSha256": "8ada49811c2b64e4d8443ac4d477f0ff4530ef3c9fa299e4fd6996f70f5244aa",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "StocktakeDoMethod": {
+      "file": "StocktakeDoMethod.sql",
+      "path": "library/shuma/_procedures/StocktakeDoMethod.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "fae6410879c20913fd0be6e2058ba617a8f8ba41a004699f370db92810f2ef19",
+      "size": 2046,
+      "usedBy": [
+        "STTAA"
+      ],
+      "dbCreatedAt": "2024-11-14T09:50:55+08:00",
+      "dbModifiedAt": "2024-11-14T09:50:55+08:00",
+      "version": 1,
+      "versionAt": "2024-11-14T09:50:55+08:00",
+      "versionBy": "王锐涛",
+      "versionEvent": "",
+      "versionSha256": "fae6410879c20913fd0be6e2058ba617a8f8ba41a004699f370db92810f2ef19",
+      "liveSha256": "fae6410879c20913fd0be6e2058ba617a8f8ba41a004699f370db92810f2ef19",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "StocktakePdtype_ViewList": {
+      "file": "StocktakePdtype_ViewList.sql",
+      "path": "library/shuma/_procedures/StocktakePdtype_ViewList.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "32dad908589a7a16fbb78e4aa61a0d3d510d5ec0f628b93bd2c3b596a088d484",
+      "size": 563,
+      "usedBy": [
+        "PDOT"
+      ],
+      "dbCreatedAt": "2024-11-14T10:01:30+08:00",
+      "dbModifiedAt": "2024-11-14T10:01:30+08:00",
+      "version": 3,
+      "versionAt": "2024-11-14T10:01:30+08:00",
+      "versionBy": "王锐涛",
+      "versionEvent": "",
+      "versionSha256": "32dad908589a7a16fbb78e4aa61a0d3d510d5ec0f628b93bd2c3b596a088d484",
+      "liveSha256": "32dad908589a7a16fbb78e4aa61a0d3d510d5ec0f628b93bd2c3b596a088d484",
+      "upToDate": true,
+      "matchesVersion": true
+    },
+    "Txn_DCCollectPrint": {
+      "file": "Txn_DCCollectPrint.sql",
+      "path": "library/shuma/_procedures/Txn_DCCollectPrint.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "28c2ddce4896e7eb3d03ca63a5569b294c093b88c3fbbc5cd6fd73dde3df01bd",
+      "size": 36112,
+      "usedBy": [
+        "DACT"
+      ],
+      "dbCreatedAt": "2016-09-02T12:29:07+08:00",
+      "dbModifiedAt": "2024-06-04T10:37:05+08:00",
+      "version": 2,
+      "versionAt": "2024-06-04T10:37:05+08:00",
+      "versionBy": "谭旭培",
+      "versionEvent": "",
+      "versionSha256": "b145a3d78065ddcd64c7d055a053a109343f92aaf4dd34a49de6b4ce5c2b2173",
+      "liveSha256": "28c2ddce4896e7eb3d03ca63a5569b294c093b88c3fbbc5cd6fd73dde3df01bd",
+      "upToDate": true,
+      "matchesVersion": false
+    },
+    "Txn_DCCollectPrintShow": {
+      "file": "Txn_DCCollectPrintShow.sql",
+      "path": "library/shuma/_procedures/Txn_DCCollectPrintShow.sql",
+      "source": "shuma-mes-prod",
+      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "sha256": "96d92e78933b66565796bd7861294f864dfa2b5d2d33a93112ef869139217b25",
+      "size": 20695,
+      "usedBy": [
+        "DACT"
+      ],
+      "dbCreatedAt": "2016-09-02T12:28:23+08:00",
+      "dbModifiedAt": "2021-08-10T19:10:46+08:00",
+      "version": 1,
+      "versionAt": "2024-01-23T11:51:37+08:00",
+      "versionBy": "",
+      "versionEvent": "",
+      "versionSha256": "96d92e78933b66565796bd7861294f864dfa2b5d2d33a93112ef869139217b25",
+      "liveSha256": "96d92e78933b66565796bd7861294f864dfa2b5d2d33a93112ef869139217b25",
+      "upToDate": true,
+      "matchesVersion": true
+    }
+  },
+  "generatedAt": "2026-12-09T08:42:27+08:00"
+}

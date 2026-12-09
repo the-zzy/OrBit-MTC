@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageCheckMainView",
-          "file": "GageCheckMainView.sql"
+          "name": "GageCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageCheckTreeView",
-          "file": "GageCheckTreeView.sql"
+          "name": "GageCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageCheckSaveData",
-          "file": "GageCheckSaveData.sql"
+          "name": "GageCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageCheckDeleteData",
-          "file": "GageCheckDeleteData.sql"
+          "name": "GageCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageCheckInMainView",
-          "file": "GageCheckInMainView.sql"
+          "name": "GageCheckInMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageCheckInTreeView",
-          "file": "GageCheckInTreeView.sql"
+          "name": "GageCheckInTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageCheckInSaveData",
-          "file": "GageCheckInSaveData.sql"
+          "name": "GageCheckInSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageCheckInDeleteData",
-          "file": "GageCheckInDeleteData.sql"
+          "name": "GageCheckInDeleteData"
         }
       ],
       "pulled": {}

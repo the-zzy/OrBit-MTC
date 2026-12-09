@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeConfigMainView",
-          "file": "UserCodeConfigMainView.sql"
+          "name": "UserCodeConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserCodeConfigTreeView",
-          "file": "UserCodeConfigTreeView.sql"
+          "name": "UserCodeConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeSaveData",
-          "file": "UserCodeSaveData.sql"
+          "name": "UserCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeConfigDeleteData",
-          "file": "UserCodeConfigDeleteData.sql"
+          "name": "UserCodeConfigDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserCodeMainView",
-          "file": "UserCodeMainView.sql"
+          "name": "UserCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserCodeTreeView",
-          "file": "UserCodeTreeView.sql"
+          "name": "UserCodeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserCodeConfigSaveData",
-          "file": "UserCodeConfigSaveData.sql"
+          "name": "UserCodeConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserCodeConfigDeleteData",
-          "file": "UserCodeConfigDeleteData.sql"
+          "name": "UserCodeConfigDeleteData"
         }
       ],
       "pulled": {}

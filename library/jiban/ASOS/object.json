@@ -1573,7 +1573,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
                   "missing": false
                 }
               ]
@@ -1584,17 +1583,14 @@
       "valueLists": [
         {
           "name": "AccessoryIssueName_ViewList",
-          "file": "AccessoryIssueName_ViewList.sql",
           "missing": false
         },
         {
           "name": "WareHouse_ViewListEx",
-          "file": "WareHouse_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "FULiaoProductName_ViewList",
-          "file": "FULiaoProductName_ViewList.sql",
           "missing": false
         }
       ]
@@ -2124,7 +2120,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
                   "missing": false
                 },
                 {
@@ -2222,7 +2217,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_AccessoryOutStoragebyMo2.sql",
                   "missing": false
                 }
               ]

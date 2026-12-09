@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMR_FGInventoryMainView",
-          "file": "EMR_FGInventoryMainView.sql"
+          "name": "EMR_FGInventoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMR_FGInventoryTreeView",
-          "file": "EMR_FGInventoryTreeView.sql"
+          "name": "EMR_FGInventoryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EMR_FGInventorySaveData",
-          "file": "EMR_FGInventorySaveData.sql"
+          "name": "EMR_FGInventorySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EMR_FGInventoryDeleteData",
-          "file": "EMR_FGInventoryDeleteData.sql"
+          "name": "EMR_FGInventoryDeleteData"
         }
       ],
       "pulled": {}

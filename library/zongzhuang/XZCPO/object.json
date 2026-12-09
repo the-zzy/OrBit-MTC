@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XZCPOMainView",
-          "file": "XZCPOMainView.sql"
+          "name": "XZCPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "XZCPOTreeView",
-          "file": "XZCPOTreeView.sql"
+          "name": "XZCPOTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XZCPOItemMainView",
-          "file": "XZCPOItemMainView.sql"
+          "name": "XZCPOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "XZCPOItemTreeView",
-          "file": "XZCPOItemTreeView.sql"
+          "name": "XZCPOItemTreeView"
         }
       ],
       "pulled": {}

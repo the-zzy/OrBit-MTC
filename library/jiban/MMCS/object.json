@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysParameterMainView",
-          "file": "SysParameterMainView.sql"
+          "name": "SysParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "MobileMCarCellSetTreeView",
-          "file": "MobileMCarCellSetTreeView.sql"
+          "name": "MobileMCarCellSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysParameterSaveData",
-          "file": "SysParameterSaveData.sql"
+          "name": "SysParameterSaveData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryResMainView",
-          "file": "VendorDeliveryResMainView.sql"
+          "name": "VendorDeliveryResMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryResTreeView",
-          "file": "VendorDeliveryResTreeView.sql"
+          "name": "VendorDeliveryResTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorDeliveryResSaveData",
-          "file": "VendorDeliveryResSaveData.sql"
+          "name": "VendorDeliveryResSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeliveryResDeleteData",
-          "file": "VendorDeliveryResDeleteData.sql"
+          "name": "VendorDeliveryResDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SRMVendorDeliveryItemMainView",
-          "file": "SRMVendorDeliveryItemMainView.sql"
+          "name": "SRMVendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SRMVendorDeliveryItem_scanTreeView",
-          "file": "SRMVendorDeliveryItem_scanTreeView.sql"
+          "name": "SRMVendorDeliveryItem_scanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SrmVendorDeliveryItemSaveData",
-          "file": "SrmVendorDeliveryItemSaveData.sql"
+          "name": "SrmVendorDeliveryItemSaveData"
         }
       ],
       "pulled": {}
@@ -87,18 +80,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotTreeView",
-          "file": "IQCCheckinLotTreeView.sql"
+          "name": "IQCCheckinLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -117,13 +107,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "POItem_Convert_srmTreeView",
-          "file": "POItem_Convert_srmTreeView.sql"
+          "name": "POItem_Convert_srmTreeView"
         }
       ],
       "pulled": {}
@@ -142,13 +130,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "POItem_DeliveryresListTreeView",
-          "file": "POItem_DeliveryresListTreeView.sql"
+          "name": "POItem_DeliveryresListTreeView"
         }
       ],
       "pulled": {}
@@ -167,13 +153,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryItemLotMainView",
-          "file": "VendorDeliveryItemLotMainView.sql"
+          "name": "VendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryItemLotTreeView",
-          "file": "VendorDeliveryItemLotTreeView.sql"
+          "name": "VendorDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -192,18 +176,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendordeliveryresitemMainView",
-          "file": "VendordeliveryresitemMainView.sql"
+          "name": "VendordeliveryresitemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendordeliveryresitemTreeView",
-          "file": "VendordeliveryresitemTreeView.sql"
+          "name": "VendordeliveryresitemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendordeliveryresitemSaveData",
-          "file": "VendordeliveryresitemSaveData.sql"
+          "name": "VendordeliveryresitemSaveData"
         }
       ],
       "pulled": {}
@@ -222,13 +203,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCOrderSrmMainView",
-          "file": "IQCOrderSrmMainView.sql"
+          "name": "IQCOrderSrmMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCOrderrestreeView",
-          "file": "IQCOrderrestreeView.sql"
+          "name": "IQCOrderrestreeView"
         }
       ],
       "pulled": {}

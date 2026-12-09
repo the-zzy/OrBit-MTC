@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVMonitorPickingListMainView",
-          "file": "TVMonitorPickingListMainView.sql"
+          "name": "TVMonitorPickingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVMonitorPickingListTreeView",
-          "file": "TVMonitorPickingListTreeView.sql"
+          "name": "TVMonitorPickingListTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemMainView",
-          "file": "PickingListItemMainView.sql"
+          "name": "PickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemTreeView",
-          "file": "PickingListItemTreeView.sql"
+          "name": "PickingListItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemLotMainView",
-          "file": "PickingListItemLotMainView.sql"
+          "name": "PickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemLotTreeView",
-          "file": "PickingListItemLotTreeView.sql"
+          "name": "PickingListItemLotTreeView"
         }
       ],
       "pulled": {}

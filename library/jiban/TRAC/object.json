@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TrailerCapacityMainView",
-          "file": "TrailerCapacityMainView.sql"
+          "name": "TrailerCapacityMainView"
         },
         {
           "role": "TreeView",
-          "name": "TrailerCapacityTreeView",
-          "file": "TrailerCapacityTreeView.sql"
+          "name": "TrailerCapacityTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TrailerCapacitySaveData",
-          "file": "TrailerCapacitySaveData.sql"
+          "name": "TrailerCapacitySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TrailerCapacityDeleteData",
-          "file": "TrailerCapacityDeleteData.sql"
+          "name": "TrailerCapacityDeleteData"
         }
       ],
       "pulled": {}

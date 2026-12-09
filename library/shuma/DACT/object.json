@@ -5905,7 +5905,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -6058,7 +6057,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "Txn_DCCollectPrint.sql",
                   "missing": false
                 },
                 {
@@ -6211,7 +6209,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "Txn_DCCollectPrintShow.sql",
                   "missing": false
                 },
                 {
@@ -6373,7 +6370,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -6535,7 +6531,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -6688,7 +6683,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -6841,7 +6835,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -6852,12 +6845,10 @@
       "valueLists": [
         {
           "name": "OrderName_ViewList",
-          "file": "OrderName_ViewList.sql",
           "missing": false
         },
         {
           "name": "MOByAssyTV_ViewListEx",
-          "file": "MOByAssyTV_ViewListEx.sql",
           "missing": false
         }
       ]
@@ -8279,7 +8270,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -8432,7 +8422,6 @@
                       "text": "创建时间"
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]

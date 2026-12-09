@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListICDSMainView",
-          "file": "StockListICDSMainView.sql"
+          "name": "StockListICDSMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListICDSTreeView",
-          "file": "StockListICDSTreeView.sql"
+          "name": "StockListICDSTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListICDSItemMainView",
-          "file": "StockListICDSItemMainView.sql"
+          "name": "StockListICDSItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListICDSItemTreeView",
-          "file": "StockListICDSItemTreeView.sql"
+          "name": "StockListICDSItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListICDSItemLotMainView",
-          "file": "StockListICDSItemLotMainView.sql"
+          "name": "StockListICDSItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListICDSItemLotTreeView",
-          "file": "StockListICDSItemLotTreeView.sql"
+          "name": "StockListICDSItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -97,8 +91,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "StockListICDSItem_MOItemTreeView",
-          "file": "StockListICDSItem_MOItemTreeView.sql"
+          "name": "StockListICDSItem_MOItemTreeView"
         }
       ],
       "pulled": {}

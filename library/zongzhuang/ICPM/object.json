@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IC_PrintMasterMainView",
-          "file": "IC_PrintMasterMainView.sql"
+          "name": "IC_PrintMasterMainView"
         },
         {
           "role": "TreeView",
-          "name": "IC_PrintMasterTreeView",
-          "file": "IC_PrintMasterTreeView.sql"
+          "name": "IC_PrintMasterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IC_PrintMasterSaveData",
-          "file": "IC_PrintMasterSaveData.sql"
+          "name": "IC_PrintMasterSaveData"
         }
       ],
       "pulled": {}

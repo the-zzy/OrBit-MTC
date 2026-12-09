@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOMainView",
-          "file": "SOMainView.sql"
+          "name": "SOMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOTreeView",
-          "file": "SOTreeView.sql"
+          "name": "SOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOSaveData",
-          "file": "SOSaveData.sql"
+          "name": "SOSaveData"
         }
       ],
       "pulled": {}

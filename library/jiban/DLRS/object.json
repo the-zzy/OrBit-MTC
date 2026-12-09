@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryReleaseMainView",
-          "file": "DeliveryReleaseMainView.sql"
+          "name": "DeliveryReleaseMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryReleaseTreeView",
-          "file": "DeliveryReleaseTreeView.sql"
+          "name": "DeliveryReleaseTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DeliveryReleaseSaveData",
-          "file": "DeliveryReleaseSaveData.sql"
+          "name": "DeliveryReleaseSaveData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryReleaseItemMainView",
-          "file": "DeliveryReleaseItemMainView.sql"
+          "name": "DeliveryReleaseItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryReleaseItemTreeView",
-          "file": "DeliveryReleaseItemTreeView.sql"
+          "name": "DeliveryReleaseItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DeliveryReleaseItemSaveData",
-          "file": "DeliveryReleaseItemSaveData.sql"
+          "name": "DeliveryReleaseItemSaveData"
         }
       ],
       "pulled": {}

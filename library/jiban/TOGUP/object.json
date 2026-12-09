@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolGroupMainView",
-          "file": "ToolGroupMainView.sql"
+          "name": "ToolGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolGroupTreeView",
-          "file": "ToolGroupTreeView.sql"
+          "name": "ToolGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolGroupSaveData",
-          "file": "ToolGroupSaveData.sql"
+          "name": "ToolGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolGroupDeleteData",
-          "file": "ToolGroupDeleteData.sql"
+          "name": "ToolGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolGroupItemMainView",
-          "file": "ToolGroupItemMainView.sql"
+          "name": "ToolGroupItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolGroupItemTreeView",
-          "file": "ToolGroupItemTreeView.sql"
+          "name": "ToolGroupItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolGroupItemSaveData",
-          "file": "ToolGroupItemSaveData.sql"
+          "name": "ToolGroupItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolGroupItemDeleteData",
-          "file": "ToolGroupItemDeleteData.sql"
+          "name": "ToolGroupItemDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCRepairRecordConfigurationMainView",
-          "file": "DCRepairRecordConfigurationMainView.sql"
+          "name": "DCRepairRecordConfigurationMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCRepairRecordConfigurationTreeView",
-          "file": "DCRepairRecordConfigurationTreeView.sql"
+          "name": "DCRepairRecordConfigurationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DCRepairRecordConfigurationSaveData",
-          "file": "DCRepairRecordConfigurationSaveData.sql"
+          "name": "DCRepairRecordConfigurationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DCRepairRecordConfigurationDeleteData",
-          "file": "DCRepairRecordConfigurationDeleteData.sql"
+          "name": "DCRepairRecordConfigurationDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCRepairRecordConfigurationMainView",
-          "file": "DCRepairRecordConfigurationMainView.sql"
+          "name": "DCRepairRecordConfigurationMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCRepairRecordConfigurationTreeView",
-          "file": "DCRepairRecordConfigurationTreeView.sql"
+          "name": "DCRepairRecordConfigurationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DCRepairRecordConfigurationSaveData",
-          "file": "DCRepairRecordConfigurationSaveData.sql"
+          "name": "DCRepairRecordConfigurationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DCRepairRecordConfigurationDeleteData",
-          "file": "DCRepairRecordConfigurationDeleteData.sql"
+          "name": "DCRepairRecordConfigurationDeleteData"
         }
       ],
       "pulled": {}

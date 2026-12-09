@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportMainView",
-          "file": "IQCReportMainView.sql"
+          "name": "IQCReportMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportTreeView",
-          "file": "IQCReportTreeView.sql"
+          "name": "IQCReportTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCReportSaveData",
-          "file": "IQCReportSaveData.sql"
+          "name": "IQCReportSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCReportDeleteData",
-          "file": "IQCReportDeleteData.sql"
+          "name": "IQCReportDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_OverdueMainView",
-          "file": "Product_OverdueMainView.sql"
+          "name": "Product_OverdueMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_OverDueTreeView",
-          "file": "Product_OverDueTreeView.sql"
+          "name": "Product_OverDueTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_overDueSaveData",
-          "file": "Product_overDueSaveData.sql"
+          "name": "Product_overDueSaveData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BadMaterialMainView",
-          "file": "BadMaterialMainView.sql"
+          "name": "BadMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "BadMaterialTreeView",
-          "file": "BadMaterialTreeView.sql"
+          "name": "BadMaterialTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BadMaterialSaveData",
-          "file": "BadMaterialSaveData.sql"
+          "name": "BadMaterialSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BadMaterialDeleteData",
-          "file": "BadMaterialDeleteData.sql"
+          "name": "BadMaterialDeleteData"
         }
       ],
       "pulled": {}
@@ -122,23 +111,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportRohsMainView",
-          "file": "IQCReportRohsMainView.sql"
+          "name": "IQCReportRohsMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportRohsTreeView",
-          "file": "IQCReportRohsTreeView.sql"
+          "name": "IQCReportRohsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCReportRohsSaveData",
-          "file": "IQCReportRohsSaveData.sql"
+          "name": "IQCReportRohsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCReportRohsDeleteData",
-          "file": "IQCReportRohsDeleteData.sql"
+          "name": "IQCReportRohsDeleteData"
         }
       ],
       "pulled": {}
@@ -157,13 +142,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportProductMainView",
-          "file": "IQCReportProductMainView.sql"
+          "name": "IQCReportProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportProductComfirmTreeView",
-          "file": "IQCReportProductComfirmTreeView.sql"
+          "name": "IQCReportProductComfirmTreeView"
         }
       ],
       "pulled": {}
@@ -182,23 +165,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportSetupMainView",
-          "file": "IQCReportSetupMainView.sql"
+          "name": "IQCReportSetupMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportSetupTreeView",
-          "file": "IQCReportSetupTreeView.sql"
+          "name": "IQCReportSetupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCReportSetupSaveData",
-          "file": "IQCReportSetupSaveData.sql"
+          "name": "IQCReportSetupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCReportSetupDeleteData",
-          "file": "IQCReportSetupDeleteData.sql"
+          "name": "IQCReportSetupDeleteData"
         }
       ],
       "pulled": {}
@@ -217,23 +196,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportSetupItemMainView",
-          "file": "IQCReportSetupItemMainView.sql"
+          "name": "IQCReportSetupItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportSetupItemTreeView",
-          "file": "IQCReportSetupItemTreeView.sql"
+          "name": "IQCReportSetupItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCReportSetupItemSaveData",
-          "file": "IQCReportSetupItemSaveData.sql"
+          "name": "IQCReportSetupItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCReportSetupItemDeleteData",
-          "file": "IQCReportSetupItemDeleteData.sql"
+          "name": "IQCReportSetupItemDeleteData"
         }
       ],
       "pulled": {}
@@ -252,23 +227,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCReportProductMainView",
-          "file": "IQCReportProductMainView.sql"
+          "name": "IQCReportProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCReportProductTreeView",
-          "file": "IQCReportProductTreeView.sql"
+          "name": "IQCReportProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCReportProductSaveData",
-          "file": "IQCReportProductSaveData.sql"
+          "name": "IQCReportProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCReportProductDeleteData",
-          "file": "IQCReportProductDeleteData.sql"
+          "name": "IQCReportProductDeleteData"
         }
       ],
       "pulled": {}

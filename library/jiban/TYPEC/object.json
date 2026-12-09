@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TypeCodeMainView",
-          "file": "TypeCodeMainView.sql"
+          "name": "TypeCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "TypeCodeTreeView",
-          "file": "TypeCodeTreeView.sql"
+          "name": "TypeCodeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TypeCodeSaveData",
-          "file": "TypeCodeSaveData.sql"
+          "name": "TypeCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TypeCodeDeleteData",
-          "file": "TypeCodeDeleteData.sql"
+          "name": "TypeCodeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TypeCodeItemMainView",
-          "file": "TypeCodeItemMainView.sql"
+          "name": "TypeCodeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TypeCodeItemTreeView",
-          "file": "TypeCodeItemTreeView.sql"
+          "name": "TypeCodeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TypeCodeItemSaveData",
-          "file": "TypeCodeItemSaveData.sql"
+          "name": "TypeCodeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TypeCodeItemDeleteData",
-          "file": "TypeCodeItemDeleteData.sql"
+          "name": "TypeCodeItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TypeCodeUserMainView",
-          "file": "TypeCodeUserMainView.sql"
+          "name": "TypeCodeUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "TypeCodeUserTreeView",
-          "file": "TypeCodeUserTreeView.sql"
+          "name": "TypeCodeUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TypeCodeUserSaveData",
-          "file": "TypeCodeUserSaveData.sql"
+          "name": "TypeCodeUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TypeCodeUserDeleteData",
-          "file": "TypeCodeUserDeleteData.sql"
+          "name": "TypeCodeUserDeleteData"
         }
       ],
       "pulled": {}

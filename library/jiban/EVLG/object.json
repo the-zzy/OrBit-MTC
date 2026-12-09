@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysEventLogMainView",
-          "file": "SysEventLogMainView.sql"
+          "name": "SysEventLogMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysEventLogTreeView",
-          "file": "SysEventLogTreeView.sql"
+          "name": "SysEventLogTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysEventOnlineMainView",
-          "file": "SysEventOnlineMainView.sql"
+          "name": "SysEventOnlineMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysEventOnlineTreeView",
-          "file": "SysEventOnlineTreeView.sql"
+          "name": "SysEventOnlineTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysArchitectureUpgradeMainView",
-          "file": "SysArchitectureUpgradeMainView.sql"
+          "name": "SysArchitectureUpgradeMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysArchitectureUpgradeTreeView",
-          "file": "SysArchitectureUpgradeTreeView.sql"
+          "name": "SysArchitectureUpgradeTreeView"
         }
       ],
       "pulled": {}

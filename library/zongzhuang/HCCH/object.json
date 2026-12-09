@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HaierCodeCheckHeadMainView",
-          "file": "HaierCodeCheckHeadMainView.sql"
+          "name": "HaierCodeCheckHeadMainView"
         },
         {
           "role": "TreeView",
-          "name": "HaierCodeCheckHeadTreeView",
-          "file": "HaierCodeCheckHeadTreeView.sql"
+          "name": "HaierCodeCheckHeadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "HaierCodeCheckHeadSaveData",
-          "file": "HaierCodeCheckHeadSaveData.sql"
+          "name": "HaierCodeCheckHeadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "HaierCodeCheckHeadDeleteData",
-          "file": "HaierCodeCheckHeadDeleteData.sql"
+          "name": "HaierCodeCheckHeadDeleteData"
         }
       ],
       "pulled": {}

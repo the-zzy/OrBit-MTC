@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SellReturnSOMainView",
-          "file": "SellReturnSOMainView.sql"
+          "name": "SellReturnSOMainView"
         },
         {
           "role": "TreeView",
-          "name": "SellReturnSOTreeView",
-          "file": "SellReturnSOTreeView.sql"
+          "name": "SellReturnSOTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SellReturnSOItemMainView",
-          "file": "SellReturnSOItemMainView.sql"
+          "name": "SellReturnSOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SellReturnSOItemTreeView",
-          "file": "SellReturnSOItemTreeView.sql"
+          "name": "SellReturnSOItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SellReturnSOItemLotMainView",
-          "file": "SellReturnSOItemLotMainView.sql"
+          "name": "SellReturnSOItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SellReturnSOItemLotTreeView",
-          "file": "SellReturnSOItemLotTreeView.sql"
+          "name": "SellReturnSOItemLotTreeView"
         }
       ],
       "pulled": {}

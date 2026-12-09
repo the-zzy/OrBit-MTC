@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialStoragePeriodRulesMainView",
-          "file": "MaterialStoragePeriodRulesMainView.sql"
+          "name": "MaterialStoragePeriodRulesMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialStoragePeriodRulesTreeView",
-          "file": "MaterialStoragePeriodRulesTreeView.sql"
+          "name": "MaterialStoragePeriodRulesTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialStoragePeriodRulesSaveData",
-          "file": "MaterialStoragePeriodRulesSaveData.sql"
+          "name": "MaterialStoragePeriodRulesSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialStoragePeriodRulesDeleteData",
-          "file": "MaterialStoragePeriodRulesDeleteData.sql"
+          "name": "MaterialStoragePeriodRulesDeleteData"
         }
       ],
       "pulled": {}

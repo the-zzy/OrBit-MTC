@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakePdFGMainView",
-          "file": "StocktakePdFGMainView.sql"
+          "name": "StocktakePdFGMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakePdFGTreeView",
-          "file": "StocktakePdFGTreeView.sql"
+          "name": "StocktakePdFGTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeBaseFGMainView",
-          "file": "StocktakeBaseFGMainView.sql"
+          "name": "StocktakeBaseFGMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeBaseFGTreeView",
-          "file": "StocktakeBaseFGTreeView.sql"
+          "name": "StocktakeBaseFGTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeBaseDeleteData",
-          "file": "StocktakeBaseDeleteData.sql"
+          "name": "StocktakeBaseDeleteData"
         }
       ],
       "pulled": {}

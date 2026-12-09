@@ -21,4 +21,4 @@ tasks/{MCP名}/{类别}/{功能英文名}/
 
 `.sql` 使用 UTF-8。
 
-任务交付物统一放仓库根的 `tasks/`。`library/{plant}/{command}/` 只放工作台拉取的功能元数据（`object.json` 及其引用的 SQL），不放任务交付脚本。
+任务交付物统一放仓库根的 `tasks/`。`library/{plant}/{command}/` 只放工作台拉取的功能元数据（`object.json`，只留过程名），存储过程源码统一放 `library/{plant}/_procedures/`，都不放任务交付脚本。

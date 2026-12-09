@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPTableMainView",
-          "file": "SOPTableMainView.sql"
+          "name": "SOPTableMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPTableTreeView",
-          "file": "SOPTableTreeView.sql"
+          "name": "SOPTableTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPTableSaveData",
-          "file": "SOPTableSaveData.sql"
+          "name": "SOPTableSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPTableDeleteData",
-          "file": "SOPTableDeleteData.sql"
+          "name": "SOPTableDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPItemMainView",
-          "file": "SOPItemMainView.sql"
+          "name": "SOPItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPItemTreeView",
-          "file": "SOPItemTreeView.sql"
+          "name": "SOPItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPItemSaveData",
-          "file": "SOPItemSaveData.sql"
+          "name": "SOPItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPItemDeleteData",
-          "file": "SOPItemDeleteData.sql"
+          "name": "SOPItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPUrlMainView",
-          "file": "SOPUrlMainView.sql"
+          "name": "SOPUrlMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPUrlTreeView",
-          "file": "SOPUrlTreeView.sql"
+          "name": "SOPUrlTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPUrlSaveData",
-          "file": "SOPUrlSaveData.sql"
+          "name": "SOPUrlSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPUrlDeleteData",
-          "file": "SOPUrlDeleteData.sql"
+          "name": "SOPUrlDeleteData"
         }
       ],
       "pulled": {}

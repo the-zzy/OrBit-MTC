@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingOrderMainView",
-          "file": "ShippingOrderMainView.sql"
+          "name": "ShippingOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingOrderTreeView",
-          "file": "ShippingOrderTreeView.sql"
+          "name": "ShippingOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingOrderSaveData",
-          "file": "ShippingOrderSaveData.sql"
+          "name": "ShippingOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingOrderDeleteData",
-          "file": "ShippingOrderDeleteData.sql"
+          "name": "ShippingOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BusinessClientMainView",
-          "file": "BusinessClientMainView.sql"
+          "name": "BusinessClientMainView"
         },
         {
           "role": "TreeView",
-          "name": "BusinessClientTreeView",
-          "file": "BusinessClientTreeView.sql"
+          "name": "BusinessClientTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BusinessClientSaveData",
-          "file": "BusinessClientSaveData.sql"
+          "name": "BusinessClientSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BusinessClientDeleteData",
-          "file": "BusinessClientDeleteData.sql"
+          "name": "BusinessClientDeleteData"
         }
       ],
       "pulled": {}

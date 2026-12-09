@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueMaterialRecheckBatchMainView",
-          "file": "OverdueMaterialRecheckBatchMainView.sql"
+          "name": "OverdueMaterialRecheckBatchMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueMaterialRecheckBatchTreeView",
-          "file": "OverdueMaterialRecheckBatchTreeView.sql"
+          "name": "OverdueMaterialRecheckBatchTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverdueMaterialRecheckBatchSaveData",
-          "file": "OverdueMaterialRecheckBatchSaveData.sql"
+          "name": "OverdueMaterialRecheckBatchSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OverdueMaterialRecheckBatchDeleteData",
-          "file": "OverdueMaterialRecheckBatchDeleteData.sql"
+          "name": "OverdueMaterialRecheckBatchDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueMaterialRecheckBatchLotMainView",
-          "file": "OverdueMaterialRecheckBatchLotMainView.sql"
+          "name": "OverdueMaterialRecheckBatchLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueMaterialRecheckBatchLotTreeView",
-          "file": "OverdueMaterialRecheckBatchLotTreeView.sql"
+          "name": "OverdueMaterialRecheckBatchLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverdueMaterialRecheckBatchLotSaveData",
-          "file": "OverdueMaterialRecheckBatchLotSaveData.sql"
+          "name": "OverdueMaterialRecheckBatchLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OverdueMaterialRecheckBatchLotDeleteData",
-          "file": "OverdueMaterialRecheckBatchLotDeleteData.sql"
+          "name": "OverdueMaterialRecheckBatchLotDeleteData"
         }
       ],
       "pulled": {}

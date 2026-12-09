@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVEquCheckListMainView",
-          "file": "TVEquCheckListMainView.sql"
+          "name": "TVEquCheckListMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVEquCheckListTreeView",
-          "file": "TVEquCheckListTreeView.sql"
+          "name": "TVEquCheckListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVEquCheckListSaveData",
-          "file": "TVEquCheckListSaveData.sql"
+          "name": "TVEquCheckListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVEquCheckListDeleteData",
-          "file": "TVEquCheckListDeleteData.sql"
+          "name": "TVEquCheckListDeleteData"
         }
       ],
       "pulled": {}

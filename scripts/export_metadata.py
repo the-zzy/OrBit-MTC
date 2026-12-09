@@ -48,9 +48,7 @@ def export_env(env: str) -> tuple[int, int]:
 
             data["objects"] = app.merge_objects(folder, data, rows, plugin)
             app.sync_plugin(data, plant, command, env, plugin, str(rows[0].get("MetadataName") or ""))
-            data.pop("table", None)
-            data.pop("procedures", None)
-            page.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            app.write_object(folder, data)
             written += 1
     finally:
         connection.close()

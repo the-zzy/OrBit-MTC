@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "RptObjectMainView",
-          "file": "RptObjectMainView.sql"
+          "name": "RptObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "RptObjectTreeView",
-          "file": "RptObjectTreeView.sql"
+          "name": "RptObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "RptObjectSaveData",
-          "file": "RptObjectSaveData.sql"
+          "name": "RptObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "RptObjectDeleteData",
-          "file": "RptObjectDeleteData.sql"
+          "name": "RptObjectDeleteData"
         }
       ],
       "pulled": {}

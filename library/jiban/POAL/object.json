@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POArrivalPlanFileMainView",
-          "file": "POArrivalPlanFileMainView.sql"
+          "name": "POArrivalPlanFileMainView"
         },
         {
           "role": "TreeView",
-          "name": "POArrivalPlanFileTreeView",
-          "file": "POArrivalPlanFileTreeView.sql"
+          "name": "POArrivalPlanFileTreeView"
         },
         {
           "role": "SaveData",
-          "name": "POArrivalPlanFileSaveData",
-          "file": "POArrivalPlanFileSaveData.sql"
+          "name": "POArrivalPlanFileSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "POArrivalPlanFileDeleteData",
-          "file": "POArrivalPlanFileDeleteData.sql"
+          "name": "POArrivalPlanFileDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POArrivalPlanRecordMainView",
-          "file": "POArrivalPlanRecordMainView.sql"
+          "name": "POArrivalPlanRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "POArrivalPlanRecordTreeView",
-          "file": "POArrivalPlanRecordTreeView.sql"
+          "name": "POArrivalPlanRecordTreeView"
         },
         {
           "role": "SaveData",
-          "name": "POArrivalPlanRecordSaveData",
-          "file": "POArrivalPlanRecordSaveData.sql"
+          "name": "POArrivalPlanRecordSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "POArrivalPlanRecordDeleteData",
-          "file": "POArrivalPlanRecordDeleteData.sql"
+          "name": "POArrivalPlanRecordDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVScanMasterMainView",
-          "file": "TVScanMasterMainView.sql"
+          "name": "TVScanMasterMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVScanMasterTreeView",
-          "file": "TVScanMasterTreeView.sql"
+          "name": "TVScanMasterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVScanMasterSaveData",
-          "file": "TVScanMasterSaveData.sql"
+          "name": "TVScanMasterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVScanMasterDeleteData",
-          "file": "TVScanMasterDeleteData.sql"
+          "name": "TVScanMasterDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVScanDeliveryOrderMainView",
-          "file": "TVScanDeliveryOrderMainView.sql"
+          "name": "TVScanDeliveryOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVScanDeliveryOrderTreeView",
-          "file": "TVScanDeliveryOrderTreeView.sql"
+          "name": "TVScanDeliveryOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVScanDeliveryOrderSaveData",
-          "file": "TVScanDeliveryOrderSaveData.sql"
+          "name": "TVScanDeliveryOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVScanDeliveryOrderDeleteData",
-          "file": "TVScanDeliveryOrderDeleteData.sql"
+          "name": "TVScanDeliveryOrderDeleteData"
         }
       ],
       "pulled": {}

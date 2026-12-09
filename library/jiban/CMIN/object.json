@@ -231,13 +231,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionMainView",
-          "file": "CustomerInspectionMainView.sql"
+          "name": "CustomerInspectionMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionTreeView",
-          "file": "CustomerInspectionTreeView.sql"
+          "name": "CustomerInspectionTreeView"
         }
       ],
       "pulled": {
@@ -728,13 +726,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionItemMainView",
-          "file": "CustomerInspectionItemMainView.sql"
+          "name": "CustomerInspectionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionItemTreeView",
-          "file": "CustomerInspectionItemTreeView.sql"
+          "name": "CustomerInspectionItemTreeView"
         }
       ],
       "pulled": {
@@ -999,8 +995,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CustomerInspectionSelectPallSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000L4",
@@ -1015,8 +1010,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationCustomerInspectionSelectPallSNDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000L5",
@@ -1031,8 +1025,7 @@
                   "mainViewParameter": "PersonNumber",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000NO",
@@ -1047,8 +1040,7 @@
                   "mainViewParameter": "PersonNumber",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000NP",
@@ -1063,8 +1055,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000001RI",
@@ -1079,8 +1070,7 @@
                   "mainViewParameter": "PersonNumber",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CustomerInspectionAffirmDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -1152,13 +1142,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionLotSNMainView",
-          "file": "CustomerInspectionLotSNMainView.sql"
+          "name": "CustomerInspectionLotSNMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionLotSNTreeView",
-          "file": "CustomerInspectionLotSNTreeView.sql"
+          "name": "CustomerInspectionLotSNTreeView"
         }
       ],
       "pulled": {
@@ -1391,13 +1379,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerInspectionCheckItemMainView",
-          "file": "CustomerInspectionCheckItemMainView.sql"
+          "name": "CustomerInspectionCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspectionCheckItemTreeView",
-          "file": "CustomerInspectionCheckItemTreeView.sql"
+          "name": "CustomerInspectionCheckItemTreeView"
         }
       ],
       "pulled": {

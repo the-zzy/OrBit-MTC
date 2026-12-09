@@ -191,13 +191,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnlotMainView",
-          "file": "BurnlotMainView.sql"
+          "name": "BurnlotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnlotTreeView",
-          "file": "BurnlotTreeView.sql"
+          "name": "BurnlotTreeView"
         }
       ],
       "pulled": {

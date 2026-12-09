@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BinKeyManagerMainView",
-          "file": "BinKeyManagerMainView.sql"
+          "name": "BinKeyManagerMainView"
         },
         {
           "role": "TreeView",
-          "name": "BinKeyManagerTreeView",
-          "file": "BinKeyManagerTreeView.sql"
+          "name": "BinKeyManagerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BinKeyManagerSaveData",
-          "file": "BinKeyManagerSaveData.sql"
+          "name": "BinKeyManagerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BinKeyManagerDeleteData",
-          "file": "BinKeyManagerDeleteData.sql"
+          "name": "BinKeyManagerDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "BinKeyManagerGroupTreeView",
-          "file": "BinKeyManagerGroupTreeView.sql"
+          "name": "BinKeyManagerGroupTreeView"
         }
       ],
       "pulled": {}

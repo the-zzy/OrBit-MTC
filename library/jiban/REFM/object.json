@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReflowMainMainView",
-          "file": "ReflowMainMainView.sql"
+          "name": "ReflowMainMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReflowMainTreeView",
-          "file": "ReflowMainTreeView.sql"
+          "name": "ReflowMainTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReflowMainSaveData",
-          "file": "ReflowMainSaveData.sql"
+          "name": "ReflowMainSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReflowMainDeleteData",
-          "file": "ReflowMainDeleteData.sql"
+          "name": "ReflowMainDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReflowDetailMainView",
-          "file": "ReflowDetailMainView.sql"
+          "name": "ReflowDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReflowDetailTreeView",
-          "file": "ReflowDetailTreeView.sql"
+          "name": "ReflowDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReflowDetailSaveData",
-          "file": "ReflowDetailSaveData.sql"
+          "name": "ReflowDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReflowDetailDeleteData",
-          "file": "ReflowDetailDeleteData.sql"
+          "name": "ReflowDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReflowHeaterTempMainView",
-          "file": "ReflowHeaterTempMainView.sql"
+          "name": "ReflowHeaterTempMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReflowHeaterTempTreeView",
-          "file": "ReflowHeaterTempTreeView.sql"
+          "name": "ReflowHeaterTempTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReflowHeaterTempSaveData",
-          "file": "ReflowHeaterTempSaveData.sql"
+          "name": "ReflowHeaterTempSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReflowHeaterTempDeleteData",
-          "file": "ReflowHeaterTempDeleteData.sql"
+          "name": "ReflowHeaterTempDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReflowCoolingTempMainView",
-          "file": "ReflowCoolingTempMainView.sql"
+          "name": "ReflowCoolingTempMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReflowCoolingTempTreeView",
-          "file": "ReflowCoolingTempTreeView.sql"
+          "name": "ReflowCoolingTempTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReflowCoolingTempSaveData",
-          "file": "ReflowCoolingTempSaveData.sql"
+          "name": "ReflowCoolingTempSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReflowCoolingTempDeleteData",
-          "file": "ReflowCoolingTempDeleteData.sql"
+          "name": "ReflowCoolingTempDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPBCollectDataSourceMainView",
-          "file": "SPBCollectDataSourceMainView.sql"
+          "name": "SPBCollectDataSourceMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPBCollectDataSourceTreeView",
-          "file": "SPBCollectDataSourceTreeView.sql"
+          "name": "SPBCollectDataSourceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SPBCollectDataSourceSaveData",
-          "file": "SPBCollectDataSourceSaveData.sql"
+          "name": "SPBCollectDataSourceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SPBCollectDataSourceDeleteData",
-          "file": "SPBCollectDataSourceDeleteData.sql"
+          "name": "SPBCollectDataSourceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SPBCollectDataSourceItemMainView",
-          "file": "SPBCollectDataSourceItemMainView.sql"
+          "name": "SPBCollectDataSourceItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SPBCollectDataSourceItemTreeView",
-          "file": "SPBCollectDataSourceItemTreeView.sql"
+          "name": "SPBCollectDataSourceItemTreeView"
         }
       ],
       "pulled": {}

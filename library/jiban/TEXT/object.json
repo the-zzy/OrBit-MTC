@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysTextMainView",
-          "file": "SysTextMainView.sql"
+          "name": "SysTextMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysTextTreeView",
-          "file": "SysTextTreeView.sql"
+          "name": "SysTextTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysTextSaveData",
-          "file": "SysTextSaveData.sql"
+          "name": "SysTextSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysTextDeleteData",
-          "file": "SysTextDeleteData.sql"
+          "name": "SysTextDeleteData"
         }
       ],
       "pulled": {}

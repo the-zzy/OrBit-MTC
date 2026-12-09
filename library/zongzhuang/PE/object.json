@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryMainView",
-          "file": "ProductEntryMainView.sql"
+          "name": "ProductEntryMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryTreeView",
-          "file": "ProductEntryTreeView.sql"
+          "name": "ProductEntryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductEntrySaveData",
-          "file": "ProductEntrySaveData.sql"
+          "name": "ProductEntrySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryDeleteData",
-          "file": "ProductEntryDeleteData.sql"
+          "name": "ProductEntryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryItemMainView",
-          "file": "ProductEntryItemMainView.sql"
+          "name": "ProductEntryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryItemTreeView",
-          "file": "ProductEntryItemTreeView.sql"
+          "name": "ProductEntryItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductEntryItemSaveData",
-          "file": "ProductEntryItemSaveData.sql"
+          "name": "ProductEntryItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryItemDeleteData",
-          "file": "ProductEntryItemDeleteData.sql"
+          "name": "ProductEntryItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,18 +84,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryVendorDeliveryItemLotMainView",
-          "file": "ProductEntryVendorDeliveryItemLotMainView.sql"
+          "name": "ProductEntryVendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryVendorDeliveryItemLotTreeView",
-          "file": "ProductEntryVendorDeliveryItemLotTreeView.sql"
+          "name": "ProductEntryVendorDeliveryItemLotTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryVendorDeliveryItemLotDeleteData",
-          "file": "ProductEntryVendorDeliveryItemLotDeleteData.sql"
+          "name": "ProductEntryVendorDeliveryItemLotDeleteData"
         }
       ],
       "pulled": {}

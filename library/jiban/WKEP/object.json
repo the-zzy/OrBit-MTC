@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterEquipmentMainView",
-          "file": "WorkcenterEquipmentMainView.sql"
+          "name": "WorkcenterEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterEquipmentTreeView",
-          "file": "WorkcenterEquipmentTreeView.sql"
+          "name": "WorkcenterEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkcenterEquipmentSaveData",
-          "file": "WorkcenterEquipmentSaveData.sql"
+          "name": "WorkcenterEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkcenterEquipmentDeleteData",
-          "file": "WorkcenterEquipmentDeleteData.sql"
+          "name": "WorkcenterEquipmentDeleteData"
         }
       ],
       "pulled": {}

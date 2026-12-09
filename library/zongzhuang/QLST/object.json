@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QMSLineStopMainView",
-          "file": "QMSLineStopMainView.sql"
+          "name": "QMSLineStopMainView"
         },
         {
           "role": "TreeView",
-          "name": "QMSLineStopTreeView",
-          "file": "QMSLineStopTreeView.sql"
+          "name": "QMSLineStopTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QMSLineStopSaveData",
-          "file": "QMSLineStopSaveData.sql"
+          "name": "QMSLineStopSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QMSLineStopDeleteData",
-          "file": "QMSLineStopDeleteData.sql"
+          "name": "QMSLineStopDeleteData"
         }
       ],
       "pulled": {}

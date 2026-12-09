@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNReceivingMainView",
-          "file": "VNReceivingMainView.sql"
+          "name": "VNReceivingMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNReceivingTreeView",
-          "file": "VNReceivingTreeView.sql"
+          "name": "VNReceivingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNReceivingSaveData",
-          "file": "VNReceivingSaveData.sql"
+          "name": "VNReceivingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNReceivingDeleteData",
-          "file": "VNReceivingDeleteData.sql"
+          "name": "VNReceivingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNReceivingItemMainView",
-          "file": "VNReceivingItemMainView.sql"
+          "name": "VNReceivingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNReceivingItemTreeView",
-          "file": "VNReceivingItemTreeView.sql"
+          "name": "VNReceivingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNReceivingItemSaveData",
-          "file": "VNReceivingItemSaveData.sql"
+          "name": "VNReceivingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNReceivingItemDeleteData",
-          "file": "VNReceivingItemDeleteData.sql"
+          "name": "VNReceivingItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNReceivingItemLotMainView",
-          "file": "VNReceivingItemLotMainView.sql"
+          "name": "VNReceivingItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNReceivingItemLotTreeView",
-          "file": "VNReceivingItemLotTreeView.sql"
+          "name": "VNReceivingItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNReceivingItemLotSaveData",
-          "file": "VNReceivingItemLotSaveData.sql"
+          "name": "VNReceivingItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNReceivingItemLotDeleteData",
-          "file": "VNReceivingItemLotDeleteData.sql"
+          "name": "VNReceivingItemLotDeleteData"
         }
       ],
       "pulled": {}

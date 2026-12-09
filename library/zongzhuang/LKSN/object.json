@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LockLotSNMainView",
-          "file": "LockLotSNMainView.sql"
+          "name": "LockLotSNMainView"
         },
         {
           "role": "TreeView",
-          "name": "LockLotSNTreeView",
-          "file": "LockLotSNTreeView.sql"
+          "name": "LockLotSNTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LockLotSNSaveData",
-          "file": "LockLotSNSaveData.sql"
+          "name": "LockLotSNSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LockLotSNDeleteData",
-          "file": "LockLotSNDeleteData.sql"
+          "name": "LockLotSNDeleteData"
         }
       ],
       "pulled": {}

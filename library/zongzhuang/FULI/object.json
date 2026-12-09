@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListMainView",
-          "file": "BrazilMatPickingListMainView.sql"
+          "name": "BrazilMatPickingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "FuLiaoMatPickingListTreeView",
-          "file": "FuLiaoMatPickingListTreeView.sql"
+          "name": "FuLiaoMatPickingListTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListItemMainView",
-          "file": "BrazilMatPickingListItemMainView.sql"
+          "name": "BrazilMatPickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatPickingListItemTreeView",
-          "file": "BrazilMatPickingListItemTreeView.sql"
+          "name": "BrazilMatPickingListItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListItemLotMainView",
-          "file": "BrazilMatPickingListItemLotMainView.sql"
+          "name": "BrazilMatPickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatPickingListItemLotTreeView",
-          "file": "BrazilMatPickingListItemLotTreeView.sql"
+          "name": "BrazilMatPickingListItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_DepositMainView",
-          "file": "WW_DepositMainView.sql"
+          "name": "WW_DepositMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_DepositTreeView",
-          "file": "WW_DepositTreeView.sql"
+          "name": "WW_DepositTreeView"
         }
       ],
       "pulled": {}

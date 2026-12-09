@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FGShiftMainView",
-          "file": "FGShiftMainView.sql"
+          "name": "FGShiftMainView"
         },
         {
           "role": "TreeView",
-          "name": "FGShiftTreeView",
-          "file": "FGShiftTreeView.sql"
+          "name": "FGShiftTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FGShiftSaveData",
-          "file": "FGShiftSaveData.sql"
+          "name": "FGShiftSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FGShiftDeleteData",
-          "file": "FGShiftDeleteData.sql"
+          "name": "FGShiftDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FGShiftItemMainView",
-          "file": "FGShiftItemMainView.sql"
+          "name": "FGShiftItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "FGShiftItemTreeView",
-          "file": "FGShiftItemTreeView.sql"
+          "name": "FGShiftItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FGShiftItemSaveData",
-          "file": "FGShiftItemSaveData.sql"
+          "name": "FGShiftItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FGShiftItemDeleteData",
-          "file": "FGShiftItemDeleteData.sql"
+          "name": "FGShiftItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FGShiftItemLotMainView",
-          "file": "FGShiftItemLotMainView.sql"
+          "name": "FGShiftItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "FGShiftItemLotTreeView",
-          "file": "FGShiftItemLotTreeView.sql"
+          "name": "FGShiftItemLotTreeView"
         }
       ],
       "pulled": {}

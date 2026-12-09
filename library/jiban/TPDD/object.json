@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TemperatureDeviceMainView",
-          "file": "TemperatureDeviceMainView.sql"
+          "name": "TemperatureDeviceMainView"
         },
         {
           "role": "TreeView",
-          "name": "TemperatureDeviceTreeView",
-          "file": "TemperatureDeviceTreeView.sql"
+          "name": "TemperatureDeviceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TemperatureDeviceSaveData",
-          "file": "TemperatureDeviceSaveData.sql"
+          "name": "TemperatureDeviceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TemperatureDeviceDeleteData",
-          "file": "TemperatureDeviceDeleteData.sql"
+          "name": "TemperatureDeviceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TemperatureDeviceDataItemMainView",
-          "file": "TemperatureDeviceDataItemMainView.sql"
+          "name": "TemperatureDeviceDataItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TemperatureDeviceDataItemTreeView",
-          "file": "TemperatureDeviceDataItemTreeView.sql"
+          "name": "TemperatureDeviceDataItemTreeView"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TemperatureDeviceDataWarnMainView",
-          "file": "TemperatureDeviceDataWarnMainView.sql"
+          "name": "TemperatureDeviceDataWarnMainView"
         },
         {
           "role": "TreeView",
-          "name": "TemperatureDeviceDataWarnTreeView",
-          "file": "TemperatureDeviceDataWarnTreeView.sql"
+          "name": "TemperatureDeviceDataWarnTreeView"
         }
       ],
       "pulled": {}

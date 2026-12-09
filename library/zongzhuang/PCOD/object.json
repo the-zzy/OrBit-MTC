@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PurchaseOrderMainView",
-          "file": "PurchaseOrderMainView.sql"
+          "name": "PurchaseOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "PurchaseOrderTreeView",
-          "file": "PurchaseOrderTreeView.sql"
+          "name": "PurchaseOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PurchaseOrderSaveData",
-          "file": "PurchaseOrderSaveData.sql"
+          "name": "PurchaseOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PurchaseOrderDeleteData",
-          "file": "PurchaseOrderDeleteData.sql"
+          "name": "PurchaseOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PurchaseOrderDetailMainView",
-          "file": "PurchaseOrderDetailMainView.sql"
+          "name": "PurchaseOrderDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "PurchaseOrderDetailTreeView",
-          "file": "PurchaseOrderDetailTreeView.sql"
+          "name": "PurchaseOrderDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PurchaseOrderDetailSaveData",
-          "file": "PurchaseOrderDetailSaveData.sql"
+          "name": "PurchaseOrderDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PurchaseOrderDetailDeleteData",
-          "file": "PurchaseOrderDetailDeleteData.sql"
+          "name": "PurchaseOrderDetailDeleteData"
         }
       ],
       "pulled": {}

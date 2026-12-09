@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairListMainView",
-          "file": "EquipmentRepairListMainView.sql"
+          "name": "EquipmentRepairListMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentRepairListTreeView",
-          "file": "EquipmentRepairListTreeView.sql"
+          "name": "EquipmentRepairListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentRepairListSaveData",
-          "file": "EquipmentRepairListSaveData.sql"
+          "name": "EquipmentRepairListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentRepairListDeleteData",
-          "file": "EquipmentRepairListDeleteData.sql"
+          "name": "EquipmentRepairListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairListDetailMainView",
-          "file": "EquipmentRepairListDetailMainView.sql"
+          "name": "EquipmentRepairListDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentRepairListDetailTreeView",
-          "file": "EquipmentRepairListDetailTreeView.sql"
+          "name": "EquipmentRepairListDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentRepairListDetailSaveData",
-          "file": "EquipmentRepairListDetailSaveData.sql"
+          "name": "EquipmentRepairListDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentRepairListDetailDeleteData",
-          "file": "EquipmentRepairListDetailDeleteData.sql"
+          "name": "EquipmentRepairListDetailDeleteData"
         }
       ],
       "pulled": {}

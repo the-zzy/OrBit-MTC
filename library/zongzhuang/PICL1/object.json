@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListMainView",
-          "file": "PickingListMainView.sql"
+          "name": "PickingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListTreeView",
-          "file": "PickingListTreeView.sql"
+          "name": "PickingListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PickingListSaveData",
-          "file": "PickingListSaveData.sql"
+          "name": "PickingListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PickingListDeleteData",
-          "file": "PickingListDeleteData.sql"
+          "name": "PickingListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemMainView",
-          "file": "PickingListItemMainView.sql"
+          "name": "PickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemTreeView",
-          "file": "PickingListItemTreeView.sql"
+          "name": "PickingListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PickingListItemSaveData",
-          "file": "PickingListItemSaveData.sql"
+          "name": "PickingListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PickingListItemDeleteData",
-          "file": "PickingListItemDeleteData.sql"
+          "name": "PickingListItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListItemLotMainView",
-          "file": "PickingListItemLotMainView.sql"
+          "name": "PickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListItemLotTreeView",
-          "file": "PickingListItemLotTreeView.sql"
+          "name": "PickingListItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PickingListItemLotSaveData",
-          "file": "PickingListItemLotSaveData.sql"
+          "name": "PickingListItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PickingListItemLotDeleteData",
-          "file": "PickingListItemLotDeleteData.sql"
+          "name": "PickingListItemLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PickingListRMInventoryLotMainView",
-          "file": "PickingListRMInventoryLotMainView.sql"
+          "name": "PickingListRMInventoryLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "PickingListRMInventoryLotTreeView",
-          "file": "PickingListRMInventoryLotTreeView.sql"
+          "name": "PickingListRMInventoryLotTreeView"
         }
       ],
       "pulled": {}

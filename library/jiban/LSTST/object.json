@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "_LsMainView",
-          "file": "_LsMainView.sql"
+          "name": "_LsMainView"
         },
         {
           "role": "TreeView",
-          "name": "_LsTreeView",
-          "file": "_LsTreeView.sql"
+          "name": "_LsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "_LsSaveData",
-          "file": "_LsSaveData.sql"
+          "name": "_LsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "_LsDeleteData",
-          "file": "_LsDeleteData.sql"
+          "name": "_LsDeleteData"
         }
       ],
       "pulled": {}

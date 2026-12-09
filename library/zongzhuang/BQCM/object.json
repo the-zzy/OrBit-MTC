@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BonusQCMinusMainView",
-          "file": "BonusQCMinusMainView.sql"
+          "name": "BonusQCMinusMainView"
         },
         {
           "role": "TreeView",
-          "name": "BonusQCMinusTreeView",
-          "file": "BonusQCMinusTreeView.sql"
+          "name": "BonusQCMinusTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BonusQCMinusSaveData",
-          "file": "BonusQCMinusSaveData.sql"
+          "name": "BonusQCMinusSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BonusQCMinusDeleteData",
-          "file": "BonusQCMinusDeleteData.sql"
+          "name": "BonusQCMinusDeleteData"
         }
       ],
       "pulled": {}

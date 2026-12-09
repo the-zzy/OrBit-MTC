@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InnerMaterialsLabelMainView",
-          "file": "InnerMaterialsLabelMainView.sql"
+          "name": "InnerMaterialsLabelMainView"
         },
         {
           "role": "TreeView",
-          "name": "InnerMaterialsLabelTreeView",
-          "file": "InnerMaterialsLabelTreeView.sql"
+          "name": "InnerMaterialsLabelTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InnerMaterialsLabelItemMainView",
-          "file": "InnerMaterialsLabelItemMainView.sql"
+          "name": "InnerMaterialsLabelItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InnerMaterialsLabelItemTreeView",
-          "file": "InnerMaterialsLabelItemTreeView.sql"
+          "name": "InnerMaterialsLabelItemTreeView"
         }
       ],
       "pulled": {}

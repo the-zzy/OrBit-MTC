@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageAVMainView",
-          "file": "PredictInStorageAVMainView.sql"
+          "name": "PredictInStorageAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageAVTreeView",
-          "file": "PredictInStorageAVTreeView.sql"
+          "name": "PredictInStorageAVTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemPalletSNAVMainView",
-          "file": "PredictInStorageItemPalletSNAVMainView.sql"
+          "name": "PredictInStorageItemPalletSNAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemPalletSNAVTreeView",
-          "file": "PredictInStorageItemPalletSNAVTreeView.sql"
+          "name": "PredictInStorageItemPalletSNAVTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemLotAVMainView",
-          "file": "PredictInStorageItemLotAVMainView.sql"
+          "name": "PredictInStorageItemLotAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemLotAVTreeView",
-          "file": "PredictInStorageItemLotAVTreeView.sql"
+          "name": "PredictInStorageItemLotAVTreeView"
         }
       ],
       "pulled": {}

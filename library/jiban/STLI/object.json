@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListMainView",
-          "file": "StockListMainView.sql"
+          "name": "StockListMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListTreeView",
-          "file": "StockListTreeView.sql"
+          "name": "StockListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockListSaveData",
-          "file": "StockListSaveData.sql"
+          "name": "StockListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockListDeleteData",
-          "file": "StockListDeleteData.sql"
+          "name": "StockListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockList_MOMainView",
-          "file": "StockList_MOMainView.sql"
+          "name": "StockList_MOMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockList_MOTreeView",
-          "file": "StockList_MOTreeView.sql"
+          "name": "StockList_MOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockList_MOSaveData",
-          "file": "StockList_MOSaveData.sql"
+          "name": "StockList_MOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockList_MODeleteData",
-          "file": "StockList_MODeleteData.sql"
+          "name": "StockList_MODeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListItemMainView",
-          "file": "StockListItemMainView.sql"
+          "name": "StockListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListItemTreeView",
-          "file": "StockListItemTreeView.sql"
+          "name": "StockListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockListItemSaveData",
-          "file": "StockListItemSaveData.sql"
+          "name": "StockListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockListItemDeleteData",
-          "file": "StockListItemDeleteData.sql"
+          "name": "StockListItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,18 +115,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockListItemLotMainView",
-          "file": "StockListItemLotMainView.sql"
+          "name": "StockListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockListItemLotTreeView",
-          "file": "StockListItemLotTreeView.sql"
+          "name": "StockListItemLotTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "StockListItemLotDeleteData",
-          "file": "StockListItemLotDeleteData.sql"
+          "name": "StockListItemLotDeleteData"
         }
       ],
       "pulled": {}
@@ -157,8 +142,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "StockListItem_MOItemTreeView",
-          "file": "StockListItem_MOItemTreeView.sql"
+          "name": "StockListItem_MOItemTreeView"
         }
       ],
       "pulled": {}
@@ -177,23 +161,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Interface_SAPLog_FilterMainView",
-          "file": "Interface_SAPLog_FilterMainView.sql"
+          "name": "Interface_SAPLog_FilterMainView"
         },
         {
           "role": "TreeView",
-          "name": "Interface_SAPLog_FilterTreeView",
-          "file": "Interface_SAPLog_FilterTreeView.sql"
+          "name": "Interface_SAPLog_FilterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Interface_SAPLog_FilterSaveData",
-          "file": "Interface_SAPLog_FilterSaveData.sql"
+          "name": "Interface_SAPLog_FilterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Interface_SAPLog_FilterDeleteData",
-          "file": "Interface_SAPLog_FilterDeleteData.sql"
+          "name": "Interface_SAPLog_FilterDeleteData"
         }
       ],
       "pulled": {}
@@ -212,8 +192,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "StokcListItemQtyTreeView",
-          "file": "StokcListItemQtyTreeView.sql"
+          "name": "StokcListItemQtyTreeView"
         }
       ],
       "pulled": {}
@@ -232,13 +211,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueMOItemStockListmainView",
-          "file": "ProductIssueMOItemStockListmainView.sql"
+          "name": "ProductIssueMOItemStockListmainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueMOItemStockListTreeView",
-          "file": "ProductIssueMOItemStockListTreeView.sql"
+          "name": "ProductIssueMOItemStockListTreeView"
         }
       ],
       "pulled": {}
@@ -257,8 +234,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "StockListLossASideTreeView",
-          "file": "StockListLossASideTreeView.sql"
+          "name": "StockListLossASideTreeView"
         }
       ],
       "pulled": {}

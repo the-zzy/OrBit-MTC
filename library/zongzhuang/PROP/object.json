@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PortablePrinterMainView",
-          "file": "PortablePrinterMainView.sql"
+          "name": "PortablePrinterMainView"
         },
         {
           "role": "TreeView",
-          "name": "PortablePrinterTreeView",
-          "file": "PortablePrinterTreeView.sql"
+          "name": "PortablePrinterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PortablePrinterSaveData",
-          "file": "PortablePrinterSaveData.sql"
+          "name": "PortablePrinterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PortablePrinterDeleteData",
-          "file": "PortablePrinterDeleteData.sql"
+          "name": "PortablePrinterDeleteData"
         }
       ],
       "pulled": {}

@@ -793,7 +793,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPacking_YN.sql",
                   "missing": false
                 }
               ]
@@ -1328,7 +1327,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDBoxRelieveYN.sql",
                   "missing": false
                 }
               ]
@@ -1993,7 +1991,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPalletScan.sql",
                   "missing": false
                 }
               ]
@@ -2528,7 +2525,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CKDPalletRelieve.sql",
                   "missing": false
                 }
               ]

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CapacityMaintainMainView",
-          "file": "CapacityMaintainMainView.sql"
+          "name": "CapacityMaintainMainView"
         },
         {
           "role": "TreeView",
-          "name": "CapacityMaintainTreeView",
-          "file": "CapacityMaintainTreeView.sql"
+          "name": "CapacityMaintainTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CapacityMaintainSaveData",
-          "file": "CapacityMaintainSaveData.sql"
+          "name": "CapacityMaintainSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CapacityMaintainDeleteData",
-          "file": "CapacityMaintainDeleteData.sql"
+          "name": "CapacityMaintainDeleteData"
         }
       ],
       "pulled": {}

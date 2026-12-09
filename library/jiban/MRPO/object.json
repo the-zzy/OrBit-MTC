@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MesRepairOrderMainView",
-          "file": "MesRepairOrderMainView.sql"
+          "name": "MesRepairOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "MesRepairOrderTreeView",
-          "file": "MesRepairOrderTreeView.sql"
+          "name": "MesRepairOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MesRepairOrderSaveData",
-          "file": "MesRepairOrderSaveData.sql"
+          "name": "MesRepairOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MesRepairOrderDeleteData",
-          "file": "MesRepairOrderDeleteData.sql"
+          "name": "MesRepairOrderDeleteData"
         }
       ],
       "pulled": {}

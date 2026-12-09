@@ -87,23 +87,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnFengHuoSetTwoMainView",
-          "file": "BurnFengHuoSetTwoMainView.sql"
+          "name": "BurnFengHuoSetTwoMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnFengHuoSetTwoTreeView",
-          "file": "BurnFengHuoSetTwoTreeView.sql"
+          "name": "BurnFengHuoSetTwoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnFengHuoSetTwoSaveData",
-          "file": "BurnFengHuoSetTwoSaveData.sql"
+          "name": "BurnFengHuoSetTwoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnFengHuoSetTwoDeleteData",
-          "file": "BurnFengHuoSetTwoDeleteData.sql"
+          "name": "BurnFengHuoSetTwoDeleteData"
         }
       ],
       "pulled": {

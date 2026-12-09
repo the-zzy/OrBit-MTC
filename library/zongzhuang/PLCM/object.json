@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PLC_ReadAndWriteMainView",
-          "file": "PLC_ReadAndWriteMainView.sql"
+          "name": "PLC_ReadAndWriteMainView"
         },
         {
           "role": "TreeView",
-          "name": "PLC_ReadAndWriteTreeView",
-          "file": "PLC_ReadAndWriteTreeView.sql"
+          "name": "PLC_ReadAndWriteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PLC_ReadAndWriteSaveData",
-          "file": "PLC_ReadAndWriteSaveData.sql"
+          "name": "PLC_ReadAndWriteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PLC_ReadAndWriteDeleteData",
-          "file": "PLC_ReadAndWriteDeleteData.sql"
+          "name": "PLC_ReadAndWriteDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PLC_ReadAndWriteItemMainView",
-          "file": "PLC_ReadAndWriteItemMainView.sql"
+          "name": "PLC_ReadAndWriteItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PLC_ReadAndWriteItemTreeView",
-          "file": "PLC_ReadAndWriteItemTreeView.sql"
+          "name": "PLC_ReadAndWriteItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PLC_ReadAndWriteItemSaveData",
-          "file": "PLC_ReadAndWriteItemSaveData.sql"
+          "name": "PLC_ReadAndWriteItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PLC_ReadAndWriteItemDeleteData",
-          "file": "PLC_ReadAndWriteItemDeleteData.sql"
+          "name": "PLC_ReadAndWriteItemDeleteData"
         }
       ],
       "pulled": {}

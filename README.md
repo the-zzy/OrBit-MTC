@@ -11,7 +11,7 @@ MES / WMS 的 AI 工作台。页面看八套库，super-agent 接大模型，每
 | `agent/` | 大模型入口 |
 | `super-agent/` | 对用户说的话 |
 | `db/catalog/` | 八套库的目录 |
-| `library/` | 工作台的功能元数据缓存，按库/功能存放 |
+| `library/` | 工作台的功能元数据缓存，按库/功能存放；存储过程源码在各库的 `_procedures/` |
 | `tasks/` | 任务交付物，按 `tasks/{库}/{类别}/{功能}/` 存放 |
 | `secrets/` | 凭据，不入库 |
 | `.claude/skills/` | 给 Agent 的技能 |
@@ -74,7 +74,7 @@ bob=密码:user
 
 ## SQL 语法检查
 
-管理员在完全权限对话中可用 `orbit-local-sql` 的 `add_procedure_source` 新增功能 SQL 源码，或用 `edit_procedure_source` 按唯一旧片段修改原文件。两者默认预览差异，传入 `apply=true` 才保存到 `library/库/功能/过程名.sql`。日常修改用差异说明改动，文件顶部无需追加变更日志。数据库同步单独执行。
+管理员在完全权限对话中可用 `orbit-local-sql` 的 `add_procedure_source` 新增功能 SQL 源码，或用 `edit_procedure_source` 按唯一旧片段修改原文件。两者默认预览差异，传入 `apply=true` 才保存到 `library/库/_procedures/过程名.sql`。日常修改用差异说明改动，文件顶部无需追加变更日志。数据库同步单独执行。
 
 管理员完全权限档提供 `orbit-local-sql` 工具，使用当前 Windows 身份通过本机 SQL Server 共享内存连接固定的 `orbit_jiban_local` 开发库，可创建库、列出过程以及从项目 SQL 文件创建或修改过程。修改前会保存旧定义；本机服务需先启动。该工具不连接开发内网，也不取代正式库发布流程。
 

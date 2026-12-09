@@ -493,8 +493,7 @@
                       "name": "T31",
                       "text": ""
                     }
-                  ],
-                  "file": "Query_AssetKupQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000002W8",
@@ -826,8 +825,7 @@
                       "name": "T31",
                       "text": ""
                     }
-                  ],
-                  "file": "Query_AssetKupQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000001YE",
@@ -1003,8 +1001,7 @@
                       "name": "PersonName",
                       "text": "检验员名称"
                     }
-                  ],
-                  "file": "EquCheckQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000001YF",
@@ -1180,8 +1177,7 @@
                       "name": "PersonName",
                       "text": "检验员名称"
                     }
-                  ],
-                  "file": "EquCheckQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM1000001YG",
@@ -1357,8 +1353,7 @@
                       "name": "PersonName",
                       "text": "检验员名称"
                     }
-                  ],
-                  "file": "EquCheckQueryDoMethod.sql"
+                  ]
                 }
               ]
             }

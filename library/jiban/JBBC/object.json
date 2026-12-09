@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "JBBonusCheckMainView",
-          "file": "JBBonusCheckMainView.sql"
+          "name": "JBBonusCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "JBBonusCheckTreeView",
-          "file": "JBBonusCheckTreeView.sql"
+          "name": "JBBonusCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "JBBonusCheckSaveData",
-          "file": "JBBonusCheckSaveData.sql"
+          "name": "JBBonusCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "JBBonusCheckDeleteData",
-          "file": "JBBonusCheckDeleteData.sql"
+          "name": "JBBonusCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "JBBonusCheckItemMainView",
-          "file": "JBBonusCheckItemMainView.sql"
+          "name": "JBBonusCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "JBBonusCheckItemTreeView",
-          "file": "JBBonusCheckItemTreeView.sql"
+          "name": "JBBonusCheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "JBBonusCheckItemSaveData",
-          "file": "JBBonusCheckItemSaveData.sql"
+          "name": "JBBonusCheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "JBBonusCheckItemDeleteData",
-          "file": "JBBonusCheckItemDeleteData.sql"
+          "name": "JBBonusCheckItemDeleteData"
         }
       ],
       "pulled": {}

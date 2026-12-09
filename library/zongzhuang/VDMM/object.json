@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMoveMainView",
-          "file": "VendorMatMoveMainView.sql"
+          "name": "VendorMatMoveMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMoveTreeView",
-          "file": "VendorMatMoveTreeView.sql"
+          "name": "VendorMatMoveTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotMatMoveTreeView",
-          "file": "IQCCheckinLotMatMoveTreeView.sql"
+          "name": "IQCCheckinLotMatMoveTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMoveItemMainView",
-          "file": "VendorMatMoveItemMainView.sql"
+          "name": "VendorMatMoveItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMoveItemTreeView",
-          "file": "VendorMatMoveItemTreeView.sql"
+          "name": "VendorMatMoveItemTreeView"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMatMoveItemLotMainView",
-          "file": "VendorMatMoveItemLotMainView.sql"
+          "name": "VendorMatMoveItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorMatMoveItemLotTreeView",
-          "file": "VendorMatMoveItemLotTreeView.sql"
+          "name": "VendorMatMoveItemLotTreeView"
         }
       ],
       "pulled": {}

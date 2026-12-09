@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCustomerProdConsultMainView",
-          "file": "KDCustomerProdConsultMainView.sql"
+          "name": "KDCustomerProdConsultMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCustomerProdConsultTreeView",
-          "file": "KDCustomerProdConsultTreeView.sql"
+          "name": "KDCustomerProdConsultTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCustomerProdConsultSaveData",
-          "file": "KDCustomerProdConsultSaveData.sql"
+          "name": "KDCustomerProdConsultSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCustomerProdConsultDeleteData",
-          "file": "KDCustomerProdConsultDeleteData.sql"
+          "name": "KDCustomerProdConsultDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCustomerProdConsultItemMainView",
-          "file": "KDCustomerProdConsultItemMainView.sql"
+          "name": "KDCustomerProdConsultItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCustomerProdConsultItemTreeView",
-          "file": "KDCustomerProdConsultItemTreeView.sql"
+          "name": "KDCustomerProdConsultItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCustomerProdConsultItemSaveData",
-          "file": "KDCustomerProdConsultItemSaveData.sql"
+          "name": "KDCustomerProdConsultItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCustomerProdConsultItemDeleteData",
-          "file": "KDCustomerProdConsultItemDeleteData.sql"
+          "name": "KDCustomerProdConsultItemDeleteData"
         }
       ],
       "pulled": {}

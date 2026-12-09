@@ -1407,7 +1407,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ShowEquipmentPic.sql",
                   "missing": false
                 },
                 {
@@ -1574,7 +1573,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ChartDemo.sql",
                   "missing": false
                 },
                 {
@@ -1741,7 +1739,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ChartDemo.sql",
                   "missing": false
                 },
                 {
@@ -1908,7 +1905,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ChartDemo.sql",
                   "missing": false
                 },
                 {
@@ -2075,7 +2071,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_Henry.sql",
                   "missing": false
                 },
                 {
@@ -2242,7 +2237,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -2409,7 +2403,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -2576,7 +2569,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -2743,7 +2735,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -2910,7 +2901,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -3077,7 +3067,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -3244,7 +3233,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -3411,7 +3399,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -3422,7 +3409,6 @@
       "valueLists": [
         {
           "name": "MESTxnChartDemo_ViewListEx",
-          "file": "MESTxnChartDemo_ViewListEx.sql",
           "missing": false
         }
       ]

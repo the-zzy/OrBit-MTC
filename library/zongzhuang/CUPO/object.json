@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerPoMainView",
-          "file": "CustomerPoMainView.sql"
+          "name": "CustomerPoMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerPoTreeView",
-          "file": "CustomerPoTreeView.sql"
+          "name": "CustomerPoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerPoSaveData",
-          "file": "CustomerPoSaveData.sql"
+          "name": "CustomerPoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerPoDeleteData",
-          "file": "CustomerPoDeleteData.sql"
+          "name": "CustomerPoDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerPoLotMainView",
-          "file": "CustomerPoLotMainView.sql"
+          "name": "CustomerPoLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerPoLotSubTreeView",
-          "file": "CustomerPoLotSubTreeView.sql"
+          "name": "CustomerPoLotSubTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerPoLotSaveData",
-          "file": "CustomerPoLotSaveData.sql"
+          "name": "CustomerPoLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerPoLotDeleteData",
-          "file": "CustomerPoLotDeleteData.sql"
+          "name": "CustomerPoLotDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerPoLotMainView",
-          "file": "CustomerPoLotMainView.sql"
+          "name": "CustomerPoLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerPoItemTreeView",
-          "file": "CustomerPoItemTreeView.sql"
+          "name": "CustomerPoItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerPoLotSaveData",
-          "file": "CustomerPoLotSaveData.sql"
+          "name": "CustomerPoLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerPoLotDeleteData",
-          "file": "CustomerPoLotDeleteData.sql"
+          "name": "CustomerPoLotDeleteData"
         }
       ],
       "pulled": {}

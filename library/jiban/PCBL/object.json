@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PCBLocationMainView",
-          "file": "PCBLocationMainView.sql"
+          "name": "PCBLocationMainView"
         },
         {
           "role": "TreeView",
-          "name": "PCBLocationTreeView",
-          "file": "PCBLocationTreeView.sql"
+          "name": "PCBLocationTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PCBLocationItemMainView",
-          "file": "PCBLocationItemMainView.sql"
+          "name": "PCBLocationItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PCBLocationItemTreeView",
-          "file": "PCBLocationItemTreeView.sql"
+          "name": "PCBLocationItemTreeView"
         }
       ],
       "pulled": {}

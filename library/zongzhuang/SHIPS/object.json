@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShippingSiteMainView",
-          "file": "ShippingSiteMainView.sql"
+          "name": "ShippingSiteMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShippingSiteTreeView",
-          "file": "ShippingSiteTreeView.sql"
+          "name": "ShippingSiteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShippingSiteSaveData",
-          "file": "ShippingSiteSaveData.sql"
+          "name": "ShippingSiteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShippingSiteDeleteData",
-          "file": "ShippingSiteDeleteData.sql"
+          "name": "ShippingSiteDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProvinceMainView",
-          "file": "ProvinceMainView.sql"
+          "name": "ProvinceMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProvinceTreeView",
-          "file": "ProvinceTreeView.sql"
+          "name": "ProvinceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProvinceSaveData",
-          "file": "ProvinceSaveData.sql"
+          "name": "ProvinceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProvinceDeleteData",
-          "file": "ProvinceDeleteData.sql"
+          "name": "ProvinceDeleteData"
         }
       ],
       "pulled": {}

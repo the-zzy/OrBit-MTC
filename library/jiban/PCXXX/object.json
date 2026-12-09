@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductMoveMainView",
-          "file": "ProductMoveMainView.sql"
+          "name": "ProductMoveMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductMoveTreeView",
-          "file": "ProductMoveTreeView.sql"
+          "name": "ProductMoveTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductMoveSaveData",
-          "file": "ProductMoveSaveData.sql"
+          "name": "ProductMoveSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductMoveDeleteData",
-          "file": "ProductMoveDeleteData.sql"
+          "name": "ProductMoveDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductCBackItemTreeView",
-          "file": "ProductCBackItemTreeView.sql"
+          "name": "ProductCBackItemTreeView"
         }
       ],
       "pulled": {}
@@ -77,8 +72,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductCIssueItemTreeView",
-          "file": "ProductCIssueItemTreeView.sql"
+          "name": "ProductCIssueItemTreeView"
         }
       ],
       "pulled": {}
@@ -97,23 +91,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductMoveItemMainView",
-          "file": "ProductMoveItemMainView.sql"
+          "name": "ProductMoveItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductMoveItemTreeView",
-          "file": "ProductMoveItemTreeView.sql"
+          "name": "ProductMoveItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductMoveItemSaveData",
-          "file": "ProductMoveItemSaveData.sql"
+          "name": "ProductMoveItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductMoveItemDeleteData",
-          "file": "ProductMoveItemDeleteData.sql"
+          "name": "ProductMoveItemDeleteData"
         }
       ],
       "pulled": {}
@@ -132,8 +122,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductMoveItemLotTreeView",
-          "file": "ProductMoveItemLotTreeView.sql"
+          "name": "ProductMoveItemLotTreeView"
         }
       ],
       "pulled": {}

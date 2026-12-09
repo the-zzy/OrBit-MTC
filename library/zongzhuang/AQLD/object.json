@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AQLDetailMainView",
-          "file": "AQLDetailMainView.sql"
+          "name": "AQLDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AQLDetailTreeView",
-          "file": "AQLDetailTreeView.sql"
+          "name": "AQLDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AQLDetailSaveData",
-          "file": "AQLDetailSaveData.sql"
+          "name": "AQLDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AQLDetailDeleteData",
-          "file": "AQLDetailDeleteData.sql"
+          "name": "AQLDetailDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AQLSampleSizeMainView",
-          "file": "AQLSampleSizeMainView.sql"
+          "name": "AQLSampleSizeMainView"
         },
         {
           "role": "TreeView",
-          "name": "AQLSampleSizeTreeView",
-          "file": "AQLSampleSizeTreeView.sql"
+          "name": "AQLSampleSizeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AQLSampleSizeSaveData",
-          "file": "AQLSampleSizeSaveData.sql"
+          "name": "AQLSampleSizeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AQLSampleSizeDeleteData",
-          "file": "AQLSampleSizeDeleteData.sql"
+          "name": "AQLSampleSizeDeleteData"
         }
       ],
       "pulled": {}

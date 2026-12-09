@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryReworkMainView",
-          "file": "InventoryReworkMainView.sql"
+          "name": "InventoryReworkMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryReworkTreeView",
-          "file": "InventoryReworkTreeView.sql"
+          "name": "InventoryReworkTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryReworkDeleteData",
-          "file": "InventoryReworkDeleteData.sql"
+          "name": "InventoryReworkDeleteData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryReworkItemMainView",
-          "file": "InventoryReworkItemMainView.sql"
+          "name": "InventoryReworkItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryReworkItemTreeView",
-          "file": "InventoryReworkItemTreeView.sql"
+          "name": "InventoryReworkItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryReworkItemSaveData",
-          "file": "InventoryReworkItemSaveData.sql"
+          "name": "InventoryReworkItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryReworkItemDeleteData",
-          "file": "InventoryReworkItemDeleteData.sql"
+          "name": "InventoryReworkItemDeleteData"
         }
       ],
       "pulled": {}

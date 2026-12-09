@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingAVMainView",
-          "file": "OrderFieldSettingAVMainView.sql"
+          "name": "OrderFieldSettingAVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingAVTreeView",
-          "file": "OrderFieldSettingAVTreeView.sql"
+          "name": "OrderFieldSettingAVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingAVSaveData",
-          "file": "OrderFieldSettingAVSaveData.sql"
+          "name": "OrderFieldSettingAVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingAVDeleteData",
-          "file": "OrderFieldSettingAVDeleteData.sql"
+          "name": "OrderFieldSettingAVDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldCheckingMainView",
-          "file": "OrderFieldCheckingMainView.sql"
+          "name": "OrderFieldCheckingMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldCheckingTreeView",
-          "file": "OrderFieldCheckingTreeView.sql"
+          "name": "OrderFieldCheckingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldCheckingSaveData",
-          "file": "OrderFieldCheckingSaveData.sql"
+          "name": "OrderFieldCheckingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldCheckingDeleteData",
-          "file": "OrderFieldCheckingDeleteData.sql"
+          "name": "OrderFieldCheckingDeleteData"
         }
       ],
       "pulled": {}

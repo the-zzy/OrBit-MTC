@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnPersonInfoMainView",
-          "file": "BurnPersonInfoMainView.sql"
+          "name": "BurnPersonInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnPersonInfoTreeView",
-          "file": "BurnPersonInfoTreeView.sql"
+          "name": "BurnPersonInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnPersonInfoSaveData",
-          "file": "BurnPersonInfoSaveData.sql"
+          "name": "BurnPersonInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnPersonInfoDeleteData",
-          "file": "BurnPersonInfoDeleteData.sql"
+          "name": "BurnPersonInfoDeleteData"
         }
       ],
       "pulled": {}

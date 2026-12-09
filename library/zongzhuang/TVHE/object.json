@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVLineHourEfficiencyMainView",
-          "file": "TVLineHourEfficiencyMainView.sql"
+          "name": "TVLineHourEfficiencyMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVLineHourEfficiencyTreeView",
-          "file": "TVLineHourEfficiencyTreeView.sql"
+          "name": "TVLineHourEfficiencyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVLineHourEfficiencySaveData",
-          "file": "TVLineHourEfficiencySaveData.sql"
+          "name": "TVLineHourEfficiencySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVLineHourEfficiencyDeleteData",
-          "file": "TVLineHourEfficiencyDeleteData.sql"
+          "name": "TVLineHourEfficiencyDeleteData"
         }
       ],
       "pulled": {}

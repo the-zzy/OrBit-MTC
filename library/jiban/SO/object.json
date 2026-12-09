@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOMainView",
-          "file": "SOMainView.sql"
+          "name": "SOMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOTreeView",
-          "file": "SOTreeView.sql"
+          "name": "SOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOSaveData",
-          "file": "SOSaveData.sql"
+          "name": "SOSaveData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOItemMainView",
-          "file": "SOItemMainView.sql"
+          "name": "SOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOItemTreeView",
-          "file": "SOItemTreeView.sql"
+          "name": "SOItemTreeView"
         }
       ],
       "pulled": {}
@@ -77,23 +72,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SoitemlotMainView",
-          "file": "SoitemlotMainView.sql"
+          "name": "SoitemlotMainView"
         },
         {
           "role": "TreeView",
-          "name": "SoitemlotTreeView",
-          "file": "SoitemlotTreeView.sql"
+          "name": "SoitemlotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SoitemlotSaveData",
-          "file": "SoitemlotSaveData.sql"
+          "name": "SoitemlotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SoitemlotDeleteData",
-          "file": "SoitemlotDeleteData.sql"
+          "name": "SoitemlotDeleteData"
         }
       ],
       "pulled": {}
@@ -112,18 +103,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SoToDeliveryMainView",
-          "file": "SoToDeliveryMainView.sql"
+          "name": "SoToDeliveryMainView"
         },
         {
           "role": "SaveData",
-          "name": "SoToDeliverySaveData",
-          "file": "SoToDeliverySaveData.sql"
+          "name": "SoToDeliverySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SoToDeliveryDeleteData",
-          "file": "SoToDeliveryDeleteData.sql"
+          "name": "SoToDeliveryDeleteData"
         }
       ],
       "pulled": {}
@@ -142,23 +130,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOBorrowItemMainView",
-          "file": "SOBorrowItemMainView.sql"
+          "name": "SOBorrowItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOBorrowItemTreeView",
-          "file": "SOBorrowItemTreeView.sql"
+          "name": "SOBorrowItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOBorrowItemSaveData",
-          "file": "SOBorrowItemSaveData.sql"
+          "name": "SOBorrowItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOBorrowItemDeleteData",
-          "file": "SOBorrowItemDeleteData.sql"
+          "name": "SOBorrowItemDeleteData"
         }
       ],
       "pulled": {}

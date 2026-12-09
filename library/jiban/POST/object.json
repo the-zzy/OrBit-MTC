@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PostTestDataMainView",
-          "file": "PostTestDataMainView.sql"
+          "name": "PostTestDataMainView"
         },
         {
           "role": "TreeView",
-          "name": "PostTestDataTreeView",
-          "file": "PostTestDataTreeView.sql"
+          "name": "PostTestDataTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PostTestDataSaveData",
-          "file": "PostTestDataSaveData.sql"
+          "name": "PostTestDataSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PostTestDataDeleteData",
-          "file": "PostTestDataDeleteData.sql"
+          "name": "PostTestDataDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PostTestDataParameterMainView",
-          "file": "PostTestDataParameterMainView.sql"
+          "name": "PostTestDataParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "PostTestDataParameterTreeView",
-          "file": "PostTestDataParameterTreeView.sql"
+          "name": "PostTestDataParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PostTestDataParameterSaveData",
-          "file": "PostTestDataParameterSaveData.sql"
+          "name": "PostTestDataParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PostTestDataParameterDeleteData",
-          "file": "PostTestDataParameterDeleteData.sql"
+          "name": "PostTestDataParameterDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PostTestData_ProductMainView",
-          "file": "PostTestData_ProductMainView.sql"
+          "name": "PostTestData_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "PostTestData_ProductTreeView",
-          "file": "PostTestData_ProductTreeView.sql"
+          "name": "PostTestData_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PostTestData_ProductSaveData",
-          "file": "PostTestData_ProductSaveData.sql"
+          "name": "PostTestData_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PostTestData_ProductDeleteData",
-          "file": "PostTestData_ProductDeleteData.sql"
+          "name": "PostTestData_ProductDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PostTestData_SpecificationMainView",
-          "file": "PostTestData_SpecificationMainView.sql"
+          "name": "PostTestData_SpecificationMainView"
         },
         {
           "role": "TreeView",
-          "name": "PostTestData_SpecificationTreeView",
-          "file": "PostTestData_SpecificationTreeView.sql"
+          "name": "PostTestData_SpecificationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PostTestData_SpecificationSaveData",
-          "file": "PostTestData_SpecificationSaveData.sql"
+          "name": "PostTestData_SpecificationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PostTestData_SpecificationDeleteData",
-          "file": "PostTestData_SpecificationDeleteData.sql"
+          "name": "PostTestData_SpecificationDeleteData"
         }
       ],
       "pulled": {}

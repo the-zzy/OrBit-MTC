@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTCapacityMainView",
-          "file": "SMTCapacityMainView.sql"
+          "name": "SMTCapacityMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTCapacityTreeView",
-          "file": "SMTCapacityTreeView.sql"
+          "name": "SMTCapacityTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTCapacitySaveData",
-          "file": "SMTCapacitySaveData.sql"
+          "name": "SMTCapacitySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTCapacityDeleteData",
-          "file": "SMTCapacityDeleteData.sql"
+          "name": "SMTCapacityDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTCapacityItemMainView",
-          "file": "SMTCapacityItemMainView.sql"
+          "name": "SMTCapacityItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTCapacityItemTreeView",
-          "file": "SMTCapacityItemTreeView.sql"
+          "name": "SMTCapacityItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTCapacityItemSaveData",
-          "file": "SMTCapacityItemSaveData.sql"
+          "name": "SMTCapacityItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTCapacityItemDeleteData",
-          "file": "SMTCapacityItemDeleteData.sql"
+          "name": "SMTCapacityItemDeleteData"
         }
       ],
       "pulled": {}

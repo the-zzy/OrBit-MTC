@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkflowDefectMainView",
-          "file": "WorkflowDefectMainView.sql"
+          "name": "WorkflowDefectMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkflowDefectTreeView",
-          "file": "WorkflowDefectTreeView.sql"
+          "name": "WorkflowDefectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkflowDefectSaveData",
-          "file": "WorkflowDefectSaveData.sql"
+          "name": "WorkflowDefectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkflowDefectDeleteData",
-          "file": "WorkflowDefectDeleteData.sql"
+          "name": "WorkflowDefectDeleteData"
         }
       ],
       "pulled": {}

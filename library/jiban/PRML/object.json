@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductModelMainView",
-          "file": "ProductModelMainView.sql"
+          "name": "ProductModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductModelTreeView",
-          "file": "ProductModelTreeView.sql"
+          "name": "ProductModelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductModelSaveData",
-          "file": "ProductModelSaveData.sql"
+          "name": "ProductModelSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductModelDeleteData",
-          "file": "ProductModelDeleteData.sql"
+          "name": "ProductModelDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Model_ProductMainView",
-          "file": "Model_ProductMainView.sql"
+          "name": "Model_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "Model_ProductTreeView",
-          "file": "Model_ProductTreeView.sql"
+          "name": "Model_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Model_ProductSaveData",
-          "file": "Model_ProductSaveData.sql"
+          "name": "Model_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Model_ProductDeleteData",
-          "file": "Model_ProductDeleteData.sql"
+          "name": "Model_ProductDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Model_CollectSettingMainView",
-          "file": "Model_CollectSettingMainView.sql"
+          "name": "Model_CollectSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "Model_CollectSettingTreeView",
-          "file": "Model_CollectSettingTreeView.sql"
+          "name": "Model_CollectSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Model_CollectSettingSaveData",
-          "file": "Model_CollectSettingSaveData.sql"
+          "name": "Model_CollectSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Model_CollectSettingDeleteData",
-          "file": "Model_CollectSettingDeleteData.sql"
+          "name": "Model_CollectSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Model_CollectSettingCheckMainView",
-          "file": "Model_CollectSettingCheckMainView.sql"
+          "name": "Model_CollectSettingCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "Model_CollectSettingCheckTreeView",
-          "file": "Model_CollectSettingCheckTreeView.sql"
+          "name": "Model_CollectSettingCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Model_CollectSettingCheckSaveData",
-          "file": "Model_CollectSettingCheckSaveData.sql"
+          "name": "Model_CollectSettingCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Model_CollectSettingCheckDeleteData",
-          "file": "Model_CollectSettingCheckDeleteData.sql"
+          "name": "Model_CollectSettingCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Model_TestRuleMainView",
-          "file": "Model_TestRuleMainView.sql"
+          "name": "Model_TestRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "Model_TestRuleTreeView",
-          "file": "Model_TestRuleTreeView.sql"
+          "name": "Model_TestRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Model_TestRuleSaveData",
-          "file": "Model_TestRuleSaveData.sql"
+          "name": "Model_TestRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Model_TestRuleDeleteData",
-          "file": "Model_TestRuleDeleteData.sql"
+          "name": "Model_TestRuleDeleteData"
         }
       ],
       "pulled": {}

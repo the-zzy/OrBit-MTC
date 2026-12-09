@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AutoStartPOListMainView",
-          "file": "AutoStartPOListMainView.sql"
+          "name": "AutoStartPOListMainView"
         },
         {
           "role": "TreeView",
-          "name": "AutoStartPOListTreeView",
-          "file": "AutoStartPOListTreeView.sql"
+          "name": "AutoStartPOListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AutoStartPOListSaveData",
-          "file": "AutoStartPOListSaveData.sql"
+          "name": "AutoStartPOListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AutoStartPOListDeleteData",
-          "file": "AutoStartPOListDeleteData.sql"
+          "name": "AutoStartPOListDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsTheLibraryMainView",
-          "file": "SparePartsTheLibraryMainView.sql"
+          "name": "SparePartsTheLibraryMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsTheLibraryTreeView",
-          "file": "SparePartsTheLibraryTreeView.sql"
+          "name": "SparePartsTheLibraryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsTheLibrarySaveData",
-          "file": "SparePartsTheLibrarySaveData.sql"
+          "name": "SparePartsTheLibrarySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsTheLibraryDeleteData",
-          "file": "SparePartsTheLibraryDeleteData.sql"
+          "name": "SparePartsTheLibraryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsTheLibraryDetailMainView",
-          "file": "SparePartsTheLibraryDetailMainView.sql"
+          "name": "SparePartsTheLibraryDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsTheLibraryDetailTreeView",
-          "file": "SparePartsTheLibraryDetailTreeView.sql"
+          "name": "SparePartsTheLibraryDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsTheLibraryDetailSaveData",
-          "file": "SparePartsTheLibraryDetailSaveData.sql"
+          "name": "SparePartsTheLibraryDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsTheLibraryDetailDeleteData",
-          "file": "SparePartsTheLibraryDetailDeleteData.sql"
+          "name": "SparePartsTheLibraryDetailDeleteData"
         }
       ],
       "pulled": {}

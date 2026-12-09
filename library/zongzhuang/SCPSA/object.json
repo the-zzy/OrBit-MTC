@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SCKDProStatusMainView",
-          "file": "SCKDProStatusMainView.sql"
+          "name": "SCKDProStatusMainView"
         },
         {
           "role": "TreeView",
-          "name": "SCKDProStatusTreeView",
-          "file": "SCKDProStatusTreeView.sql"
+          "name": "SCKDProStatusTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SCKDProStatusSaveData",
-          "file": "SCKDProStatusSaveData.sql"
+          "name": "SCKDProStatusSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SCKDProStatusDeleteData",
-          "file": "SCKDProStatusDeleteData.sql"
+          "name": "SCKDProStatusDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SCKDProStatus1MainView",
-          "file": "SCKDProStatus1MainView.sql"
+          "name": "SCKDProStatus1MainView"
         },
         {
           "role": "TreeView",
-          "name": "SCKDProStatus1TreeView",
-          "file": "SCKDProStatus1TreeView.sql"
+          "name": "SCKDProStatus1TreeView"
         },
         {
           "role": "SaveData",
-          "name": "SCKDProStatus1SaveData",
-          "file": "SCKDProStatus1SaveData.sql"
+          "name": "SCKDProStatus1SaveData"
         }
       ],
       "pulled": {}

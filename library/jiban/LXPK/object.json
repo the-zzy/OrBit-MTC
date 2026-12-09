@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXPickingListMainView",
-          "file": "LXPickingListMainView.sql"
+          "name": "LXPickingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXPickingListTreeView",
-          "file": "LXPickingListTreeView.sql"
+          "name": "LXPickingListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXPickingListSaveData",
-          "file": "LXPickingListSaveData.sql"
+          "name": "LXPickingListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXPickingListDeleteData",
-          "file": "LXPickingListDeleteData.sql"
+          "name": "LXPickingListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXPickingListSAPMessageMainView",
-          "file": "LXPickingListSAPMessageMainView.sql"
+          "name": "LXPickingListSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXPickingListSAPMessageTreeView",
-          "file": "LXPickingListSAPMessageTreeView.sql"
+          "name": "LXPickingListSAPMessageTreeView"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXPickingListItemMainView",
-          "file": "LXPickingListItemMainView.sql"
+          "name": "LXPickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXPickingListItemTreeView",
-          "file": "LXPickingListItemTreeView.sql"
+          "name": "LXPickingListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXPickingListItemSaveData",
-          "file": "LXPickingListItemSaveData.sql"
+          "name": "LXPickingListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXPickingListItemDeleteData",
-          "file": "LXPickingListItemDeleteData.sql"
+          "name": "LXPickingListItemDeleteData"
         }
       ],
       "pulled": {}
@@ -117,23 +107,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LXPickingListItemLotMainView",
-          "file": "LXPickingListItemLotMainView.sql"
+          "name": "LXPickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "LXPickingListItemLotTreeView",
-          "file": "LXPickingListItemLotTreeView.sql"
+          "name": "LXPickingListItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LXPickingListItemLotSaveData",
-          "file": "LXPickingListItemLotSaveData.sql"
+          "name": "LXPickingListItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LXPickingListItemLotDeleteData",
-          "file": "LXPickingListItemLotDeleteData.sql"
+          "name": "LXPickingListItemLotDeleteData"
         }
       ],
       "pulled": {}

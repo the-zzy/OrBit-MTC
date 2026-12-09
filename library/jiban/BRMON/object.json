@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnMOCommonMainView",
-          "file": "BurnMOCommonMainView.sql"
+          "name": "BurnMOCommonMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnMOCommonTreeView",
-          "file": "BurnMOCommonTreeView.sql"
+          "name": "BurnMOCommonTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BurnMOCommonSaveData",
-          "file": "BurnMOCommonSaveData.sql"
+          "name": "BurnMOCommonSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BurnMOCommonDeleteData",
-          "file": "BurnMOCommonDeleteData.sql"
+          "name": "BurnMOCommonDeleteData"
         }
       ],
       "pulled": {}

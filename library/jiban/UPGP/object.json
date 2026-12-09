@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserPartGroupMainView",
-          "file": "UserPartGroupMainView.sql"
+          "name": "UserPartGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserPartGroupTreeView",
-          "file": "UserPartGroupTreeView.sql"
+          "name": "UserPartGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserPartGroupSaveData",
-          "file": "UserPartGroupSaveData.sql"
+          "name": "UserPartGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserPartGroupDeleteData",
-          "file": "UserPartGroupDeleteData.sql"
+          "name": "UserPartGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserPartGroupItemMainView",
-          "file": "UserPartGroupItemMainView.sql"
+          "name": "UserPartGroupItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserPartGroupItemTreeView",
-          "file": "UserPartGroupItemTreeView.sql"
+          "name": "UserPartGroupItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserPartGroupItemSaveData",
-          "file": "UserPartGroupItemSaveData.sql"
+          "name": "UserPartGroupItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserPartGroupItemDeleteData",
-          "file": "UserPartGroupItemDeleteData.sql"
+          "name": "UserPartGroupItemDeleteData"
         }
       ],
       "pulled": {}

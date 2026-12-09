@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckOutOfTheBoxMainView",
-          "file": "CheckOutOfTheBoxMainView.sql"
+          "name": "CheckOutOfTheBoxMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckOutOfTheBoxTreeView",
-          "file": "CheckOutOfTheBoxTreeView.sql"
+          "name": "CheckOutOfTheBoxTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckOutOfTheBoxSaveData",
-          "file": "CheckOutOfTheBoxSaveData.sql"
+          "name": "CheckOutOfTheBoxSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckOutOfTheBoxDeleteData",
-          "file": "CheckOutOfTheBoxDeleteData.sql"
+          "name": "CheckOutOfTheBoxDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CheckOutOfTheBoxDetailMainView",
-          "file": "CheckOutOfTheBoxDetailMainView.sql"
+          "name": "CheckOutOfTheBoxDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "CheckOutOfTheBoxDetailTreeView",
-          "file": "CheckOutOfTheBoxDetailTreeView.sql"
+          "name": "CheckOutOfTheBoxDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CheckOutOfTheBoxDetailSaveData",
-          "file": "CheckOutOfTheBoxDetailSaveData.sql"
+          "name": "CheckOutOfTheBoxDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CheckOutOfTheBoxDetailDeleteData",
-          "file": "CheckOutOfTheBoxDetailDeleteData.sql"
+          "name": "CheckOutOfTheBoxDetailDeleteData"
         }
       ],
       "pulled": {}

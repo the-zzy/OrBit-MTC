@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ResourceMainView",
-          "file": "ResourceMainView.sql"
+          "name": "ResourceMainView"
         },
         {
           "role": "TreeView",
-          "name": "ResourceTreeView",
-          "file": "ResourceTreeView.sql"
+          "name": "ResourceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ResourceSaveData",
-          "file": "ResourceSaveData.sql"
+          "name": "ResourceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ResourceDeleteData",
-          "file": "ResourceDeleteData.sql"
+          "name": "ResourceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Resource_UserMainView",
-          "file": "Resource_UserMainView.sql"
+          "name": "Resource_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Resource_UserTreeView",
-          "file": "Resource_UserTreeView.sql"
+          "name": "Resource_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Resource_UserSaveData",
-          "file": "Resource_UserSaveData.sql"
+          "name": "Resource_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Resource_UserDeleteData",
-          "file": "Resource_UserDeleteData.sql"
+          "name": "Resource_UserDeleteData"
         }
       ],
       "pulled": {}

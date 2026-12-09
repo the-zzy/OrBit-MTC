@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMR_PersonInfoMainView",
-          "file": "EMR_PersonInfoMainView.sql"
+          "name": "EMR_PersonInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMR_PersonInfoTreeView",
-          "file": "EMR_PersonInfoTreeView.sql"
+          "name": "EMR_PersonInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EMR_PersonInfoSaveData",
-          "file": "EMR_PersonInfoSaveData.sql"
+          "name": "EMR_PersonInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EMR_PersonInfoDeleteData",
-          "file": "EMR_PersonInfoDeleteData.sql"
+          "name": "EMR_PersonInfoDeleteData"
         }
       ],
       "pulled": {}

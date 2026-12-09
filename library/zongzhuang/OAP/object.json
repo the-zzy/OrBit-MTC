@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransferMainView",
-          "file": "AppTransferMainView.sql"
+          "name": "AppTransferMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransferTreeView",
-          "file": "AppTransferTreeView.sql"
+          "name": "AppTransferTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransferSaveData",
-          "file": "AppTransferSaveData.sql"
+          "name": "AppTransferSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransferDeleteData",
-          "file": "AppTransferDeleteData.sql"
+          "name": "AppTransferDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_DBMainView",
-          "file": "AppTransfer_DBMainView.sql"
+          "name": "AppTransfer_DBMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_DBTreeView",
-          "file": "AppTransfer_DBTreeView.sql"
+          "name": "AppTransfer_DBTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_DBSaveData",
-          "file": "AppTransfer_DBSaveData.sql"
+          "name": "AppTransfer_DBSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_DBDeleteData",
-          "file": "AppTransfer_DBDeleteData.sql"
+          "name": "AppTransfer_DBDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_PluginMainView",
-          "file": "AppTransfer_PluginMainView.sql"
+          "name": "AppTransfer_PluginMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_PluginTreeView",
-          "file": "AppTransfer_PluginTreeView.sql"
+          "name": "AppTransfer_PluginTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_PluginSaveData",
-          "file": "AppTransfer_PluginSaveData.sql"
+          "name": "AppTransfer_PluginSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_PluginDeleteData",
-          "file": "AppTransfer_PluginDeleteData.sql"
+          "name": "AppTransfer_PluginDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_MetaDataMainView",
-          "file": "AppTransfer_MetaDataMainView.sql"
+          "name": "AppTransfer_MetaDataMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_MetaDataTreeView",
-          "file": "AppTransfer_MetaDataTreeView.sql"
+          "name": "AppTransfer_MetaDataTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_MetaDataSaveData",
-          "file": "AppTransfer_MetaDataSaveData.sql"
+          "name": "AppTransfer_MetaDataSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_MetaDataDeleteData",
-          "file": "AppTransfer_MetaDataDeleteData.sql"
+          "name": "AppTransfer_MetaDataDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_MESTxnMainView",
-          "file": "AppTransfer_MESTxnMainView.sql"
+          "name": "AppTransfer_MESTxnMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_MESTxnTreeView",
-          "file": "AppTransfer_MESTxnTreeView.sql"
+          "name": "AppTransfer_MESTxnTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_MESTxnSaveData",
-          "file": "AppTransfer_MESTxnSaveData.sql"
+          "name": "AppTransfer_MESTxnSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_MESTxnDeleteData",
-          "file": "AppTransfer_MESTxnDeleteData.sql"
+          "name": "AppTransfer_MESTxnDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_WorkflowMainView",
-          "file": "AppTransfer_WorkflowMainView.sql"
+          "name": "AppTransfer_WorkflowMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_WorkflowTreeView",
-          "file": "AppTransfer_WorkflowTreeView.sql"
+          "name": "AppTransfer_WorkflowTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_WorkflowSaveData",
-          "file": "AppTransfer_WorkflowSaveData.sql"
+          "name": "AppTransfer_WorkflowSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_WorkflowDeleteData",
-          "file": "AppTransfer_WorkflowDeleteData.sql"
+          "name": "AppTransfer_WorkflowDeleteData"
         }
       ],
       "pulled": {}
@@ -232,23 +208,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_KanBanMainView",
-          "file": "AppTransfer_KanBanMainView.sql"
+          "name": "AppTransfer_KanBanMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_KanBanTreeView",
-          "file": "AppTransfer_KanBanTreeView.sql"
+          "name": "AppTransfer_KanBanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_KanBanSaveData",
-          "file": "AppTransfer_KanBanSaveData.sql"
+          "name": "AppTransfer_KanBanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_KanBanDeleteData",
-          "file": "AppTransfer_KanBanDeleteData.sql"
+          "name": "AppTransfer_KanBanDeleteData"
         }
       ],
       "pulled": {}
@@ -267,23 +239,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_UserGroupMainView",
-          "file": "AppTransfer_UserGroupMainView.sql"
+          "name": "AppTransfer_UserGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_UserGroupTreeView",
-          "file": "AppTransfer_UserGroupTreeView.sql"
+          "name": "AppTransfer_UserGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_UserGroupSaveData",
-          "file": "AppTransfer_UserGroupSaveData.sql"
+          "name": "AppTransfer_UserGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_UserGroupDeleteData",
-          "file": "AppTransfer_UserGroupDeleteData.sql"
+          "name": "AppTransfer_UserGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -302,23 +270,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_ParameterMainView",
-          "file": "AppTransfer_ParameterMainView.sql"
+          "name": "AppTransfer_ParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_ParameterTreeView",
-          "file": "AppTransfer_ParameterTreeView.sql"
+          "name": "AppTransfer_ParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_ParameterSaveData",
-          "file": "AppTransfer_ParameterSaveData.sql"
+          "name": "AppTransfer_ParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_ParameterDeleteData",
-          "file": "AppTransfer_ParameterDeleteData.sql"
+          "name": "AppTransfer_ParameterDeleteData"
         }
       ],
       "pulled": {}
@@ -337,13 +301,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_HistoryMainView",
-          "file": "AppTransfer_HistoryMainView.sql"
+          "name": "AppTransfer_HistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_HistoryTreeView",
-          "file": "AppTransfer_HistoryTreeView.sql"
+          "name": "AppTransfer_HistoryTreeView"
         }
       ],
       "pulled": {}
@@ -362,23 +324,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AppTransfer_OrDroidPluginMainView",
-          "file": "AppTransfer_OrDroidPluginMainView.sql"
+          "name": "AppTransfer_OrDroidPluginMainView"
         },
         {
           "role": "TreeView",
-          "name": "AppTransfer_OrDroidPluginTreeView",
-          "file": "AppTransfer_OrDroidPluginTreeView.sql"
+          "name": "AppTransfer_OrDroidPluginTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AppTransfer_OrDroidPluginSaveData",
-          "file": "AppTransfer_OrDroidPluginSaveData.sql"
+          "name": "AppTransfer_OrDroidPluginSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AppTransfer_OrDroidPluginDeleteData",
-          "file": "AppTransfer_OrDroidPluginDeleteData.sql"
+          "name": "AppTransfer_OrDroidPluginDeleteData"
         }
       ],
       "pulled": {}

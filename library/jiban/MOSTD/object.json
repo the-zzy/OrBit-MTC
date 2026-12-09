@@ -423,18 +423,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOSTDTreeView",
-          "file": "MOSTDTreeView.sql"
+          "name": "MOSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOSTDSaveData",
-          "file": "MOSTDSaveData.sql"
+          "name": "MOSTDSaveData"
         }
       ],
       "pulled": {
@@ -956,8 +953,7 @@
                   "acceptMainView": true,
                   "mainViewParameter": "DataValue",
                   "accessCode": "",
-                  "print": false,
-                  "file": "RefreshDataDoMethod.sql"
+                  "print": false
                 },
                 {
                   "id": "SMM1000001Y7",
@@ -971,8 +967,7 @@
                   "acceptMainView": true,
                   "mainViewParameter": "WorkFlowName",
                   "accessCode": "",
-                  "print": false,
-                  "file": "MoToSapCovertDoMethod.sql"
+                  "print": false
                 },
                 {
                   "id": "SMM100000366",
@@ -986,8 +981,7 @@
                   "acceptMainView": false,
                   "mainViewParameter": "",
                   "accessCode": "",
-                  "print": false,
-                  "file": "MOSetQtyExtendAllowDoMethod.sql"
+                  "print": false
                 }
               ]
             }
@@ -997,7 +991,6 @@
       "valueLists": [
         {
           "name": "Workflow_ViewList",
-          "file": "Workflow_ViewList.sql",
           "missing": false
         }
       ]
@@ -1016,13 +1009,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemSTDMainView",
-          "file": "MOItemSTDMainView.sql"
+          "name": "MOItemSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemSTDTreeView",
-          "file": "MOItemSTDTreeView.sql"
+          "name": "MOItemSTDTreeView"
         }
       ],
       "pulled": {}
@@ -1041,13 +1032,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemReprintLotMainView",
-          "file": "MOItemReprintLotMainView.sql"
+          "name": "MOItemReprintLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemReprintLotTreeView",
-          "file": "MOItemReprintLotTreeView.sql"
+          "name": "MOItemReprintLotTreeView"
         }
       ],
       "pulled": {}
@@ -1066,13 +1055,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemLotMainView",
-          "file": "MOItemLotMainView.sql"
+          "name": "MOItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemLotTreeView",
-          "file": "MOItemLotTreeView.sql"
+          "name": "MOItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -1091,13 +1078,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BurnlotMainView",
-          "file": "BurnlotMainView.sql"
+          "name": "BurnlotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BurnlotTreeView",
-          "file": "BurnlotTreeView.sql"
+          "name": "BurnlotTreeView"
         }
       ],
       "pulled": {

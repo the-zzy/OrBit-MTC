@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EleAmericanSumDataMainView",
-          "file": "EleAmericanSumDataMainView.sql"
+          "name": "EleAmericanSumDataMainView"
         },
         {
           "role": "TreeView",
-          "name": "EleAmericanSumDataTreeView",
-          "file": "EleAmericanSumDataTreeView.sql"
+          "name": "EleAmericanSumDataTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EleAmericanSumDataSaveData",
-          "file": "EleAmericanSumDataSaveData.sql"
+          "name": "EleAmericanSumDataSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EleAmericanSumDataDeleteData",
-          "file": "EleAmericanSumDataDeleteData.sql"
+          "name": "EleAmericanSumDataDeleteData"
         }
       ],
       "pulled": {}

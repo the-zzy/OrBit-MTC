@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessDocumentMSMainView",
-          "file": "ProcessDocumentMSMainView.sql"
+          "name": "ProcessDocumentMSMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessDocumentMSTreeView",
-          "file": "ProcessDocumentMSTreeView.sql"
+          "name": "ProcessDocumentMSTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessDocumentMSSaveData",
-          "file": "ProcessDocumentMSSaveData.sql"
+          "name": "ProcessDocumentMSSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessDocumentMSDeleteData",
-          "file": "ProcessDocumentMSDeleteData.sql"
+          "name": "ProcessDocumentMSDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProcessDocumentMSHisMainView",
-          "file": "ProcessDocumentMSHisMainView.sql"
+          "name": "ProcessDocumentMSHisMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProcessDocumentMSHisTreeView",
-          "file": "ProcessDocumentMSHisTreeView.sql"
+          "name": "ProcessDocumentMSHisTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProcessDocumentMSHisSaveData",
-          "file": "ProcessDocumentMSHisSaveData.sql"
+          "name": "ProcessDocumentMSHisSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProcessDocumentMSHisDeleteData",
-          "file": "ProcessDocumentMSHisDeleteData.sql"
+          "name": "ProcessDocumentMSHisDeleteData"
         }
       ],
       "pulled": {}

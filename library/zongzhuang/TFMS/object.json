@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolFixturesMSMainView",
-          "file": "ToolFixturesMSMainView.sql"
+          "name": "ToolFixturesMSMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolFixturesMSTreeView",
-          "file": "ToolFixturesMSTreeView.sql"
+          "name": "ToolFixturesMSTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolFixturesMSSaveData",
-          "file": "ToolFixturesMSSaveData.sql"
+          "name": "ToolFixturesMSSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolFixturesMSDeleteData",
-          "file": "ToolFixturesMSDeleteData.sql"
+          "name": "ToolFixturesMSDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToolFixturesMSHisMainView",
-          "file": "ToolFixturesMSHisMainView.sql"
+          "name": "ToolFixturesMSHisMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToolFixturesMSHisTreeView",
-          "file": "ToolFixturesMSHisTreeView.sql"
+          "name": "ToolFixturesMSHisTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToolFixturesMSHisSaveData",
-          "file": "ToolFixturesMSHisSaveData.sql"
+          "name": "ToolFixturesMSHisSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToolFixturesMSHisDeleteData",
-          "file": "ToolFixturesMSHisDeleteData.sql"
+          "name": "ToolFixturesMSHisDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FileOwnershipMainView",
-          "file": "FileOwnershipMainView.sql"
+          "name": "FileOwnershipMainView"
         },
         {
           "role": "TreeView",
-          "name": "FileOwnershipTreeView",
-          "file": "FileOwnershipTreeView.sql"
+          "name": "FileOwnershipTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FileOwnershipSaveData",
-          "file": "FileOwnershipSaveData.sql"
+          "name": "FileOwnershipSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FileOwnershipDeleteData",
-          "file": "FileOwnershipDeleteData.sql"
+          "name": "FileOwnershipDeleteData"
         }
       ],
       "pulled": {}

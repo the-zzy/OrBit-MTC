@@ -117,8 +117,7 @@
                   "mainViewParameter": "MOName,BoxSN,FromDate,ToDate",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "CKDPackingQueryDoMethod.sql"
+                  "columns": []
                 }
               ]
             }

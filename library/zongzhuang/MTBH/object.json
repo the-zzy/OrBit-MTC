@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindHeadMainView",
-          "file": "MaterialBindHeadMainView.sql"
+          "name": "MaterialBindHeadMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindHeadTreeView",
-          "file": "MaterialBindHeadTreeView.sql"
+          "name": "MaterialBindHeadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindHeadSaveData",
-          "file": "MaterialBindHeadSaveData.sql"
+          "name": "MaterialBindHeadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindHeadDeleteData",
-          "file": "MaterialBindHeadDeleteData.sql"
+          "name": "MaterialBindHeadDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindingMainView",
-          "file": "MaterialBindingMainView.sql"
+          "name": "MaterialBindingMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindingTreeView",
-          "file": "MaterialBindingTreeView.sql"
+          "name": "MaterialBindingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindingSaveData",
-          "file": "MaterialBindingSaveData.sql"
+          "name": "MaterialBindingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindingDeleteData",
-          "file": "MaterialBindingDeleteData.sql"
+          "name": "MaterialBindingDeleteData"
         }
       ],
       "pulled": {}

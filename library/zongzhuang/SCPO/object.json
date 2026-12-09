@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GetPOResultInfoMainView",
-          "file": "GetPOResultInfoMainView.sql"
+          "name": "GetPOResultInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "GetPOResultInfoTreeView",
-          "file": "GetPOResultInfoTreeView.sql"
+          "name": "GetPOResultInfoTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GetPOResultInfoItemMainView",
-          "file": "GetPOResultInfoItemMainView.sql"
+          "name": "GetPOResultInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "GetPOResultInfoItemTreeView",
-          "file": "GetPOResultInfoItemTreeView.sql"
+          "name": "GetPOResultInfoItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GetPOResultInfoItemLotMainView",
-          "file": "GetPOResultInfoItemLotMainView.sql"
+          "name": "GetPOResultInfoItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "GetPOResultInfoItemLotTreeView",
-          "file": "GetPOResultInfoItemLotTreeView.sql"
+          "name": "GetPOResultInfoItemLotTreeView"
         }
       ],
       "pulled": {}

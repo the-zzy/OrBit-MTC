@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EQMItemMainView",
-          "file": "EQMItemMainView.sql"
+          "name": "EQMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "EQMItemTreeView",
-          "file": "EQMItemTreeView.sql"
+          "name": "EQMItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EQMItemSaveData",
-          "file": "EQMItemSaveData.sql"
+          "name": "EQMItemSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EQItemListMainView",
-          "file": "EQItemListMainView.sql"
+          "name": "EQItemListMainView"
         },
         {
           "role": "TreeView",
-          "name": "EQItemListTreeView",
-          "file": "EQItemListTreeView.sql"
+          "name": "EQItemListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EQItemListSaveData",
-          "file": "EQItemListSaveData.sql"
+          "name": "EQItemListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EQItemListDeleteData",
-          "file": "EQItemListDeleteData.sql"
+          "name": "EQItemListDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysRegistryInfomationMainView",
-          "file": "SysRegistryInfomationMainView.sql"
+          "name": "SysRegistryInfomationMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysRegistryInfomationTreeView",
-          "file": "SysRegistryInfomationTreeView.sql"
+          "name": "SysRegistryInfomationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysRegistryInfomationSaveData",
-          "file": "SysRegistryInfomationSaveData.sql"
+          "name": "SysRegistryInfomationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysRegistryInfomationDeleteData",
-          "file": "SysRegistryInfomationDeleteData.sql"
+          "name": "SysRegistryInfomationDeleteData"
         }
       ],
       "pulled": {}

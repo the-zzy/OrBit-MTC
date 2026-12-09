@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StagnantMaterialMainView",
-          "file": "StagnantMaterialMainView.sql"
+          "name": "StagnantMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "StagnantMaterialTreeView",
-          "file": "StagnantMaterialTreeView.sql"
+          "name": "StagnantMaterialTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMaterialBillItemMainView",
-          "file": "AbnormalMaterialBillItemMainView.sql"
+          "name": "AbnormalMaterialBillItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StagnantMaterialItemTreeView",
-          "file": "StagnantMaterialItemTreeView.sql"
+          "name": "StagnantMaterialItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMaterialBillItemLotMainView",
-          "file": "AbnormalMaterialBillItemLotMainView.sql"
+          "name": "AbnormalMaterialBillItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "StagnantMaterialItemLotTreeView",
-          "file": "StagnantMaterialItemLotTreeView.sql"
+          "name": "StagnantMaterialItemLotTreeView"
         }
       ],
       "pulled": {}

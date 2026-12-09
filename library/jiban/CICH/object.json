@@ -1829,7 +1829,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CustomerInspectionCheckScan.sql",
                   "missing": false
                 },
                 {
@@ -1996,7 +1995,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -2007,7 +2005,6 @@
       "valueLists": [
         {
           "name": "OrderName_ViewList",
-          "file": "OrderName_ViewList.sql",
           "missing": false
         }
       ]

@@ -2103,7 +2103,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CustomLabelItemShow.sql",
                   "missing": false
                 },
                 {
@@ -2261,7 +2260,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CustomLabelItemScan.sql",
                   "missing": false
                 },
                 {
@@ -2419,7 +2417,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_CustomLabelPrint.sql",
                   "missing": false
                 }
               ]
@@ -2430,7 +2427,6 @@
       "valueLists": [
         {
           "name": "LabelNameByCutom_ViewList",
-          "file": "LabelNameByCutom_ViewList.sql",
           "missing": false
         }
       ]

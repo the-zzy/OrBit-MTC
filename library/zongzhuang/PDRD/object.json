@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductRootMainView_Root",
-          "file": "ProductRootMainView_Root.sql"
+          "name": "ProductRootMainView_Root"
         },
         {
           "role": "TreeView",
-          "name": "ProductRootTreeView_Root",
-          "file": "ProductRootTreeView_Root.sql"
+          "name": "ProductRootTreeView_Root"
         },
         {
           "role": "SaveData",
-          "name": "ProductRootSaveData_Root",
-          "file": "ProductRootSaveData_Root.sql"
+          "name": "ProductRootSaveData_Root"
         },
         {
           "role": "DeleteView",
-          "name": "ProductRootDeleteData",
-          "file": "ProductRootDeleteData.sql"
+          "name": "ProductRootDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ModuleSonPrdMainView",
-          "file": "ModuleSonPrdMainView.sql"
+          "name": "ModuleSonPrdMainView"
         },
         {
           "role": "TreeView",
-          "name": "ModuleSonPrdTreeView",
-          "file": "ModuleSonPrdTreeView.sql"
+          "name": "ModuleSonPrdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ModuleSonPrdSaveData",
-          "file": "ModuleSonPrdSaveData.sql"
+          "name": "ModuleSonPrdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ModuleSonPrdDeleteData",
-          "file": "ModuleSonPrdDeleteData.sql"
+          "name": "ModuleSonPrdDeleteData"
         }
       ],
       "pulled": {}

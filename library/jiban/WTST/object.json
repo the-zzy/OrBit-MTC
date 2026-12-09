@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterTimeSetMainView",
-          "file": "WorkcenterTimeSetMainView.sql"
+          "name": "WorkcenterTimeSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterTimeSetTreeView",
-          "file": "WorkcenterTimeSetTreeView.sql"
+          "name": "WorkcenterTimeSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkcenterTimeSetSaveData",
-          "file": "WorkcenterTimeSetSaveData.sql"
+          "name": "WorkcenterTimeSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkcenterTimeSetDeleteData",
-          "file": "WorkcenterTimeSetDeleteData.sql"
+          "name": "WorkcenterTimeSetDeleteData"
         }
       ],
       "pulled": {}

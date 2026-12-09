@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFGPropertyMainView",
-          "file": "OrderFGPropertyMainView.sql"
+          "name": "OrderFGPropertyMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFGPropertyTreeView",
-          "file": "OrderFGPropertyTreeView.sql"
+          "name": "OrderFGPropertyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFGPropertySaveData",
-          "file": "OrderFGPropertySaveData.sql"
+          "name": "OrderFGPropertySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFGPropertyDeleteData",
-          "file": "OrderFGPropertyDeleteData.sql"
+          "name": "OrderFGPropertyDeleteData"
         }
       ],
       "pulled": {}

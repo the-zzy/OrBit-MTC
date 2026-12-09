@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToDOListMainView",
-          "file": "ToDOListMainView.sql"
+          "name": "ToDOListMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToDOListTreeView",
-          "file": "ToDOListTreeView.sql"
+          "name": "ToDOListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToDOListSaveData",
-          "file": "ToDOListSaveData.sql"
+          "name": "ToDOListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToDOListDeleteData",
-          "file": "ToDOListDeleteData.sql"
+          "name": "ToDOListDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToDOListItemMainView",
-          "file": "ToDOListItemMainView.sql"
+          "name": "ToDOListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToDOListItemTreeView",
-          "file": "ToDOListItemTreeView.sql"
+          "name": "ToDOListItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToDOListItemSaveData",
-          "file": "ToDOListItemSaveData.sql"
+          "name": "ToDOListItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToDOListItemDeleteData",
-          "file": "ToDOListItemDeleteData.sql"
+          "name": "ToDOListItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ToDOListLotMainView",
-          "file": "ToDOListLotMainView.sql"
+          "name": "ToDOListLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ToDOListLotTreeView",
-          "file": "ToDOListLotTreeView.sql"
+          "name": "ToDOListLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ToDOListLotSaveData",
-          "file": "ToDOListLotSaveData.sql"
+          "name": "ToDOListLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ToDOListLotDeleteData",
-          "file": "ToDOListLotDeleteData.sql"
+          "name": "ToDOListLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,8 +115,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ToDOListLotAllTreeView",
-          "file": "ToDOListLotAllTreeView.sql"
+          "name": "ToDOListLotAllTreeView"
         }
       ],
       "pulled": {}

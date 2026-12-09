@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GagesubtenancyMainView",
-          "file": "GagesubtenancyMainView.sql"
+          "name": "GagesubtenancyMainView"
         },
         {
           "role": "TreeView",
-          "name": "GagesubtenancyTreeView",
-          "file": "GagesubtenancyTreeView.sql"
+          "name": "GagesubtenancyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GagesubtenancySaveData",
-          "file": "GagesubtenancySaveData.sql"
+          "name": "GagesubtenancySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GagesubtenancyDeleteData",
-          "file": "GagesubtenancyDeleteData.sql"
+          "name": "GagesubtenancyDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GagesubtenancyDetailMainView",
-          "file": "GagesubtenancyDetailMainView.sql"
+          "name": "GagesubtenancyDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "GagesubtenancyDetailTreeView",
-          "file": "GagesubtenancyDetailTreeView.sql"
+          "name": "GagesubtenancyDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GagesubtenancyDetailSaveData",
-          "file": "GagesubtenancyDetailSaveData.sql"
+          "name": "GagesubtenancyDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GagesubtenancyDetailDeleteData",
-          "file": "GagesubtenancyDetailDeleteData.sql"
+          "name": "GagesubtenancyDetailDeleteData"
         }
       ],
       "pulled": {}

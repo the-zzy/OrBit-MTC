@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCOrderMainView",
-          "file": "IQCOrderMainView.sql"
+          "name": "IQCOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCOrderTreeView",
-          "file": "IQCOrderTreeView.sql"
+          "name": "IQCOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCOrderSaveData",
-          "file": "IQCOrderSaveData.sql"
+          "name": "IQCOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCOrderDeleteData",
-          "file": "IQCOrderDeleteData.sql"
+          "name": "IQCOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCOrderLotMainView",
-          "file": "IQCOrderLotMainView.sql"
+          "name": "IQCOrderLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCOrderLotTreeView",
-          "file": "IQCOrderLotTreeView.sql"
+          "name": "IQCOrderLotTreeView"
         }
       ],
       "pulled": {}
@@ -82,18 +76,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotIQCTreeView",
-          "file": "IQCCheckinLotIQCTreeView.sql"
+          "name": "IQCCheckinLotIQCTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -112,23 +103,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCMRBOrderMainView",
-          "file": "IQCMRBOrderMainView.sql"
+          "name": "IQCMRBOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCMRBOrderTreeView",
-          "file": "IQCMRBOrderTreeView.sql"
+          "name": "IQCMRBOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCMRBOrderSaveData",
-          "file": "IQCMRBOrderSaveData.sql"
+          "name": "IQCMRBOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCMRBOrderDeleteData",
-          "file": "IQCMRBOrderDeleteData.sql"
+          "name": "IQCMRBOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -147,23 +134,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductOverDueMainView",
-          "file": "ProductOverDueMainView.sql"
+          "name": "ProductOverDueMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductOverDueTreeView",
-          "file": "ProductOverDueTreeView.sql"
+          "name": "ProductOverDueTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductOverDueSaveData",
-          "file": "ProductOverDueSaveData.sql"
+          "name": "ProductOverDueSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductOverDueDeleteData",
-          "file": "ProductOverDueDeleteData.sql"
+          "name": "ProductOverDueDeleteData"
         }
       ],
       "pulled": {}
@@ -182,23 +165,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCObjectMainView",
-          "file": "IQCObjectMainView.sql"
+          "name": "IQCObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCObjectTreeView",
-          "file": "IQCObjectTreeView.sql"
+          "name": "IQCObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCObjectSaveData",
-          "file": "IQCObjectSaveData.sql"
+          "name": "IQCObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCObjectDeleteData",
-          "file": "IQCObjectDeleteData.sql"
+          "name": "IQCObjectDeleteData"
         }
       ],
       "pulled": {}

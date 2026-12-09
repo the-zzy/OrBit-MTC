@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AILineConfigMainView",
-          "file": "AILineConfigMainView.sql"
+          "name": "AILineConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "AILineConfigTreeView",
-          "file": "AILineConfigTreeView.sql"
+          "name": "AILineConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AILineConfigSaveData",
-          "file": "AILineConfigSaveData.sql"
+          "name": "AILineConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AILineConfigDeleteData",
-          "file": "AILineConfigDeleteData.sql"
+          "name": "AILineConfigDeleteData"
         }
       ],
       "pulled": {}

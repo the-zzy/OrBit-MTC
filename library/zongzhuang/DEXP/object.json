@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataExportSchemeMainView",
-          "file": "DataExportSchemeMainView.sql"
+          "name": "DataExportSchemeMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataExportSchemeTreeView",
-          "file": "DataExportSchemeTreeView.sql"
+          "name": "DataExportSchemeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataExportSchemeSaveData",
-          "file": "DataExportSchemeSaveData.sql"
+          "name": "DataExportSchemeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataExportSchemeDeleteData",
-          "file": "DataExportSchemeDeleteData.sql"
+          "name": "DataExportSchemeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataExportSchemeConditionMainView",
-          "file": "DataExportSchemeConditionMainView.sql"
+          "name": "DataExportSchemeConditionMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataExportSchemeConditionTreeView",
-          "file": "DataExportSchemeConditionTreeView.sql"
+          "name": "DataExportSchemeConditionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataExportSchemeConditionSaveData",
-          "file": "DataExportSchemeConditionSaveData.sql"
+          "name": "DataExportSchemeConditionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataExportSchemeConditionDeleteData",
-          "file": "DataExportSchemeConditionDeleteData.sql"
+          "name": "DataExportSchemeConditionDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataExportSchemeMatchValueMainView",
-          "file": "DataExportSchemeMatchValueMainView.sql"
+          "name": "DataExportSchemeMatchValueMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataExportSchemeMatchValueTreeView",
-          "file": "DataExportSchemeMatchValueTreeView.sql"
+          "name": "DataExportSchemeMatchValueTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataExportSchemeMatchValueSaveData",
-          "file": "DataExportSchemeMatchValueSaveData.sql"
+          "name": "DataExportSchemeMatchValueSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataExportSchemeMatchValueDeleteData",
-          "file": "DataExportSchemeMatchValueDeleteData.sql"
+          "name": "DataExportSchemeMatchValueDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataExportSchemeRecipientMainView",
-          "file": "DataExportSchemeRecipientMainView.sql"
+          "name": "DataExportSchemeRecipientMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataExportSchemeRecipientTreeView",
-          "file": "DataExportSchemeRecipientTreeView.sql"
+          "name": "DataExportSchemeRecipientTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataExportSchemeRecipientSaveData",
-          "file": "DataExportSchemeRecipientSaveData.sql"
+          "name": "DataExportSchemeRecipientSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataExportSchemeRecipientDeleteData",
-          "file": "DataExportSchemeRecipientDeleteData.sql"
+          "name": "DataExportSchemeRecipientDeleteData"
         }
       ],
       "pulled": {}

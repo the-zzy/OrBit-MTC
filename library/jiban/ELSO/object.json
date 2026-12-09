@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOMainView",
-          "file": "SOMainView.sql"
+          "name": "SOMainView"
         },
         {
           "role": "TreeView",
-          "name": "ElementSOTreeView",
-          "file": "ElementSOTreeView.sql"
+          "name": "ElementSOTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ElementOrderitemMainView",
-          "file": "ElementOrderitemMainView.sql"
+          "name": "ElementOrderitemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ElementOrderitemTreeView",
-          "file": "ElementOrderitemTreeView.sql"
+          "name": "ElementOrderitemTreeView"
         }
       ],
       "pulled": {}

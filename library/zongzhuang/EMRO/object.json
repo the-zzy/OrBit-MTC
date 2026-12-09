@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EMROutputMainView",
-          "file": "EMROutputMainView.sql"
+          "name": "EMROutputMainView"
         },
         {
           "role": "TreeView",
-          "name": "EMROutputTreeView",
-          "file": "EMROutputTreeView.sql"
+          "name": "EMROutputTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EMROutputSaveData",
-          "file": "EMROutputSaveData.sql"
+          "name": "EMROutputSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EMROutputDeleteData",
-          "file": "EMROutputDeleteData.sql"
+          "name": "EMROutputDeleteData"
         }
       ],
       "pulled": {}

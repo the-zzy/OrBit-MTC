@@ -135,23 +135,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerMainView",
-          "file": "CustomerMainView.sql"
+          "name": "CustomerMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerInspecitionTreeView",
-          "file": "CustomerInspecitionTreeView.sql"
+          "name": "CustomerInspecitionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerSaveData",
-          "file": "CustomerSaveData.sql"
+          "name": "CustomerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerDeleteData",
-          "file": "CustomerDeleteData.sql"
+          "name": "CustomerDeleteData"
         }
       ],
       "pulled": {
@@ -372,18 +368,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionMainView",
-          "file": "CommodityInspectionMainView.sql"
+          "name": "CommodityInspectionMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionTreeView",
-          "file": "CommodityInspectionTreeView.sql"
+          "name": "CommodityInspectionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityInspectionSaveData",
-          "file": "CommodityInspectionSaveData.sql"
+          "name": "CommodityInspectionSaveData"
         }
       ],
       "pulled": {
@@ -565,8 +558,7 @@
                   "mainViewParameter": "StartDate,EndDate",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionExportDataDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -576,7 +568,6 @@
       "valueLists": [
         {
           "name": "Customer_ViewList",
-          "file": "Customer_ViewList.sql",
           "missing": false
         }
       ]
@@ -908,23 +899,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionItemMainView",
-          "file": "CommodityInspectionItemMainView.sql"
+          "name": "CommodityInspectionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionItemTreeView",
-          "file": "CommodityInspectionItemTreeView.sql"
+          "name": "CommodityInspectionItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CommodityInspectionItemSaveData",
-          "file": "CommodityInspectionItemSaveData.sql"
+          "name": "CommodityInspectionItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CommodityInspectionItemDeleteData",
-          "file": "CommodityInspectionItemDeleteData.sql"
+          "name": "CommodityInspectionItemDeleteData"
         }
       ],
       "pulled": {
@@ -1049,8 +1036,7 @@
                   "mainViewParameter": "IsOriginal,IsAtt,PersonNumber,Models,SerialNumber,ReturnedMaterialBadnessReason,RealBadnessReason,IdentifyTheSingle,AppearanceProblem,SwingingBase,RemoteControl,InstructionBook,BatchNumber,Remarks,ObligateOptions1,ObligateOptions2,ObligateOptions3",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionInputDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000001WO",
@@ -1065,8 +1051,7 @@
                   "mainViewParameter": "SerialNumber,BadnessReason,RealBadnessReason,scraptype,scrapzone",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionItemEditDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000TU",
@@ -1081,8 +1066,7 @@
                   "mainViewParameter": "SerialNumber",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionRePrintDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000TW",
@@ -1097,8 +1081,7 @@
                   "mainViewParameter": "CommodityInspectionAId",
                   "accessCode": "",
                   "print": true,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionItemEditDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000001WQ",
@@ -1113,8 +1096,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "txn_CommodityInspectionItemQueryDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -1142,8 +1124,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_SelectSwingingBaseDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000GZ",
@@ -1158,8 +1139,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_SelectRemoteControlDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000H0",
@@ -1174,8 +1154,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_SelectInstructionBookDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000H3",
@@ -1190,8 +1169,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationSwingingBaseDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000H4",
@@ -1206,8 +1184,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationRemoteControlDoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000000H5",
@@ -1222,8 +1199,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_RevocationInstructionBookDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -1251,8 +1227,7 @@
                   "mainViewParameter": "PersonNumber,SerialNumber,ReturnedMaterialBadnessReason,RealBadnessReason,IdentifyTheSingle,AppearanceProblem,SwingingBase,RemoteControl,InstructionBook,BatchNumber,Remarks,ObligateOptions1,ObligateOptions2,ObligateOptions3",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "Txn_CommodityInspectionInputDoMethod.sql"
+                  "columns": []
                 }
               ]
             },
@@ -1605,12 +1580,10 @@
       "valueLists": [
         {
           "name": "CommodityInspectionModels_ViewList",
-          "file": "CommodityInspectionModels_ViewList.sql",
           "missing": false
         },
         {
           "name": "EMRDevision_ViewList",
-          "file": "EMRDevision_ViewList.sql",
           "missing": false
         }
       ]
@@ -1774,13 +1747,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionItemInfoMainView",
-          "file": "CommodityInspectionItemInfoMainView.sql"
+          "name": "CommodityInspectionItemInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionItemInfoTreeView",
-          "file": "CommodityInspectionItemInfoTreeView.sql"
+          "name": "CommodityInspectionItemInfoTreeView"
         }
       ],
       "pulled": {
@@ -2162,13 +2133,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionItemAssemblyMainView",
-          "file": "CommodityInspectionItemAssemblyMainView.sql"
+          "name": "CommodityInspectionItemAssemblyMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionItemAssemblyTreeView",
-          "file": "CommodityInspectionItemAssemblyTreeView.sql"
+          "name": "CommodityInspectionItemAssemblyTreeView"
         }
       ],
       "pulled": {
@@ -2516,13 +2485,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CommodityInspectionItemInfoMainView",
-          "file": "CommodityInspectionItemInfoMainView.sql"
+          "name": "CommodityInspectionItemInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "CommodityInspectionItemInfo2TreeView",
-          "file": "CommodityInspectionItemInfo2TreeView.sql"
+          "name": "CommodityInspectionItemInfo2TreeView"
         }
       ],
       "pulled": {

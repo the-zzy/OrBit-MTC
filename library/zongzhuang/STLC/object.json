@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StandardLaborConfigMainView",
-          "file": "StandardLaborConfigMainView.sql"
+          "name": "StandardLaborConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "StandardLaborConfigTreeView",
-          "file": "StandardLaborConfigTreeView.sql"
+          "name": "StandardLaborConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StandardLaborConfigSaveData",
-          "file": "StandardLaborConfigSaveData.sql"
+          "name": "StandardLaborConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StandardLaborConfigDeleteData",
-          "file": "StandardLaborConfigDeleteData.sql"
+          "name": "StandardLaborConfigDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MobileObjectMainView",
-          "file": "MobileObjectMainView.sql"
+          "name": "MobileObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "MobileObjectTreeView",
-          "file": "MobileObjectTreeView.sql"
+          "name": "MobileObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MobileObjectSaveData",
-          "file": "MobileObjectSaveData.sql"
+          "name": "MobileObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MobileObjectDeleteData",
-          "file": "MobileObjectDeleteData.sql"
+          "name": "MobileObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MobileObjectMethodMainView",
-          "file": "MobileObjectMethodMainView.sql"
+          "name": "MobileObjectMethodMainView"
         },
         {
           "role": "TreeView",
-          "name": "MobileObjectMethodTreeView",
-          "file": "MobileObjectMethodTreeView.sql"
+          "name": "MobileObjectMethodTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MobileObjectMethodSaveData",
-          "file": "MobileObjectMethodSaveData.sql"
+          "name": "MobileObjectMethodSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MobileObjectMethodDeleteData",
-          "file": "MobileObjectMethodDeleteData.sql"
+          "name": "MobileObjectMethodDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MobileObjectParameterMainView",
-          "file": "MobileObjectParameterMainView.sql"
+          "name": "MobileObjectParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "MobileObjectParameterTreeView",
-          "file": "MobileObjectParameterTreeView.sql"
+          "name": "MobileObjectParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MobileObjectParameterSaveData",
-          "file": "MobileObjectParameterSaveData.sql"
+          "name": "MobileObjectParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MobileObjectParameterDeleteData",
-          "file": "MobileObjectParameterDeleteData.sql"
+          "name": "MobileObjectParameterDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MobileObjectSpecificationMainView",
-          "file": "MobileObjectSpecificationMainView.sql"
+          "name": "MobileObjectSpecificationMainView"
         },
         {
           "role": "TreeView",
-          "name": "MobileObjectSpecificationTreeView",
-          "file": "MobileObjectSpecificationTreeView.sql"
+          "name": "MobileObjectSpecificationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MobileObjectSpecificationSaveData",
-          "file": "MobileObjectSpecificationSaveData.sql"
+          "name": "MobileObjectSpecificationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MobileObjectSpecificationDeleteData",
-          "file": "MobileObjectSpecificationDeleteData.sql"
+          "name": "MobileObjectSpecificationDeleteData"
         }
       ],
       "pulled": {}

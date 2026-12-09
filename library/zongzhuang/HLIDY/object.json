@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HolidayCalendarMainView",
-          "file": "HolidayCalendarMainView.sql"
+          "name": "HolidayCalendarMainView"
         },
         {
           "role": "TreeView",
-          "name": "HolidayCalendarTreeView",
-          "file": "HolidayCalendarTreeView.sql"
+          "name": "HolidayCalendarTreeView"
         },
         {
           "role": "SaveData",
-          "name": "HolidayCalendarSaveData",
-          "file": "HolidayCalendarSaveData.sql"
+          "name": "HolidayCalendarSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "HolidayCalendarDeleteData",
-          "file": "HolidayCalendarDeleteData.sql"
+          "name": "HolidayCalendarDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorBackPOMainView",
-          "file": "VendorBackPOMainView.sql"
+          "name": "VendorBackPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorBackPOTreeView",
-          "file": "VendorBackPOTreeView.sql"
+          "name": "VendorBackPOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorBackPOSaveData",
-          "file": "VendorBackPOSaveData.sql"
+          "name": "VendorBackPOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorBackPODeleteData",
-          "file": "VendorBackPODeleteData.sql"
+          "name": "VendorBackPODeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorBackItemPOMainView",
-          "file": "VendorBackItemPOMainView.sql"
+          "name": "VendorBackItemPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorBackItemPOTreeView",
-          "file": "VendorBackItemPOTreeView.sql"
+          "name": "VendorBackItemPOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorBackItemPOSaveData",
-          "file": "VendorBackItemPOSaveData.sql"
+          "name": "VendorBackItemPOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorBackItemPODeleteData",
-          "file": "VendorBackItemPODeleteData.sql"
+          "name": "VendorBackItemPODeleteData"
         }
       ],
       "pulled": {}
@@ -92,8 +84,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "VendorBackItemLotPOTreeView",
-          "file": "VendorBackItemLotPOTreeView.sql"
+          "name": "VendorBackItemLotPOTreeView"
         }
       ],
       "pulled": {}

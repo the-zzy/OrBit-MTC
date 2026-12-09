@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPLineEquipmentMainView",
-          "file": "DIPLineEquipmentMainView.sql"
+          "name": "DIPLineEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPLineEquipmentTreeView",
-          "file": "DIPLineEquipmentTreeView.sql"
+          "name": "DIPLineEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPLineEquipmentSaveData",
-          "file": "DIPLineEquipmentSaveData.sql"
+          "name": "DIPLineEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPLineEquipmentDeleteData",
-          "file": "DIPLineEquipmentDeleteData.sql"
+          "name": "DIPLineEquipmentDeleteData"
         }
       ],
       "pulled": {}

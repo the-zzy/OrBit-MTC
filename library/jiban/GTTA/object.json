@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GanttTaskMainView",
-          "file": "GanttTaskMainView.sql"
+          "name": "GanttTaskMainView"
         },
         {
           "role": "TreeView",
-          "name": "GanttTaskTreeView",
-          "file": "GanttTaskTreeView.sql"
+          "name": "GanttTaskTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GanttTaskSaveData",
-          "file": "GanttTaskSaveData.sql"
+          "name": "GanttTaskSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GanttTaskDeleteData",
-          "file": "GanttTaskDeleteData.sql"
+          "name": "GanttTaskDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GanttTask_ColumnMainView",
-          "file": "GanttTask_ColumnMainView.sql"
+          "name": "GanttTask_ColumnMainView"
         },
         {
           "role": "TreeView",
-          "name": "GanttTask_ColumnTreeView",
-          "file": "GanttTask_ColumnTreeView.sql"
+          "name": "GanttTask_ColumnTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GanttTask_ColumnSaveData",
-          "file": "GanttTask_ColumnSaveData.sql"
+          "name": "GanttTask_ColumnSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GanttTask_ColumnDeleteData",
-          "file": "GanttTask_ColumnDeleteData.sql"
+          "name": "GanttTask_ColumnDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GanttTask_UserMainView",
-          "file": "GanttTask_UserMainView.sql"
+          "name": "GanttTask_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "GanttTask_UserTreeView",
-          "file": "GanttTask_UserTreeView.sql"
+          "name": "GanttTask_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GanttTask_UserSaveData",
-          "file": "GanttTask_UserSaveData.sql"
+          "name": "GanttTask_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GanttTask_UserDeleteData",
-          "file": "GanttTask_UserDeleteData.sql"
+          "name": "GanttTask_UserDeleteData"
         }
       ],
       "pulled": {}

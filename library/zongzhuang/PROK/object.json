@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductKDMainView",
-          "file": "ProductKDMainView.sql"
+          "name": "ProductKDMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductKDTreeView",
-          "file": "ProductKDTreeView.sql"
+          "name": "ProductKDTreeView"
         }
       ],
       "pulled": {}

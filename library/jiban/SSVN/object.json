@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysDBSVNMainView",
-          "file": "SysDBSVNMainView.sql"
+          "name": "SysDBSVNMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysDBSVNTreeView",
-          "file": "SysDBSVNTreeView.sql"
+          "name": "SysDBSVNTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysDBSVNSubMainView",
-          "file": "SysDBSVNSubMainView.sql"
+          "name": "SysDBSVNSubMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysDBSVNSubTreeView",
-          "file": "SysDBSVNSubTreeView.sql"
+          "name": "SysDBSVNSubTreeView"
         }
       ],
       "pulled": {}

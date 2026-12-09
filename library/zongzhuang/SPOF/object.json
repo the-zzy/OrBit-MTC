@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShipmentsOfferMainView",
-          "file": "ShipmentsOfferMainView.sql"
+          "name": "ShipmentsOfferMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShipmentsOfferTreeView",
-          "file": "ShipmentsOfferTreeView.sql"
+          "name": "ShipmentsOfferTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShipmentsOfferSaveData",
-          "file": "ShipmentsOfferSaveData.sql"
+          "name": "ShipmentsOfferSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShipmentsOfferDeleteData",
-          "file": "ShipmentsOfferDeleteData.sql"
+          "name": "ShipmentsOfferDeleteData"
         }
       ],
       "pulled": {}

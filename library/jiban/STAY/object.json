@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StayMainView",
-          "file": "StayMainView.sql"
+          "name": "StayMainView"
         },
         {
           "role": "TreeView",
-          "name": "StayTreeView",
-          "file": "StayTreeView.sql"
+          "name": "StayTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StayItemMainView",
-          "file": "StayItemMainView.sql"
+          "name": "StayItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StayItemTreeView",
-          "file": "StayItemTreeView.sql"
+          "name": "StayItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BackOrderSummaryMainView",
-          "file": "BackOrderSummaryMainView.sql"
+          "name": "BackOrderSummaryMainView"
         },
         {
           "role": "TreeView",
-          "name": "BackOrderSummaryTreeView",
-          "file": "BackOrderSummaryTreeView.sql"
+          "name": "BackOrderSummaryTreeView"
         }
       ],
       "pulled": {}

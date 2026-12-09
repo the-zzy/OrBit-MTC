@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeMainView",
-          "file": "StocktakeMainView.sql"
+          "name": "StocktakeMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeTreeView",
-          "file": "StocktakeTreeView.sql"
+          "name": "StocktakeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeSaveData",
-          "file": "StocktakeSaveData.sql"
+          "name": "StocktakeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeDeleteData",
-          "file": "StocktakeDeleteData.sql"
+          "name": "StocktakeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetDetailMainView",
-          "file": "AssetDetailMainView.sql"
+          "name": "AssetDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetDetailStocktakeTreeView",
-          "file": "AssetDetailStocktakeTreeView.sql"
+          "name": "AssetDetailStocktakeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetDetailSaveData",
-          "file": "AssetDetailSaveData.sql"
+          "name": "AssetDetailSaveData"
         }
       ],
       "pulled": {}
@@ -87,18 +80,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeItemMainView",
-          "file": "StocktakeItemMainView.sql"
+          "name": "StocktakeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeItemTreeView",
-          "file": "StocktakeItemTreeView.sql"
+          "name": "StocktakeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeItemSaveData",
-          "file": "StocktakeItemSaveData.sql"
+          "name": "StocktakeItemSaveData"
         }
       ],
       "pulled": {}
@@ -117,23 +107,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeItemLotMainView",
-          "file": "StocktakeItemLotMainView.sql"
+          "name": "StocktakeItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeItemLotTreeView",
-          "file": "StocktakeItemLotTreeView.sql"
+          "name": "StocktakeItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeItemLotSaveData",
-          "file": "StocktakeItemLotSaveData.sql"
+          "name": "StocktakeItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeItemLotDeleteData",
-          "file": "StocktakeItemLotDeleteData.sql"
+          "name": "StocktakeItemLotDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QACheckItemMainView",
-          "file": "QACheckItemMainView.sql"
+          "name": "QACheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "QACheckItemTreeView",
-          "file": "QACheckItemTreeView.sql"
+          "name": "QACheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QACheckItemSaveData",
-          "file": "QACheckItemSaveData.sql"
+          "name": "QACheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QACheckItemDeleteData",
-          "file": "QACheckItemDeleteData.sql"
+          "name": "QACheckItemDeleteData"
         }
       ],
       "pulled": {}

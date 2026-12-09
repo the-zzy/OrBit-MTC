@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XM107_MainView",
-          "file": "XM107_MainView.sql"
+          "name": "XM107_MainView"
         },
         {
           "role": "TreeView",
-          "name": "XM107_TreeView",
-          "file": "XM107_TreeView.sql"
+          "name": "XM107_TreeView"
         }
       ],
       "pulled": {}
@@ -47,8 +45,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "XM107_CGRK_TreeView",
-          "file": "XM107_CGRK_TreeView.sql"
+          "name": "XM107_CGRK_TreeView"
         }
       ],
       "pulled": {}
@@ -67,8 +64,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "XM107_DBCRK_TreeView",
-          "file": "XM107_DBCRK_TreeView.sql"
+          "name": "XM107_DBCRK_TreeView"
         }
       ],
       "pulled": {}
@@ -87,8 +83,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "XM107_SHDCR_TreeView",
-          "file": "XM107_SHDCR_TreeView.sql"
+          "name": "XM107_SHDCR_TreeView"
         }
       ],
       "pulled": {}
@@ -107,8 +102,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "XM107_SCBG_TreeView",
-          "file": "XM107_SCBG_TreeView.sql"
+          "name": "XM107_SCBG_TreeView"
         }
       ],
       "pulled": {}
@@ -127,8 +121,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "XM107_WWFH_TreeView",
-          "file": "XM107_WWFH_TreeView.sql"
+          "name": "XM107_WWFH_TreeView"
         }
       ],
       "pulled": {}

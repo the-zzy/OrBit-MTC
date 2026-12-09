@@ -209,8 +209,7 @@
                       "name": "料号",
                       "text": ""
                     }
-                  ],
-                  "file": "LotSplitTraceQueryDoMethod.sql"
+                  ]
                 }
               ]
             },
@@ -377,8 +376,7 @@
                       "name": "料号",
                       "text": ""
                     }
-                  ],
-                  "file": "LotSplitTraceQueryDoMethod.sql"
+                  ]
                 },
                 {
                   "id": "SMM10000036Z",
@@ -438,8 +436,7 @@
                       "name": "料号描述",
                       "text": ""
                     }
-                  ],
-                  "file": "LotMergeReelQueryDoMethod.sql"
+                  ]
                 }
               ]
             }

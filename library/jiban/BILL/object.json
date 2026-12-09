@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BillMainView",
-          "file": "BillMainView.sql"
+          "name": "BillMainView"
         },
         {
           "role": "TreeView",
-          "name": "BillTreeView",
-          "file": "BillTreeView.sql"
+          "name": "BillTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BillSaveData",
-          "file": "BillSaveData.sql"
+          "name": "BillSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BillDeleteData",
-          "file": "BillDeleteData.sql"
+          "name": "BillDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BillStatesMainView",
-          "file": "BillStatesMainView.sql"
+          "name": "BillStatesMainView"
         },
         {
           "role": "TreeView",
-          "name": "BillStatesTreeView",
-          "file": "BillStatesTreeView.sql"
+          "name": "BillStatesTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BillStatesSaveData",
-          "file": "BillStatesSaveData.sql"
+          "name": "BillStatesSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BillStatesDeleteData",
-          "file": "BillStatesDeleteData.sql"
+          "name": "BillStatesDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BillTypeMainView",
-          "file": "BillTypeMainView.sql"
+          "name": "BillTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "BillTypeTreeView",
-          "file": "BillTypeTreeView.sql"
+          "name": "BillTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BillTypeSaveData",
-          "file": "BillTypeSaveData.sql"
+          "name": "BillTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BillTypeDeleteData",
-          "file": "BillTypeDeleteData.sql"
+          "name": "BillTypeDeleteData"
         }
       ],
       "pulled": {}

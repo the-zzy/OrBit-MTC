@@ -242,7 +242,6 @@ const valueLists = computed(() => {
     const entry = storedByName.get(key) || {}
     return {
       name,
-      file: entry.file || `${name}.sql`,
       sql: entry.sql || '',
       missing: !!entry.missing,
       fields: fieldsByName.get(key) || [],
@@ -550,7 +549,7 @@ function endListResize() {
             <SqlView
               v-if="activeValueList && activeValueList.sql"
               :key="activeValueList.name"
-              :name="activeValueList.file"
+              :name="activeValueList.name"
               :code="activeValueList.sql"
               :source="doc.source"
             />
@@ -601,7 +600,7 @@ function endListResize() {
             <SqlView
               v-if="activeMethod && activeMethod.definition"
               :key="activeMethod.id"
-              :name="activeMethod.file || activeMethod.sql"
+              :name="activeMethod.sql"
               :code="activeMethod.definition"
               :source="doc.source"
             />

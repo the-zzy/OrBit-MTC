@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQAOrderMainView",
-          "file": "OQAOrderMainView.sql"
+          "name": "OQAOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQAOrderTreeView",
-          "file": "OQAOrderTreeView.sql"
+          "name": "OQAOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQAOrderSaveData",
-          "file": "OQAOrderSaveData.sql"
+          "name": "OQAOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQAOrderDeleteData",
-          "file": "OQAOrderDeleteData.sql"
+          "name": "OQAOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQACheckItemMainView",
-          "file": "OQACheckItemMainView.sql"
+          "name": "OQACheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQACheckItemTreeView",
-          "file": "OQACheckItemTreeView.sql"
+          "name": "OQACheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQACheckItemSaveData",
-          "file": "OQACheckItemSaveData.sql"
+          "name": "OQACheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQACheckItemDeleteData",
-          "file": "OQACheckItemDeleteData.sql"
+          "name": "OQACheckItemDeleteData"
         }
       ],
       "pulled": {}

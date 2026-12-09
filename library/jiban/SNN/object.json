@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderSetMainView",
-          "file": "OrderSetMainView.sql"
+          "name": "OrderSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderSetTreeView",
-          "file": "OrderSetTreeView.sql"
+          "name": "OrderSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderSetSaveData",
-          "file": "OrderSetSaveData.sql"
+          "name": "OrderSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderSetDeleteData",
-          "file": "OrderSetDeleteData.sql"
+          "name": "OrderSetDeleteData"
         }
       ],
       "pulled": {}

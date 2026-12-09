@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SerialPrefixMainView",
-          "file": "SerialPrefixMainView.sql"
+          "name": "SerialPrefixMainView"
         },
         {
           "role": "TreeView",
-          "name": "SerialPrefixTreeView",
-          "file": "SerialPrefixTreeView.sql"
+          "name": "SerialPrefixTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SerialPrefixSaveData",
-          "file": "SerialPrefixSaveData.sql"
+          "name": "SerialPrefixSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SerialPrefixDeleteData",
-          "file": "SerialPrefixDeleteData.sql"
+          "name": "SerialPrefixDeleteData"
         }
       ],
       "pulled": {}

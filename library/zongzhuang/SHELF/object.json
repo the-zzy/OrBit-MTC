@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShelvesMainView",
-          "file": "ShelvesMainView.sql"
+          "name": "ShelvesMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShelvesTreeView",
-          "file": "ShelvesTreeView.sql"
+          "name": "ShelvesTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShelvesSaveData",
-          "file": "ShelvesSaveData.sql"
+          "name": "ShelvesSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShelvesDeleteData",
-          "file": "ShelvesDeleteData.sql"
+          "name": "ShelvesDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShelvesItemMainView",
-          "file": "ShelvesItemMainView.sql"
+          "name": "ShelvesItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShelvesItemTreeView",
-          "file": "ShelvesItemTreeView.sql"
+          "name": "ShelvesItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShelvesItemSaveData",
-          "file": "ShelvesItemSaveData.sql"
+          "name": "ShelvesItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShelvesItemDeleteData",
-          "file": "ShelvesItemDeleteData.sql"
+          "name": "ShelvesItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Shelves_UserMainView",
-          "file": "Shelves_UserMainView.sql"
+          "name": "Shelves_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Shelves_UserTreeView",
-          "file": "Shelves_UserTreeView.sql"
+          "name": "Shelves_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Shelves_UserSaveData",
-          "file": "Shelves_UserSaveData.sql"
+          "name": "Shelves_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Shelves_UserDeleteData",
-          "file": "Shelves_UserDeleteData.sql"
+          "name": "Shelves_UserDeleteData"
         }
       ],
       "pulled": {}

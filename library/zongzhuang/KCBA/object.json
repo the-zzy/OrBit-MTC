@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftBasicSettingMainView",
-          "file": "KDCraftBasicSettingMainView.sql"
+          "name": "KDCraftBasicSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftBasicSettingTreeView",
-          "file": "KDCraftBasicSettingTreeView.sql"
+          "name": "KDCraftBasicSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftBasicSettingSaveData",
-          "file": "KDCraftBasicSettingSaveData.sql"
+          "name": "KDCraftBasicSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftBasicSettingDeleteData",
-          "file": "KDCraftBasicSettingDeleteData.sql"
+          "name": "KDCraftBasicSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftBasicIngredientsMainView",
-          "file": "KDCraftBasicIngredientsMainView.sql"
+          "name": "KDCraftBasicIngredientsMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftBasicIngredientsTreeView",
-          "file": "KDCraftBasicIngredientsTreeView.sql"
+          "name": "KDCraftBasicIngredientsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftBasicIngredientsSaveData",
-          "file": "KDCraftBasicIngredientsSaveData.sql"
+          "name": "KDCraftBasicIngredientsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftBasicIngredientsDeleteData",
-          "file": "KDCraftBasicIngredientsDeleteData.sql"
+          "name": "KDCraftBasicIngredientsDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftBasicAssembleMainView",
-          "file": "KDCraftBasicAssembleMainView.sql"
+          "name": "KDCraftBasicAssembleMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftBasicAssembleTreeView",
-          "file": "KDCraftBasicAssembleTreeView.sql"
+          "name": "KDCraftBasicAssembleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftBasicAssembleSaveData",
-          "file": "KDCraftBasicAssembleSaveData.sql"
+          "name": "KDCraftBasicAssembleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftBasicAssembleDeleteData",
-          "file": "KDCraftBasicAssembleDeleteData.sql"
+          "name": "KDCraftBasicAssembleDeleteData"
         }
       ],
       "pulled": {}

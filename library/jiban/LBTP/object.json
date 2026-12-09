@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelTypeMainView",
-          "file": "LabelTypeMainView.sql"
+          "name": "LabelTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelTypeTreeView",
-          "file": "LabelTypeTreeView.sql"
+          "name": "LabelTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelTypeSaveData",
-          "file": "LabelTypeSaveData.sql"
+          "name": "LabelTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelTypeDeleteData",
-          "file": "LabelTypeDeleteData.sql"
+          "name": "LabelTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelAttributeTypeMainView",
-          "file": "LabelAttributeTypeMainView.sql"
+          "name": "LabelAttributeTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelAttributeTypeTreeView",
-          "file": "LabelAttributeTypeTreeView.sql"
+          "name": "LabelAttributeTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelAttributeTypeSaveData",
-          "file": "LabelAttributeTypeSaveData.sql"
+          "name": "LabelAttributeTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelAttributeTypeDeleteData",
-          "file": "LabelAttributeTypeDeleteData.sql"
+          "name": "LabelAttributeTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelRuleSetUpMainView",
-          "file": "LabelRuleSetUpMainView.sql"
+          "name": "LabelRuleSetUpMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelRuleSetUpTreeView",
-          "file": "LabelRuleSetUpTreeView.sql"
+          "name": "LabelRuleSetUpTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelRuleSetUpSaveData",
-          "file": "LabelRuleSetUpSaveData.sql"
+          "name": "LabelRuleSetUpSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelRuleSetUpDeleteData",
-          "file": "LabelRuleSetUpDeleteData.sql"
+          "name": "LabelRuleSetUpDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelTypePrdMainView",
-          "file": "LabelTypePrdMainView.sql"
+          "name": "LabelTypePrdMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelTypePrdTreeView",
-          "file": "LabelTypePrdTreeView.sql"
+          "name": "LabelTypePrdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelTypePrdSaveData",
-          "file": "LabelTypePrdSaveData.sql"
+          "name": "LabelTypePrdSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelTypePrdDeleteData",
-          "file": "LabelTypePrdDeleteData.sql"
+          "name": "LabelTypePrdDeleteData"
         }
       ],
       "pulled": {}

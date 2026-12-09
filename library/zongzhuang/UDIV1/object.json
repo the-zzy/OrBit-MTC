@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysUserMainView",
-          "file": "SysUserMainView.sql"
+          "name": "SysUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysUserTreeView",
-          "file": "SysUserTreeView.sql"
+          "name": "SysUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysUserSaveData",
-          "file": "SysUserSaveData.sql"
+          "name": "SysUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysUserDeleteData",
-          "file": "SysUserDeleteData.sql"
+          "name": "SysUserDeleteData"
         }
       ],
       "pulled": {}

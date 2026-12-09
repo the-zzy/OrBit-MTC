@@ -2791,7 +2791,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_OnLineBoxLabelItemShow.sql",
                   "missing": false
                 },
                 {
@@ -2949,7 +2948,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_OnLineBoxLabelItemScan.sql",
                   "missing": false
                 },
                 {
@@ -3107,7 +3105,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_OnLineBoxLabelPrint.sql",
                   "missing": false
                 },
                 {
@@ -3265,7 +3262,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -3276,7 +3272,6 @@
       "valueLists": [
         {
           "name": "LabelNameByCutom_ViewList",
-          "file": "LabelNameByCutom_ViewList.sql",
           "missing": false
         }
       ]

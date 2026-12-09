@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCRepairAnalysisMainView",
-          "file": "DCRepairAnalysisMainView.sql"
+          "name": "DCRepairAnalysisMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCRepairAnalysisTreeView",
-          "file": "DCRepairAnalysisTreeView.sql"
+          "name": "DCRepairAnalysisTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DCRepairAnalysisSaveData",
-          "file": "DCRepairAnalysisSaveData.sql"
+          "name": "DCRepairAnalysisSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DCRepairAnalysisDeleteData",
-          "file": "DCRepairAnalysisDeleteData.sql"
+          "name": "DCRepairAnalysisDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCRepairAnalysisHisMainView",
-          "file": "DCRepairAnalysisHisMainView.sql"
+          "name": "DCRepairAnalysisHisMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCRepairAnalysisHisTreeView",
-          "file": "DCRepairAnalysisHisTreeView.sql"
+          "name": "DCRepairAnalysisHisTreeView"
         }
       ],
       "pulled": {}

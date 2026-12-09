@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataPermissionMainView",
-          "file": "MetadataPermissionMainView.sql"
+          "name": "MetadataPermissionMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataPermissionTreeView",
-          "file": "MetadataPermissionTreeView.sql"
+          "name": "MetadataPermissionTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataPermissionItemMainView",
-          "file": "MetadataPermissionItemMainView.sql"
+          "name": "MetadataPermissionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataPermissionItemTreeView",
-          "file": "MetadataPermissionItemTreeView.sql"
+          "name": "MetadataPermissionItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,23 +68,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataPermission_UserMainView",
-          "file": "MetadataPermission_UserMainView.sql"
+          "name": "MetadataPermission_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataPermission_UserTreeView",
-          "file": "MetadataPermission_UserTreeView.sql"
+          "name": "MetadataPermission_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MetadataPermission_UserSaveData",
-          "file": "MetadataPermission_UserSaveData.sql"
+          "name": "MetadataPermission_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MetadataPermission_UserDeleteData",
-          "file": "MetadataPermission_UserDeleteData.sql"
+          "name": "MetadataPermission_UserDeleteData"
         }
       ],
       "pulled": {}

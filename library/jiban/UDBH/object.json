@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "UserDefinBatchMainView",
-          "file": "UserDefinBatchMainView.sql"
+          "name": "UserDefinBatchMainView"
         },
         {
           "role": "TreeView",
-          "name": "UserDefinBatchTreeView",
-          "file": "UserDefinBatchTreeView.sql"
+          "name": "UserDefinBatchTreeView"
         },
         {
           "role": "SaveData",
-          "name": "UserDefinBatchSaveData",
-          "file": "UserDefinBatchSaveData.sql"
+          "name": "UserDefinBatchSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "UserDefinBatchDeleteData",
-          "file": "UserDefinBatchDeleteData.sql"
+          "name": "UserDefinBatchDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverDueLotSnBakeMainView",
-          "file": "OverDueLotSnBakeMainView.sql"
+          "name": "OverDueLotSnBakeMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverDueLotSnBakeTreeView",
-          "file": "OverDueLotSnBakeTreeView.sql"
+          "name": "OverDueLotSnBakeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverDueLotSnBakeSaveData",
-          "file": "OverDueLotSnBakeSaveData.sql"
+          "name": "OverDueLotSnBakeSaveData"
         }
       ],
       "pulled": {}

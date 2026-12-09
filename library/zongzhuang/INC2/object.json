@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryCovertMainView",
-          "file": "InventoryCovertMainView.sql"
+          "name": "InventoryCovertMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryCovert2TreeView",
-          "file": "InventoryCovert2TreeView.sql"
+          "name": "InventoryCovert2TreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryCovertSaveData",
-          "file": "InventoryCovertSaveData.sql"
+          "name": "InventoryCovertSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryCovertDeleteData",
-          "file": "InventoryCovertDeleteData.sql"
+          "name": "InventoryCovertDeleteData"
         }
       ],
       "pulled": {}

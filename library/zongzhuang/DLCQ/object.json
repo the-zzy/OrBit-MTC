@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESDeliveryOrderLCDMainView",
-          "file": "MESDeliveryOrderLCDMainView.sql"
+          "name": "MESDeliveryOrderLCDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MesDeliveryOrderFor484TreeView",
-          "file": "MesDeliveryOrderFor484TreeView.sql"
+          "name": "MesDeliveryOrderFor484TreeView"
         },
         {
           "role": "DeleteView",
-          "name": "MESDeliveryOrderDeleteDataFor484",
-          "file": "MESDeliveryOrderDeleteDataFor484.sql"
+          "name": "MESDeliveryOrderDeleteDataFor484"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryOrderItemMainView",
-          "file": "DeliveryOrderItemMainView.sql"
+          "name": "DeliveryOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemFor484TreeView",
-          "file": "DeliveryOrderItemFor484TreeView.sql"
+          "name": "DeliveryOrderItemFor484TreeView"
         },
         {
           "role": "SaveData",
-          "name": "DeliveryOrderItemFor484SaveData",
-          "file": "DeliveryOrderItemFor484SaveData.sql"
+          "name": "DeliveryOrderItemFor484SaveData"
         }
       ],
       "pulled": {}
@@ -82,13 +76,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryOrderItemlotLCDMainView",
-          "file": "DeliveryOrderItemlotLCDMainView.sql"
+          "name": "DeliveryOrderItemlotLCDMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemLotlcdTreeView",
-          "file": "DeliveryOrderItemLotlcdTreeView.sql"
+          "name": "DeliveryOrderItemLotlcdTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotEmptyApplyStartMainView",
-          "file": "LotEmptyApplyStartMainView.sql"
+          "name": "LotEmptyApplyStartMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotEmptyApplyStartTreeView",
-          "file": "LotEmptyApplyStartTreeView.sql"
+          "name": "LotEmptyApplyStartTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LotEmptyApplyStartSaveData",
-          "file": "LotEmptyApplyStartSaveData.sql"
+          "name": "LotEmptyApplyStartSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LotEmptyApplyStartDeleteData",
-          "file": "LotEmptyApplyStartDeleteData.sql"
+          "name": "LotEmptyApplyStartDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LotEmptyStartMainView",
-          "file": "LotEmptyStartMainView.sql"
+          "name": "LotEmptyStartMainView"
         },
         {
           "role": "TreeView",
-          "name": "LotEmptyStartTreeView",
-          "file": "LotEmptyStartTreeView.sql"
+          "name": "LotEmptyStartTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LotEmptyStartSaveData",
-          "file": "LotEmptyStartSaveData.sql"
+          "name": "LotEmptyStartSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LotEmptyStartDeleteData",
-          "file": "LotEmptyStartDeleteData.sql"
+          "name": "LotEmptyStartDeleteData"
         }
       ],
       "pulled": {}

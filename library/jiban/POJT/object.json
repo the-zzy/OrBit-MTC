@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ParameterMainView",
-          "file": "ParameterMainView.sql"
+          "name": "ParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "ParameterTreeView",
-          "file": "ParameterTreeView.sql"
+          "name": "ParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ParameterSaveData",
-          "file": "ParameterSaveData.sql"
+          "name": "ParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ParameterDeleteData",
-          "file": "ParameterDeleteData.sql"
+          "name": "ParameterDeleteData"
         }
       ],
       "pulled": {}

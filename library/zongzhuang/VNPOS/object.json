@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VNProductionOrderRunStandardDaysMainView",
-          "file": "VNProductionOrderRunStandardDaysMainView.sql"
+          "name": "VNProductionOrderRunStandardDaysMainView"
         },
         {
           "role": "TreeView",
-          "name": "VNProductionOrderRunStandardDaysTreeView",
-          "file": "VNProductionOrderRunStandardDaysTreeView.sql"
+          "name": "VNProductionOrderRunStandardDaysTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VNProductionOrderRunStandardDaysSaveData",
-          "file": "VNProductionOrderRunStandardDaysSaveData.sql"
+          "name": "VNProductionOrderRunStandardDaysSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VNProductionOrderRunStandardDaysDeleteData",
-          "file": "VNProductionOrderRunStandardDaysDeleteData.sql"
+          "name": "VNProductionOrderRunStandardDaysDeleteData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusPositionMainView",
-          "file": "TVBonusPositionMainView.sql"
+          "name": "TVBonusPositionMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusPositionTreeView",
-          "file": "TVBonusPositionTreeView.sql"
+          "name": "TVBonusPositionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusPositionSaveData",
-          "file": "TVBonusPositionSaveData.sql"
+          "name": "TVBonusPositionSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusModelSizeItemMainView",
-          "file": "TVBonusModelSizeItemMainView.sql"
+          "name": "TVBonusModelSizeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusModelSizeItemTreeView",
-          "file": "TVBonusModelSizeItemTreeView.sql"
+          "name": "TVBonusModelSizeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusModelSizeItemSaveData",
-          "file": "TVBonusModelSizeItemSaveData.sql"
+          "name": "TVBonusModelSizeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusModelSizeItemDeleteData",
-          "file": "TVBonusModelSizeItemDeleteData.sql"
+          "name": "TVBonusModelSizeItemDeleteData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusPositionItemMainView",
-          "file": "TVBonusPositionItemMainView.sql"
+          "name": "TVBonusPositionItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusPositionItemTreeView",
-          "file": "TVBonusPositionItemTreeView.sql"
+          "name": "TVBonusPositionItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusPositionItemSaveData",
-          "file": "TVBonusPositionItemSaveData.sql"
+          "name": "TVBonusPositionItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusPositionItemDeleteData",
-          "file": "TVBonusPositionItemDeleteData.sql"
+          "name": "TVBonusPositionItemDeleteData"
         }
       ],
       "pulled": {}
@@ -122,23 +111,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusPositionPersonMainView",
-          "file": "TVBonusPositionPersonMainView.sql"
+          "name": "TVBonusPositionPersonMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusPositionPersonTreeView",
-          "file": "TVBonusPositionPersonTreeView.sql"
+          "name": "TVBonusPositionPersonTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusPositionPersonSaveData",
-          "file": "TVBonusPositionPersonSaveData.sql"
+          "name": "TVBonusPositionPersonSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusPositionPersonDeleteData",
-          "file": "TVBonusPositionPersonDeleteData.sql"
+          "name": "TVBonusPositionPersonDeleteData"
         }
       ],
       "pulled": {}
@@ -157,23 +142,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusNewLineMainView",
-          "file": "TVBonusNewLineMainView.sql"
+          "name": "TVBonusNewLineMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusNewLineTreeView",
-          "file": "TVBonusNewLineTreeView.sql"
+          "name": "TVBonusNewLineTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusNewLineSaveData",
-          "file": "TVBonusNewLineSaveData.sql"
+          "name": "TVBonusNewLineSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusNewLineDeleteData",
-          "file": "TVBonusNewLineDeleteData.sql"
+          "name": "TVBonusNewLineDeleteData"
         }
       ],
       "pulled": {}
@@ -192,23 +173,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusRhythmMainView",
-          "file": "TVBonusRhythmMainView.sql"
+          "name": "TVBonusRhythmMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusRhythmTreeView",
-          "file": "TVBonusRhythmTreeView.sql"
+          "name": "TVBonusRhythmTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusRhythmSaveData",
-          "file": "TVBonusRhythmSaveData.sql"
+          "name": "TVBonusRhythmSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusRhythmDeleteData",
-          "file": "TVBonusRhythmDeleteData.sql"
+          "name": "TVBonusRhythmDeleteData"
         }
       ],
       "pulled": {}
@@ -227,23 +204,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusLevelMainView",
-          "file": "TVBonusLevelMainView.sql"
+          "name": "TVBonusLevelMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusLevelTreeView",
-          "file": "TVBonusLevelTreeView.sql"
+          "name": "TVBonusLevelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusLevelSaveData",
-          "file": "TVBonusLevelSaveData.sql"
+          "name": "TVBonusLevelSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TVBonusLevelDeleteData",
-          "file": "TVBonusLevelDeleteData.sql"
+          "name": "TVBonusLevelDeleteData"
         }
       ],
       "pulled": {}

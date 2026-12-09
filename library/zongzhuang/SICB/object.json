@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTICBurnMainView",
-          "file": "SMTICBurnMainView.sql"
+          "name": "SMTICBurnMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTICBurnTreeView",
-          "file": "SMTICBurnTreeView.sql"
+          "name": "SMTICBurnTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTICBurnSaveData",
-          "file": "SMTICBurnSaveData.sql"
+          "name": "SMTICBurnSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTICBurnDeleteData",
-          "file": "SMTICBurnDeleteData.sql"
+          "name": "SMTICBurnDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SMTICBurnItemMainView",
-          "file": "SMTICBurnItemMainView.sql"
+          "name": "SMTICBurnItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SMTICBurnItemTreeView",
-          "file": "SMTICBurnItemTreeView.sql"
+          "name": "SMTICBurnItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SMTICBurnItemSaveData",
-          "file": "SMTICBurnItemSaveData.sql"
+          "name": "SMTICBurnItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SMTICBurnItemDeleteData",
-          "file": "SMTICBurnItemDeleteData.sql"
+          "name": "SMTICBurnItemDeleteData"
         }
       ],
       "pulled": {}

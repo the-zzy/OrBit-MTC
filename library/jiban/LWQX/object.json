@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LwqxManageMainView",
-          "file": "LwqxManageMainView.sql"
+          "name": "LwqxManageMainView"
         },
         {
           "role": "TreeView",
-          "name": "LwqxManageTreeView",
-          "file": "LwqxManageTreeView.sql"
+          "name": "LwqxManageTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LwqxManageSaveData",
-          "file": "LwqxManageSaveData.sql"
+          "name": "LwqxManageSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LwqxManageItemMainView",
-          "file": "LwqxManageItemMainView.sql"
+          "name": "LwqxManageItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LwqxManageItemTreeView",
-          "file": "LwqxManageItemTreeView.sql"
+          "name": "LwqxManageItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LwqxManageItemSaveData",
-          "file": "LwqxManageItemSaveData.sql"
+          "name": "LwqxManageItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LwqxManageItemDeleteData",
-          "file": "LwqxManageItemDeleteData.sql"
+          "name": "LwqxManageItemDeleteData"
         }
       ],
       "pulled": {}

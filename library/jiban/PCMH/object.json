@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_HourMainView",
-          "file": "Man_HourMainView.sql"
+          "name": "Man_HourMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_HourTreeView",
-          "file": "Man_HourTreeView.sql"
+          "name": "Man_HourTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Man_HourSaveData",
-          "file": "Man_HourSaveData.sql"
+          "name": "Man_HourSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Man_HourDeleteData",
-          "file": "Man_HourDeleteData.sql"
+          "name": "Man_HourDeleteData"
         }
       ],
       "pulled": {}

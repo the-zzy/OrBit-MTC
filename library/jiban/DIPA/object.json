@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPAbnormalMainView",
-          "file": "DIPAbnormalMainView.sql"
+          "name": "DIPAbnormalMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPAbnormalTreeView",
-          "file": "DIPAbnormalTreeView.sql"
+          "name": "DIPAbnormalTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPAbnormalSaveData",
-          "file": "DIPAbnormalSaveData.sql"
+          "name": "DIPAbnormalSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPAbnormalDeleteData",
-          "file": "DIPAbnormalDeleteData.sql"
+          "name": "DIPAbnormalDeleteData"
         }
       ],
       "pulled": {}

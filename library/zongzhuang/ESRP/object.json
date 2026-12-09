@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentScrapMainView",
-          "file": "EquipmentScrapMainView.sql"
+          "name": "EquipmentScrapMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentScrapTreeView",
-          "file": "EquipmentScrapTreeView.sql"
+          "name": "EquipmentScrapTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentScrapSaveData",
-          "file": "EquipmentScrapSaveData.sql"
+          "name": "EquipmentScrapSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentScrapDeleteData",
-          "file": "EquipmentScrapDeleteData.sql"
+          "name": "EquipmentScrapDeleteData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QC_FAI_InsMainView",
-          "file": "QC_FAI_InsMainView.sql"
+          "name": "QC_FAI_InsMainView"
         },
         {
           "role": "TreeView",
-          "name": "QC_FAI_InsTreeView",
-          "file": "QC_FAI_InsTreeView.sql"
+          "name": "QC_FAI_InsTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "QC_FAI_InsDeleteData",
-          "file": "QC_FAI_InsDeleteData.sql"
+          "name": "QC_FAI_InsDeleteData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QC_FAI_InsItemMainView",
-          "file": "QC_FAI_InsItemMainView.sql"
+          "name": "QC_FAI_InsItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "QC_FAI_InsItemTreeView",
-          "file": "QC_FAI_InsItemTreeView.sql"
+          "name": "QC_FAI_InsItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QC_FAI_InsItemSaveData",
-          "file": "QC_FAI_InsItemSaveData.sql"
+          "name": "QC_FAI_InsItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QC_FAI_InsItemDeleteData",
-          "file": "QC_FAI_InsItemDeleteData.sql"
+          "name": "QC_FAI_InsItemDeleteData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QC_FAI_InsProblemListMainView",
-          "file": "QC_FAI_InsProblemListMainView.sql"
+          "name": "QC_FAI_InsProblemListMainView"
         },
         {
           "role": "TreeView",
-          "name": "QC_FAI_InsProblemListTreeView",
-          "file": "QC_FAI_InsProblemListTreeView.sql"
+          "name": "QC_FAI_InsProblemListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QC_FAI_InsProblemListSaveData",
-          "file": "QC_FAI_InsProblemListSaveData.sql"
+          "name": "QC_FAI_InsProblemListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QC_FAI_InsProblemListDeleteData",
-          "file": "QC_FAI_InsProblemListDeleteData.sql"
+          "name": "QC_FAI_InsProblemListDeleteData"
         }
       ],
       "pulled": {}

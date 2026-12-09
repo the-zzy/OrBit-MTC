@@ -3440,7 +3440,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScan.sql",
                   "missing": false
                 },
                 {
@@ -3607,7 +3606,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -3774,7 +3772,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScan.sql",
                   "missing": false
                 },
                 {
@@ -3941,7 +3938,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4108,7 +4104,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScan.sql",
                   "missing": false
                 }
               ]
@@ -4119,12 +4114,10 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -10157,7 +10150,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan_before.sql",
                   "missing": false
                 },
                 {
@@ -10315,7 +10307,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScanBSide_before.sql",
                   "missing": false
                 },
                 {
@@ -10482,7 +10473,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -10649,7 +10639,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan.sql",
                   "missing": false
                 },
                 {
@@ -10816,7 +10805,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -10983,7 +10971,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIDefectAutoSubmit.sql",
                   "missing": false
                 },
                 {
@@ -11141,7 +11128,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan.sql",
                   "missing": false
                 },
                 {
@@ -11308,7 +11294,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -11466,7 +11451,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_LoadSOP.sql",
                   "missing": false
                 },
                 {
@@ -11633,7 +11617,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -11800,7 +11783,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -11811,12 +11793,10 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -14676,7 +14656,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationDefectShow.sql",
                   "missing": false
                 },
                 {
@@ -14834,7 +14813,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationDefectShow.sql",
                   "missing": false
                 },
                 {
@@ -14992,7 +14970,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationDefectScan.sql",
                   "missing": false
                 },
                 {
@@ -15150,7 +15127,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationDefectSubmit.sql",
                   "missing": false
                 },
                 {
@@ -15308,7 +15284,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationDefectScan.sql",
                   "missing": false
                 }
               ]
@@ -15319,12 +15294,10 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -18374,7 +18347,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_PanelDefectCollect.sql",
                   "missing": false
                 },
                 {
@@ -18532,7 +18504,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_PanelDefectCollect.sql",
                   "missing": false
                 },
                 {
@@ -18690,7 +18661,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_PanelDefectCollect.sql",
                   "missing": false
                 }
               ]
@@ -24730,7 +24700,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan.sql",
                   "missing": false
                 },
                 {
@@ -24888,7 +24857,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScanBSide.sql",
                   "missing": false
                 },
                 {
@@ -25055,7 +25023,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -25222,7 +25189,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan.sql",
                   "missing": false
                 },
                 {
@@ -25389,7 +25355,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -25556,7 +25521,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIDefectAutoSubmit.sql",
                   "missing": false
                 },
                 {
@@ -25714,7 +25678,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_AOIAutoScan.sql",
                   "missing": false
                 },
                 {
@@ -25881,7 +25844,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -26039,7 +26001,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_LoadSOP.sql",
                   "missing": false
                 },
                 {
@@ -26206,7 +26167,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -26373,7 +26333,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -26384,12 +26343,10 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -30230,7 +30187,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCMOClearTail.sql",
                   "missing": false
                 },
                 {
@@ -30397,7 +30353,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -30564,7 +30519,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCMOClearTail.sql",
                   "missing": false
                 },
                 {
@@ -30731,7 +30685,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -30742,17 +30695,14 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "SMTWorkcenter_ViewList",
-          "file": "SMTWorkcenter_ViewList.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -32987,7 +32937,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCMOClearTailSecondHandIC.sql",
                   "missing": false
                 },
                 {
@@ -33155,7 +33104,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCMOClearTailSecondHandIC.sql",
                   "missing": false
                 }
               ]
@@ -33166,17 +33114,14 @@
       "valueLists": [
         {
           "name": "MOStoveStationScan_ViewListEx",
-          "file": "MOStoveStationScan_ViewListEx.sql",
           "missing": false
         },
         {
           "name": "SMTWorkcenter_ViewList",
-          "file": "SMTWorkcenter_ViewList.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -35002,7 +34947,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTProductRemarkSn_DoMethod.sql",
                   "missing": false
                 },
                 {
@@ -35169,7 +35113,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTProductRemarkSn_DoMethod.sql",
                   "missing": false
                 },
                 {
@@ -35336,7 +35279,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTProductRemarkSn_DoMethod.sql",
                   "missing": false
                 },
                 {
@@ -35503,7 +35445,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTProductRemarkSn_DoMethod.sql",
                   "missing": false
                 }
               ]
@@ -35514,7 +35455,6 @@
       "valueLists": [
         {
           "name": "SMTPrdStatus_ViewList",
-          "file": "SMTPrdStatus_ViewList.sql",
           "missing": false
         }
       ]
@@ -39379,7 +39319,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScoreDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -39537,7 +39476,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScoreDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -39695,7 +39633,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationScoreDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -39706,12 +39643,10 @@
       "valueLists": [
         {
           "name": "Shift_ViewList",
-          "file": "Shift_ViewList.sql",
           "missing": false
         },
         {
           "name": "Side_ViewList",
-          "file": "Side_ViewList.sql",
           "missing": false
         }
       ]
@@ -40328,7 +40263,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -40495,7 +40429,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_DCStoveStationCheckDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -41522,7 +41455,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTProductRemarkSn_DoMethod.sql",
                   "missing": false
                 }
               ]

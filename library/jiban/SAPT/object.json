@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SparePartsMainView",
-          "file": "SparePartsMainView.sql"
+          "name": "SparePartsMainView"
         },
         {
           "role": "TreeView",
-          "name": "SparePartsTreeView",
-          "file": "SparePartsTreeView.sql"
+          "name": "SparePartsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SparePartsSaveData",
-          "file": "SparePartsSaveData.sql"
+          "name": "SparePartsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SparePartsDeleteData",
-          "file": "SparePartsDeleteData.sql"
+          "name": "SparePartsDeleteData"
         }
       ],
       "pulled": {}

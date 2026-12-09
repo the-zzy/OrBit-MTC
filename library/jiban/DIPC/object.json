@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPFGLotMainView",
-          "file": "DIPFGLotMainView.sql"
+          "name": "DIPFGLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPFGLotTreeView",
-          "file": "DIPFGLotTreeView.sql"
+          "name": "DIPFGLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPFGLotSaveData",
-          "file": "DIPFGLotSaveData.sql"
+          "name": "DIPFGLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPFGLotDeleteData",
-          "file": "DIPFGLotDeleteData.sql"
+          "name": "DIPFGLotDeleteData"
         }
       ],
       "pulled": {}

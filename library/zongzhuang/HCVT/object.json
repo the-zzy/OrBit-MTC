@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "HumanConfigurationMainView",
-          "file": "HumanConfigurationMainView.sql"
+          "name": "HumanConfigurationMainView"
         },
         {
           "role": "TreeView",
-          "name": "HumanConfigurationTreeView",
-          "file": "HumanConfigurationTreeView.sql"
+          "name": "HumanConfigurationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "HumanConfigurationSaveData",
-          "file": "HumanConfigurationSaveData.sql"
+          "name": "HumanConfigurationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "HumanConfigurationDeleteData",
-          "file": "HumanConfigurationDeleteData.sql"
+          "name": "HumanConfigurationDeleteData"
         }
       ],
       "pulled": {}

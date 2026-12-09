@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxTypeMainView",
-          "file": "KDBoxTypeMainView.sql"
+          "name": "KDBoxTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxTypeTreeView",
-          "file": "KDBoxTypeTreeView.sql"
+          "name": "KDBoxTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxTypeSaveData",
-          "file": "KDBoxTypeSaveData.sql"
+          "name": "KDBoxTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDBoxTypeDeleteData",
-          "file": "KDBoxTypeDeleteData.sql"
+          "name": "KDBoxTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDBoxTypeItemMainView",
-          "file": "KDBoxTypeItemMainView.sql"
+          "name": "KDBoxTypeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDBoxTypeItemTreeView",
-          "file": "KDBoxTypeItemTreeView.sql"
+          "name": "KDBoxTypeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDBoxTypeItemSaveData",
-          "file": "KDBoxTypeItemSaveData.sql"
+          "name": "KDBoxTypeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDBoxTypeItemDeleteData",
-          "file": "KDBoxTypeItemDeleteData.sql"
+          "name": "KDBoxTypeItemDeleteData"
         }
       ],
       "pulled": {}

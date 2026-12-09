@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AOILineConfigMainView",
-          "file": "AOILineConfigMainView.sql"
+          "name": "AOILineConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "AOILineConfigTreeView",
-          "file": "AOILineConfigTreeView.sql"
+          "name": "AOILineConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AOILineConfigSaveData",
-          "file": "AOILineConfigSaveData.sql"
+          "name": "AOILineConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AOILineConfigDeleteData",
-          "file": "AOILineConfigDeleteData.sql"
+          "name": "AOILineConfigDeleteData"
         }
       ],
       "pulled": {}

@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ResultsRetestingMainView",
-          "file": "ResultsRetestingMainView.sql"
+          "name": "ResultsRetestingMainView"
         },
         {
           "role": "TreeView",
-          "name": "RetestingResultsQueryTreeView",
-          "file": "RetestingResultsQueryTreeView.sql"
+          "name": "RetestingResultsQueryTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ResultsRetestingitemMainView",
-          "file": "ResultsRetestingitemMainView.sql"
+          "name": "ResultsRetestingitemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ResultsRetestingitemTreeView",
-          "file": "ResultsRetestingitemTreeView.sql"
+          "name": "ResultsRetestingitemTreeView"
         }
       ],
       "pulled": {}

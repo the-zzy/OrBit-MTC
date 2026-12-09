@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorMainView",
-          "file": "VendorMainView.sql"
+          "name": "VendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorTreeView",
-          "file": "VendorTreeView.sql"
+          "name": "VendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorSaveData",
-          "file": "VendorSaveData.sql"
+          "name": "VendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeleteData",
-          "file": "VendorDeleteData.sql"
+          "name": "VendorDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Vendor_UserMainView",
-          "file": "Vendor_UserMainView.sql"
+          "name": "Vendor_UserMainView"
         },
         {
           "role": "TreeView",
-          "name": "Vendor_UserTreeView",
-          "file": "Vendor_UserTreeView.sql"
+          "name": "Vendor_UserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Vendor_UserSaveData",
-          "file": "Vendor_UserSaveData.sql"
+          "name": "Vendor_UserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Vendor_UserDeleteData",
-          "file": "Vendor_UserDeleteData.sql"
+          "name": "Vendor_UserDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Vendor_ProductMainView",
-          "file": "Vendor_ProductMainView.sql"
+          "name": "Vendor_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "Vendor_ProductTreeView",
-          "file": "Vendor_ProductTreeView.sql"
+          "name": "Vendor_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Vendor_ProductSaveData",
-          "file": "Vendor_ProductSaveData.sql"
+          "name": "Vendor_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Vendor_ProductDeleteData",
-          "file": "Vendor_ProductDeleteData.sql"
+          "name": "Vendor_ProductDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelPositionMainView",
-          "file": "LabelPositionMainView.sql"
+          "name": "LabelPositionMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelPositionTreeView",
-          "file": "LabelPositionTreeView.sql"
+          "name": "LabelPositionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelPositionSaveData",
-          "file": "LabelPositionSaveData.sql"
+          "name": "LabelPositionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelPositionDeleteData",
-          "file": "LabelPositionDeleteData.sql"
+          "name": "LabelPositionDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrigalVendorMaterialMainView",
-          "file": "OrigalVendorMaterialMainView.sql"
+          "name": "OrigalVendorMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrigalVendorMaterialTreeView",
-          "file": "OrigalVendorMaterialTreeView.sql"
+          "name": "OrigalVendorMaterialTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrigalVendorMaterialSaveData",
-          "file": "OrigalVendorMaterialSaveData.sql"
+          "name": "OrigalVendorMaterialSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrigalVendorMaterialDeleteData",
-          "file": "OrigalVendorMaterialDeleteData.sql"
+          "name": "OrigalVendorMaterialDeleteData"
         }
       ],
       "pulled": {}

@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TMSShipmentSchedulingMainView",
-          "file": "TMSShipmentSchedulingMainView.sql"
+          "name": "TMSShipmentSchedulingMainView"
         },
         {
           "role": "TreeView",
-          "name": "TMSShipmentSchedulingTreeView",
-          "file": "TMSShipmentSchedulingTreeView.sql"
+          "name": "TMSShipmentSchedulingTreeView"
         }
       ],
       "pulled": {}

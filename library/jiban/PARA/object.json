@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SysParameterMainView",
-          "file": "SysParameterMainView.sql"
+          "name": "SysParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "SysParameterTreeView",
-          "file": "SysParameterTreeView.sql"
+          "name": "SysParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SysParameterSaveData",
-          "file": "SysParameterSaveData.sql"
+          "name": "SysParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SysParameterDeleteData",
-          "file": "SysParameterDeleteData.sql"
+          "name": "SysParameterDeleteData"
         }
       ],
       "pulled": {}

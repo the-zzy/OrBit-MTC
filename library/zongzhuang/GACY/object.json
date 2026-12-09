@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageAgencyMainView",
-          "file": "GageAgencyMainView.sql"
+          "name": "GageAgencyMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageAgencyTreeView",
-          "file": "GageAgencyTreeView.sql"
+          "name": "GageAgencyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageAgencySaveData",
-          "file": "GageAgencySaveData.sql"
+          "name": "GageAgencySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageAgencyDeleteData",
-          "file": "GageAgencyDeleteData.sql"
+          "name": "GageAgencyDeleteData"
         }
       ],
       "pulled": {}

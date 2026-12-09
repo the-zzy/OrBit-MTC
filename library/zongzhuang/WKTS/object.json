@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkTimeSetMainView",
-          "file": "WorkTimeSetMainView.sql"
+          "name": "WorkTimeSetMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkTimeSetTreeView",
-          "file": "WorkTimeSetTreeView.sql"
+          "name": "WorkTimeSetTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkTimeSetSaveData",
-          "file": "WorkTimeSetSaveData.sql"
+          "name": "WorkTimeSetSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkTimeSetDeleteData",
-          "file": "WorkTimeSetDeleteData.sql"
+          "name": "WorkTimeSetDeleteData"
         }
       ],
       "pulled": {}

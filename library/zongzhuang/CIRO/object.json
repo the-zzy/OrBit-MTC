@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CIReturnOrderMainView",
-          "file": "CIReturnOrderMainView.sql"
+          "name": "CIReturnOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "CIReturnOrderTreeView",
-          "file": "CIReturnOrderTreeView.sql"
+          "name": "CIReturnOrderTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "CIReturnOrderDeleteData",
-          "file": "CIReturnOrderDeleteData.sql"
+          "name": "CIReturnOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CIReturnOrderItemMainView",
-          "file": "CIReturnOrderItemMainView.sql"
+          "name": "CIReturnOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "CIReturnOrderItemTreeView",
-          "file": "CIReturnOrderItemTreeView.sql"
+          "name": "CIReturnOrderItemTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "CIReturnOrderItemDeleteData",
-          "file": "CIReturnOrderItemDeleteData.sql"
+          "name": "CIReturnOrderItemDeleteData"
         }
       ],
       "pulled": {}

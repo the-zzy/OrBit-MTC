@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EQDailyCheckMainView",
-          "file": "EQDailyCheckMainView.sql"
+          "name": "EQDailyCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "EQDailyCheckTreeView",
-          "file": "EQDailyCheckTreeView.sql"
+          "name": "EQDailyCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EQDailyCheckSaveData",
-          "file": "EQDailyCheckSaveData.sql"
+          "name": "EQDailyCheckSaveData"
         }
       ],
       "pulled": {}
@@ -52,23 +49,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EQDailyCheckListMainView",
-          "file": "EQDailyCheckListMainView.sql"
+          "name": "EQDailyCheckListMainView"
         },
         {
           "role": "TreeView",
-          "name": "EQDailyCheckListTreeView",
-          "file": "EQDailyCheckListTreeView.sql"
+          "name": "EQDailyCheckListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EQDailyCheckListSaveData",
-          "file": "EQDailyCheckListSaveData.sql"
+          "name": "EQDailyCheckListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EQDailyCheckListDeleteData",
-          "file": "EQDailyCheckListDeleteData.sql"
+          "name": "EQDailyCheckListDeleteData"
         }
       ],
       "pulled": {}

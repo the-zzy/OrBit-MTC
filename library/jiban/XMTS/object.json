@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XMTypeMainView",
-          "file": "XMTypeMainView.sql"
+          "name": "XMTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "XMTypeTreeView",
-          "file": "XMTypeTreeView.sql"
+          "name": "XMTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "XMTypeSaveData",
-          "file": "XMTypeSaveData.sql"
+          "name": "XMTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "XMTypeDeleteData",
-          "file": "XMTypeDeleteData.sql"
+          "name": "XMTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TeststationMainMainView",
-          "file": "TeststationMainMainView.sql"
+          "name": "TeststationMainMainView"
         },
         {
           "role": "TreeView",
-          "name": "TeststationMainTreeView",
-          "file": "TeststationMainTreeView.sql"
+          "name": "TeststationMainTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TeststationMainSaveData",
-          "file": "TeststationMainSaveData.sql"
+          "name": "TeststationMainSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TeststationMainDeleteData",
-          "file": "TeststationMainDeleteData.sql"
+          "name": "TeststationMainDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TeststationSubMainView",
-          "file": "TeststationSubMainView.sql"
+          "name": "TeststationSubMainView"
         },
         {
           "role": "TreeView",
-          "name": "TeststationSubTreeView",
-          "file": "TeststationSubTreeView.sql"
+          "name": "TeststationSubTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TeststationSubSaveData",
-          "file": "TeststationSubSaveData.sql"
+          "name": "TeststationSubSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TeststationSubDeleteData",
-          "file": "TeststationSubDeleteData.sql"
+          "name": "TeststationSubDeleteData"
         }
       ],
       "pulled": {}

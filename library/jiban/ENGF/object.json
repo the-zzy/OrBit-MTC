@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EngineersFileMainView",
-          "file": "EngineersFileMainView.sql"
+          "name": "EngineersFileMainView"
         },
         {
           "role": "TreeView",
-          "name": "EngineersFileTreeView",
-          "file": "EngineersFileTreeView.sql"
+          "name": "EngineersFileTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EngineersFileSaveData",
-          "file": "EngineersFileSaveData.sql"
+          "name": "EngineersFileSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EngineersFileDeleteData",
-          "file": "EngineersFileDeleteData.sql"
+          "name": "EngineersFileDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EngineersFileItemMainView",
-          "file": "EngineersFileItemMainView.sql"
+          "name": "EngineersFileItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "EngineersFileItemTreeView",
-          "file": "EngineersFileItemTreeView.sql"
+          "name": "EngineersFileItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EngineersFileItemSaveData",
-          "file": "EngineersFileItemSaveData.sql"
+          "name": "EngineersFileItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EngineersFileItemDeleteData",
-          "file": "EngineersFileItemDeleteData.sql"
+          "name": "EngineersFileItemDeleteData"
         }
       ],
       "pulled": {}

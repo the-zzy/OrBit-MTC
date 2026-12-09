@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WarehouseMainView",
-          "file": "WarehouseMainView.sql"
+          "name": "WarehouseMainView"
         },
         {
           "role": "TreeView",
-          "name": "WarehouseTreeView",
-          "file": "WarehouseTreeView.sql"
+          "name": "WarehouseTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WarehouseSaveData",
-          "file": "WarehouseSaveData.sql"
+          "name": "WarehouseSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WarehouseDeleteData",
-          "file": "WarehouseDeleteData.sql"
+          "name": "WarehouseDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Workcenter_ProductFamilyMainView",
-          "file": "Workcenter_ProductFamilyMainView.sql"
+          "name": "Workcenter_ProductFamilyMainView"
         },
         {
           "role": "TreeView",
-          "name": "Workcenter_ProductFamilyTreeView",
-          "file": "Workcenter_ProductFamilyTreeView.sql"
+          "name": "Workcenter_ProductFamilyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Workcenter_ProductFamilySaveData",
-          "file": "Workcenter_ProductFamilySaveData.sql"
+          "name": "Workcenter_ProductFamilySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Workcenter_ProductFamilyDeleteData",
-          "file": "Workcenter_ProductFamilyDeleteData.sql"
+          "name": "Workcenter_ProductFamilyDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CellMainView",
-          "file": "CellMainView.sql"
+          "name": "CellMainView"
         },
         {
           "role": "TreeView",
-          "name": "CellTreeView",
-          "file": "CellTreeView.sql"
+          "name": "CellTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CellSTDSaveData",
-          "file": "CellSTDSaveData.sql"
+          "name": "CellSTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CellDeleteData",
-          "file": "CellDeleteData.sql"
+          "name": "CellDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Cell_ProductMainView",
-          "file": "Cell_ProductMainView.sql"
+          "name": "Cell_ProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "Cell_ProductTreeView",
-          "file": "Cell_ProductTreeView.sql"
+          "name": "Cell_ProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Cell_ProductSaveData",
-          "file": "Cell_ProductSaveData.sql"
+          "name": "Cell_ProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Cell_ProductDeleteData",
-          "file": "Cell_ProductDeleteData.sql"
+          "name": "Cell_ProductDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenterCellMainView",
-          "file": "WorkCenterCellMainView.sql"
+          "name": "WorkCenterCellMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenterCellTreeView",
-          "file": "WorkCenterCellTreeView.sql"
+          "name": "WorkCenterCellTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenterCellSaveData",
-          "file": "WorkCenterCellSaveData.sql"
+          "name": "WorkCenterCellSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenterCellDeleteData",
-          "file": "WorkCenterCellDeleteData.sql"
+          "name": "WorkCenterCellDeleteData"
         }
       ],
       "pulled": {}

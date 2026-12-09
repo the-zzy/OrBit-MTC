@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BorrowBillMainView",
-          "file": "BorrowBillMainView.sql"
+          "name": "BorrowBillMainView"
         },
         {
           "role": "TreeView",
-          "name": "BorrowBillTreeView",
-          "file": "BorrowBillTreeView.sql"
+          "name": "BorrowBillTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BorrowBillItemMainView",
-          "file": "BorrowBillItemMainView.sql"
+          "name": "BorrowBillItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BorrowBillItemTreeView",
-          "file": "BorrowBillItemTreeView.sql"
+          "name": "BorrowBillItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BorrowBillLotMainView",
-          "file": "BorrowBillLotMainView.sql"
+          "name": "BorrowBillLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BorrowBillLotTreeView",
-          "file": "BorrowBillLotTreeView.sql"
+          "name": "BorrowBillLotTreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BorrowBillSubmitMainView",
-          "file": "BorrowBillSubmitMainView.sql"
+          "name": "BorrowBillSubmitMainView"
         },
         {
           "role": "TreeView",
-          "name": "BorrowBillSubmitTreeView",
-          "file": "BorrowBillSubmitTreeView.sql"
+          "name": "BorrowBillSubmitTreeView"
         }
       ],
       "pulled": {}

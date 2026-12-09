@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDPrdUnitMainView",
-          "file": "SKDPrdUnitMainView.sql"
+          "name": "SKDPrdUnitMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDPrdUnitTreeView",
-          "file": "SKDPrdUnitTreeView.sql"
+          "name": "SKDPrdUnitTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDPrdUnitSaveData",
-          "file": "SKDPrdUnitSaveData.sql"
+          "name": "SKDPrdUnitSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDPrdUnitDeleteData",
-          "file": "SKDPrdUnitDeleteData.sql"
+          "name": "SKDPrdUnitDeleteData"
         }
       ],
       "pulled": {}

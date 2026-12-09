@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryBackMainView",
-          "file": "VendorDeliveryBackMainView.sql"
+          "name": "VendorDeliveryBackMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryBackTreeView",
-          "file": "VendorDeliveryBackTreeView.sql"
+          "name": "VendorDeliveryBackTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorDeliveryBackSaveData",
-          "file": "VendorDeliveryBackSaveData.sql"
+          "name": "VendorDeliveryBackSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeliveryBackDeleteData",
-          "file": "VendorDeliveryBackDeleteData.sql"
+          "name": "VendorDeliveryBackDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryBackPOMainView",
-          "file": "VendorDeliveryBackPOMainView.sql"
+          "name": "VendorDeliveryBackPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryBackPOTreeView",
-          "file": "VendorDeliveryBackPOTreeView.sql"
+          "name": "VendorDeliveryBackPOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "VendorDeliveryBackPOSaveData",
-          "file": "VendorDeliveryBackPOSaveData.sql"
+          "name": "VendorDeliveryBackPOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "VendorDeliveryBackPODeleteData",
-          "file": "VendorDeliveryBackPODeleteData.sql"
+          "name": "VendorDeliveryBackPODeleteData"
         }
       ],
       "pulled": {}
@@ -92,8 +84,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "VendorDeliveryBackItemTreeView",
-          "file": "VendorDeliveryBackItemTreeView.sql"
+          "name": "VendorDeliveryBackItemTreeView"
         }
       ],
       "pulled": {}
@@ -112,8 +103,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "VendorDeliveryBackItemLotTreeView",
-          "file": "VendorDeliveryBackItemLotTreeView.sql"
+          "name": "VendorDeliveryBackItemLotTreeView"
         }
       ],
       "pulled": {}

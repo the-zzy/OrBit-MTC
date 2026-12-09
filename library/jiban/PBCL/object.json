@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProducBackCellMainView",
-          "file": "ProducBackCellMainView.sql"
+          "name": "ProducBackCellMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductBackCellTreeView",
-          "file": "ProductBackCellTreeView.sql"
+          "name": "ProductBackCellTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductbackCellSaveData",
-          "file": "ProductbackCellSaveData.sql"
+          "name": "ProductbackCellSaveData"
         }
       ],
       "pulled": {}

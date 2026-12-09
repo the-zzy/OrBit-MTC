@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CICustomerMainView",
-          "file": "CICustomerMainView.sql"
+          "name": "CICustomerMainView"
         },
         {
           "role": "TreeView",
-          "name": "CICustomerTreeView",
-          "file": "CICustomerTreeView.sql"
+          "name": "CICustomerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CICustomerSaveData",
-          "file": "CICustomerSaveData.sql"
+          "name": "CICustomerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CICustomerDeleteData",
-          "file": "CICustomerDeleteData.sql"
+          "name": "CICustomerDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CICustomerConfigMainView",
-          "file": "CICustomerConfigMainView.sql"
+          "name": "CICustomerConfigMainView"
         },
         {
           "role": "TreeView",
-          "name": "CICustomerConfigTreeView",
-          "file": "CICustomerConfigTreeView.sql"
+          "name": "CICustomerConfigTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CICustomerConfigSaveData",
-          "file": "CICustomerConfigSaveData.sql"
+          "name": "CICustomerConfigSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CICustomerConfigDeleteData",
-          "file": "CICustomerConfigDeleteData.sql"
+          "name": "CICustomerConfigDeleteData"
         }
       ],
       "pulled": {}

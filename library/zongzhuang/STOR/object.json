@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StockRequestMainView",
-          "file": "StockRequestMainView.sql"
+          "name": "StockRequestMainView"
         },
         {
           "role": "TreeView",
-          "name": "StockRequestTreeView",
-          "file": "StockRequestTreeView.sql"
+          "name": "StockRequestTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StockRequestSaveData",
-          "file": "StockRequestSaveData.sql"
+          "name": "StockRequestSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StockRequestDeleteData",
-          "file": "StockRequestDeleteData.sql"
+          "name": "StockRequestDeleteData"
         }
       ],
       "pulled": {}

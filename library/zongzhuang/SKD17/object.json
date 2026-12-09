@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageSJMainView",
-          "file": "PredictInStorageSJMainView.sql"
+          "name": "PredictInStorageSJMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageSJTreeView",
-          "file": "PredictInStorageSJTreeView.sql"
+          "name": "PredictInStorageSJTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemPalletSNSJMainView",
-          "file": "PredictInStorageItemPalletSNSJMainView.sql"
+          "name": "PredictInStorageItemPalletSNSJMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemPalletSNSJTreeView",
-          "file": "PredictInStorageItemPalletSNSJTreeView.sql"
+          "name": "PredictInStorageItemPalletSNSJTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PredictInStorageItemLotSJMainView",
-          "file": "PredictInStorageItemLotSJMainView.sql"
+          "name": "PredictInStorageItemLotSJMainView"
         },
         {
           "role": "TreeView",
-          "name": "PredictInStorageItemLotSJTreeView",
-          "file": "PredictInStorageItemLotSJTreeView.sql"
+          "name": "PredictInStorageItemLotSJTreeView"
         }
       ],
       "pulled": {}
@@ -97,13 +91,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Interface_MOInStorageSJMainView",
-          "file": "Interface_MOInStorageSJMainView.sql"
+          "name": "Interface_MOInStorageSJMainView"
         },
         {
           "role": "TreeView",
-          "name": "Interface_MOInStorageSJTreeView",
-          "file": "Interface_MOInStorageSJTreeView.sql"
+          "name": "Interface_MOInStorageSJTreeView"
         }
       ],
       "pulled": {}
@@ -122,13 +114,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOtosapTreeView",
-          "file": "MOtosapTreeView.sql"
+          "name": "MOtosapTreeView"
         }
       ],
       "pulled": {}

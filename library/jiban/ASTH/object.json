@@ -100,23 +100,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetHeadMainView",
-          "file": "AssetHeadMainView.sql"
+          "name": "AssetHeadMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetHeadTreeView",
-          "file": "AssetHeadTreeView.sql"
+          "name": "AssetHeadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetHeadSaveData",
-          "file": "AssetHeadSaveData.sql"
+          "name": "AssetHeadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetHeadDeleteData",
-          "file": "AssetHeadDeleteData.sql"
+          "name": "AssetHeadDeleteData"
         }
       ],
       "pulled": {
@@ -125,7 +121,7 @@
         "TreeView": "2026-11-10T09:11:55+08:00",
         "SaveData": "2026-11-10T09:11:59+08:00",
         "DeleteView": "2026-11-10T09:12:02+08:00",
-        "style": "2026-11-09T11:58:48+08:00",
+        "style": "2026-12-09T08:37:06+08:00",
         "valueList": "2026-11-10T09:12:26+08:00"
       },
       "style": {
@@ -165,6 +161,7 @@
               "fields": [
                 {
                   "id": "MDF1000008G2",
+                  "sequence": "",
                   "name": "DivisionName",
                   "text": "部门",
                   "type": "",
@@ -179,11 +176,12 @@
                 },
                 {
                   "id": "MDF1000008CQ",
+                  "sequence": "",
                   "name": "AssetTypeName",
                   "text": "资产类别",
                   "type": "nvarchar(50)",
                   "lines": 1,
-                  "multiline": false,
+                  "multiline": true,
                   "hidden": false,
                   "readonly": false,
                   "required": false,
@@ -193,6 +191,7 @@
                 },
                 {
                   "id": "MDF1000008G1",
+                  "sequence": "",
                   "name": "DivisionId",
                   "text": "部门",
                   "type": "nchar(12)",
@@ -207,6 +206,7 @@
                 },
                 {
                   "id": "MDF1000008CR",
+                  "sequence": "",
                   "name": "AssetCode",
                   "text": "设备资产条码",
                   "type": "nvarchar(50)",
@@ -221,6 +221,7 @@
                 },
                 {
                   "id": "MDF1000008CS",
+                  "sequence": "",
                   "name": "AssetTypeid",
                   "text": "",
                   "type": "nvarchar(50)",
@@ -235,6 +236,7 @@
                 },
                 {
                   "id": "MDF1000009F1",
+                  "sequence": "",
                   "name": "WeiXinChart",
                   "text": "微信号码（多个用/分开）",
                   "type": "nvarchar(max)",
@@ -249,6 +251,7 @@
                 },
                 {
                   "id": "MDF1000009FM",
+                  "sequence": "",
                   "name": "iscancel",
                   "text": "是否失效",
                   "type": "bit",
@@ -270,7 +273,6 @@
       "valueLists": [
         {
           "name": "DivisionEquid_ViewListex",
-          "file": "DivisionEquid_ViewListex.sql",
           "missing": false
         }
       ]
@@ -402,23 +404,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetTypeObjectMainView",
-          "file": "AssetTypeObjectMainView.sql"
+          "name": "AssetTypeObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetTypeObjectTreeView",
-          "file": "AssetTypeObjectTreeView.sql"
+          "name": "AssetTypeObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetTypeObjectSaveData",
-          "file": "AssetTypeObjectSaveData.sql"
+          "name": "AssetTypeObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetTypeObjectDeleteData",
-          "file": "AssetTypeObjectDeleteData.sql"
+          "name": "AssetTypeObjectDeleteData"
         }
       ],
       "pulled": {
@@ -884,18 +882,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetDetailMainView",
-          "file": "AssetDetailMainView.sql"
+          "name": "AssetDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetDetailTreeView",
-          "file": "AssetDetailTreeView.sql"
+          "name": "AssetDetailTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetDetailSaveData",
-          "file": "AssetDetailSaveData.sql"
+          "name": "AssetDetailSaveData"
         }
       ],
       "pulled": {
@@ -1201,8 +1196,7 @@
                   "acceptMainView": false,
                   "mainViewParameter": "ResponsibleNumber,Password",
                   "accessCode": "",
-                  "print": false,
-                  "file": "AssetDetail_EnableDailyRemindDoMethod.sql"
+                  "print": false
                 },
                 {
                   "id": "SMM10000035C",
@@ -1216,8 +1210,7 @@
                   "acceptMainView": false,
                   "mainViewParameter": "password",
                   "accessCode": "",
-                  "print": false,
-                  "file": "AssetDetail_DisableDailyRemindDoMethod.sql"
+                  "print": false
                 }
               ]
             }
@@ -1227,27 +1220,22 @@
       "valueLists": [
         {
           "name": "EquipmentDivision_ViewListex",
-          "file": "EquipmentDivision_ViewListex.sql",
           "missing": false
         },
         {
           "name": "Divisionorginal_ViewListex",
-          "file": "Divisionorginal_ViewListex.sql",
           "missing": false
         },
         {
           "name": "Assethead_ViewList",
-          "file": "Assethead_ViewList.sql",
           "missing": false
         },
         {
           "name": "Factory_ViewList",
-          "file": "Factory_ViewList.sql",
           "missing": false
         },
         {
           "name": "Workcenter_ViewList",
-          "file": "Workcenter_ViewList.sql",
           "missing": false
         }
       ]
@@ -1595,18 +1583,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetCheckMainView",
-          "file": "AssetCheckMainView.sql"
+          "name": "AssetCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetCheckTreeView",
-          "file": "AssetCheckTreeView.sql"
+          "name": "AssetCheckTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "AssetCheckDeleteData",
-          "file": "AssetCheckDeleteData.sql"
+          "name": "AssetCheckDeleteData"
         }
       ],
       "pulled": {
@@ -1687,23 +1672,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AgingCabinetLoadMainView",
-          "file": "AgingCabinetLoadMainView.sql"
+          "name": "AgingCabinetLoadMainView"
         },
         {
           "role": "TreeView",
-          "name": "AgingCabinetLoadTreeView",
-          "file": "AgingCabinetLoadTreeView.sql"
+          "name": "AgingCabinetLoadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AgingCabinetLoadSaveData",
-          "file": "AgingCabinetLoadSaveData.sql"
+          "name": "AgingCabinetLoadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AgingCabinetLoadDeleteData",
-          "file": "AgingCabinetLoadDeleteData.sql"
+          "name": "AgingCabinetLoadDeleteData"
         }
       ],
       "pulled": {
@@ -2169,23 +2150,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AssetDetailMainView",
-          "file": "AssetDetailMainView.sql"
+          "name": "AssetDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "AssetDetailModifyTreeView",
-          "file": "AssetDetailModifyTreeView.sql"
+          "name": "AssetDetailModifyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AssetDetailSaveData",
-          "file": "AssetDetailSaveData.sql"
+          "name": "AssetDetailSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AssetDetailDeleteData",
-          "file": "AssetDetailDeleteData.sql"
+          "name": "AssetDetailDeleteData"
         }
       ],
       "pulled": {

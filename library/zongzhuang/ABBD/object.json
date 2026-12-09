@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AttachmentBindHeadMainView",
-          "file": "AttachmentBindHeadMainView.sql"
+          "name": "AttachmentBindHeadMainView"
         },
         {
           "role": "TreeView",
-          "name": "AttachmentBindHeadTreeView",
-          "file": "AttachmentBindHeadTreeView.sql"
+          "name": "AttachmentBindHeadTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AttachmentBindHeadSaveData",
-          "file": "AttachmentBindHeadSaveData.sql"
+          "name": "AttachmentBindHeadSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AttachmentBindHeadDeleteData",
-          "file": "AttachmentBindHeadDeleteData.sql"
+          "name": "AttachmentBindHeadDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AttachmentBindingMainView",
-          "file": "AttachmentBindingMainView.sql"
+          "name": "AttachmentBindingMainView"
         },
         {
           "role": "TreeView",
-          "name": "AttachmentBindingTreeView",
-          "file": "AttachmentBindingTreeView.sql"
+          "name": "AttachmentBindingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AttachmentBindingSaveData",
-          "file": "AttachmentBindingSaveData.sql"
+          "name": "AttachmentBindingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AttachmentBindingDeleteData",
-          "file": "AttachmentBindingDeleteData.sql"
+          "name": "AttachmentBindingDeleteData"
         }
       ],
       "pulled": {}

@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryDeliveryMainView",
-          "file": "ProductEntryDeliveryMainView.sql"
+          "name": "ProductEntryDeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryDeliveryTreeView",
-          "file": "ProductEntryDeliveryTreeView.sql"
+          "name": "ProductEntryDeliveryTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "ProductEntryDeliveryDeleteData",
-          "file": "ProductEntryDeliveryDeleteData.sql"
+          "name": "ProductEntryDeliveryDeleteData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryDeliveryItemMainView",
-          "file": "ProductEntryDeliveryItemMainView.sql"
+          "name": "ProductEntryDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryDeliveryItemTreeView",
-          "file": "ProductEntryDeliveryItemTreeView.sql"
+          "name": "ProductEntryDeliveryItemTreeView"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductEntryDeliveryVendorDeliveryItemLotMainView",
-          "file": "ProductEntryDeliveryVendorDeliveryItemLotMainView.sql"
+          "name": "ProductEntryDeliveryVendorDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductEntryDeliveryVendorDeliveryItemLotTreeView",
-          "file": "ProductEntryDeliveryVendorDeliveryItemLotTreeView.sql"
+          "name": "ProductEntryDeliveryVendorDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}

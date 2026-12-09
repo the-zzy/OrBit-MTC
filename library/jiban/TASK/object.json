@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOSTDMainView",
-          "file": "MOSTDMainView.sql"
+          "name": "MOSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOSTDTreeView",
-          "file": "MOSTDTreeView.sql"
+          "name": "MOSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOSTDSaveData",
-          "file": "MOSTDSaveData.sql"
+          "name": "MOSTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOSTDDeleteData",
-          "file": "MOSTDDeleteData.sql"
+          "name": "MOSTDDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemSTDMainView",
-          "file": "MOItemSTDMainView.sql"
+          "name": "MOItemSTDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemSTDTreeView",
-          "file": "MOItemSTDTreeView.sql"
+          "name": "MOItemSTDTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOItemSTDSaveData",
-          "file": "MOItemSTDSaveData.sql"
+          "name": "MOItemSTDSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOItemSTDDeleteData",
-          "file": "MOItemSTDDeleteData.sql"
+          "name": "MOItemSTDDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MOItemTaskMainView",
-          "file": "MOItemTaskMainView.sql"
+          "name": "MOItemTaskMainView"
         },
         {
           "role": "TreeView",
-          "name": "MOItemTaskTreeView",
-          "file": "MOItemTaskTreeView.sql"
+          "name": "MOItemTaskTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MOItemTaskSaveData",
-          "file": "MOItemTaskSaveData.sql"
+          "name": "MOItemTaskSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MOItemTaskDeleteData",
-          "file": "MOItemTaskDeleteData.sql"
+          "name": "MOItemTaskDeleteData"
         }
       ],
       "pulled": {}

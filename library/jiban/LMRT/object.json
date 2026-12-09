@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatReturnMainView",
-          "file": "LineMatReturnMainView.sql"
+          "name": "LineMatReturnMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatReturnTreeView",
-          "file": "LineMatReturnTreeView.sql"
+          "name": "LineMatReturnTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatReturnSaveData",
-          "file": "LineMatReturnSaveData.sql"
+          "name": "LineMatReturnSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatReturnDeleteData",
-          "file": "LineMatReturnDeleteData.sql"
+          "name": "LineMatReturnDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatReturnItemMainView",
-          "file": "LineMatReturnItemMainView.sql"
+          "name": "LineMatReturnItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatReturnItemTreeView",
-          "file": "LineMatReturnItemTreeView.sql"
+          "name": "LineMatReturnItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatReturnItemSaveData",
-          "file": "LineMatReturnItemSaveData.sql"
+          "name": "LineMatReturnItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatReturnItemDeleteData",
-          "file": "LineMatReturnItemDeleteData.sql"
+          "name": "LineMatReturnItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatReturnLotMainView",
-          "file": "LineMatReturnLotMainView.sql"
+          "name": "LineMatReturnLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatReturnLotTreeView",
-          "file": "LineMatReturnLotTreeView.sql"
+          "name": "LineMatReturnLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LineMatReturnLotSaveData",
-          "file": "LineMatReturnLotSaveData.sql"
+          "name": "LineMatReturnLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LineMatReturnLotDeleteData",
-          "file": "LineMatReturnLotDeleteData.sql"
+          "name": "LineMatReturnLotDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LineMatReturnStockMainView",
-          "file": "LineMatReturnStockMainView.sql"
+          "name": "LineMatReturnStockMainView"
         },
         {
           "role": "TreeView",
-          "name": "LineMatReturnStockTreeView",
-          "file": "LineMatReturnStockTreeView.sql"
+          "name": "LineMatReturnStockTreeView"
         }
       ],
       "pulled": {}

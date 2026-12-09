@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PreDisassemblyMainView",
-          "file": "PreDisassemblyMainView.sql"
+          "name": "PreDisassemblyMainView"
         },
         {
           "role": "TreeView",
-          "name": "PreDisassemblyTreeView",
-          "file": "PreDisassemblyTreeView.sql"
+          "name": "PreDisassemblyTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PreDisassemblySaveData",
-          "file": "PreDisassemblySaveData.sql"
+          "name": "PreDisassemblySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PreDisassemblyDeleteData",
-          "file": "PreDisassemblyDeleteData.sql"
+          "name": "PreDisassemblyDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelTVMainView",
-          "file": "LabelTVMainView.sql"
+          "name": "LabelTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelTVTreeView",
-          "file": "LabelTVTreeView.sql"
+          "name": "LabelTVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelTVSaveData",
-          "file": "LabelTVSaveData.sql"
+          "name": "LabelTVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelTVDeleteData",
-          "file": "LabelTVDeleteData.sql"
+          "name": "LabelTVDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelCustMainView",
-          "file": "LabelCustMainView.sql"
+          "name": "LabelCustMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelCustTreeView",
-          "file": "LabelCustTreeView.sql"
+          "name": "LabelCustTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelCustSaveData",
-          "file": "LabelCustSaveData.sql"
+          "name": "LabelCustSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelCustDeleteData",
-          "file": "LabelCustDeleteData.sql"
+          "name": "LabelCustDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LabelDivisionMainView",
-          "file": "LabelDivisionMainView.sql"
+          "name": "LabelDivisionMainView"
         },
         {
           "role": "TreeView",
-          "name": "LabelDivisionTreeView",
-          "file": "LabelDivisionTreeView.sql"
+          "name": "LabelDivisionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LabelDivisionSaveData",
-          "file": "LabelDivisionSaveData.sql"
+          "name": "LabelDivisionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LabelDivisionDeleteData",
-          "file": "LabelDivisionDeleteData.sql"
+          "name": "LabelDivisionDeleteData"
         }
       ],
       "pulled": {}

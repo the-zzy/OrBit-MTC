@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataFieldGroupMainView",
-          "file": "MetadataFieldGroupMainView.sql"
+          "name": "MetadataFieldGroupMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataFieldGroupTreeView",
-          "file": "MetadataFieldGroupTreeView.sql"
+          "name": "MetadataFieldGroupTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MetadataFieldGroupSaveData",
-          "file": "MetadataFieldGroupSaveData.sql"
+          "name": "MetadataFieldGroupSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MetadataFieldGroupDeleteData",
-          "file": "MetadataFieldGroupDeleteData.sql"
+          "name": "MetadataFieldGroupDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataFieldMainView",
-          "file": "MetadataFieldMainView.sql"
+          "name": "MetadataFieldMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataFieldTreeView",
-          "file": "MetadataFieldTreeView.sql"
+          "name": "MetadataFieldTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MetadataFieldSaveData",
-          "file": "MetadataFieldSaveData.sql"
+          "name": "MetadataFieldSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MetadataFieldDeleteData",
-          "file": "MetadataFieldDeleteData.sql"
+          "name": "MetadataFieldDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataMethodMainView",
-          "file": "MetadataMethodMainView.sql"
+          "name": "MetadataMethodMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataMethodTreeView",
-          "file": "MetadataMethodTreeView.sql"
+          "name": "MetadataMethodTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MetadataMethodSaveData",
-          "file": "MetadataMethodSaveData.sql"
+          "name": "MetadataMethodSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MetadataMethodDeleteData",
-          "file": "MetadataMethodDeleteData.sql"
+          "name": "MetadataMethodDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MetadataQueryMainView",
-          "file": "MetadataQueryMainView.sql"
+          "name": "MetadataQueryMainView"
         },
         {
           "role": "TreeView",
-          "name": "MetadataQueryTreeView",
-          "file": "MetadataQueryTreeView.sql"
+          "name": "MetadataQueryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MetadataQuerySaveData",
-          "file": "MetadataQuerySaveData.sql"
+          "name": "MetadataQuerySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MetadataQueryDeleteData",
-          "file": "MetadataQueryDeleteData.sql"
+          "name": "MetadataQueryDeleteData"
         }
       ],
       "pulled": {}

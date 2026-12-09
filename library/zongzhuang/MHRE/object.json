@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialHandoverRecordMainView",
-          "file": "MaterialHandoverRecordMainView.sql"
+          "name": "MaterialHandoverRecordMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialHandoverRecordTreeView",
-          "file": "MaterialHandoverRecordTreeView.sql"
+          "name": "MaterialHandoverRecordTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialHandoverRecordDeleteData",
-          "file": "MaterialHandoverRecordDeleteData.sql"
+          "name": "MaterialHandoverRecordDeleteData"
         }
       ],
       "pulled": {}
@@ -52,13 +49,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialHandoverRecordDetailMainView",
-          "file": "MaterialHandoverRecordDetailMainView.sql"
+          "name": "MaterialHandoverRecordDetailMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialHandoverRecordDetailTreeView",
-          "file": "MaterialHandoverRecordDetailTreeView.sql"
+          "name": "MaterialHandoverRecordDetailTreeView"
         }
       ],
       "pulled": {}

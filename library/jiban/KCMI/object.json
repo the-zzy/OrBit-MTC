@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftMOSettingMainView",
-          "file": "KDCraftMOSettingMainView.sql"
+          "name": "KDCraftMOSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftMOSettingTreeView",
-          "file": "KDCraftMOSettingTreeView.sql"
+          "name": "KDCraftMOSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftMOSettingSaveData",
-          "file": "KDCraftMOSettingSaveData.sql"
+          "name": "KDCraftMOSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftMOSettingDeleteData",
-          "file": "KDCraftMOSettingDeleteData.sql"
+          "name": "KDCraftMOSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftMOIngredientsMainView",
-          "file": "KDCraftMOIngredientsMainView.sql"
+          "name": "KDCraftMOIngredientsMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftMOIngredientsTreeView",
-          "file": "KDCraftMOIngredientsTreeView.sql"
+          "name": "KDCraftMOIngredientsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftMOIngredientsSaveData",
-          "file": "KDCraftMOIngredientsSaveData.sql"
+          "name": "KDCraftMOIngredientsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftMOIngredientsDeleteData",
-          "file": "KDCraftMOIngredientsDeleteData.sql"
+          "name": "KDCraftMOIngredientsDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftMOAssembleMainView",
-          "file": "KDCraftMOAssembleMainView.sql"
+          "name": "KDCraftMOAssembleMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftMOAssembleTreeView",
-          "file": "KDCraftMOAssembleTreeView.sql"
+          "name": "KDCraftMOAssembleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftMOAssembleSaveData",
-          "file": "KDCraftMOAssembleSaveData.sql"
+          "name": "KDCraftMOAssembleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftMOAssembleDeleteData",
-          "file": "KDCraftMOAssembleDeleteData.sql"
+          "name": "KDCraftMOAssembleDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDCraftMOItemMainView",
-          "file": "KDCraftMOItemMainView.sql"
+          "name": "KDCraftMOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDCraftMOItemTreeView",
-          "file": "KDCraftMOItemTreeView.sql"
+          "name": "KDCraftMOItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDCraftMOItemSaveData",
-          "file": "KDCraftMOItemSaveData.sql"
+          "name": "KDCraftMOItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDCraftMOItemDeleteData",
-          "file": "KDCraftMOItemDeleteData.sql"
+          "name": "KDCraftMOItemDeleteData"
         }
       ],
       "pulled": {}
@@ -162,8 +146,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "KDCraftMOItemDiffTreeView",
-          "file": "KDCraftMOItemDiffTreeView.sql"
+          "name": "KDCraftMOItemDiffTreeView"
         }
       ],
       "pulled": {}

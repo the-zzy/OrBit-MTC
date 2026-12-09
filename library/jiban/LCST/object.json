@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LightControlSystemMainView",
-          "file": "LightControlSystemMainView.sql"
+          "name": "LightControlSystemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LightControlSystemTreeView",
-          "file": "LightControlSystemTreeView.sql"
+          "name": "LightControlSystemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LightControlSystemSaveData",
-          "file": "LightControlSystemSaveData.sql"
+          "name": "LightControlSystemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LightControlSystemDeleteData",
-          "file": "LightControlSystemDeleteData.sql"
+          "name": "LightControlSystemDeleteData"
         }
       ],
       "pulled": {}

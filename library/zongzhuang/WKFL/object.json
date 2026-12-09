@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkFloorMainView",
-          "file": "WorkFloorMainView.sql"
+          "name": "WorkFloorMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkFloorTreeView",
-          "file": "WorkFloorTreeView.sql"
+          "name": "WorkFloorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkFloorSaveData",
-          "file": "WorkFloorSaveData.sql"
+          "name": "WorkFloorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkFloorDeleteData",
-          "file": "WorkFloorDeleteData.sql"
+          "name": "WorkFloorDeleteData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AreaCodeMainView",
-          "file": "AreaCodeMainView.sql"
+          "name": "AreaCodeMainView"
         },
         {
           "role": "TreeView",
-          "name": "AreaCodeTreeView",
-          "file": "AreaCodeTreeView.sql"
+          "name": "AreaCodeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AreaCodeSaveData",
-          "file": "AreaCodeSaveData.sql"
+          "name": "AreaCodeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AreaCodeDeleteData",
-          "file": "AreaCodeDeleteData.sql"
+          "name": "AreaCodeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AreaShelfMainView",
-          "file": "AreaShelfMainView.sql"
+          "name": "AreaShelfMainView"
         },
         {
           "role": "TreeView",
-          "name": "AreaShelfTreeView",
-          "file": "AreaShelfTreeView.sql"
+          "name": "AreaShelfTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AreaShelfSaveData",
-          "file": "AreaShelfSaveData.sql"
+          "name": "AreaShelfSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AreaShelfDeleteData",
-          "file": "AreaShelfDeleteData.sql"
+          "name": "AreaShelfDeleteData"
         }
       ],
       "pulled": {}
@@ -92,18 +84,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AreaShelfPalletMainView",
-          "file": "AreaShelfPalletMainView.sql"
+          "name": "AreaShelfPalletMainView"
         },
         {
           "role": "TreeView",
-          "name": "AreaShelfPalletTreeView",
-          "file": "AreaShelfPalletTreeView.sql"
+          "name": "AreaShelfPalletTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "AreaShelfPalletDeleteData",
-          "file": "AreaShelfPalletDeleteData.sql"
+          "name": "AreaShelfPalletDeleteData"
         }
       ],
       "pulled": {}

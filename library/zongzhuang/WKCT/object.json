@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterMainView",
-          "file": "WorkcenterMainView.sql"
+          "name": "WorkcenterMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterTreeView",
-          "file": "WorkcenterTreeView.sql"
+          "name": "WorkcenterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkcenterSaveData",
-          "file": "WorkcenterSaveData.sql"
+          "name": "WorkcenterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkcenterDeleteData",
-          "file": "WorkcenterDeleteData.sql"
+          "name": "WorkcenterDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Workcenter_MachineMainView",
-          "file": "Workcenter_MachineMainView.sql"
+          "name": "Workcenter_MachineMainView"
         },
         {
           "role": "TreeView",
-          "name": "Workcenter_MachineTreeView",
-          "file": "Workcenter_MachineTreeView.sql"
+          "name": "Workcenter_MachineTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Workcenter_MachineSaveData",
-          "file": "Workcenter_MachineSaveData.sql"
+          "name": "Workcenter_MachineSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Workcenter_MachineDeleteData",
-          "file": "Workcenter_MachineDeleteData.sql"
+          "name": "Workcenter_MachineDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Machine_SLotNOMainView",
-          "file": "Machine_SLotNOMainView.sql"
+          "name": "Machine_SLotNOMainView"
         },
         {
           "role": "TreeView",
-          "name": "Machine_SLotNOTreeView",
-          "file": "Machine_SLotNOTreeView.sql"
+          "name": "Machine_SLotNOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Machine_SLotNOSaveData",
-          "file": "Machine_SLotNOSaveData.sql"
+          "name": "Machine_SLotNOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Machine_SLotNODeleteData",
-          "file": "Machine_SLotNODeleteData.sql"
+          "name": "Machine_SLotNODeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AccessorySettingMainView",
-          "file": "AccessorySettingMainView.sql"
+          "name": "AccessorySettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "AccessorySettingTreeView",
-          "file": "AccessorySettingTreeView.sql"
+          "name": "AccessorySettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AccessorySettingSaveData",
-          "file": "AccessorySettingSaveData.sql"
+          "name": "AccessorySettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AccessorySettingDeleteData",
-          "file": "AccessorySettingDeleteData.sql"
+          "name": "AccessorySettingDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AccessorySettingCheckMainView",
-          "file": "AccessorySettingCheckMainView.sql"
+          "name": "AccessorySettingCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "AccessorySettingCheckTreeView",
-          "file": "AccessorySettingCheckTreeView.sql"
+          "name": "AccessorySettingCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AccessorySettingCheckSaveData",
-          "file": "AccessorySettingCheckSaveData.sql"
+          "name": "AccessorySettingCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AccessorySettingCheckDeleteData",
-          "file": "AccessorySettingCheckDeleteData.sql"
+          "name": "AccessorySettingCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkcenterStatusMainView",
-          "file": "WorkcenterStatusMainView.sql"
+          "name": "WorkcenterStatusMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkcenterStatusTreeView",
-          "file": "WorkcenterStatusTreeView.sql"
+          "name": "WorkcenterStatusTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkcenterStatusSaveData",
-          "file": "WorkcenterStatusSaveData.sql"
+          "name": "WorkcenterStatusSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkcenterStatusDeleteData",
-          "file": "WorkcenterStatusDeleteData.sql"
+          "name": "WorkcenterStatusDeleteData"
         }
       ],
       "pulled": {}
@@ -232,23 +208,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DayliPlanMainView",
-          "file": "DayliPlanMainView.sql"
+          "name": "DayliPlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "DayliPlanTreeView",
-          "file": "DayliPlanTreeView.sql"
+          "name": "DayliPlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DayliPlanSaveData",
-          "file": "DayliPlanSaveData.sql"
+          "name": "DayliPlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DayliPlanDeleteData",
-          "file": "DayliPlanDeleteData.sql"
+          "name": "DayliPlanDeleteData"
         }
       ],
       "pulled": {}
@@ -267,23 +239,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Workcenter_PlanMainView",
-          "file": "Workcenter_PlanMainView.sql"
+          "name": "Workcenter_PlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "Workcenter_PlanTreeView",
-          "file": "Workcenter_PlanTreeView.sql"
+          "name": "Workcenter_PlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Workcenter_PlanSaveData",
-          "file": "Workcenter_PlanSaveData.sql"
+          "name": "Workcenter_PlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Workcenter_PlanDeleteData",
-          "file": "Workcenter_PlanDeleteData.sql"
+          "name": "Workcenter_PlanDeleteData"
         }
       ],
       "pulled": {}
@@ -302,23 +270,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Workcenter_PositionMainView",
-          "file": "Workcenter_PositionMainView.sql"
+          "name": "Workcenter_PositionMainView"
         },
         {
           "role": "TreeView",
-          "name": "Workcenter_PositionTreeView",
-          "file": "Workcenter_PositionTreeView.sql"
+          "name": "Workcenter_PositionTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Workcenter_PositionSaveData",
-          "file": "Workcenter_PositionSaveData.sql"
+          "name": "Workcenter_PositionSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Workcenter_PositionDeleteData",
-          "file": "Workcenter_PositionDeleteData.sql"
+          "name": "Workcenter_PositionDeleteData"
         }
       ],
       "pulled": {}

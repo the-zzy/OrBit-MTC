@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MailboxMainView",
-          "file": "MailboxMainView.sql"
+          "name": "MailboxMainView"
         },
         {
           "role": "TreeView",
-          "name": "MailboxTreeView",
-          "file": "MailboxTreeView.sql"
+          "name": "MailboxTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MailboxSaveData",
-          "file": "MailboxSaveData.sql"
+          "name": "MailboxSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MailboxDeleteData",
-          "file": "MailboxDeleteData.sql"
+          "name": "MailboxDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MailboxItemMainView",
-          "file": "MailboxItemMainView.sql"
+          "name": "MailboxItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MailboxItemTreeView",
-          "file": "MailboxItemTreeView.sql"
+          "name": "MailboxItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MailboxItemSaveData",
-          "file": "MailboxItemSaveData.sql"
+          "name": "MailboxItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MailboxItemDeleteData",
-          "file": "MailboxItemDeleteData.sql"
+          "name": "MailboxItemDeleteData"
         }
       ],
       "pulled": {}

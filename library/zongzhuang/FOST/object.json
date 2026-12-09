@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ForCastorMainView",
-          "file": "ForCastorMainView.sql"
+          "name": "ForCastorMainView"
         },
         {
           "role": "TreeView",
-          "name": "ForCastorTreeView",
-          "file": "ForCastorTreeView.sql"
+          "name": "ForCastorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ForCastorSaveData",
-          "file": "ForCastorSaveData.sql"
+          "name": "ForCastorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ForCastorDeleteData",
-          "file": "ForCastorDeleteData.sql"
+          "name": "ForCastorDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ForCastorItemMainView",
-          "file": "ForCastorItemMainView.sql"
+          "name": "ForCastorItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ForCastorItemTreeView",
-          "file": "ForCastorItemTreeView.sql"
+          "name": "ForCastorItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ForCastorItemSaveData",
-          "file": "ForCastorItemSaveData.sql"
+          "name": "ForCastorItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ForCastorItemDeleteData",
-          "file": "ForCastorItemDeleteData.sql"
+          "name": "ForCastorItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BOMItemMainView",
-          "file": "BOMItemMainView.sql"
+          "name": "BOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BOMItemTreeView",
-          "file": "BOMItemTreeView.sql"
+          "name": "BOMItemTreeView"
         }
       ],
       "pulled": {}
@@ -117,23 +107,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ForCastorBomMainView",
-          "file": "ForCastorBomMainView.sql"
+          "name": "ForCastorBomMainView"
         },
         {
           "role": "TreeView",
-          "name": "ForCastorBomTreeView",
-          "file": "ForCastorBomTreeView.sql"
+          "name": "ForCastorBomTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ForCastorBomSaveData",
-          "file": "ForCastorBomSaveData.sql"
+          "name": "ForCastorBomSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ForCastorBomDeleteData",
-          "file": "ForCastorBomDeleteData.sql"
+          "name": "ForCastorBomDeleteData"
         }
       ],
       "pulled": {}
@@ -152,23 +138,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ForCastorItemCalMainView",
-          "file": "ForCastorItemCalMainView.sql"
+          "name": "ForCastorItemCalMainView"
         },
         {
           "role": "TreeView",
-          "name": "ForCastorItemCalTreeView",
-          "file": "ForCastorItemCalTreeView.sql"
+          "name": "ForCastorItemCalTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ForCastorItemCalSaveData",
-          "file": "ForCastorItemCalSaveData.sql"
+          "name": "ForCastorItemCalSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ForCastorItemCalDeleteData",
-          "file": "ForCastorItemCalDeleteData.sql"
+          "name": "ForCastorItemCalDeleteData"
         }
       ],
       "pulled": {}

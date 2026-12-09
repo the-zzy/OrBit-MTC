@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PUROFAssetsMainView",
-          "file": "PUROFAssetsMainView.sql"
+          "name": "PUROFAssetsMainView"
         },
         {
           "role": "TreeView",
-          "name": "PUROFAssetsTreeView",
-          "file": "PUROFAssetsTreeView.sql"
+          "name": "PUROFAssetsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "PUROFAssetsSaveData",
-          "file": "PUROFAssetsSaveData.sql"
+          "name": "PUROFAssetsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "PUROFAssetsDeleteData",
-          "file": "PUROFAssetsDeleteData.sql"
+          "name": "PUROFAssetsDeleteData"
         }
       ],
       "pulled": {}

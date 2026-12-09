@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindPlanMainView",
-          "file": "MaterialBindPlanMainView.sql"
+          "name": "MaterialBindPlanMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindPlanTreeView",
-          "file": "MaterialBindPlanTreeView.sql"
+          "name": "MaterialBindPlanTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindPlanSaveData",
-          "file": "MaterialBindPlanSaveData.sql"
+          "name": "MaterialBindPlanSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindPlanDeleteData",
-          "file": "MaterialBindPlanDeleteData.sql"
+          "name": "MaterialBindPlanDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindPlanItemMainView",
-          "file": "MaterialBindPlanItemMainView.sql"
+          "name": "MaterialBindPlanItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindPlanItemTreeView",
-          "file": "MaterialBindPlanItemTreeView.sql"
+          "name": "MaterialBindPlanItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindPlanItemSaveData",
-          "file": "MaterialBindPlanItemSaveData.sql"
+          "name": "MaterialBindPlanItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindPlanItemDeleteData",
-          "file": "MaterialBindPlanItemDeleteData.sql"
+          "name": "MaterialBindPlanItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindPlanItemLotMainView",
-          "file": "MaterialBindPlanItemLotMainView.sql"
+          "name": "MaterialBindPlanItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindPlanItemLotTreeView",
-          "file": "MaterialBindPlanItemLotTreeView.sql"
+          "name": "MaterialBindPlanItemLotTreeView"
         }
       ],
       "pulled": {}

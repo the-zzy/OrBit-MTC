@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OutSourceBackMainView",
-          "file": "OutSourceBackMainView.sql"
+          "name": "OutSourceBackMainView"
         },
         {
           "role": "TreeView",
-          "name": "OutSourceBackTreeView",
-          "file": "OutSourceBackTreeView.sql"
+          "name": "OutSourceBackTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OutSourceBackSaveData",
-          "file": "OutSourceBackSaveData.sql"
+          "name": "OutSourceBackSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OutSourceBackDeleteData",
-          "file": "OutSourceBackDeleteData.sql"
+          "name": "OutSourceBackDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OutSourceBackPOMainView",
-          "file": "OutSourceBackPOMainView.sql"
+          "name": "OutSourceBackPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "OutSourceBackPOTreeView",
-          "file": "OutSourceBackPOTreeView.sql"
+          "name": "OutSourceBackPOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OutSourceBackPOSaveData",
-          "file": "OutSourceBackPOSaveData.sql"
+          "name": "OutSourceBackPOSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OutSourceBackPODeleteData",
-          "file": "OutSourceBackPODeleteData.sql"
+          "name": "OutSourceBackPODeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OutSourceBackPOItemMainView",
-          "file": "OutSourceBackPOItemMainView.sql"
+          "name": "OutSourceBackPOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OutSourceBackPOItemTreeView",
-          "file": "OutSourceBackPOItemTreeView.sql"
+          "name": "OutSourceBackPOItemTreeView"
         }
       ],
       "pulled": {}
@@ -117,8 +107,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "OutSourceBackItemTreeView",
-          "file": "OutSourceBackItemTreeView.sql"
+          "name": "OutSourceBackItemTreeView"
         }
       ],
       "pulled": {}
@@ -137,8 +126,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "OutSourceBackItemLotTreeView",
-          "file": "OutSourceBackItemLotTreeView.sql"
+          "name": "OutSourceBackItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -157,13 +145,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OutSourceBackSAPMessageMainView",
-          "file": "OutSourceBackSAPMessageMainView.sql"
+          "name": "OutSourceBackSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "OutSourceBackSAPMessageTreeView",
-          "file": "OutSourceBackSAPMessageTreeView.sql"
+          "name": "OutSourceBackSAPMessageTreeView"
         }
       ],
       "pulled": {}

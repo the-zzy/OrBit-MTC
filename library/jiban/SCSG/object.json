@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SCPUROFAssetsMainView",
-          "file": "SCPUROFAssetsMainView.sql"
+          "name": "SCPUROFAssetsMainView"
         },
         {
           "role": "TreeView",
-          "name": "SCPUROFAssetsTreeView",
-          "file": "SCPUROFAssetsTreeView.sql"
+          "name": "SCPUROFAssetsTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SCPUROFAssetsSaveData",
-          "file": "SCPUROFAssetsSaveData.sql"
+          "name": "SCPUROFAssetsSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SCPUROFAssetsDeleteData",
-          "file": "SCPUROFAssetsDeleteData.sql"
+          "name": "SCPUROFAssetsDeleteData"
         }
       ],
       "pulled": {}

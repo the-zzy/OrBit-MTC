@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPProductMainView",
-          "file": "SOPProductMainView.sql"
+          "name": "SOPProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPProductTreeView",
-          "file": "SOPProductTreeView.sql"
+          "name": "SOPProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPProductSaveData",
-          "file": "SOPProductSaveData.sql"
+          "name": "SOPProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPProductDeleteData",
-          "file": "SOPProductDeleteData.sql"
+          "name": "SOPProductDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SOPProductItemMainView",
-          "file": "SOPProductItemMainView.sql"
+          "name": "SOPProductItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SOPProductItemTreeView",
-          "file": "SOPProductItemTreeView.sql"
+          "name": "SOPProductItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SOPProductItemSaveData",
-          "file": "SOPProductItemSaveData.sql"
+          "name": "SOPProductItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SOPProductItemDeleteData",
-          "file": "SOPProductItemDeleteData.sql"
+          "name": "SOPProductItemDeleteData"
         }
       ],
       "pulled": {}

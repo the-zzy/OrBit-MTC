@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingDefectMainView",
-          "file": "IncomingDefectMainView.sql"
+          "name": "IncomingDefectMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingDefectTreeView",
-          "file": "IncomingDefectTreeView.sql"
+          "name": "IncomingDefectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IncomingDefectSaveData",
-          "file": "IncomingDefectSaveData.sql"
+          "name": "IncomingDefectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IncomingDefectDeleteData",
-          "file": "IncomingDefectDeleteData.sql"
+          "name": "IncomingDefectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingDefectVendorMainView",
-          "file": "IncomingDefectVendorMainView.sql"
+          "name": "IncomingDefectVendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingDefectVendorTreeView",
-          "file": "IncomingDefectVendorTreeView.sql"
+          "name": "IncomingDefectVendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IncomingDefectVendorSaveData",
-          "file": "IncomingDefectVendorSaveData.sql"
+          "name": "IncomingDefectVendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IncomingDefectVendorDeleteData",
-          "file": "IncomingDefectVendorDeleteData.sql"
+          "name": "IncomingDefectVendorDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingDefectWorkcenterMainView",
-          "file": "IncomingDefectWorkcenterMainView.sql"
+          "name": "IncomingDefectWorkcenterMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingDefectWorkcenterTreeView",
-          "file": "IncomingDefectWorkcenterTreeView.sql"
+          "name": "IncomingDefectWorkcenterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IncomingDefectWorkcenterSaveData",
-          "file": "IncomingDefectWorkcenterSaveData.sql"
+          "name": "IncomingDefectWorkcenterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IncomingDefectWorkcenterDeleteData",
-          "file": "IncomingDefectWorkcenterDeleteData.sql"
+          "name": "IncomingDefectWorkcenterDeleteData"
         }
       ],
       "pulled": {}

@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIDeliveryOrderMainView",
-          "file": "MIDeliveryOrderMainView.sql"
+          "name": "MIDeliveryOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIDeliveryOrderTreeView",
-          "file": "MIDeliveryOrderTreeView.sql"
+          "name": "MIDeliveryOrderTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIDeliveryOrderItemMainView",
-          "file": "MIDeliveryOrderItemMainView.sql"
+          "name": "MIDeliveryOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIDeliveryOrderItemTreeView",
-          "file": "MIDeliveryOrderItemTreeView.sql"
+          "name": "MIDeliveryOrderItemTreeView"
         }
       ],
       "pulled": {}

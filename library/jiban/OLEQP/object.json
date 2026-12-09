@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OfflineEquipmentMainView",
-          "file": "OfflineEquipmentMainView.sql"
+          "name": "OfflineEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "OfflineEquipmentTreeView",
-          "file": "OfflineEquipmentTreeView.sql"
+          "name": "OfflineEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OfflineEquipmentSaveData",
-          "file": "OfflineEquipmentSaveData.sql"
+          "name": "OfflineEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OfflineEquipmentDeleteData",
-          "file": "OfflineEquipmentDeleteData.sql"
+          "name": "OfflineEquipmentDeleteData"
         }
       ],
       "pulled": {}

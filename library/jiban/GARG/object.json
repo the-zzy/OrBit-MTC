@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "GageAssetRegisterMainView",
-          "file": "GageAssetRegisterMainView.sql"
+          "name": "GageAssetRegisterMainView"
         },
         {
           "role": "TreeView",
-          "name": "GageAssetRegisterTreeView",
-          "file": "GageAssetRegisterTreeView.sql"
+          "name": "GageAssetRegisterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "GageAssetRegisterSaveData",
-          "file": "GageAssetRegisterSaveData.sql"
+          "name": "GageAssetRegisterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "GageAssetRegisterDeleteData",
-          "file": "GageAssetRegisterDeleteData.sql"
+          "name": "GageAssetRegisterDeleteData"
         }
       ],
       "pulled": {}

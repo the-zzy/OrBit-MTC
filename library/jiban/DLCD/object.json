@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESDeliveryOrderLCDMainView",
-          "file": "MESDeliveryOrderLCDMainView.sql"
+          "name": "MESDeliveryOrderLCDMainView"
         },
         {
           "role": "TreeView",
-          "name": "MesDeliveryOrderlcdTreeView",
-          "file": "MesDeliveryOrderlcdTreeView.sql"
+          "name": "MesDeliveryOrderlcdTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryOrderItemMainView",
-          "file": "DeliveryOrderItemMainView.sql"
+          "name": "DeliveryOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemTreeView",
-          "file": "DeliveryOrderItemTreeView.sql"
+          "name": "DeliveryOrderItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,13 +68,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DeliveryOrderItemlotLCDMainView",
-          "file": "DeliveryOrderItemlotLCDMainView.sql"
+          "name": "DeliveryOrderItemlotLCDMainView"
         },
         {
           "role": "TreeView",
-          "name": "DeliveryOrderItemLotlcdTreeView",
-          "file": "DeliveryOrderItemLotlcdTreeView.sql"
+          "name": "DeliveryOrderItemLotlcdTreeView"
         }
       ],
       "pulled": {}
@@ -97,23 +91,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDShipPalletMainView",
-          "file": "KDShipPalletMainView.sql"
+          "name": "KDShipPalletMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDShipPalletTreeView",
-          "file": "KDShipPalletTreeView.sql"
+          "name": "KDShipPalletTreeView"
         },
         {
           "role": "SaveData",
-          "name": "KDShipPalletSaveData",
-          "file": "KDShipPalletSaveData.sql"
+          "name": "KDShipPalletSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "KDShipPalletDeleteData",
-          "file": "KDShipPalletDeleteData.sql"
+          "name": "KDShipPalletDeleteData"
         }
       ],
       "pulled": {}
@@ -132,18 +122,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotLcdTreeView",
-          "file": "IQCCheckinLotLcdTreeView.sql"
+          "name": "IQCCheckinLotLcdTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -162,13 +149,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendorDeliveryItemMainView",
-          "file": "VendorDeliveryItemMainView.sql"
+          "name": "VendorDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendorDeliveryItemDoTreeView",
-          "file": "VendorDeliveryItemDoTreeView.sql"
+          "name": "VendorDeliveryItemDoTreeView"
         }
       ],
       "pulled": {}

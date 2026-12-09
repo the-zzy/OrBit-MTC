@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOMainView",
-          "file": "MIPOMainView.sql"
+          "name": "MIPOMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPOTreeView",
-          "file": "MIPOTreeView.sql"
+          "name": "MIPOTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOItemMainView",
-          "file": "MIPOItemMainView.sql"
+          "name": "MIPOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPOItemTreeView",
-          "file": "MIPOItemTreeView.sql"
+          "name": "MIPOItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,18 +68,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPODeliveryMainView",
-          "file": "MIPODeliveryMainView.sql"
+          "name": "MIPODeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPODeliveryTreeView",
-          "file": "MIPODeliveryTreeView.sql"
+          "name": "MIPODeliveryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MIPODeliverySaveData",
-          "file": "MIPODeliverySaveData.sql"
+          "name": "MIPODeliverySaveData"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MIPOItemLotMainView",
-          "file": "MIPOItemLotMainView.sql"
+          "name": "MIPOItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MIPOItemLotTreeView",
-          "file": "MIPOItemLotTreeView.sql"
+          "name": "MIPOItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -127,18 +118,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "XMUpLoadErrorMainView",
-          "file": "XMUpLoadErrorMainView.sql"
+          "name": "XMUpLoadErrorMainView"
         },
         {
           "role": "TreeView",
-          "name": "XMUpLoadErrorTreeView",
-          "file": "XMUpLoadErrorTreeView.sql"
+          "name": "XMUpLoadErrorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "XMUpLoadErrorSaveData",
-          "file": "XMUpLoadErrorSaveData.sql"
+          "name": "XMUpLoadErrorSaveData"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FeedBackMainView",
-          "file": "FeedBackMainView.sql"
+          "name": "FeedBackMainView"
         },
         {
           "role": "TreeView",
-          "name": "FeedBackTreeView",
-          "file": "FeedBackTreeView.sql"
+          "name": "FeedBackTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FeedBackSaveData",
-          "file": "FeedBackSaveData.sql"
+          "name": "FeedBackSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FeedBackDeleteData",
-          "file": "FeedBackDeleteData.sql"
+          "name": "FeedBackDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FeedBackItemMainView",
-          "file": "FeedBackItemMainView.sql"
+          "name": "FeedBackItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "FeedBackItemTreeView",
-          "file": "FeedBackItemTreeView.sql"
+          "name": "FeedBackItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FeedBackItemSaveData",
-          "file": "FeedBackItemSaveData.sql"
+          "name": "FeedBackItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FeedBackItemDeleteData",
-          "file": "FeedBackItemDeleteData.sql"
+          "name": "FeedBackItemDeleteData"
         }
       ],
       "pulled": {}

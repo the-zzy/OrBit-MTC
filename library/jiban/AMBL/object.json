@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMaterialBillMainView",
-          "file": "AbnormalMaterialBillMainView.sql"
+          "name": "AbnormalMaterialBillMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalMaterialBillTreeView",
-          "file": "AbnormalMaterialBillTreeView.sql"
+          "name": "AbnormalMaterialBillTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalMaterialBillSaveData",
-          "file": "AbnormalMaterialBillSaveData.sql"
+          "name": "AbnormalMaterialBillSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AbnormalMaterialBillDeleteData",
-          "file": "AbnormalMaterialBillDeleteData.sql"
+          "name": "AbnormalMaterialBillDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMaterialBillItemMainView",
-          "file": "AbnormalMaterialBillItemMainView.sql"
+          "name": "AbnormalMaterialBillItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalMaterialBillItemTreeView",
-          "file": "AbnormalMaterialBillItemTreeView.sql"
+          "name": "AbnormalMaterialBillItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalMaterialBillItemSaveData",
-          "file": "AbnormalMaterialBillItemSaveData.sql"
+          "name": "AbnormalMaterialBillItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AbnormalMaterialBillItemDeleteData",
-          "file": "AbnormalMaterialBillItemDeleteData.sql"
+          "name": "AbnormalMaterialBillItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AbnormalMaterialBillItemLotMainView",
-          "file": "AbnormalMaterialBillItemLotMainView.sql"
+          "name": "AbnormalMaterialBillItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "AbnormalMaterialBillItemLotTreeView",
-          "file": "AbnormalMaterialBillItemLotTreeView.sql"
+          "name": "AbnormalMaterialBillItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AbnormalMaterialBillItemLotSaveData",
-          "file": "AbnormalMaterialBillItemLotSaveData.sql"
+          "name": "AbnormalMaterialBillItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AbnormalMaterialBillItemLotDeleteData",
-          "file": "AbnormalMaterialBillItemLotDeleteData.sql"
+          "name": "AbnormalMaterialBillItemLotDeleteData"
         }
       ],
       "pulled": {}

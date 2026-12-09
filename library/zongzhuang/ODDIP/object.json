@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OrderFieldSettingDIPMainView",
-          "file": "OrderFieldSettingDIPMainView.sql"
+          "name": "OrderFieldSettingDIPMainView"
         },
         {
           "role": "TreeView",
-          "name": "OrderFieldSettingDIPTreeView",
-          "file": "OrderFieldSettingDIPTreeView.sql"
+          "name": "OrderFieldSettingDIPTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OrderFieldSettingDIPSaveData",
-          "file": "OrderFieldSettingDIPSaveData.sql"
+          "name": "OrderFieldSettingDIPSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OrderFieldSettingDIPDeleteData",
-          "file": "OrderFieldSettingDIPDeleteData.sql"
+          "name": "OrderFieldSettingDIPDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPOrderFieldSettingItemMainView",
-          "file": "DIPOrderFieldSettingItemMainView.sql"
+          "name": "DIPOrderFieldSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPOrderFieldSettingItemTreeView",
-          "file": "DIPOrderFieldSettingItemTreeView.sql"
+          "name": "DIPOrderFieldSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPOrderFieldSettingItemSaveData",
-          "file": "DIPOrderFieldSettingItemSaveData.sql"
+          "name": "DIPOrderFieldSettingItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPOrderFieldSettingItemDeleteData",
-          "file": "DIPOrderFieldSettingItemDeleteData.sql"
+          "name": "DIPOrderFieldSettingItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,18 +84,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPOrderSetItemMainView",
-          "file": "DIPOrderSetItemMainView.sql"
+          "name": "DIPOrderSetItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPOrderSetItemTreeView",
-          "file": "DIPOrderSetItemTreeView.sql"
+          "name": "DIPOrderSetItemTreeView"
         },
         {
           "role": "DeleteView",
-          "name": "DIPOrderSetItemDeleteData",
-          "file": "DIPOrderSetItemDeleteData.sql"
+          "name": "DIPOrderSetItemDeleteData"
         }
       ],
       "pulled": {}
@@ -122,23 +111,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TestXmlMainView",
-          "file": "TestXmlMainView.sql"
+          "name": "TestXmlMainView"
         },
         {
           "role": "TreeView",
-          "name": "TestXmlTreeView",
-          "file": "TestXmlTreeView.sql"
+          "name": "TestXmlTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TestXmlSaveData",
-          "file": "TestXmlSaveData.sql"
+          "name": "TestXmlSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TestXmlDeleteData",
-          "file": "TestXmlDeleteData.sql"
+          "name": "TestXmlDeleteData"
         }
       ],
       "pulled": {}
@@ -157,23 +142,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MacInfoMainView",
-          "file": "MacInfoMainView.sql"
+          "name": "MacInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "MacInfoTreeView",
-          "file": "MacInfoTreeView.sql"
+          "name": "MacInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MacInfoSaveData",
-          "file": "MacInfoSaveData.sql"
+          "name": "MacInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MacInfoDeleteData",
-          "file": "MacInfoDeleteData.sql"
+          "name": "MacInfoDeleteData"
         }
       ],
       "pulled": {}

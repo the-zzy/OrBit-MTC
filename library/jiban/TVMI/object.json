@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SyncTVMacInfoMainView",
-          "file": "SyncTVMacInfoMainView.sql"
+          "name": "SyncTVMacInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "SyncTVMacInfoTreeView",
-          "file": "SyncTVMacInfoTreeView.sql"
+          "name": "SyncTVMacInfoTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SyncTVMacInfoItemMainView",
-          "file": "SyncTVMacInfoItemMainView.sql"
+          "name": "SyncTVMacInfoItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SyncTVMacInfoItemTreeView",
-          "file": "SyncTVMacInfoItemTreeView.sql"
+          "name": "SyncTVMacInfoItemTreeView"
         }
       ],
       "pulled": {}

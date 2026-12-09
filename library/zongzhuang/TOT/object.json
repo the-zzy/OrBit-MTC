@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TurnoverToolMainView",
-          "file": "TurnoverToolMainView.sql"
+          "name": "TurnoverToolMainView"
         },
         {
           "role": "TreeView",
-          "name": "TurnoverToolTreeView",
-          "file": "TurnoverToolTreeView.sql"
+          "name": "TurnoverToolTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TurnoverToolSaveData",
-          "file": "TurnoverToolSaveData.sql"
+          "name": "TurnoverToolSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "TurnoverToolDeleteData",
-          "file": "TurnoverToolDeleteData.sql"
+          "name": "TurnoverToolDeleteData"
         }
       ],
       "pulled": {}

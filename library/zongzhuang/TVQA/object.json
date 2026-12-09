@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQAOrderTVMainView",
-          "file": "OQAOrderTVMainView.sql"
+          "name": "OQAOrderTVMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQAOrderTVTreeView",
-          "file": "OQAOrderTVTreeView.sql"
+          "name": "OQAOrderTVTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQAOrderTVSaveData",
-          "file": "OQAOrderTVSaveData.sql"
+          "name": "OQAOrderTVSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQAOrderTVDeleteData",
-          "file": "OQAOrderTVDeleteData.sql"
+          "name": "OQAOrderTVDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OQAOrderTVItemMainView",
-          "file": "OQAOrderTVItemMainView.sql"
+          "name": "OQAOrderTVItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OQAOrderTVItemTreeView",
-          "file": "OQAOrderTVItemTreeView.sql"
+          "name": "OQAOrderTVItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OQAOrderTVItemSaveData",
-          "file": "OQAOrderTVItemSaveData.sql"
+          "name": "OQAOrderTVItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OQAOrderTVItemDeleteData",
-          "file": "OQAOrderTVItemDeleteData.sql"
+          "name": "OQAOrderTVItemDeleteData"
         }
       ],
       "pulled": {}

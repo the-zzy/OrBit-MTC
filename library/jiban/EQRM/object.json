@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairMainView",
-          "file": "EquipmentRepairMainView.sql"
+          "name": "EquipmentRepairMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentRepairTreeView",
-          "file": "EquipmentRepairTreeView.sql"
+          "name": "EquipmentRepairTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentRepairSaveData",
-          "file": "EquipmentRepairSaveData.sql"
+          "name": "EquipmentRepairSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentRepairDeleteData",
-          "file": "EquipmentRepairDeleteData.sql"
+          "name": "EquipmentRepairDeleteData"
         }
       ],
       "pulled": {}

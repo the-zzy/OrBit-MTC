@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkshopMainView",
-          "file": "WorkshopMainView.sql"
+          "name": "WorkshopMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkshopTreeView",
-          "file": "WorkshopTreeView.sql"
+          "name": "WorkshopTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkshopSaveData",
-          "file": "WorkshopSaveData.sql"
+          "name": "WorkshopSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkshopDeleteData",
-          "file": "WorkshopDeleteData.sql"
+          "name": "WorkshopDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkShopUserMainView",
-          "file": "WorkShopUserMainView.sql"
+          "name": "WorkShopUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkShopUserTreeView",
-          "file": "WorkShopUserTreeView.sql"
+          "name": "WorkShopUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkShopUserSaveData",
-          "file": "WorkShopUserSaveData.sql"
+          "name": "WorkShopUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkShopUserDeleteData",
-          "file": "WorkShopUserDeleteData.sql"
+          "name": "WorkShopUserDeleteData"
         }
       ],
       "pulled": {}

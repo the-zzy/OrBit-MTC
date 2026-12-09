@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialIssuanceMainView",
-          "file": "MaterialIssuanceMainView.sql"
+          "name": "MaterialIssuanceMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceTreeView",
-          "file": "MaterialIssuanceTreeView.sql"
+          "name": "MaterialIssuanceTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialIssuanceSaveData",
-          "file": "MaterialIssuanceSaveData.sql"
+          "name": "MaterialIssuanceSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialIssuanceDeleteData",
-          "file": "MaterialIssuanceDeleteData.sql"
+          "name": "MaterialIssuanceDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialIssuanceMOMainView",
-          "file": "MaterialIssuanceMOMainView.sql"
+          "name": "MaterialIssuanceMOMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceMOTreeView",
-          "file": "MaterialIssuanceMOTreeView.sql"
+          "name": "MaterialIssuanceMOTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialIssuanceMOSaveData",
-          "file": "MaterialIssuanceMOSaveData.sql"
+          "name": "MaterialIssuanceMOSaveData"
         }
       ],
       "pulled": {}
@@ -87,8 +80,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceQtyTreeView",
-          "file": "MaterialIssuanceQtyTreeView.sql"
+          "name": "MaterialIssuanceQtyTreeView"
         }
       ],
       "pulled": {}
@@ -107,8 +99,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceItemTreeView",
-          "file": "MaterialIssuanceItemTreeView.sql"
+          "name": "MaterialIssuanceItemTreeView"
         }
       ],
       "pulled": {}
@@ -127,8 +118,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceItemLotTreeView",
-          "file": "MaterialIssuanceItemLotTreeView.sql"
+          "name": "MaterialIssuanceItemLotTreeView"
         }
       ],
       "pulled": {}
@@ -147,8 +137,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaterialIssuancesumQtyTreeView",
-          "file": "MaterialIssuancesumQtyTreeView.sql"
+          "name": "MaterialIssuancesumQtyTreeView"
         }
       ],
       "pulled": {}
@@ -167,8 +156,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceUpSAPReocrdTreeView",
-          "file": "MaterialIssuanceUpSAPReocrdTreeView.sql"
+          "name": "MaterialIssuanceUpSAPReocrdTreeView"
         }
       ],
       "pulled": {}
@@ -187,23 +175,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_DepositMainView",
-          "file": "WW_DepositMainView.sql"
+          "name": "WW_DepositMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_DepositTreeView",
-          "file": "WW_DepositTreeView.sql"
+          "name": "WW_DepositTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WW_DepositSaveData",
-          "file": "WW_DepositSaveData.sql"
+          "name": "WW_DepositSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WW_DepositDeleteData",
-          "file": "WW_DepositDeleteData.sql"
+          "name": "WW_DepositDeleteData"
         }
       ],
       "pulled": {}
@@ -222,13 +206,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductIssueMOItemMainView",
-          "file": "ProductIssueMOItemMainView.sql"
+          "name": "ProductIssueMOItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductIssueMOItemTreeView",
-          "file": "ProductIssueMOItemTreeView.sql"
+          "name": "ProductIssueMOItemTreeView"
         }
       ],
       "pulled": {}
@@ -247,13 +229,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialIssuanceSAPMessageMainView",
-          "file": "MaterialIssuanceSAPMessageMainView.sql"
+          "name": "MaterialIssuanceSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialIssuanceSAPMessageTreeView",
-          "file": "MaterialIssuanceSAPMessageTreeView.sql"
+          "name": "MaterialIssuanceSAPMessageTreeView"
         }
       ],
       "pulled": {}

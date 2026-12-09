@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CostCenterMainView",
-          "file": "CostCenterMainView.sql"
+          "name": "CostCenterMainView"
         },
         {
           "role": "TreeView",
-          "name": "CostCenterTreeView",
-          "file": "CostCenterTreeView.sql"
+          "name": "CostCenterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CostCenterSaveData",
-          "file": "CostCenterSaveData.sql"
+          "name": "CostCenterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CostCenterDeleteData",
-          "file": "CostCenterDeleteData.sql"
+          "name": "CostCenterDeleteData"
         }
       ],
       "pulled": {}

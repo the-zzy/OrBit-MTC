@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataTransferMainView",
-          "file": "DataTransferMainView.sql"
+          "name": "DataTransferMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataTransferTreeView",
-          "file": "DataTransferTreeView.sql"
+          "name": "DataTransferTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataTransferSaveData",
-          "file": "DataTransferSaveData.sql"
+          "name": "DataTransferSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataTransferDeleteData",
-          "file": "DataTransferDeleteData.sql"
+          "name": "DataTransferDeleteData"
         }
       ],
       "pulled": {}

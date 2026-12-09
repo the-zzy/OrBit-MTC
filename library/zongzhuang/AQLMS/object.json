@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AQLSampleSizeMainView",
-          "file": "AQLSampleSizeMainView.sql"
+          "name": "AQLSampleSizeMainView"
         },
         {
           "role": "TreeView",
-          "name": "AQLSampleSizeTreeView",
-          "file": "AQLSampleSizeTreeView.sql"
+          "name": "AQLSampleSizeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AQLSampleSizeSaveData",
-          "file": "AQLSampleSizeSaveData.sql"
+          "name": "AQLSampleSizeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AQLSampleSizeDeleteData",
-          "file": "AQLSampleSizeDeleteData.sql"
+          "name": "AQLSampleSizeDeleteData"
         }
       ],
       "pulled": {}

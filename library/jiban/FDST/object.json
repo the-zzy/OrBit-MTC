@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FieldSettingMainView",
-          "file": "FieldSettingMainView.sql"
+          "name": "FieldSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "FieldSettingTreeView",
-          "file": "FieldSettingTreeView.sql"
+          "name": "FieldSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FieldSettingSaveData",
-          "file": "FieldSettingSaveData.sql"
+          "name": "FieldSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FieldSettingDeleteData",
-          "file": "FieldSettingDeleteData.sql"
+          "name": "FieldSettingDeleteData"
         }
       ],
       "pulled": {}

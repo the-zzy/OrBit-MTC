@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InterfaceAutoExecMainView",
-          "file": "InterfaceAutoExecMainView.sql"
+          "name": "InterfaceAutoExecMainView"
         },
         {
           "role": "TreeView",
-          "name": "InterfaceAutoExecTreeView",
-          "file": "InterfaceAutoExecTreeView.sql"
+          "name": "InterfaceAutoExecTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InterfaceAutoExecSaveData",
-          "file": "InterfaceAutoExecSaveData.sql"
+          "name": "InterfaceAutoExecSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InterfaceAutoExecDeleteData",
-          "file": "InterfaceAutoExecDeleteData.sql"
+          "name": "InterfaceAutoExecDeleteData"
         }
       ],
       "pulled": {}

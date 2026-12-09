@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FGLendOrderMainView",
-          "file": "FGLendOrderMainView.sql"
+          "name": "FGLendOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "FGLendOrderTreeView",
-          "file": "FGLendOrderTreeView.sql"
+          "name": "FGLendOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FGLendOrderSaveData",
-          "file": "FGLendOrderSaveData.sql"
+          "name": "FGLendOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FGLendOrderDeleteData",
-          "file": "FGLendOrderDeleteData.sql"
+          "name": "FGLendOrderDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FGlendMainView",
-          "file": "FGlendMainView.sql"
+          "name": "FGlendMainView"
         },
         {
           "role": "TreeView",
-          "name": "FGlendTreeView",
-          "file": "FGlendTreeView.sql"
+          "name": "FGlendTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FGLendSaveData",
-          "file": "FGLendSaveData.sql"
+          "name": "FGLendSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FGLendDeleteData",
-          "file": "FGLendDeleteData.sql"
+          "name": "FGLendDeleteData"
         }
       ],
       "pulled": {}

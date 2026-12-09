@@ -201,8 +201,9 @@ class StaticTxnTests(unittest.TestCase):
             self.assertEqual(target["valueLists"][0]["sql"], "CREATE PROC LotValueList AS SELECT 1")
             self.assertEqual(document["txn"]["objects"][0]["sections"]["specifications"]["rows"][0]["SpecificationName"], "PackSpecification")
             self.assertNotIn("missing", document)
-            self.assertTrue((library / "PackScanSubmit.sql").is_file())
-            self.assertTrue((library / "LotValueList.sql").is_file())
+            procedures = library.parent / "_procedures"
+            self.assertTrue((procedures / "PackScanSubmit.sql").is_file())
+            self.assertTrue((procedures / "LotValueList.sql").is_file())
 
     def test_missing_static_document_does_not_look_up_sysmetadata(self):
         class Cursor:

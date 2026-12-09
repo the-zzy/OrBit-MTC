@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryCheckMainView",
-          "file": "InventoryCheckMainView.sql"
+          "name": "InventoryCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryCheckTreeView",
-          "file": "InventoryCheckTreeView.sql"
+          "name": "InventoryCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InventoryCheckSaveData",
-          "file": "InventoryCheckSaveData.sql"
+          "name": "InventoryCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "InventoryCheckDeleteData",
-          "file": "InventoryCheckDeleteData.sql"
+          "name": "InventoryCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InventoryCheckItemMainView",
-          "file": "InventoryCheckItemMainView.sql"
+          "name": "InventoryCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InventoryCheckItemTreeView",
-          "file": "InventoryCheckItemTreeView.sql"
+          "name": "InventoryCheckItemTreeView"
         }
       ],
       "pulled": {}

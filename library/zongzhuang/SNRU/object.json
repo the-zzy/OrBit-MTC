@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SNRuleMainView",
-          "file": "SNRuleMainView.sql"
+          "name": "SNRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "SNRuleTreeView",
-          "file": "SNRuleTreeView.sql"
+          "name": "SNRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SNRuleSaveData",
-          "file": "SNRuleSaveData.sql"
+          "name": "SNRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SNRuleDeleteData",
-          "file": "SNRuleDeleteData.sql"
+          "name": "SNRuleDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SNRuleItemMainView",
-          "file": "SNRuleItemMainView.sql"
+          "name": "SNRuleItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SNRuleItemTreeView",
-          "file": "SNRuleItemTreeView.sql"
+          "name": "SNRuleItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SNRuleItemSaveData",
-          "file": "SNRuleItemSaveData.sql"
+          "name": "SNRuleItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SNRuleItemDeleteData",
-          "file": "SNRuleItemDeleteData.sql"
+          "name": "SNRuleItemDeleteData"
         }
       ],
       "pulled": {}

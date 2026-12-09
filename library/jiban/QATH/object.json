@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "QATemperatureMainView",
-          "file": "QATemperatureMainView.sql"
+          "name": "QATemperatureMainView"
         },
         {
           "role": "TreeView",
-          "name": "QATemperatureTreeView",
-          "file": "QATemperatureTreeView.sql"
+          "name": "QATemperatureTreeView"
         },
         {
           "role": "SaveData",
-          "name": "QATemperatureSaveData",
-          "file": "QATemperatureSaveData.sql"
+          "name": "QATemperatureSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "QATemperatureDeleteData",
-          "file": "QATemperatureDeleteData.sql"
+          "name": "QATemperatureDeleteData"
         }
       ],
       "pulled": {}

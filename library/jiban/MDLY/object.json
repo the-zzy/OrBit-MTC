@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MiscDeliveryMainView",
-          "file": "MiscDeliveryMainView.sql"
+          "name": "MiscDeliveryMainView"
         },
         {
           "role": "TreeView",
-          "name": "MiscDeliveryTreeView",
-          "file": "MiscDeliveryTreeView.sql"
+          "name": "MiscDeliveryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MiscDeliverySaveData",
-          "file": "MiscDeliverySaveData.sql"
+          "name": "MiscDeliverySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MiscDeliveryDeleteData",
-          "file": "MiscDeliveryDeleteData.sql"
+          "name": "MiscDeliveryDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MiscDeliveryItemMainView",
-          "file": "MiscDeliveryItemMainView.sql"
+          "name": "MiscDeliveryItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "MiscDeliveryItemTreeView",
-          "file": "MiscDeliveryItemTreeView.sql"
+          "name": "MiscDeliveryItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MiscDeliveryItemSaveData",
-          "file": "MiscDeliveryItemSaveData.sql"
+          "name": "MiscDeliveryItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MiscDeliveryItemDeleteData",
-          "file": "MiscDeliveryItemDeleteData.sql"
+          "name": "MiscDeliveryItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MiscDeliveryItemLotMainView",
-          "file": "MiscDeliveryItemLotMainView.sql"
+          "name": "MiscDeliveryItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "MiscDeliveryItemLotTreeView",
-          "file": "MiscDeliveryItemLotTreeView.sql"
+          "name": "MiscDeliveryItemLotTreeView"
         }
       ],
       "pulled": {}

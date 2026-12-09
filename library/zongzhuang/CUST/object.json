@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerMainView",
-          "file": "CustomerMainView.sql"
+          "name": "CustomerMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerTreeView",
-          "file": "CustomerTreeView.sql"
+          "name": "CustomerTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerSaveData",
-          "file": "CustomerSaveData.sql"
+          "name": "CustomerSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerDeleteData",
-          "file": "CustomerDeleteData.sql"
+          "name": "CustomerDeleteData"
         }
       ],
       "pulled": {}
@@ -57,18 +53,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerRefMainView",
-          "file": "CustomerRefMainView.sql"
+          "name": "CustomerRefMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerRefTreeView",
-          "file": "CustomerRefTreeView.sql"
+          "name": "CustomerRefTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerRefSaveData",
-          "file": "CustomerRefSaveData.sql"
+          "name": "CustomerRefSaveData"
         }
       ],
       "pulled": {}
@@ -87,23 +80,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerSNRuleMainView",
-          "file": "CustomerSNRuleMainView.sql"
+          "name": "CustomerSNRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerSNRuleTreeView",
-          "file": "CustomerSNRuleTreeView.sql"
+          "name": "CustomerSNRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerSNRuleSaveData",
-          "file": "CustomerSNRuleSaveData.sql"
+          "name": "CustomerSNRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerSNRuleDeleteData",
-          "file": "CustomerSNRuleDeleteData.sql"
+          "name": "CustomerSNRuleDeleteData"
         }
       ],
       "pulled": {}
@@ -122,23 +111,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerOrderMainView",
-          "file": "CustomerOrderMainView.sql"
+          "name": "CustomerOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerOrderTreeView",
-          "file": "CustomerOrderTreeView.sql"
+          "name": "CustomerOrderTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerOrderSaveData",
-          "file": "CustomerOrderSaveData.sql"
+          "name": "CustomerOrderSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerOrderDeleteData",
-          "file": "CustomerOrderDeleteData.sql"
+          "name": "CustomerOrderDeleteData"
         }
       ],
       "pulled": {}

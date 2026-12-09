@@ -403,7 +403,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ShowAbnormal.sql",
                   "missing": false
                 }
               ]
@@ -414,7 +413,6 @@
       "valueLists": [
         {
           "name": "GetKanbanEfficiencyWorkcenterName_ViewList",
-          "file": "GetKanbanEfficiencyWorkcenterName_ViewList.sql",
           "missing": false
         }
       ]
@@ -1334,7 +1332,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_MaterialCheckTimeoutDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -1345,7 +1342,6 @@
       "valueLists": [
         {
           "name": "WorkcenterSMT_ViewList",
-          "file": "WorkcenterSMT_ViewList.sql",
           "missing": false
         }
       ]
@@ -2915,7 +2911,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_LotCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3013,7 +3008,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_LotCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3111,7 +3105,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_LotCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3209,7 +3202,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_LotCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -3307,7 +3299,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_LotCheckDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -3318,17 +3309,14 @@
       "valueLists": [
         {
           "name": "SMTMountSide_ViewList",
-          "file": "SMTMountSide_ViewList.sql",
           "missing": false
         },
         {
           "name": "SMTMachine_ViewList",
-          "file": "SMTMachine_ViewList.sql",
           "missing": false
         },
         {
           "name": "SMTProduct_ViewList",
-          "file": "SMTProduct_ViewList.sql",
           "missing": false
         }
       ]
@@ -4248,7 +4236,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CreateInspectionRecord.sql",
                   "missing": false
                 }
               ]
@@ -4259,22 +4246,18 @@
       "valueLists": [
         {
           "name": "ATFactoryName_ViewList",
-          "file": "ATFactoryName_ViewList.sql",
           "missing": false
         },
         {
           "name": "QMSInspectionType_ViewList",
-          "file": "QMSInspectionType_ViewList.sql",
           "missing": false
         },
         {
           "name": "JBWorkCenterId_ViewList",
-          "file": "JBWorkCenterId_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionName_ViewList",
-          "file": "InspectionName_ViewList.sql",
           "missing": false
         }
       ]
@@ -5714,7 +5697,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConfirmInspectionRecordCheck.sql",
                   "missing": false
                 },
                 {
@@ -5812,7 +5794,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConfirmInspectionRecordCheck.sql",
                   "missing": false
                 },
                 {
@@ -5910,7 +5891,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_InspectionRecordQuery.sql",
                   "missing": false
                 },
                 {
@@ -6008,7 +5988,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SubmitConfirmInspectionRecordDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -6106,7 +6085,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_InspectionChildQuery.sql",
                   "missing": false
                 }
               ]
@@ -6117,22 +6095,18 @@
       "valueLists": [
         {
           "name": "InspectionKey_ViewList",
-          "file": "InspectionKey_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionItem_ViewList",
-          "file": "InspectionItem_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionChild_ViewList",
-          "file": "InspectionChild_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionResult_ViewList",
-          "file": "InspectionResult_ViewList.sql",
           "missing": false
         }
       ]
@@ -7572,7 +7546,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_InspectionRecordQuery.sql",
                   "missing": false
                 },
                 {
@@ -7670,7 +7643,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConfirmInspectionRecordCheck.sql",
                   "missing": false
                 }
               ]
@@ -7681,17 +7653,14 @@
       "valueLists": [
         {
           "name": "InspectionKey_ViewList",
-          "file": "InspectionKey_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionItem_ViewList",
-          "file": "InspectionItem_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionChild_ViewList",
-          "file": "InspectionChild_ViewList.sql",
           "missing": false
         }
       ]
@@ -9131,7 +9100,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_InspectionSMTRecordQuery.sql",
                   "missing": false
                 },
                 {
@@ -9229,7 +9197,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTInspectionRecord.sql",
                   "missing": false
                 },
                 {
@@ -9327,7 +9294,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_InspectionSMTRecordItem.sql",
                   "missing": false
                 }
               ]
@@ -10512,7 +10478,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetWorkcenterDataDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -10610,7 +10575,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CreateCanShaTestDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -10621,12 +10585,10 @@
       "valueLists": [
         {
           "name": "JBWorkCenterId_ViewList",
-          "file": "JBWorkCenterId_ViewList.sql",
           "missing": false
         },
         {
           "name": "UserCodeByCanShaTest_ViewList",
-          "file": "UserCodeByCanShaTest_ViewList.sql",
           "missing": false
         }
       ]
@@ -12196,7 +12158,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetGetTestItemNameDataDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -12294,7 +12255,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SaveCanShaTestResultDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -12305,27 +12265,22 @@
       "valueLists": [
         {
           "name": "JBWorkCenterId_ViewList",
-          "file": "JBWorkCenterId_ViewList.sql",
           "missing": false
         },
         {
           "name": "getMOByCanShaTest_ViewList",
-          "file": "getMOByCanShaTest_ViewList.sql",
           "missing": false
         },
         {
           "name": "UserCodeByCanShaTest_ViewList",
-          "file": "UserCodeByCanShaTest_ViewList.sql",
           "missing": false
         },
         {
           "name": "CanShaTestResult_ViewList",
-          "file": "CanShaTestResult_ViewList.sql",
           "missing": false
         },
         {
           "name": "CanShaTestWork_ViewList",
-          "file": "CanShaTestWork_ViewList.sql",
           "missing": false
         }
       ]
@@ -12985,7 +12940,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTMaterialLackQuery.sql",
                   "missing": false
                 }
               ]
@@ -12996,7 +12950,6 @@
       "valueLists": [
         {
           "name": "WorkcenterSMT_ViewList",
-          "file": "WorkcenterSMT_ViewList.sql",
           "missing": false
         }
       ]
@@ -16126,7 +16079,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_OQACheckDefectDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -16224,7 +16176,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_OQACheckDefectDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -16235,37 +16186,30 @@
       "valueLists": [
         {
           "name": "WorkcenterNameDIP_ViewList",
-          "file": "WorkcenterNameDIP_ViewList.sql",
           "missing": false
         },
         {
           "name": "CheckObj_ViewList",
-          "file": "CheckObj_ViewList.sql",
           "missing": false
         },
         {
           "name": "CheckResult_ViewList",
-          "file": "CheckResult_ViewList.sql",
           "missing": false
         },
         {
           "name": "CheckDefectWorkShop_ViewList",
-          "file": "CheckDefectWorkShop_ViewList.sql",
           "missing": false
         },
         {
           "name": "CheckDefect_ViewList",
-          "file": "CheckDefect_ViewList.sql",
           "missing": false
         },
         {
           "name": "OQACheckDefectDefectType_ViewList",
-          "file": "OQACheckDefectDefectType_ViewList.sql",
           "missing": false
         },
         {
           "name": "PCNChange_ViewList",
-          "file": "PCNChange_ViewList.sql",
           "missing": false
         }
       ]
@@ -17315,7 +17259,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_FirstToConfirmSoNameScan.sql",
                   "missing": false
                 }
               ]
@@ -17326,7 +17269,6 @@
       "valueLists": [
         {
           "name": "CheckDefectWorkShop_ViewList",
-          "file": "CheckDefectWorkShop_ViewList.sql",
           "missing": false
         }
       ]
@@ -18506,7 +18448,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_DipOqaCarCheckScan.sql",
                   "missing": false
                 },
                 {
@@ -18604,7 +18545,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_DipOqaCarCheckScan.sql",
                   "missing": false
                 }
               ]
@@ -18615,7 +18555,6 @@
       "valueLists": [
         {
           "name": "OKNG_ViewList",
-          "file": "OKNG_ViewList.sql",
           "missing": false
         }
       ]
@@ -19535,7 +19474,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_GetLotSNDataDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -19633,7 +19571,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_CreateCreateFAI_InsDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -19644,7 +19581,6 @@
       "valueLists": [
         {
           "name": "JBWorkCenterId_ViewList",
-          "file": "JBWorkCenterId_ViewList.sql",
           "missing": false
         }
       ]
@@ -20564,7 +20500,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConfirmQC_FAI_InsCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -20662,7 +20597,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_ConfirmQC_FAI_InsCheckDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -20673,12 +20607,10 @@
       "valueLists": [
         {
           "name": "InspectionItemName_ViewList",
-          "file": "InspectionItemName_ViewList.sql",
           "missing": false
         },
         {
           "name": "InspectionResult_ViewList",
-          "file": "InspectionResult_ViewList.sql",
           "missing": false
         }
       ]
@@ -21598,7 +21530,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_AccessoriesCheckDoMethod.sql",
                   "missing": false
                 },
                 {
@@ -21696,7 +21627,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_AccessoriesCheckDoMethod.sql",
                   "missing": false
                 }
               ]
@@ -21707,12 +21637,10 @@
       "valueLists": [
         {
           "name": "SMTMachine_ViewList",
-          "file": "SMTMachine_ViewList.sql",
           "missing": false
         },
         {
           "name": "SMTProduct_ViewList",
-          "file": "SMTProduct_ViewList.sql",
           "missing": false
         }
       ]
@@ -24712,7 +24640,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTOnLineVerify.sql",
                   "missing": false
                 },
                 {
@@ -24810,7 +24737,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "PDA_SMTOnLineVerify.sql",
                   "missing": false
                 }
               ]
@@ -24821,7 +24747,6 @@
       "valueLists": [
         {
           "name": "SMTMountSide_ViewList",
-          "file": "SMTMountSide_ViewList.sql",
           "missing": false
         }
       ]

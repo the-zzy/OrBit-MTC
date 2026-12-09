@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BatchContrastMainView",
-          "file": "BatchContrastMainView.sql"
+          "name": "BatchContrastMainView"
         },
         {
           "role": "TreeView",
-          "name": "BatchContrastTreeView",
-          "file": "BatchContrastTreeView.sql"
+          "name": "BatchContrastTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BatchContrastItemMainView",
-          "file": "BatchContrastItemMainView.sql"
+          "name": "BatchContrastItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BatchContrastItemTreeView",
-          "file": "BatchContrastItemTreeView.sql"
+          "name": "BatchContrastItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BatchContrastItemSaveData",
-          "file": "BatchContrastItemSaveData.sql"
+          "name": "BatchContrastItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "BatchContrastItemDeleteData",
-          "file": "BatchContrastItemDeleteData.sql"
+          "name": "BatchContrastItemDeleteData"
         }
       ],
       "pulled": {}

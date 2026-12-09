@@ -151,23 +151,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AccessoryIssueMainView",
-          "file": "AccessoryIssueMainView.sql"
+          "name": "AccessoryIssueMainView"
         },
         {
           "role": "TreeView",
-          "name": "AccessoryIssueTreeView",
-          "file": "AccessoryIssueTreeView.sql"
+          "name": "AccessoryIssueTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AccessoryIssueSaveData",
-          "file": "AccessoryIssueSaveData.sql"
+          "name": "AccessoryIssueSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AccessoryIssueDeleteData",
-          "file": "AccessoryIssueDeleteData.sql"
+          "name": "AccessoryIssueDeleteData"
         }
       ],
       "pulled": {
@@ -491,12 +487,10 @@
       "valueLists": [
         {
           "name": "AccessoryCustomer_ViewList",
-          "file": "AccessoryCustomer_ViewList.sql",
           "missing": false
         },
         {
           "name": "SiteFUlIAO_ViewList",
-          "file": "SiteFUlIAO_ViewList.sql",
           "missing": false
         }
       ]
@@ -660,13 +654,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListMainView",
-          "file": "BrazilMatPickingListMainView.sql"
+          "name": "BrazilMatPickingListMainView"
         },
         {
           "role": "TreeView",
-          "name": "FuLiaoMatPickingListTreeView",
-          "file": "FuLiaoMatPickingListTreeView.sql"
+          "name": "FuLiaoMatPickingListTreeView"
         }
       ],
       "pulled": {
@@ -942,8 +934,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "SAPFuLiangTiJiaODoMethod.sql"
+                  "columns": []
                 },
                 {
                   "id": "SMM1000002PQ",
@@ -958,8 +949,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "SyncSapMaterialStockDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -1207,13 +1197,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListItemMainView",
-          "file": "BrazilMatPickingListItemMainView.sql"
+          "name": "BrazilMatPickingListItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatPickingListItemTreeView",
-          "file": "BrazilMatPickingListItemTreeView.sql"
+          "name": "BrazilMatPickingListItemTreeView"
         }
       ],
       "pulled": {
@@ -1749,13 +1737,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BrazilMatPickingListItemLotMainView",
-          "file": "BrazilMatPickingListItemLotMainView.sql"
+          "name": "BrazilMatPickingListItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "BrazilMatPickingListItemLotTreeView",
-          "file": "BrazilMatPickingListItemLotTreeView.sql"
+          "name": "BrazilMatPickingListItemLotTreeView"
         }
       ],
       "pulled": {
@@ -2010,8 +1996,7 @@
                   "mainViewParameter": "",
                   "accessCode": "",
                   "print": false,
-                  "columns": [],
-                  "file": "PickinglistitemlotCancelDoMethod.sql"
+                  "columns": []
                 }
               ]
             }
@@ -2139,13 +2124,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverPickingMainView",
-          "file": "OverPickingMainView.sql"
+          "name": "OverPickingMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverPickingTreeView",
-          "file": "OverPickingTreeView.sql"
+          "name": "OverPickingTreeView"
         }
       ],
       "pulled": {
@@ -2461,23 +2444,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AccessoryIssueItemMainView",
-          "file": "AccessoryIssueItemMainView.sql"
+          "name": "AccessoryIssueItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "AccessoryIssueItemTreeView",
-          "file": "AccessoryIssueItemTreeView.sql"
+          "name": "AccessoryIssueItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AccessoryIssueItemSaveData",
-          "file": "AccessoryIssueItemSaveData.sql"
+          "name": "AccessoryIssueItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AccessoryIssueItemDeleteData",
-          "file": "AccessoryIssueItemDeleteData.sql"
+          "name": "AccessoryIssueItemDeleteData"
         }
       ],
       "pulled": {
@@ -2748,23 +2727,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AccessoryIssueItemLotMainView",
-          "file": "AccessoryIssueItemLotMainView.sql"
+          "name": "AccessoryIssueItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "AccessoryIssueItemLotTreeView",
-          "file": "AccessoryIssueItemLotTreeView.sql"
+          "name": "AccessoryIssueItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AccessoryIssueItemLotSaveData",
-          "file": "AccessoryIssueItemLotSaveData.sql"
+          "name": "AccessoryIssueItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AccessoryIssueItemLotDeleteData",
-          "file": "AccessoryIssueItemLotDeleteData.sql"
+          "name": "AccessoryIssueItemLotDeleteData"
         }
       ],
       "pulled": {
@@ -3191,13 +3166,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WW_AccessoryDepositMainView",
-          "file": "WW_AccessoryDepositMainView.sql"
+          "name": "WW_AccessoryDepositMainView"
         },
         {
           "role": "TreeView",
-          "name": "WW_AccessoryDepositTreeView",
-          "file": "WW_AccessoryDepositTreeView.sql"
+          "name": "WW_AccessoryDepositTreeView"
         }
       ],
       "pulled": {

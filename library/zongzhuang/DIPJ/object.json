@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataImportProjectMainView",
-          "file": "DataImportProjectMainView.sql"
+          "name": "DataImportProjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataImportProjectTreeView",
-          "file": "DataImportProjectTreeView.sql"
+          "name": "DataImportProjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataImportProjectSaveData",
-          "file": "DataImportProjectSaveData.sql"
+          "name": "DataImportProjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataImportProjectDeleteData",
-          "file": "DataImportProjectDeleteData.sql"
+          "name": "DataImportProjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataImportProjectCheckMainView",
-          "file": "DataImportProjectCheckMainView.sql"
+          "name": "DataImportProjectCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataImportProjectCheckTreeView",
-          "file": "DataImportProjectCheckTreeView.sql"
+          "name": "DataImportProjectCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataImportProjectCheckSaveData",
-          "file": "DataImportProjectCheckSaveData.sql"
+          "name": "DataImportProjectCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataImportProjectCheckDeleteData",
-          "file": "DataImportProjectCheckDeleteData.sql"
+          "name": "DataImportProjectCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataImportProjectUserMainView",
-          "file": "DataImportProjectUserMainView.sql"
+          "name": "DataImportProjectUserMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataImportProjectUserTreeView",
-          "file": "DataImportProjectUserTreeView.sql"
+          "name": "DataImportProjectUserTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataImportProjectUserSaveData",
-          "file": "DataImportProjectUserSaveData.sql"
+          "name": "DataImportProjectUserSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataImportProjectUserDeleteData",
-          "file": "DataImportProjectUserDeleteData.sql"
+          "name": "DataImportProjectUserDeleteData"
         }
       ],
       "pulled": {}
@@ -127,8 +115,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "DataImportProjectExelogTreeView",
-          "file": "DataImportProjectExelogTreeView.sql"
+          "name": "DataImportProjectExelogTreeView"
         }
       ],
       "pulled": {}
@@ -147,23 +134,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DataImportProjectExtraParameterMainView",
-          "file": "DataImportProjectExtraParameterMainView.sql"
+          "name": "DataImportProjectExtraParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "DataImportProjectExtraParameterTreeView",
-          "file": "DataImportProjectExtraParameterTreeView.sql"
+          "name": "DataImportProjectExtraParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DataImportProjectExtraParameterSaveData",
-          "file": "DataImportProjectExtraParameterSaveData.sql"
+          "name": "DataImportProjectExtraParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DataImportProjectExtraParameterDeleteData",
-          "file": "DataImportProjectExtraParameterDeleteData.sql"
+          "name": "DataImportProjectExtraParameterDeleteData"
         }
       ],
       "pulled": {}

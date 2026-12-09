@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ShipmentInfoMainView",
-          "file": "ShipmentInfoMainView.sql"
+          "name": "ShipmentInfoMainView"
         },
         {
           "role": "TreeView",
-          "name": "ShipmentInfoTreeView",
-          "file": "ShipmentInfoTreeView.sql"
+          "name": "ShipmentInfoTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ShipmentInfoSaveData",
-          "file": "ShipmentInfoSaveData.sql"
+          "name": "ShipmentInfoSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ShipmentInfoDeleteData",
-          "file": "ShipmentInfoDeleteData.sql"
+          "name": "ShipmentInfoDeleteData"
         }
       ],
       "pulled": {}

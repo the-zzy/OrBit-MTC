@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ReplaceSNLogMainView",
-          "file": "ReplaceSNLogMainView.sql"
+          "name": "ReplaceSNLogMainView"
         },
         {
           "role": "TreeView",
-          "name": "ReplaceSNLogTreeView",
-          "file": "ReplaceSNLogTreeView.sql"
+          "name": "ReplaceSNLogTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ReplaceSNLogSaveData",
-          "file": "ReplaceSNLogSaveData.sql"
+          "name": "ReplaceSNLogSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ReplaceSNLogDeleteData",
-          "file": "ReplaceSNLogDeleteData.sql"
+          "name": "ReplaceSNLogDeleteData"
         }
       ],
       "pulled": {}

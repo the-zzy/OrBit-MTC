@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCOverdueReportMainView",
-          "file": "IQCOverdueReportMainView.sql"
+          "name": "IQCOverdueReportMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCOverdueReportTreeView",
-          "file": "IQCOverdueReportTreeView.sql"
+          "name": "IQCOverdueReportTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCOverdueReportSaveData",
-          "file": "IQCOverdueReportSaveData.sql"
+          "name": "IQCOverdueReportSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "IQCOverdueReportDeleteData",
-          "file": "IQCOverdueReportDeleteData.sql"
+          "name": "IQCOverdueReportDeleteData"
         }
       ],
       "pulled": {}

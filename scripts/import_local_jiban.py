@@ -15,7 +15,7 @@ def main() -> int:
     report_path = ROOT / "tasks/workbench/dev/local-jiban-import/report.json"
     if sys.argv[1:] == ["--retry-local-format"]:
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        retry = {"library/jiban/CUST/CustomerSaveData.sql", "library/jiban/MESO/MESTxnObjectScriptDoMethod.sql"}
+        retry = {"library/jiban/_procedures/CustomerSaveData.sql", "library/jiban/_procedures/MESTxnObjectScriptDoMethod.sql"}
         for item in report["failed"][:]:
             if item["path"] not in retry:
                 continue

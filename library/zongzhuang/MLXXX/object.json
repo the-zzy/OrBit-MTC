@@ -22,8 +22,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ManufactureLossTreeView",
-          "file": "ManufactureLossTreeView.sql"
+          "name": "ManufactureLossTreeView"
         }
       ],
       "pulled": {}
@@ -42,8 +41,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ManufactureLossItemTreeView",
-          "file": "ManufactureLossItemTreeView.sql"
+          "name": "ManufactureLossItemTreeView"
         }
       ],
       "pulled": {}

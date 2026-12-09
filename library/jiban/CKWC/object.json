@@ -4062,7 +4062,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4220,7 +4219,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4388,7 +4386,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -4546,7 +4543,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_GetKdOrderItemList.sql",
                   "missing": false
                 },
                 {
@@ -4704,7 +4700,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_GetKdOrderItemList.sql",
                   "missing": false
                 },
                 {
@@ -4862,7 +4857,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_GetKdOrderItemList.sql",
                   "missing": false
                 },
                 {
@@ -5029,7 +5023,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -5197,7 +5190,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -5355,7 +5347,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -5513,7 +5504,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -5681,7 +5671,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 }
               ]
@@ -5692,7 +5681,6 @@
       "valueLists": [
         {
           "name": "BRAZ_OrderName_ViewList",
-          "file": "BRAZ_OrderName_ViewList.sql",
           "missing": false
         }
       ]

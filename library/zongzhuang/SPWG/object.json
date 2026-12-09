@@ -22,8 +22,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ShipmentWarningTreeView",
-          "file": "ShipmentWarningTreeView.sql"
+          "name": "ShipmentWarningTreeView"
         }
       ],
       "pulled": {}

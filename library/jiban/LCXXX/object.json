@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LightControlMainView",
-          "file": "LightControlMainView.sql"
+          "name": "LightControlMainView"
         },
         {
           "role": "TreeView",
-          "name": "LightControlTreeView",
-          "file": "LightControlTreeView.sql"
+          "name": "LightControlTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LightControlSaveData",
-          "file": "LightControlSaveData.sql"
+          "name": "LightControlSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LightControlDeleteData",
-          "file": "LightControlDeleteData.sql"
+          "name": "LightControlDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "LightControlItemMainView",
-          "file": "LightControlItemMainView.sql"
+          "name": "LightControlItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "LightControlItemTreeView",
-          "file": "LightControlItemTreeView.sql"
+          "name": "LightControlItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "LightControlItemSaveData",
-          "file": "LightControlItemSaveData.sql"
+          "name": "LightControlItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "LightControlItemDeleteData",
-          "file": "LightControlItemDeleteData.sql"
+          "name": "LightControlItemDeleteData"
         }
       ],
       "pulled": {}

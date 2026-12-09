@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingOrderMainView",
-          "file": "IncomingOrderMainView.sql"
+          "name": "IncomingOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingOrderTreeView",
-          "file": "IncomingOrderTreeView.sql"
+          "name": "IncomingOrderTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IQCCheckinLotMainView",
-          "file": "IQCCheckinLotMainView.sql"
+          "name": "IQCCheckinLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IQCCheckinLotTreeView",
-          "file": "IQCCheckinLotTreeView.sql"
+          "name": "IQCCheckinLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "IQCCheckinLotSaveData",
-          "file": "IQCCheckinLotSaveData.sql"
+          "name": "IQCCheckinLotSaveData"
         }
       ],
       "pulled": {}
@@ -77,13 +72,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingOrderItemMainView",
-          "file": "IncomingOrderItemMainView.sql"
+          "name": "IncomingOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingOrderItemTreeView",
-          "file": "IncomingOrderItemTreeView.sql"
+          "name": "IncomingOrderItemTreeView"
         }
       ],
       "pulled": {}
@@ -102,13 +95,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "IncomingOrderItemLotMainView",
-          "file": "IncomingOrderItemLotMainView.sql"
+          "name": "IncomingOrderItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "IncomingOrderItemLotTreeView",
-          "file": "IncomingOrderItemLotTreeView.sql"
+          "name": "IncomingOrderItemLotTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeMergeMainView",
-          "file": "StocktakeMergeMainView.sql"
+          "name": "StocktakeMergeMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeMergeTreeView",
-          "file": "StocktakeMergeTreeView.sql"
+          "name": "StocktakeMergeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeMergeSaveData",
-          "file": "StocktakeMergeSaveData.sql"
+          "name": "StocktakeMergeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeMergeDeleteData",
-          "file": "StocktakeMergeDeleteData.sql"
+          "name": "StocktakeMergeDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "StocktakeMergeItemMainView",
-          "file": "StocktakeMergeItemMainView.sql"
+          "name": "StocktakeMergeItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "StocktakeMergeItemTreeView",
-          "file": "StocktakeMergeItemTreeView.sql"
+          "name": "StocktakeMergeItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "StocktakeMergeItemSaveData",
-          "file": "StocktakeMergeItemSaveData.sql"
+          "name": "StocktakeMergeItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "StocktakeMergeItemDeleteData",
-          "file": "StocktakeMergeItemDeleteData.sql"
+          "name": "StocktakeMergeItemDeleteData"
         }
       ],
       "pulled": {}

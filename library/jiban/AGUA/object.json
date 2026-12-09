@@ -21,8 +21,8 @@
       },
       "procedures": [],
       "pulled": {
-        "style": "2026-12-03T16:30:47+08:00",
-        "valueList": "2026-12-03T16:30:47+08:00"
+        "style": "2026-12-09T08:37:28+08:00",
+        "valueList": "2026-12-09T08:37:28+08:00"
       },
       "style": {
         "tree": {
@@ -2409,7 +2409,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "",
                   "missing": false
                 },
                 {
@@ -2567,7 +2566,6 @@
                       "text": ""
                     }
                   ],
-                  "file": "Txn_ScanOperatorStirScanOperator.sql",
                   "missing": false
                 }
               ]
@@ -2578,7 +2576,6 @@
       "valueLists": [
         {
           "name": "SMTWorkcenter_ViewList",
-          "file": "SMTWorkcenter_ViewList.sql",
           "missing": false
         }
       ]
@@ -3452,7 +3449,7 @@
     ]
   },
   "pulled": {
-    "txn": "2026-12-03T16:30:47+08:00"
+    "txn": "2026-12-09T08:37:28+08:00"
   },
   "channel": "PC"
 }

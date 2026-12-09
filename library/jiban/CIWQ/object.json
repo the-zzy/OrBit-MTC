@@ -203,8 +203,7 @@
                       "name": "LotWIPQty",
                       "text": "批号在制数量"
                     }
-                  ],
-                  "file": "CommodityInspectionWIPQueryDoMethod.sql"
+                  ]
                 }
               ]
             }
@@ -214,7 +213,6 @@
       "valueLists": [
         {
           "name": "CommodityInspectionWIPQuery_ViewListPK",
-          "file": "CommodityInspectionWIPQuery_ViewListPK.sql",
           "missing": false
         }
       ]

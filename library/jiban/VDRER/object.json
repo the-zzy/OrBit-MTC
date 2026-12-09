@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "VendordeliveryresitemMainView",
-          "file": "VendordeliveryresitemMainView.sql"
+          "name": "VendordeliveryresitemMainView"
         },
         {
           "role": "TreeView",
-          "name": "VendordeliveryresitemRatioTreeView",
-          "file": "VendordeliveryresitemRatioTreeView.sql"
+          "name": "VendordeliveryresitemRatioTreeView"
         }
       ],
       "pulled": {}

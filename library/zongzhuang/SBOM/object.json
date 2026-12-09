@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDBOMMainView",
-          "file": "SKDBOMMainView.sql"
+          "name": "SKDBOMMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDBOMTreeView",
-          "file": "SKDBOMTreeView.sql"
+          "name": "SKDBOMTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDBOMSaveData",
-          "file": "SKDBOMSaveData.sql"
+          "name": "SKDBOMSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDBOMDeleteData",
-          "file": "SKDBOMDeleteData.sql"
+          "name": "SKDBOMDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ChecklistTypeMainView",
-          "file": "ChecklistTypeMainView.sql"
+          "name": "ChecklistTypeMainView"
         },
         {
           "role": "TreeView",
-          "name": "ChecklistTypeTreeView",
-          "file": "ChecklistTypeTreeView.sql"
+          "name": "ChecklistTypeTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ChecklistTypeSaveData",
-          "file": "ChecklistTypeSaveData.sql"
+          "name": "ChecklistTypeSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ChecklistTypeDeleteData",
-          "file": "ChecklistTypeDeleteData.sql"
+          "name": "ChecklistTypeDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDBOMItemMainView",
-          "file": "SKDBOMItemMainView.sql"
+          "name": "SKDBOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDBOMItemTreeView",
-          "file": "SKDBOMItemTreeView.sql"
+          "name": "SKDBOMItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "SKDBOMItemSaveData",
-          "file": "SKDBOMItemSaveData.sql"
+          "name": "SKDBOMItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "SKDBOMItemDeleteData",
-          "file": "SKDBOMItemDeleteData.sql"
+          "name": "SKDBOMItemDeleteData"
         }
       ],
       "pulled": {}
@@ -127,13 +115,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "SKDBOMItemMainView",
-          "file": "SKDBOMItemMainView.sql"
+          "name": "SKDBOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "SKDBOMItemComparisonTreeView",
-          "file": "SKDBOMItemComparisonTreeView.sql"
+          "name": "SKDBOMItemComparisonTreeView"
         }
       ],
       "pulled": {}

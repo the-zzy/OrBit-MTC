@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueInspectionReportMainView",
-          "file": "OverdueInspectionReportMainView.sql"
+          "name": "OverdueInspectionReportMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueInspectionReportTreeView",
-          "file": "OverdueInspectionReportTreeView.sql"
+          "name": "OverdueInspectionReportTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverdueInspectionReportSaveData",
-          "file": "OverdueInspectionReportSaveData.sql"
+          "name": "OverdueInspectionReportSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OverdueInspectionReportDeleteData",
-          "file": "OverdueInspectionReportDeleteData.sql"
+          "name": "OverdueInspectionReportDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueInspectionReportItemMainView",
-          "file": "OverdueInspectionReportItemMainView.sql"
+          "name": "OverdueInspectionReportItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueInspectionReportItemTreeView",
-          "file": "OverdueInspectionReportItemTreeView.sql"
+          "name": "OverdueInspectionReportItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "OverdueInspectionReportItemSaveData",
-          "file": "OverdueInspectionReportItemSaveData.sql"
+          "name": "OverdueInspectionReportItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "OverdueInspectionReportItemDeleteData",
-          "file": "OverdueInspectionReportItemDeleteData.sql"
+          "name": "OverdueInspectionReportItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,13 +84,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "OverdueInspectionReportItemLotMainView",
-          "file": "OverdueInspectionReportItemLotMainView.sql"
+          "name": "OverdueInspectionReportItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "OverdueInspectionReportItemLotTreeView",
-          "file": "OverdueInspectionReportItemLotTreeView.sql"
+          "name": "OverdueInspectionReportItemLotTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentMainView",
-          "file": "EquipmentMainView.sql"
+          "name": "EquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentTreeView",
-          "file": "EquipmentTreeView.sql"
+          "name": "EquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentSaveData",
-          "file": "EquipmentSaveData.sql"
+          "name": "EquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentDeleteData",
-          "file": "EquipmentDeleteData.sql"
+          "name": "EquipmentDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EQtechnologyFilesMainView",
-          "file": "EQtechnologyFilesMainView.sql"
+          "name": "EQtechnologyFilesMainView"
         },
         {
           "role": "TreeView",
-          "name": "EQtechnologyFilesTreeView",
-          "file": "EQtechnologyFilesTreeView.sql"
+          "name": "EQtechnologyFilesTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EQtechnologyFilesSaveData",
-          "file": "EQtechnologyFilesSaveData.sql"
+          "name": "EQtechnologyFilesSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EQtechnologyFilesDeleteData",
-          "file": "EQtechnologyFilesDeleteData.sql"
+          "name": "EQtechnologyFilesDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentMaintenanceCFGMainView",
-          "file": "EquipmentMaintenanceCFGMainView.sql"
+          "name": "EquipmentMaintenanceCFGMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentMaintenanceCFGTreeView",
-          "file": "EquipmentMaintenanceCFGTreeView.sql"
+          "name": "EquipmentMaintenanceCFGTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentMaintenanceCFGSaveData",
-          "file": "EquipmentMaintenanceCFGSaveData.sql"
+          "name": "EquipmentMaintenanceCFGSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentMaintenanceCFGDeleteData",
-          "file": "EquipmentMaintenanceCFGDeleteData.sql"
+          "name": "EquipmentMaintenanceCFGDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentCheckItemMainView",
-          "file": "EquipmentCheckItemMainView.sql"
+          "name": "EquipmentCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentCheckItemTreeView",
-          "file": "EquipmentCheckItemTreeView.sql"
+          "name": "EquipmentCheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentCheckItemSaveData",
-          "file": "EquipmentCheckItemSaveData.sql"
+          "name": "EquipmentCheckItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentCheckItemDeleteData",
-          "file": "EquipmentCheckItemDeleteData.sql"
+          "name": "EquipmentCheckItemDeleteData"
         }
       ],
       "pulled": {}
@@ -162,13 +146,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentRepairOrderMainView",
-          "file": "EquipmentRepairOrderMainView.sql"
+          "name": "EquipmentRepairOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentRepairOrderTreeView",
-          "file": "EquipmentRepairOrderTreeView.sql"
+          "name": "EquipmentRepairOrderTreeView"
         }
       ],
       "pulled": {}
@@ -187,13 +169,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "PanDianHistoryMainView",
-          "file": "PanDianHistoryMainView.sql"
+          "name": "PanDianHistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "PanDianHistoryTreeView",
-          "file": "PanDianHistoryTreeView.sql"
+          "name": "PanDianHistoryTreeView"
         }
       ],
       "pulled": {}
@@ -212,13 +192,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DianJianHistoryMainView",
-          "file": "DianJianHistoryMainView.sql"
+          "name": "DianJianHistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "DianJianHistoryTreeView",
-          "file": "DianJianHistoryTreeView.sql"
+          "name": "DianJianHistoryTreeView"
         }
       ],
       "pulled": {}
@@ -237,13 +215,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BaoYangHistoryMainView",
-          "file": "BaoYangHistoryMainView.sql"
+          "name": "BaoYangHistoryMainView"
         },
         {
           "role": "TreeView",
-          "name": "BaoYangHistoryTreeView",
-          "file": "BaoYangHistoryTreeView.sql"
+          "name": "BaoYangHistoryTreeView"
         }
       ],
       "pulled": {}

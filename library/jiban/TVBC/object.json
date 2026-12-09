@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVBonusCheckMainView",
-          "file": "TVBonusCheckMainView.sql"
+          "name": "TVBonusCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVBonusCheckTreeView",
-          "file": "TVBonusCheckTreeView.sql"
+          "name": "TVBonusCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVBonusCheckSaveData",
-          "file": "TVBonusCheckSaveData.sql"
+          "name": "TVBonusCheckSaveData"
         }
       ],
       "pulled": {}
@@ -52,18 +49,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TVbonusCheckItemMainView",
-          "file": "TVbonusCheckItemMainView.sql"
+          "name": "TVbonusCheckItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TVbonusCheckItemTreeView",
-          "file": "TVbonusCheckItemTreeView.sql"
+          "name": "TVbonusCheckItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "TVbonusCheckItemSaveData",
-          "file": "TVbonusCheckItemSaveData.sql"
+          "name": "TVbonusCheckItemSaveData"
         }
       ],
       "pulled": {}

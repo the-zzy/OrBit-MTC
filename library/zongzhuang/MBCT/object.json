@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindCoefficientMainView",
-          "file": "MaterialBindCoefficientMainView.sql"
+          "name": "MaterialBindCoefficientMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindCoefficientTreeView",
-          "file": "MaterialBindCoefficientTreeView.sql"
+          "name": "MaterialBindCoefficientTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindCoefficientSaveData",
-          "file": "MaterialBindCoefficientSaveData.sql"
+          "name": "MaterialBindCoefficientSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindCoefficientDeleteData",
-          "file": "MaterialBindCoefficientDeleteData.sql"
+          "name": "MaterialBindCoefficientDeleteData"
         }
       ],
       "pulled": {}

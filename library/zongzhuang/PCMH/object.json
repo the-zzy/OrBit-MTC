@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_HourMainView",
-          "file": "Man_HourMainView.sql"
+          "name": "Man_HourMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_HourTreeView",
-          "file": "Man_HourTreeView.sql"
+          "name": "Man_HourTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Man_HourSaveData",
-          "file": "Man_HourSaveData.sql"
+          "name": "Man_HourSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Man_HourDeleteData",
-          "file": "Man_HourDeleteData.sql"
+          "name": "Man_HourDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_Hour_SubsidiaryMainView",
-          "file": "Man_Hour_SubsidiaryMainView.sql"
+          "name": "Man_Hour_SubsidiaryMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_Hour_SubsidiaryTreeView",
-          "file": "Man_Hour_SubsidiaryTreeView.sql"
+          "name": "Man_Hour_SubsidiaryTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Man_Hour_SubsidiarySaveData",
-          "file": "Man_Hour_SubsidiarySaveData.sql"
+          "name": "Man_Hour_SubsidiarySaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Man_Hour_SubsidiaryDeleteData",
-          "file": "Man_Hour_SubsidiaryDeleteData.sql"
+          "name": "Man_Hour_SubsidiaryDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Man_Hour_CoefficientMainView",
-          "file": "Man_Hour_CoefficientMainView.sql"
+          "name": "Man_Hour_CoefficientMainView"
         },
         {
           "role": "TreeView",
-          "name": "Man_Hour_CoefficientTreeView",
-          "file": "Man_Hour_CoefficientTreeView.sql"
+          "name": "Man_Hour_CoefficientTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Man_Hour_CoefficientSaveData",
-          "file": "Man_Hour_CoefficientSaveData.sql"
+          "name": "Man_Hour_CoefficientSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Man_Hour_CoefficientDeleteData",
-          "file": "Man_Hour_CoefficientDeleteData.sql"
+          "name": "Man_Hour_CoefficientDeleteData"
         }
       ],
       "pulled": {}

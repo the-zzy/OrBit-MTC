@@ -190,8 +190,7 @@
                       "name": "PlaceNum",
                       "text": "位号"
                     }
-                  ],
-                  "file": "CommodityInspectionQueryDoMethod.sql"
+                  ]
                 }
               ]
             }
@@ -201,7 +200,6 @@
       "valueLists": [
         {
           "name": "EMRC_ViewList",
-          "file": "EMRC_ViewList.sql",
           "missing": false
         }
       ]

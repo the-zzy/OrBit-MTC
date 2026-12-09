@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAdjustmentMainView",
-          "file": "ProductAdjustmentMainView.sql"
+          "name": "ProductAdjustmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAdjustmentTreeView",
-          "file": "ProductAdjustmentTreeView.sql"
+          "name": "ProductAdjustmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAdjustmentSaveData",
-          "file": "ProductAdjustmentSaveData.sql"
+          "name": "ProductAdjustmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAdjustmentDeleteData",
-          "file": "ProductAdjustmentDeleteData.sql"
+          "name": "ProductAdjustmentDeleteData"
         }
       ],
       "pulled": {}
@@ -57,13 +53,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAdjustmentSAPMessageMainView",
-          "file": "ProductAdjustmentSAPMessageMainView.sql"
+          "name": "ProductAdjustmentSAPMessageMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAdjustmentSAPMessageTreeView",
-          "file": "ProductAdjustmentSAPMessageTreeView.sql"
+          "name": "ProductAdjustmentSAPMessageTreeView"
         }
       ],
       "pulled": {}
@@ -82,23 +76,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAdjustmentItemMainView",
-          "file": "ProductAdjustmentItemMainView.sql"
+          "name": "ProductAdjustmentItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAdjustmentItemTreeView",
-          "file": "ProductAdjustmentItemTreeView.sql"
+          "name": "ProductAdjustmentItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAdjustmentItemSaveData",
-          "file": "ProductAdjustmentItemSaveData.sql"
+          "name": "ProductAdjustmentItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAdjustmentItemDeleteData",
-          "file": "ProductAdjustmentItemDeleteData.sql"
+          "name": "ProductAdjustmentItemDeleteData"
         }
       ],
       "pulled": {}
@@ -117,23 +107,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductAdjustmentItemLotMainView",
-          "file": "ProductAdjustmentItemLotMainView.sql"
+          "name": "ProductAdjustmentItemLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductAdjustmentItemLotTreeView",
-          "file": "ProductAdjustmentItemLotTreeView.sql"
+          "name": "ProductAdjustmentItemLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductAdjustmentItemLotSaveData",
-          "file": "ProductAdjustmentItemLotSaveData.sql"
+          "name": "ProductAdjustmentItemLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductAdjustmentItemLotDeleteData",
-          "file": "ProductAdjustmentItemLotDeleteData.sql"
+          "name": "ProductAdjustmentItemLotDeleteData"
         }
       ],
       "pulled": {}

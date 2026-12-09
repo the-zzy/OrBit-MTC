@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TMSSchedulingOrderMainView",
-          "file": "TMSSchedulingOrderMainView.sql"
+          "name": "TMSSchedulingOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "TMSSchedulingOrderTreeView",
-          "file": "TMSSchedulingOrderTreeView.sql"
+          "name": "TMSSchedulingOrderTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "TMSSchedulingOrderItemMainView",
-          "file": "TMSSchedulingOrderItemMainView.sql"
+          "name": "TMSSchedulingOrderItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "TMSSchedulingOrderItemTreeView",
-          "file": "TMSSchedulingOrderItemTreeView.sql"
+          "name": "TMSSchedulingOrderItemTreeView"
         }
       ],
       "pulled": {}

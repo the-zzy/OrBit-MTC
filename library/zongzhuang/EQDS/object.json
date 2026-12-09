@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "EquipmentDisposalMainView",
-          "file": "EquipmentDisposalMainView.sql"
+          "name": "EquipmentDisposalMainView"
         },
         {
           "role": "TreeView",
-          "name": "EquipmentDisposalTreeView",
-          "file": "EquipmentDisposalTreeView.sql"
+          "name": "EquipmentDisposalTreeView"
         },
         {
           "role": "SaveData",
-          "name": "EquipmentDisposalSaveData",
-          "file": "EquipmentDisposalSaveData.sql"
+          "name": "EquipmentDisposalSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "EquipmentDisposalDeleteData",
-          "file": "EquipmentDisposalDeleteData.sql"
+          "name": "EquipmentDisposalDeleteData"
         }
       ],
       "pulled": {}

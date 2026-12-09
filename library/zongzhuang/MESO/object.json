@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESTxnObjectMainView",
-          "file": "MESTxnObjectMainView.sql"
+          "name": "MESTxnObjectMainView"
         },
         {
           "role": "TreeView",
-          "name": "MESTxnObjectTreeView",
-          "file": "MESTxnObjectTreeView.sql"
+          "name": "MESTxnObjectTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MESTxnObjectSaveData",
-          "file": "MESTxnObjectSaveData.sql"
+          "name": "MESTxnObjectSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MESTxnObjectDeleteData",
-          "file": "MESTxnObjectDeleteData.sql"
+          "name": "MESTxnObjectDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESTxnObjectMethodMainView",
-          "file": "MESTxnObjectMethodMainView.sql"
+          "name": "MESTxnObjectMethodMainView"
         },
         {
           "role": "TreeView",
-          "name": "MESTxnObjectMethodTreeView",
-          "file": "MESTxnObjectMethodTreeView.sql"
+          "name": "MESTxnObjectMethodTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MESTxnObjectMethodSaveData",
-          "file": "MESTxnObjectMethodSaveData.sql"
+          "name": "MESTxnObjectMethodSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MESTxnObjectMethodDeleteData",
-          "file": "MESTxnObjectMethodDeleteData.sql"
+          "name": "MESTxnObjectMethodDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESTxnObjectParameterMainView",
-          "file": "MESTxnObjectParameterMainView.sql"
+          "name": "MESTxnObjectParameterMainView"
         },
         {
           "role": "TreeView",
-          "name": "MESTxnObjectParameterTreeView",
-          "file": "MESTxnObjectParameterTreeView.sql"
+          "name": "MESTxnObjectParameterTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MESTxnObjectParameterSaveData",
-          "file": "MESTxnObjectParameterSaveData.sql"
+          "name": "MESTxnObjectParameterSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MESTxnObjectParameterDeleteData",
-          "file": "MESTxnObjectParameterDeleteData.sql"
+          "name": "MESTxnObjectParameterDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MESTxnObjectSpecificationMainView",
-          "file": "MESTxnObjectSpecificationMainView.sql"
+          "name": "MESTxnObjectSpecificationMainView"
         },
         {
           "role": "TreeView",
-          "name": "MESTxnObjectSpecificationTreeView",
-          "file": "MESTxnObjectSpecificationTreeView.sql"
+          "name": "MESTxnObjectSpecificationTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MESTxnObjectSpecificationSaveData",
-          "file": "MESTxnObjectSpecificationSaveData.sql"
+          "name": "MESTxnObjectSpecificationSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MESTxnObjectSpecificationDeleteData",
-          "file": "MESTxnObjectSpecificationDeleteData.sql"
+          "name": "MESTxnObjectSpecificationDeleteData"
         }
       ],
       "pulled": {}

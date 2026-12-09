@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POMainView",
-          "file": "POMainView.sql"
+          "name": "POMainView"
         },
         {
           "role": "TreeView",
-          "name": "POTreeView",
-          "file": "POTreeView.sql"
+          "name": "POTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "POItemTreeView",
-          "file": "POItemTreeView.sql"
+          "name": "POItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "POItemSaveData",
-          "file": "POItemSaveData.sql"
+          "name": "POItemSaveData"
         }
       ],
       "pulled": {}
@@ -77,23 +72,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POPickListMainView",
-          "file": "POPickListMainView.sql"
+          "name": "POPickListMainView"
         },
         {
           "role": "TreeView",
-          "name": "POPickListTreeView",
-          "file": "POPickListTreeView.sql"
+          "name": "POPickListTreeView"
         },
         {
           "role": "SaveData",
-          "name": "POPickListSaveData",
-          "file": "POPickListSaveData.sql"
+          "name": "POPickListSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "POPickListDeleteData",
-          "file": "POPickListDeleteData.sql"
+          "name": "POPickListDeleteData"
         }
       ],
       "pulled": {}
@@ -112,13 +103,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "POItemMainView",
-          "file": "POItemMainView.sql"
+          "name": "POItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "PO_DeliveryListTreeView",
-          "file": "PO_DeliveryListTreeView.sql"
+          "name": "PO_DeliveryListTreeView"
         }
       ],
       "pulled": {}
@@ -137,23 +126,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "User_VendorMainView",
-          "file": "User_VendorMainView.sql"
+          "name": "User_VendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "User_VendorTreeView",
-          "file": "User_VendorTreeView.sql"
+          "name": "User_VendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "User_VendorSaveData",
-          "file": "User_VendorSaveData.sql"
+          "name": "User_VendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "User_VendorDeleteData",
-          "file": "User_VendorDeleteData.sql"
+          "name": "User_VendorDeleteData"
         }
       ],
       "pulled": {}
@@ -172,8 +157,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "ProductVendorTreeView",
-          "file": "ProductVendorTreeView.sql"
+          "name": "ProductVendorTreeView"
         }
       ],
       "pulled": {}

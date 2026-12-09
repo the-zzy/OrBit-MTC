@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCTrialProduceMaterialMainView",
-          "file": "DCTrialProduceMaterialMainView.sql"
+          "name": "DCTrialProduceMaterialMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCTrialProduceMaterialTreeView",
-          "file": "DCTrialProduceMaterialTreeView.sql"
+          "name": "DCTrialProduceMaterialTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DCTrialProduceMaterialSaveData",
-          "file": "DCTrialProduceMaterialSaveData.sql"
+          "name": "DCTrialProduceMaterialSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DCTrialProduceMaterialDeleteData",
-          "file": "DCTrialProduceMaterialDeleteData.sql"
+          "name": "DCTrialProduceMaterialDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DCTrialProduceMaterialItemMainView",
-          "file": "DCTrialProduceMaterialItemMainView.sql"
+          "name": "DCTrialProduceMaterialItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DCTrialProduceMaterialItemTreeView",
-          "file": "DCTrialProduceMaterialItemTreeView.sql"
+          "name": "DCTrialProduceMaterialItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DCTrialProduceMaterialItemSaveData",
-          "file": "DCTrialProduceMaterialItemSaveData.sql"
+          "name": "DCTrialProduceMaterialItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DCTrialProduceMaterialItemDeleteData",
-          "file": "DCTrialProduceMaterialItemDeleteData.sql"
+          "name": "DCTrialProduceMaterialItemDeleteData"
         }
       ],
       "pulled": {}

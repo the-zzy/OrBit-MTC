@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPredictInStorageMainView",
-          "file": "KDPredictInStorageMainView.sql"
+          "name": "KDPredictInStorageMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPredictInStorageTreeView",
-          "file": "KDPredictInStorageTreeView.sql"
+          "name": "KDPredictInStorageTreeView"
         }
       ],
       "pulled": {}
@@ -47,13 +45,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "KDPredictInStorageItemMainView",
-          "file": "KDPredictInStorageItemMainView.sql"
+          "name": "KDPredictInStorageItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "KDPredictInStorageItemTreeView",
-          "file": "KDPredictInStorageItemTreeView.sql"
+          "name": "KDPredictInStorageItemTreeView"
         }
       ],
       "pulled": {}
@@ -72,8 +68,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "KDPredictInStorageDetailTreeView",
-          "file": "KDPredictInStorageDetailTreeView.sql"
+          "name": "KDPredictInStorageDetailTreeView"
         }
       ],
       "pulled": {}

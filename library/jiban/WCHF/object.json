@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "WorkCenterHoursFileMainView",
-          "file": "WorkCenterHoursFileMainView.sql"
+          "name": "WorkCenterHoursFileMainView"
         },
         {
           "role": "TreeView",
-          "name": "WorkCenterHoursFileTreeView",
-          "file": "WorkCenterHoursFileTreeView.sql"
+          "name": "WorkCenterHoursFileTreeView"
         },
         {
           "role": "SaveData",
-          "name": "WorkCenterHoursFileSaveData",
-          "file": "WorkCenterHoursFileSaveData.sql"
+          "name": "WorkCenterHoursFileSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "WorkCenterHoursFileDeleteData",
-          "file": "WorkCenterHoursFileDeleteData.sql"
+          "name": "WorkCenterHoursFileDeleteData"
         }
       ],
       "pulled": {}
@@ -57,8 +53,7 @@
       "procedures": [
         {
           "role": "TreeView",
-          "name": "WorkCenterHoursFileItemTreeView",
-          "file": "WorkCenterHoursFileItemTreeView.sql"
+          "name": "WorkCenterHoursFileItemTreeView"
         }
       ],
       "pulled": {}

@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DashBoardLayoutMainView",
-          "file": "DashBoardLayoutMainView.sql"
+          "name": "DashBoardLayoutMainView"
         },
         {
           "role": "TreeView",
-          "name": "DashBoardLayoutTreeView",
-          "file": "DashBoardLayoutTreeView.sql"
+          "name": "DashBoardLayoutTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DashBoardLayoutSaveData",
-          "file": "DashBoardLayoutSaveData.sql"
+          "name": "DashBoardLayoutSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DashBoardLayoutDeleteData",
-          "file": "DashBoardLayoutDeleteData.sql"
+          "name": "DashBoardLayoutDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DashBoardLayoutItemMainView",
-          "file": "DashBoardLayoutItemMainView.sql"
+          "name": "DashBoardLayoutItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DashBoardLayoutItemTreeView",
-          "file": "DashBoardLayoutItemTreeView.sql"
+          "name": "DashBoardLayoutItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DashBoardLayoutItemSaveData",
-          "file": "DashBoardLayoutItemSaveData.sql"
+          "name": "DashBoardLayoutItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DashBoardLayoutItemDeleteData",
-          "file": "DashBoardLayoutItemDeleteData.sql"
+          "name": "DashBoardLayoutItemDeleteData"
         }
       ],
       "pulled": {}

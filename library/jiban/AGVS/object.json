@@ -103,23 +103,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AGVCallRouteMainView",
-          "file": "AGVCallRouteMainView.sql"
+          "name": "AGVCallRouteMainView"
         },
         {
           "role": "TreeView",
-          "name": "AGVCallRouteTreeView",
-          "file": "AGVCallRouteTreeView.sql"
+          "name": "AGVCallRouteTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AGVCallRouteSaveData",
-          "file": "AGVCallRouteSaveData.sql"
+          "name": "AGVCallRouteSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AGVCallRouteDeleteData",
-          "file": "AGVCallRouteDeleteData.sql"
+          "name": "AGVCallRouteDeleteData"
         }
       ],
       "pulled": {
@@ -307,17 +303,14 @@
       "valueLists": [
         {
           "name": "Site_ViewList",
-          "file": "Site_ViewList.sql",
           "missing": false
         },
         {
           "name": "CellHead_ViewList",
-          "file": "CellHead_ViewList.sql",
           "missing": false
         },
         {
           "name": "CellHead2_ViewList",
-          "file": "CellHead2_ViewList.sql",
           "missing": false
         }
       ]

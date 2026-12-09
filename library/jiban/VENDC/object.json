@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "CustomerVendorMainView",
-          "file": "CustomerVendorMainView.sql"
+          "name": "CustomerVendorMainView"
         },
         {
           "role": "TreeView",
-          "name": "CustomerVendorTreeView",
-          "file": "CustomerVendorTreeView.sql"
+          "name": "CustomerVendorTreeView"
         },
         {
           "role": "SaveData",
-          "name": "CustomerVendorSaveData",
-          "file": "CustomerVendorSaveData.sql"
+          "name": "CustomerVendorSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "CustomerVendorDeleteData",
-          "file": "CustomerVendorDeleteData.sql"
+          "name": "CustomerVendorDeleteData"
         }
       ],
       "pulled": {}

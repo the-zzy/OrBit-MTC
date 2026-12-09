@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "InterfaceSettingItemMainView",
-          "file": "InterfaceSettingItemMainView.sql"
+          "name": "InterfaceSettingItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "InterfaceSettingItemTreeView",
-          "file": "InterfaceSettingItemTreeView.sql"
+          "name": "InterfaceSettingItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "InterfaceSettingItemSaveData",
-          "file": "InterfaceSettingItemSaveData.sql"
+          "name": "InterfaceSettingItemSaveData"
         }
       ],
       "pulled": {}

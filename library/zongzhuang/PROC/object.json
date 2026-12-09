@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "ProductFGMainView",
-          "file": "ProductFGMainView.sql"
+          "name": "ProductFGMainView"
         },
         {
           "role": "TreeView",
-          "name": "ProductFGTreeView",
-          "file": "ProductFGTreeView.sql"
+          "name": "ProductFGTreeView"
         },
         {
           "role": "SaveData",
-          "name": "ProductFGSaveData",
-          "file": "ProductFGSaveData.sql"
+          "name": "ProductFGSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "ProductFGDeleteData",
-          "file": "ProductFGDeleteData.sql"
+          "name": "ProductFGDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_CollectSettingMainView",
-          "file": "Product_CollectSettingMainView.sql"
+          "name": "Product_CollectSettingMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_CollectSettingTreeView",
-          "file": "Product_CollectSettingTreeView.sql"
+          "name": "Product_CollectSettingTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_CollectSettingSaveData",
-          "file": "Product_CollectSettingSaveData.sql"
+          "name": "Product_CollectSettingSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Product_CollectSettingDeleteData",
-          "file": "Product_CollectSettingDeleteData.sql"
+          "name": "Product_CollectSettingDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_CollectSettingCheckMainView",
-          "file": "Product_CollectSettingCheckMainView.sql"
+          "name": "Product_CollectSettingCheckMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_CollectSettingCheckTreeView",
-          "file": "Product_CollectSettingCheckTreeView.sql"
+          "name": "Product_CollectSettingCheckTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_CollectSettingCheckSaveData",
-          "file": "Product_CollectSettingCheckSaveData.sql"
+          "name": "Product_CollectSettingCheckSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Product_CollectSettingCheckDeleteData",
-          "file": "Product_CollectSettingCheckDeleteData.sql"
+          "name": "Product_CollectSettingCheckDeleteData"
         }
       ],
       "pulled": {}
@@ -127,23 +115,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "Product_TestRuleMainView",
-          "file": "Product_TestRuleMainView.sql"
+          "name": "Product_TestRuleMainView"
         },
         {
           "role": "TreeView",
-          "name": "Product_TestRuleTreeView",
-          "file": "Product_TestRuleTreeView.sql"
+          "name": "Product_TestRuleTreeView"
         },
         {
           "role": "SaveData",
-          "name": "Product_TestRuleSaveData",
-          "file": "Product_TestRuleSaveData.sql"
+          "name": "Product_TestRuleSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "Product_TestRuleDeleteData",
-          "file": "Product_TestRuleDeleteData.sql"
+          "name": "Product_TestRuleDeleteData"
         }
       ],
       "pulled": {}
@@ -162,23 +146,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "AttachmentBindingProductMainView",
-          "file": "AttachmentBindingProductMainView.sql"
+          "name": "AttachmentBindingProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "AttachmentBindingProductTreeView",
-          "file": "AttachmentBindingProductTreeView.sql"
+          "name": "AttachmentBindingProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "AttachmentBindingProductSaveData",
-          "file": "AttachmentBindingProductSaveData.sql"
+          "name": "AttachmentBindingProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "AttachmentBindingProductDeleteData",
-          "file": "AttachmentBindingProductDeleteData.sql"
+          "name": "AttachmentBindingProductDeleteData"
         }
       ],
       "pulled": {}
@@ -197,23 +177,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MaterialBindingProductMainView",
-          "file": "MaterialBindingProductMainView.sql"
+          "name": "MaterialBindingProductMainView"
         },
         {
           "role": "TreeView",
-          "name": "MaterialBindingProductTreeView",
-          "file": "MaterialBindingProductTreeView.sql"
+          "name": "MaterialBindingProductTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MaterialBindingProductSaveData",
-          "file": "MaterialBindingProductSaveData.sql"
+          "name": "MaterialBindingProductSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "MaterialBindingProductDeleteData",
-          "file": "MaterialBindingProductDeleteData.sql"
+          "name": "MaterialBindingProductDeleteData"
         }
       ],
       "pulled": {}

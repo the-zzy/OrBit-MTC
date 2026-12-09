@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "REGEquipmentMainView",
-          "file": "REGEquipmentMainView.sql"
+          "name": "REGEquipmentMainView"
         },
         {
           "role": "TreeView",
-          "name": "REGEquipmentTreeView",
-          "file": "REGEquipmentTreeView.sql"
+          "name": "REGEquipmentTreeView"
         },
         {
           "role": "SaveData",
-          "name": "REGEquipmentSaveData",
-          "file": "REGEquipmentSaveData.sql"
+          "name": "REGEquipmentSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "REGEquipmentDeleteData",
-          "file": "REGEquipmentDeleteData.sql"
+          "name": "REGEquipmentDeleteData"
         }
       ],
       "pulled": {}

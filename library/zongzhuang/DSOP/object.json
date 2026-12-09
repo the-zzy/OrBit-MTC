@@ -22,23 +22,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPSOPTableMainView",
-          "file": "DIPSOPTableMainView.sql"
+          "name": "DIPSOPTableMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPSOPTableTreeView",
-          "file": "DIPSOPTableTreeView.sql"
+          "name": "DIPSOPTableTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPSOPTableSaveData",
-          "file": "DIPSOPTableSaveData.sql"
+          "name": "DIPSOPTableSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPSOPTableDeleteData",
-          "file": "DIPSOPTableDeleteData.sql"
+          "name": "DIPSOPTableDeleteData"
         }
       ],
       "pulled": {}
@@ -57,23 +53,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPSOPItemMainView",
-          "file": "DIPSOPItemMainView.sql"
+          "name": "DIPSOPItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPSOPItemTreeView",
-          "file": "DIPSOPItemTreeView.sql"
+          "name": "DIPSOPItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPSOPItemSaveData",
-          "file": "DIPSOPItemSaveData.sql"
+          "name": "DIPSOPItemSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPSOPItemDeleteData",
-          "file": "DIPSOPItemDeleteData.sql"
+          "name": "DIPSOPItemDeleteData"
         }
       ],
       "pulled": {}
@@ -92,23 +84,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "DIPSOPUrlMainView",
-          "file": "DIPSOPUrlMainView.sql"
+          "name": "DIPSOPUrlMainView"
         },
         {
           "role": "TreeView",
-          "name": "DIPSOPUrlTreeView",
-          "file": "DIPSOPUrlTreeView.sql"
+          "name": "DIPSOPUrlTreeView"
         },
         {
           "role": "SaveData",
-          "name": "DIPSOPUrlSaveData",
-          "file": "DIPSOPUrlSaveData.sql"
+          "name": "DIPSOPUrlSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "DIPSOPUrlDeleteData",
-          "file": "DIPSOPUrlDeleteData.sql"
+          "name": "DIPSOPUrlDeleteData"
         }
       ],
       "pulled": {}

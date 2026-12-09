@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FOSOrderMainView",
-          "file": "FOSOrderMainView.sql"
+          "name": "FOSOrderMainView"
         },
         {
           "role": "TreeView",
-          "name": "FOSOrderTreeView",
-          "file": "FOSOrderTreeView.sql"
+          "name": "FOSOrderTreeView"
         }
       ],
       "pulled": {}
@@ -47,23 +45,19 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "FOSOrderLotMainView",
-          "file": "FOSOrderLotMainView.sql"
+          "name": "FOSOrderLotMainView"
         },
         {
           "role": "TreeView",
-          "name": "FOSOrderLotTreeView",
-          "file": "FOSOrderLotTreeView.sql"
+          "name": "FOSOrderLotTreeView"
         },
         {
           "role": "SaveData",
-          "name": "FOSOrderLotSaveData",
-          "file": "FOSOrderLotSaveData.sql"
+          "name": "FOSOrderLotSaveData"
         },
         {
           "role": "DeleteView",
-          "name": "FOSOrderLotDeleteData",
-          "file": "FOSOrderLotDeleteData.sql"
+          "name": "FOSOrderLotDeleteData"
         }
       ],
       "pulled": {}

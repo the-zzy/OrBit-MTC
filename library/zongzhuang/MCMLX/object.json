@@ -22,18 +22,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "MachineModelMainView",
-          "file": "MachineModelMainView.sql"
+          "name": "MachineModelMainView"
         },
         {
           "role": "TreeView",
-          "name": "MachineModelTreeView",
-          "file": "MachineModelTreeView.sql"
+          "name": "MachineModelTreeView"
         },
         {
           "role": "SaveData",
-          "name": "MachineModelSaveData",
-          "file": "MachineModelSaveData.sql"
+          "name": "MachineModelSaveData"
         }
       ],
       "pulled": {}

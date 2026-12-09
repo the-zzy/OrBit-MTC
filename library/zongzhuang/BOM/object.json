@@ -22,13 +22,11 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BOMMainView",
-          "file": "BOMMainView.sql"
+          "name": "BOMMainView"
         },
         {
           "role": "TreeView",
-          "name": "BOMRootTreeView",
-          "file": "BOMRootTreeView.sql"
+          "name": "BOMRootTreeView"
         }
       ],
       "pulled": {}
@@ -47,18 +45,15 @@
       "procedures": [
         {
           "role": "MainView",
-          "name": "BOMItemMainView",
-          "file": "BOMItemMainView.sql"
+          "name": "BOMItemMainView"
         },
         {
           "role": "TreeView",
-          "name": "BOMItemTreeView",
-          "file": "BOMItemTreeView.sql"
+          "name": "BOMItemTreeView"
         },
         {
           "role": "SaveData",
-          "name": "BOMItemSaveData",
-          "file": "BOMItemSaveData.sql"
+          "name": "BOMItemSaveData"
         }
       ],
       "pulled": {}
