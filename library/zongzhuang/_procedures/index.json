@@ -5,9 +5,9 @@
       "file": "AssetHeadMainView.sql",
       "path": "library/zongzhuang/_procedures/AssetHeadMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "cdbf4043599851c8b81c2f0090d176d116dbcf8121dd53d09088a6f6b6e7dbf0",
-      "size": 1037,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "c696dff913fb7346e67d82be941f80ec27ede563d5be9b5cf36a7ffbb86894ff",
+      "size": 1012,
       "usedBy": [
         "ASTH"
       ],
@@ -19,16 +19,16 @@
       "versionEvent": "",
       "versionSha256": "07d6de2ac4614fac9b9c7e04eeb46b3ac8380d39f6f2fc1a4d4b03f4be7ae62e",
       "liveSha256": "c696dff913fb7346e67d82be941f80ec27ede563d5be9b5cf36a7ffbb86894ff",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "BorrowBillItemMainView": {
       "file": "BorrowBillItemMainView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillItemMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "98c280c16b74f8af547f35c5f3038a2495cfb174a436973ef364b62f867d3ef6",
-      "size": 1141,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "81a775c2882c594930ae7baf7e1bfe7cfb2fced16101f3ea09b02e496136c2a5",
+      "size": 1108,
       "usedBy": [
         "BBRW"
       ],
@@ -40,16 +40,16 @@
       "versionEvent": "",
       "versionSha256": "ee8f504da702d937f878178367368eee2b51c6ac93154792b80c5569dc36fbb0",
       "liveSha256": "81a775c2882c594930ae7baf7e1bfe7cfb2fced16101f3ea09b02e496136c2a5",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "BorrowBillItemTreeView": {
       "file": "BorrowBillItemTreeView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillItemTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "9230afd5cdeee670d21570b99415e92727c6b81bda60b0b80c2da5b53e754cd2",
-      "size": 2065,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "d52b09574d82945c19aa17834714381d03fed512222866a5c07f62853c7044a0",
+      "size": 2017,
       "usedBy": [
         "BBRW"
       ],
@@ -61,16 +61,16 @@
       "versionEvent": "",
       "versionSha256": "ef0cf836116c38ecb1d2bb699427e4eb986380c364fb53c9be5a77443b8de9ba",
       "liveSha256": "d52b09574d82945c19aa17834714381d03fed512222866a5c07f62853c7044a0",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "BorrowBillLotTreeView": {
       "file": "BorrowBillLotTreeView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillLotTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "e80427f9df82591fe4c88fa47f9139f9539a247cde0742093c6fc2dee5f794f5",
-      "size": 2654,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "1da18f152045f56c93debac0be86227f2c953d13722bb45d29d972bea2abc587",
+      "size": 2596,
       "usedBy": [
         "BBRW"
       ],
@@ -82,16 +82,16 @@
       "versionEvent": "",
       "versionSha256": "1da18f152045f56c93debac0be86227f2c953d13722bb45d29d972bea2abc587",
       "liveSha256": "1da18f152045f56c93debac0be86227f2c953d13722bb45d29d972bea2abc587",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "BorrowBillMainView": {
       "file": "BorrowBillMainView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "81bb5d10d2376ccbf0500f67717a40d9952a1744a723ddc738135236bf3db7b6",
-      "size": 1305,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "fa7b838ef7f8c5dfc0cf7456c0b25a219c0cd91c6683cafc17b97e2dacfbfec2",
+      "size": 1266,
       "usedBy": [
         "BBRW"
       ],
@@ -103,16 +103,16 @@
       "versionEvent": "",
       "versionSha256": "fa7b838ef7f8c5dfc0cf7456c0b25a219c0cd91c6683cafc17b97e2dacfbfec2",
       "liveSha256": "fa7b838ef7f8c5dfc0cf7456c0b25a219c0cd91c6683cafc17b97e2dacfbfec2",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "BorrowBillSubmitTreeView": {
       "file": "BorrowBillSubmitTreeView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillSubmitTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "bc88e5727a9eb3f0bff7a08cc0359b40a95cfb2173baee739eb6cc149c14132c",
-      "size": 2215,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "8fd08547476d96480e07197f9cbffb93e7f8e46f43ca628d49487135ea8b5381",
+      "size": 2159,
       "usedBy": [
         "BBRW"
       ],
@@ -124,16 +124,16 @@
       "versionEvent": "",
       "versionSha256": "8fd08547476d96480e07197f9cbffb93e7f8e46f43ca628d49487135ea8b5381",
       "liveSha256": "8fd08547476d96480e07197f9cbffb93e7f8e46f43ca628d49487135ea8b5381",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "BorrowBillTreeView": {
       "file": "BorrowBillTreeView.sql",
       "path": "library/zongzhuang/_procedures/BorrowBillTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "0038f8c19731317b179e52538350ae9ec9279e5a3e4295e6df3a5c07a87a8439",
-      "size": 5013,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "55965399c6a1d2a809577c6fee1f1f991efb41f057d73bcd2ccd361c2ef05238",
+      "size": 4917,
       "usedBy": [
         "BBRW"
       ],
@@ -145,14 +145,14 @@
       "versionEvent": "",
       "versionSha256": "55965399c6a1d2a809577c6fee1f1f991efb41f057d73bcd2ccd361c2ef05238",
       "liveSha256": "55965399c6a1d2a809577c6fee1f1f991efb41f057d73bcd2ccd361c2ef05238",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "ContainerItemMainView": {
       "file": "ContainerItemMainView.sql",
       "path": "library/zongzhuang/_procedures/ContainerItemMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "84f029a0c1e9171ef9a80eb5ad4a53a87cff1e9c024c808259492fc1d0a72d7e",
       "size": 1739,
       "usedBy": [
@@ -173,7 +173,7 @@
       "file": "ContainerItemTreeView.sql",
       "path": "library/zongzhuang/_procedures/ContainerItemTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-20T15:55:37+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "372bf9e90de7410611d20b0e37762965567dfbc270a80f56001014c4b4993ef3",
       "size": 8118,
       "usedBy": [
@@ -194,9 +194,9 @@
       "file": "FactoryMainView.sql",
       "path": "library/zongzhuang/_procedures/FactoryMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "48a29d7c9ad09a273ff3e219dce34cefee6b324c8b0e12ce7d1f4aa9f643c2f3",
-      "size": 852,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "c0d35183bfb6daca4bac919da0290bccbbf89ec4c31b19ad76a4b684154ceca9",
+      "size": 826,
       "usedBy": [
         "FACT"
       ],
@@ -208,16 +208,16 @@
       "versionEvent": "",
       "versionSha256": "c0d35183bfb6daca4bac919da0290bccbbf89ec4c31b19ad76a4b684154ceca9",
       "liveSha256": "c0d35183bfb6daca4bac919da0290bccbbf89ec4c31b19ad76a4b684154ceca9",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDBoxInfoItemMainView": {
       "file": "KDBoxInfoItemMainView.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoItemMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "d71580909ef417feb3124b81e84970526bdd6096c7613c8b14a91c89034171c4",
-      "size": 1783,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "aae108456c4e589c1ed105d7a89bb6e6c36aab45d8e863bc8dfe4a11d65c48eb",
+      "size": 1734,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -231,16 +231,16 @@
       "versionEvent": "",
       "versionSha256": "aae108456c4e589c1ed105d7a89bb6e6c36aab45d8e863bc8dfe4a11d65c48eb",
       "liveSha256": "aae108456c4e589c1ed105d7a89bb6e6c36aab45d8e863bc8dfe4a11d65c48eb",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDBoxInfoItemSaveData": {
       "file": "KDBoxInfoItemSaveData.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoItemSaveData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "6ce21e23ee75e25e6d53fabe853999278bf0588557b5c3a07376ad2142a0ba10",
-      "size": 3818,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "e24cf56a6289ac8223f83209a9bd75c836c70a65925ba8b483bbf3ee6265d190",
+      "size": 3716,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -254,16 +254,16 @@
       "versionEvent": "",
       "versionSha256": "e24cf56a6289ac8223f83209a9bd75c836c70a65925ba8b483bbf3ee6265d190",
       "liveSha256": "e24cf56a6289ac8223f83209a9bd75c836c70a65925ba8b483bbf3ee6265d190",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDBoxInfoItemTreeView": {
       "file": "KDBoxInfoItemTreeView.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoItemTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "aa0ad502229b6f4f04eca4f2fde47d207ac84a9f4762a33212f8d1a57450328f",
-      "size": 5143,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "5191e534f135abc9a422455adec060dbda1c8af7053e80f4984f4b1d5b08c9af",
+      "size": 5018,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -277,16 +277,16 @@
       "versionEvent": "",
       "versionSha256": "3e334fa8ff96a588ffdd6ede5d7db783386d92a19615a741ab9c83d10ab9b540",
       "liveSha256": "5191e534f135abc9a422455adec060dbda1c8af7053e80f4984f4b1d5b08c9af",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDBoxInfoMainView": {
       "file": "KDBoxInfoMainView.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "26e70bc607984241514d01c7e93c9d29148eb6c7c5316e73b3609b99229384bd",
-      "size": 1265,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "c0c0ee3946cdfe09198daa0ca3bdcb02ad4964f21db210ce5de3634ddf0f857b",
+      "size": 1232,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -300,16 +300,16 @@
       "versionEvent": "",
       "versionSha256": "c0c0ee3946cdfe09198daa0ca3bdcb02ad4964f21db210ce5de3634ddf0f857b",
       "liveSha256": "c0c0ee3946cdfe09198daa0ca3bdcb02ad4964f21db210ce5de3634ddf0f857b",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDBoxInfoSaveData": {
       "file": "KDBoxInfoSaveData.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoSaveData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "601555548caa55df26f7c4530ab4d905e2fcc3de6ee9db18ed4f9747c68f8a98",
-      "size": 3578,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "54e6c07447b14c694605ce3ad91b70e5ad0803a3363cc3bcd525a6994bbc5ab0",
+      "size": 3483,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -323,16 +323,16 @@
       "versionEvent": "",
       "versionSha256": "54e6c07447b14c694605ce3ad91b70e5ad0803a3363cc3bcd525a6994bbc5ab0",
       "liveSha256": "54e6c07447b14c694605ce3ad91b70e5ad0803a3363cc3bcd525a6994bbc5ab0",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDBoxInfoTreeView": {
       "file": "KDBoxInfoTreeView.sql",
       "path": "library/zongzhuang/_procedures/KDBoxInfoTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "0202c22e003359d2f7e2ed080f69ca105cb6fec85256b61526660b6a8e3922ea",
-      "size": 2412,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "9bd1e120b19cd058f3966e8e00196d50821015b87c360c110d19d81a3d1a96ef",
+      "size": 2342,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -346,16 +346,16 @@
       "versionEvent": "",
       "versionSha256": "9bd1e120b19cd058f3966e8e00196d50821015b87c360c110d19d81a3d1a96ef",
       "liveSha256": "9bd1e120b19cd058f3966e8e00196d50821015b87c360c110d19d81a3d1a96ef",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDOrderInfoDeleteData": {
       "file": "KDOrderInfoDeleteData.sql",
       "path": "library/zongzhuang/_procedures/KDOrderInfoDeleteData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "49bba1805672d96cf3778775dc3e53cb5f553e31ee5f247a728ba18146123562",
-      "size": 2773,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "4321d27d2de34550942cd82867ad5ae997efaa7606a4d68d3e969b2c7804c4d7",
+      "size": 2698,
       "usedBy": [
         "BJOI",
         "KDOF",
@@ -370,16 +370,16 @@
       "versionEvent": "",
       "versionSha256": "2ce7e57bbba02936e180c092d1912f79bb99b164330d4b128f0b27fdf468b50a",
       "liveSha256": "4321d27d2de34550942cd82867ad5ae997efaa7606a4d68d3e969b2c7804c4d7",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDOrderInfoMainView": {
       "file": "KDOrderInfoMainView.sql",
       "path": "library/zongzhuang/_procedures/KDOrderInfoMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "a51538a640ebeaf4f6b971b11cd13fff42ec4ff81e21575a1b3d975b09affee9",
-      "size": 1438,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "bfa5f9975b8949986214201293f2dee31f5d9f272ddca9241b8784b9e77f0c32",
+      "size": 1401,
       "usedBy": [
         "BJOI",
         "KDOF",
@@ -394,16 +394,16 @@
       "versionEvent": "",
       "versionSha256": "bfa5f9975b8949986214201293f2dee31f5d9f272ddca9241b8784b9e77f0c32",
       "liveSha256": "bfa5f9975b8949986214201293f2dee31f5d9f272ddca9241b8784b9e77f0c32",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDOrderInfoSaveData": {
       "file": "KDOrderInfoSaveData.sql",
       "path": "library/zongzhuang/_procedures/KDOrderInfoSaveData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "7967dade52141b5ae2f0c0285c5c0a774007a21f9c8f48c3abd0f6b8dd26b7b6",
-      "size": 18690,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "b2f7f05f0f007eed92b611395790d0e0e3d1404dd1671ae4902ca4aa2207a246",
+      "size": 18222,
       "usedBy": [
         "BJOI",
         "KDOF",
@@ -418,16 +418,16 @@
       "versionEvent": "",
       "versionSha256": "8a24e0d19e64cb940f39c0a5eebd37fa91a6c27cab2dae30e63a378dea157ee1",
       "liveSha256": "b2f7f05f0f007eed92b611395790d0e0e3d1404dd1671ae4902ca4aa2207a246",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDOrderInfoTreeView": {
       "file": "KDOrderInfoTreeView.sql",
       "path": "library/zongzhuang/_procedures/KDOrderInfoTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "9a5aca779b0d5e7daec5637542db82170a70c0ceab1cbc37147e4e7872cb83c4",
-      "size": 3259,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "72e1cccfffac34ff00176855c47cccd9ee2be960203c83396601fc94d2b15a04",
+      "size": 3176,
       "usedBy": [
         "BJOI",
         "KDOF",
@@ -442,16 +442,16 @@
       "versionEvent": "",
       "versionSha256": "f8189976b0fdc4ddfe3e9ffe424ee068d49b1062a4f77d032e1e5014b68e7464",
       "liveSha256": "72e1cccfffac34ff00176855c47cccd9ee2be960203c83396601fc94d2b15a04",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDOrderItemDeleteData": {
       "file": "KDOrderItemDeleteData.sql",
       "path": "library/zongzhuang/_procedures/KDOrderItemDeleteData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "a353867ad759d2f5b4e65452026ec17bdb11a309cd00dae44f48f4f5e7f87240",
-      "size": 1960,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "b4a341c7f45249e5b635509a1fd106aa2820745b58ae94dabd6aef34f2c04667",
+      "size": 1910,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -465,16 +465,16 @@
       "versionEvent": "",
       "versionSha256": "b4a341c7f45249e5b635509a1fd106aa2820745b58ae94dabd6aef34f2c04667",
       "liveSha256": "b4a341c7f45249e5b635509a1fd106aa2820745b58ae94dabd6aef34f2c04667",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDOrderItemMainView": {
       "file": "KDOrderItemMainView.sql",
       "path": "library/zongzhuang/_procedures/KDOrderItemMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "af79fb6ef712c5780f86cf8d75f507f118d974d9be12f00e82fa4e34e5d9b73a",
-      "size": 1432,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "a337ee4fc58870a8eac5ee0aba33599fc8a29f38344df93ff49c4d2e51f9d02f",
+      "size": 1389,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -488,16 +488,16 @@
       "versionEvent": "",
       "versionSha256": "4fe4ad4743c9c5d0809b9ad9d8d3f8546c79cb19d6070e753afa80356515128b",
       "liveSha256": "a337ee4fc58870a8eac5ee0aba33599fc8a29f38344df93ff49c4d2e51f9d02f",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDOrderItemSaveData": {
       "file": "KDOrderItemSaveData.sql",
       "path": "library/zongzhuang/_procedures/KDOrderItemSaveData.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "003f6956619e3fcdcf18d061d5dcb058e362c1b5e01002bb775bb4a57ffb4288",
-      "size": 7328,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "959c27e2fd0d09dfc6e2919b50fdb72bd4ae78d398b37ed9430f26aa00673b62",
+      "size": 7147,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -511,16 +511,16 @@
       "versionEvent": "",
       "versionSha256": "af88bd2959493c373d0c428f108674b72fe8be45ff5059537f0a8538e4793844",
       "liveSha256": "959c27e2fd0d09dfc6e2919b50fdb72bd4ae78d398b37ed9430f26aa00673b62",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDOrderItemTreeView": {
       "file": "KDOrderItemTreeView.sql",
       "path": "library/zongzhuang/_procedures/KDOrderItemTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "97ad0fba218497542ed75d2e11dd1be7aea6cb74e78b926ca6f63480d74796ba",
-      "size": 15972,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "f0ad164bf41af3a64d05a5bb77f6f20868e8910d43b2516cec707074e8567ec4",
+      "size": 15720,
       "usedBy": [
         "BJOI",
         "KDOI",
@@ -534,16 +534,16 @@
       "versionEvent": "",
       "versionSha256": "2493f77c326bd37a492522f4e18182aa499b96aac393d8d2e15e97c12023c6bd",
       "liveSha256": "f0ad164bf41af3a64d05a5bb77f6f20868e8910d43b2516cec707074e8567ec4",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "KDPalletInfoMainView": {
       "file": "KDPalletInfoMainView.sql",
       "path": "library/zongzhuang/_procedures/KDPalletInfoMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "706c2de9046a599e962d5f350ecac87292438e1794642790c3c0e4ebe212cf09",
-      "size": 1013,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "784ef7a6b7340cf4f0b0b5eb433a03386df3b1eb7dfccef90b7d6575e9a4d5f1",
+      "size": 981,
       "usedBy": [
         "BJOI",
         "BMIS",
@@ -558,16 +558,16 @@
       "versionEvent": "",
       "versionSha256": "784ef7a6b7340cf4f0b0b5eb433a03386df3b1eb7dfccef90b7d6575e9a4d5f1",
       "liveSha256": "784ef7a6b7340cf4f0b0b5eb433a03386df3b1eb7dfccef90b7d6575e9a4d5f1",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "KDPalletInfoTreeView": {
       "file": "KDPalletInfoTreeView.sql",
       "path": "library/zongzhuang/_procedures/KDPalletInfoTreeView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "4523aa96497de0ec113588a0d3d0c2991d959b07f2acf8a3761060fc8f9cca29",
-      "size": 3536,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "668af0103ff3fde04bb662c1d5ae1ecfc10d364e55cce71af89d89144917528a",
+      "size": 3439,
       "usedBy": [
         "BJOI",
         "BMIS",
@@ -582,14 +582,14 @@
       "versionEvent": "",
       "versionSha256": "9f887379c0bdbe60d8bfa023775eccfb541e0edb9dffeca80efd0253df3e1b59",
       "liveSha256": "668af0103ff3fde04bb662c1d5ae1ecfc10d364e55cce71af89d89144917528a",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": false
     },
     "OrderNamePallet_ViewList": {
       "file": "OrderNamePallet_ViewList.sql",
       "path": "library/zongzhuang/_procedures/OrderNamePallet_ViewList.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-12-05T18:08:17+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "55ca59b1352aa0854c91b3e3505681dc14178a711fe03d9fb644f9d7967a2119",
       "size": 880,
       "usedBy": [
@@ -610,7 +610,7 @@
       "file": "PrintCopies_ViewList.sql",
       "path": "library/zongzhuang/_procedures/PrintCopies_ViewList.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-12-05T18:08:17+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "38f1a3c9fa4c8d0c7fd156fc27c7f40f7d097f846e855db2f2381755a78414ef",
       "size": 746,
       "usedBy": [
@@ -631,9 +631,9 @@
       "file": "ProductAllotItemMainView.sql",
       "path": "library/zongzhuang/_procedures/ProductAllotItemMainView.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-11-09T12:36:58+08:00",
-      "sha256": "e3b97a29ccdf3b042c8b96b58e1a778a5abf4d09fb90770ee7c8789d89ec07e4",
-      "size": 1487,
+      "pulledAt": "2026-12-09T08:51:23+08:00",
+      "sha256": "56f7896ff9a79f545e7cc98d6ff589e8a8afa3e73071d9713ad0456f19d5a1ff",
+      "size": 1447,
       "usedBy": [
         "ALLOT",
         "ALODV"
@@ -646,14 +646,14 @@
       "versionEvent": "",
       "versionSha256": "56f7896ff9a79f545e7cc98d6ff589e8a8afa3e73071d9713ad0456f19d5a1ff",
       "liveSha256": "56f7896ff9a79f545e7cc98d6ff589e8a8afa3e73071d9713ad0456f19d5a1ff",
-      "upToDate": false,
+      "upToDate": true,
       "matchesVersion": true
     },
     "Txn_AcerPalletLabelCancelDoMethod": {
       "file": "Txn_AcerPalletLabelCancelDoMethod.sql",
       "path": "library/zongzhuang/_procedures/Txn_AcerPalletLabelCancelDoMethod.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-12-05T18:08:17+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "62a63f9fe4015e119d6b5626a1c099e123a270af221d9a027055d5600f4280ee",
       "size": 2095,
       "usedBy": [
@@ -674,7 +674,7 @@
       "file": "Txn_DCPalletALLOffLinePrint.sql",
       "path": "library/zongzhuang/_procedures/Txn_DCPalletALLOffLinePrint.sql",
       "source": "zongzhuang-mes-prod",
-      "pulledAt": "2026-12-05T18:08:17+08:00",
+      "pulledAt": "2026-12-09T08:51:23+08:00",
       "sha256": "31cbeb8b7f132944610eb678888709c76ae2b2053dad8dce403bd50cc518d01d",
       "size": 30907,
       "usedBy": [
@@ -692,5 +692,5 @@
       "matchesVersion": true
     }
   },
-  "generatedAt": "2026-12-09T08:42:28+08:00"
+  "generatedAt": "2026-12-09T08:51:23+08:00"
 }

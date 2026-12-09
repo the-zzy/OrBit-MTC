@@ -493,6 +493,7 @@ BEGIN
                 --  44~60 字符的描述会截断，截到单位之后解析即失败；只放宽长度，不改变任何取值逻辑。
                 DECLARE @scanDesc NVARCHAR(200) = @ProductDescription;
                 DECLARE @ohmUnit NVARCHAR(4) = NULL; -- 2026-11-12 V3：ohm 系列单位临时变量
+                DECLARE @hasPct BIT = 0;    -- 2026-12-08 V4：是否命中直写百分数公差
 
 				-- 1) 定位直接百分数公差
                 SET @pctFrom = CASE WHEN PATINDEX(N'%[+]/-%', @scanDesc) > 0 THEN PATINDEX(N'%[+]/-%', @scanDesc) + 3 ELSE 0 END;
@@ -501,14 +502,27 @@ BEGIN
                 IF ISNULL(@pctFrom, 0) = 0
                     SET @pctFrom = CASE WHEN PATINDEX(N'%[+]-[0-9]%', @scanDesc) > 0 THEN PATINDEX(N'%[+]-[0-9]%', @scanDesc) + 2 ELSE 0 END;
 
+                -- 2026-12-08 V4：直写百分数判定与「公称值提取」解耦。
+                --  旧版把整段提取包在 IF @pctFrom>0 内，捷豪字母公差（F/K/M，描述中无 +/-x%）走不到，
+                --  @Number 仍是描述里第一个数字：
+                --    片式厚膜电阻器-0.05W-33Ω-F-...        → 取到功率 0.05 → 显示 0.05Ω
+                --    大容量陶瓷电容(&gt;=1uF)...4.7μF-K-... → 取到区间限定词 1 → 显示 1uF
+                --  V4：公称值提取无条件执行；只有直写百分数沿用原提前 RETURN 的报文，
+                --      字母公差用修正后的 @Number/@unit 交给下方原误差代码逻辑。
                 IF ISNULL(@pctFrom, 0) > 0
                 BEGIN
                     SET @pctStr = LEFT(SUBSTRING(@scanDesc, @pctFrom, 30),
                                        CHARINDEX('%', SUBSTRING(@scanDesc, @pctFrom, 30) + '%') - 1);
-
                     IF LEN(@pctStr) <= 8 AND @pctStr LIKE '%[0-9]%' AND @pctStr NOT LIKE '%[^0-9.]%' AND @pctStr NOT LIKE '%.%.%'
                        AND CAST(@pctStr AS FLOAT) > 0
-                    BEGIN
+                        SET @hasPct = 1;
+                END;
+                ELSE
+                BEGIN
+                    SET @pctStr = N'0';  -- 合法且不满足 >0，避免 CAST('') 报错
+                END;
+
+                BEGIN  -- V4：以下提取对所有白名单物料执行，不再受 @hasPct 限制
 						-- 2) 公称值：找最后一个「数字紧贴单位」的命中
                         SET @dgPos = 0;
                         SET @tokScan = CHARINDEX(N'nF', @scanDesc);
@@ -520,18 +534,7 @@ BEGIN
                         END;
                         IF @dgPos > 0 SET @unit = N'nF';
 
-                        IF @dgPos = 0
-                        BEGIN
-                            SET @tokScan = CHARINDEX(N'uF', @scanDesc);
-                            WHILE @tokScan > 0
-                            BEGIN
-                                IF @tokScan >= 2 AND SUBSTRING(@scanDesc, @tokScan - 1, 1) LIKE '[0-9.]'
-                                    SET @dgPos = @tokScan;
-                                SET @tokScan = CHARINDEX(N'uF', @scanDesc, @tokScan + 1);
-                            END;
-                            IF @dgPos > 0 SET @unit = N'uF';
-                        END;
-
+                        -- 2026-12-08 V4：μF 提前到 uF 之前，避免把 (&gt;=1uF) 当公称值
                         IF @dgPos = 0
                         BEGIN
                             SET @tokScan = CHARINDEX(N'μF', @scanDesc);
@@ -542,6 +545,18 @@ BEGIN
                                 SET @tokScan = CHARINDEX(N'μF', @scanDesc, @tokScan + 1);
                             END;
                             IF @dgPos > 0 SET @unit = N'μF';
+                        END;
+
+                        IF @dgPos = 0
+                        BEGIN
+                            SET @tokScan = CHARINDEX(N'uF', @scanDesc);
+                            WHILE @tokScan > 0
+                            BEGIN
+                                IF @tokScan >= 2 AND SUBSTRING(@scanDesc, @tokScan - 1, 1) LIKE '[0-9.]'
+                                    SET @dgPos = @tokScan;
+                                SET @tokScan = CHARINDEX(N'uF', @scanDesc, @tokScan + 1);
+                            END;
+                            IF @dgPos > 0 SET @unit = N'uF';
                         END;
 
                         IF @dgPos = 0
@@ -634,18 +649,22 @@ BEGIN
                             SET @numStr = REVERSE(LEFT(@numRev, @numStop - 1));
 
                             IF @numStr LIKE '%[0-9]%' AND @numStr NOT LIKE '%[^0-9.]%' AND @numStr NOT LIKE '%.%.%'
-                               AND CAST(@numStr AS FLOAT) >= 0   -- 2026-11-12 V3：> 0 改为 >= 0，0Ω 电阻（0ohm-+/-5%）不再被判死
+                               AND CAST(@numStr AS FLOAT) >= 0   -- V3：>=0，0Ω 电阻不再被判死
                             BEGIN
-                                SET @Number = @numStr;
-                                SET @Error = @pctStr + '%';
-                                SET @upValue = CAST(@numStr AS FLOAT) * (1 + CAST(@pctStr AS FLOAT) / 100);
-                                SET @lowValue = CAST(@numStr AS FLOAT) * (1 - CAST(@pctStr AS FLOAT) / 100);
-                                SET @I_ReturnMessage = 'ServerMessage:核对正确！站位：[' + ISNULL(@SSlotNO,'') + '],物料规格:' + ISNULL(@ProductDescription,'') + ' ' + '规格是:' + ISNULL(@Number,'') + ISNULL(@unit,'') + ',误差是:±' + ISNULL(@Error,'') + ',上限是:' + ISNULL(CONVERT(NVARCHAR(20), @upValue),'') + ISNULL(@unit,'') + ',下限是:' + ISNULL(CONVERT(NVARCHAR(20), @lowValue),'') + ISNULL(@unit,'') + ',!请继续核对下一站位[' + ISNULL(@SlotNO,'') + ']';
-                                RETURN 0;
+                                SET @Number = @numStr;   -- V4：字母公差也用「紧贴单位左侧的数字」
+                                IF @hasPct = 1
+                                BEGIN
+                                    SET @Error = @pctStr + '%';
+                                    SET @upValue = CAST(@numStr AS FLOAT) * (1 + CAST(@pctStr AS FLOAT) / 100);
+                                    SET @lowValue = CAST(@numStr AS FLOAT) * (1 - CAST(@pctStr AS FLOAT) / 100);
+                                    SET @I_ReturnMessage = 'ServerMessage:核对正确！站位：[' + ISNULL(@SSlotNO,'') + '],物料规格:' + ISNULL(@ProductDescription,'') + ' ' + '规格是:' + ISNULL(@Number,'') + ISNULL(@unit,'') + ',误差是:±' + ISNULL(@Error,'') + ',上限是:' + ISNULL(CONVERT(NVARCHAR(20), @upValue),'') + ISNULL(@unit,'') + ',下限是:' + ISNULL(CONVERT(NVARCHAR(20), @lowValue),'') + ISNULL(@unit,'') + ',!请继续核对下一站位[' + ISNULL(@SlotNO,'') + ']';
+                                    RETURN 0;
+                                END;
+                                -- 字母公差：不提前 RETURN，@Error 由下方原 W/V 字母代码逻辑计算
                             END;
                         END;
                     END;
-                END;
+                -- V4：原外层 IF @pctFrom>0 的 END 已移除（提取改为无条件执行）
                 -- ===== V2 修正结束（未命中直写百分数 → 走下方原字母误差代码逻辑）=====
 
 				-- 获取 W- 或 V- 后面的字符
@@ -752,7 +771,7 @@ BEGIN
                 PRINT @unit;--
                 PRINT @Error;
                 PRINT @upValue;
-                SET @I_ReturnMessage = 'ServerMessage:核对正确！站位：[' + ISNULL(@SSlotNO,'') + '],物料规格:' + ISNULL(@ProductDescription,'') + ' ' + '规格是:' + ISNULL(@Number,'') + ISNULL(@unit,'') + ',误差是:' + ISNULL(@Error,'') + ISNULL(@unit,'') + ',上限是:' + ISNULL(@upValue,'') + ISNULL(@unit,'') + ',下限是:' + ISNULL(@lowValue,'') + ISNULL(@unit,'') + ',!请继续核对下一站位[' + ISNULL(@SlotNO,'') + ']';
+                SET @I_ReturnMessage = 'ServerMessage:核对正确！站位：[' + ISNULL(@SSlotNO,'') + '],物料规格:' + ISNULL(@ProductDescription,'') + ' ' + '规格是:' + ISNULL(@Number,'') + ISNULL(@unit,'') + ',误差是:' + ISNULL(@Error,'') + CASE WHEN CHARINDEX('%', ISNULL(@Error,'')) > 0 THEN N'' ELSE ISNULL(@unit,'') END + ',上限是:' + ISNULL(@upValue,'') + ISNULL(@unit,'') + ',下限是:' + ISNULL(@lowValue,'') + ISNULL(@unit,'') + ',!请继续核对下一站位[' + ISNULL(@SlotNO,'') + ']';
                 RETURN 0;
             END;
         END;
@@ -785,4 +804,5 @@ BEGIN
         RETURN -1;
     END; 
 END;
+
 

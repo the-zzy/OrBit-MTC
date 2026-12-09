@@ -193,7 +193,7 @@ BEGIN
             ) AS ItemNoShow,
             CAST('' AS NVARCHAR(50)) AS ProdCode,
             CASE
-                WHEN MAX(CAST(VD.NoBrand AS INT)) = 1 THEN '-'
+                WHEN MAX(CAST(VD.NoBrand AS INT)) = 1 THEN 'N/A'
                 ELSE J.Brand
             END AS NoBrand
         INTO #AA

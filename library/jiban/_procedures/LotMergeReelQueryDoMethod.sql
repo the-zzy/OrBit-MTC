@@ -62,7 +62,10 @@ BEGIN
             ON p.ProductId = m.ProductId
         LEFT JOIN dbo.ProductRoot pr WITH (NOLOCK)
             ON pr.ProductRootId = p.ProductRootId
-        WHERE ( ISNULL(LTRIM(RTRIM(@LotSN)), N'') = N'' OR i.LotSN = @LotSN )
+        WHERE ( ISNULL(LTRIM(RTRIM(@LotSN)), N'') = N''
+                OR i.LotSN = @LotSN
+                OR m.MergeSN = @LotSN
+              )
           AND ( @FromDate IS NULL OR m.CreateDate >= @FromDate )
           AND ( @EndDate IS NULL OR m.CreateDate < DATEADD(DAY, 1, CONVERT(DATETIME, CONVERT(DATE, @EndDate))) )
         ORDER BY m.CreateDate DESC, i.LotSN;

@@ -21,7 +21,8 @@ CREATE PROCEDURE [dbo].[Txn_PanelDefectCollect]
     @LotSN NVARCHAR(50) = '' ,
     @DefectCodeName NVARCHAR(50) = '' ,
     @DefectQty INT = 0 ,
-    @NGListStr NVARCHAR(MAX) = ''
+    @NGListStr NVARCHAR(MAX) = '' ,
+    @RLotSN NVARCHAR(50) = ''
 AS
 BEGIN
 
@@ -46,11 +47,11 @@ BEGIN
     DECLARE @OrigDefectQty INT = 0;
     DECLARE @PassQty INT = 0;
     DECLARE @FailQty INT = 0;
-	DECLARE @BadQty INT = 0;
+    DECLARE @BadQty INT = 0;
 
     DECLARE @TempDefectCode TABLE
         (
-		  Seq INT IDENTITY ,
+          Seq INT IDENTITY ,
           DefectCodeName NVARCHAR(50) DEFAULT '' ,
           DefectCodeDescription NVARCHAR(200) DEFAULT '' ,
           DefectQty INT DEFAULT 0
@@ -248,7 +249,7 @@ BEGIN
         FROM    dbo.Lot
         WHERE   LotSN = @LotSN;
 
-		INSERT  INTO @TempDefectCode ( DefectCodeName, DefectCodeDescription, DefectQty )
+        INSERT  INTO @TempDefectCode ( DefectCodeName, DefectCodeDescription, DefectQty )
                 SELECT  b.DefectCodeName, b.DefectCodeDescription, 0
                 FROM    dbo.Specification_DefectCode a
                 INNER JOIN dbo.DefectCode b ON b.DefectCodeId = a.DefectCodeId
@@ -285,10 +286,47 @@ BEGIN
         RETURN 0;
     END;
 
+    IF @I_Sender = 'RevokeEntrySubmit'
+    BEGIN
+        IF ISNULL(@RLotSN, '') = ''
+        BEGIN
+            SET @I_ReturnMessage = 'ServerMessage:撤销的条码不能为空！';
+            RETURN -1;
+        END;
+
+        IF NOT EXISTS ( SELECT  1
+                        FROM    dbo.WorkflowDefect
+                        WHERE   LotSN = @RLotSN )
+        BEGIN
+            SET @I_ReturnMessage = 'ServerMessage:条码[' + @RLotSN + ']未录入不良！';
+            RETURN -1;
+        END;
+
+        IF EXISTS ( SELECT  1
+                    FROM    dbo.DIPFGLotSN
+                    WHERE   LotSN = @RLotSN )
+        BEGIN
+            SET @I_ReturnMessage = 'ServerMessage:条码[' + @RLotSN + ']已装真空，不允许撤销！';
+            RETURN -1;
+        END;
+
+        DELETE  b
+        FROM    dbo.WorkflowDefect a
+        INNER JOIN dbo.WorkflowDefectItem b ON b.WorkflowDefectId = a.WorkflowDefectId
+        WHERE   a.LotSN = @RLotSN;
+
+        DELETE  FROM dbo.WorkflowDefect
+        WHERE   LotSN = @RLotSN;
+
+        UPDATE  dbo.Lot
+        SET     Qty = OriginalQty, DefectQty = 0, BadQty = 0
+        WHERE   LotSN = @RLotSN;
+
+        SET @I_ReturnMessage = 'ServerMessage:条码撤销成功！';
+        RETURN 0;
+    END;
+
     RETURN 0;
 
 END;
-
-
-
 

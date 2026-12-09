@@ -1,3 +1,12 @@
+-- =============================================
+-- 变更：炉后过程同步炉前的两项放行（2026-11-24）
+-- 变更点 1：注释掉 AB 面账号卡控
+--        IF @Side = 'AB' AND @I_OrBitUserName NOT IN (...) 整段
+-- 变更点 2：上料记录校验放行 AB
+--        WHERE ... AND Side = @Side  →  WHERE ... AND ( Side = @Side OR Side = 'AB' )
+-- 其余逻辑逐字不动（仅 CREATE PROCEDURE 改写为 ALTER PROCEDURE）。
+-- 原定义见同目录 Txn_DCStoveStationScan.rollback-step4.sql
+-- =============================================
 
 
 -- =============================================
@@ -112,11 +121,12 @@ BEGIN
 
     DECLARE @IsIPQCCheck BIT = 0;
 
-	IF @Side = 'AB' AND @I_OrBitUserName NOT IN ( 'SC1227', 'SC1228', 'SC1229', 'SC1230', 'SC1219', 'SC1220' )
-    BEGIN
-        SET @I_ReturnMessage = 'ServerMessage:只有27-30线可以选择AB面，请重新选择！';
-        RETURN -1;
-    END;
+	-- 2026-11-24 按现场要求取消 AB 面账号卡控；原判断保留如下
+	-- IF @Side = 'AB' AND @I_OrBitUserName NOT IN ( 'SC1227', 'SC1228', 'SC1229', 'SC1230', 'SC1219', 'SC1220' )
+	-- BEGIN
+	-- SET @I_ReturnMessage = 'ServerMessage:只有27-30线可以选择AB面，请重新选择！';
+	-- RETURN -1;
+	-- END;
 
 	IF @I_Sender = 'SubmitKey'
 		SET @LotSN = 'SUBMIT'
@@ -397,7 +407,7 @@ BEGIN
 
 	IF NOT EXISTS ( SELECT  1
                     FROM    dbo.MOLotOnRecord
-                    WHERE   MOId = @MOId AND WorkcenterId = @WorkcenterId AND Side = @Side )
+                    WHERE   MOId = @MOId AND WorkcenterId = @WorkcenterId AND ( Side = @Side OR Side = 'AB' ) )
     BEGIN
         SET @I_ReturnMessage = 'ServerMessage:面别[' + @Side + ']不存在对应的上料记录，请重新选择面别！';
         RETURN -1;

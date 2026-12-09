@@ -456,7 +456,7 @@ BEGIN
 
     IF NOT EXISTS ( SELECT  1
                     FROM    dbo.MOLotOnRecord
-                    WHERE   MOId = @MOId AND WorkcenterId = @WorkcenterId AND Side = @Side ) AND @I_OrBitUserName <> '1001942'
+                    WHERE   MOId = @MOId AND WorkcenterId = @WorkcenterId AND Side = @Side ) AND NOT EXISTS ( SELECT 1 FROM dbo.MOLotOnRecord WHERE MOId = @MOId AND WorkcenterId = @WorkcenterId AND Side = 'AB' )
     BEGIN
         SET @I_ReturnMessage = 'ServerMessage:面别[' + @Side + ']不存在对应的上料记录，请重新选择面别！';
         RETURN -1;
@@ -924,6 +924,7 @@ BEGIN
     SET @I_ExceptionFieldName = 'PCBType';	
     RETURN 0;    
 END;
+
 
 
 

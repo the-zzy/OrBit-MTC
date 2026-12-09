@@ -97,7 +97,7 @@ BEGIN
             MAX(GrossWeight) AS GrossWeight, k.UOMName AS DosageUnit, j.Brand,j.Country,
             ROW_NUMBER() OVER ( PARTITION BY ISNULL(d.SOName, ''), b.prdname ORDER BY p.PalletSN ) AS ItemNoShow,CAST('' AS NVARCHAR(50)) AS ProdCode,
 			CASE 
-				WHEN MAX(CAST(vd.NoBrand AS INT)) = 1 THEN '-' 
+				WHEN MAX(CAST(vd.NoBrand AS INT)) = 1 THEN 'N/A' 
 				ELSE j.Brand 
 			END   as NoBrand 
     INTO    #AA
