@@ -1,3 +1,11 @@
+-- =============================================
+-- 变更：炉后自动检查 B 面完成数量按批号去重（2026-12-10）
+-- 变更点：末尾 @FinishQty 由 COUNT(FrameQnty) 改为按 LotSN 去重后 SUM(MAX(FrameQnty))
+--   原写法按记录行数计，同一块板被重复扫描时每次都加一，数量虚高。
+--   工单 001011282709 B 面实测：5564 行 / 428 个批号。
+-- 其余逻辑逐字不动（仅 CREATE PROCEDURE 改写为 ALTER PROCEDURE，换行统一为 CRLF）。
+-- 回滚见同目录 Txn_AOIAutoScanBSide.rollback.sql
+-- =============================================
 
 -- =============================================
 -- Author:		<Wang RT>
@@ -896,9 +904,14 @@ BEGIN
     SET @I_ReturnMessage = 'ServerMessage:产品批号 [' + ISNULL(@ParentLotSN, '') + '] 过站扫描成功，成功传送到下一站. 耗时 ' + RTRIM(CAST(DATEDIFF(SECOND,
                                                                                                         @StartTime,
                                                                                                         @EndTime) AS VARCHAR)) + ' 秒.';
-    SELECT  @FinishQty = COUNT(FrameQnty)
-    FROM    dbo.DCBotMinScan
-    WHERE   MOId = @MOId AND Side = @Side;
+    -- 2026-12-10 修正：按批号去重后再求和
+    --   原写法 COUNT(FrameQnty) 按记录行数计，同一块板被重复扫描时每次都加一；
+    --   FrameQnty 是该行代表的板数，故按批号去重后取最大值再求和。
+    SELECT  @FinishQty = ISNULL(SUM(x.Qty), 0)
+    FROM    ( SELECT LotSN, MAX(FrameQnty) AS Qty
+              FROM   dbo.DCBotMinScan WITH (NOLOCK)
+              WHERE  MOId = @MOId AND Side = @Side
+              GROUP BY LotSN ) x;
 
     SELECT  '' AS CombineList, CAST(ISNULL(@remainminute, 0) AS FLOAT) AS Remaintime;
     SELECT  '' AS LotSN, @FinishQty AS FinishQty, '' AS HideList, 'ok.png' AS WarnImage, 0 AS ReturnValue; 

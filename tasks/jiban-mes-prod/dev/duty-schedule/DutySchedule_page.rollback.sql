@@ -18,7 +18,9 @@ IF @oid <> N''
 BEGIN
     DELETE FROM dbo.MESTxnObjectMethod
     WHERE MESTxnObjectId = @oid
-      AND MESTxnObjectMethodName IN (N'LoadSaturdayDuty', N'LoadEarlyShift', N'SaveSchedule', N'PushSchedule');
+      AND MESTxnObjectMethodName IN (N'LoadSaturdayDuty', N'LoadEarlyShift', N'SaveSchedule', N'PushSchedule',
+                                      N'SaveScheduleData', N'PushScheduleData',
+                                      N'AddScheduleRow', N'DeleteScheduleRow');
 
     DELETE FROM dbo.MESTxnObjectParameter
     WHERE MESTxnObjectId = @oid
@@ -50,7 +52,8 @@ DELETE FROM dbo.SysText
 WHERE TextOwner = N'[Public Text]'
   AND TextModule IN (N'DutySchedule', N'DutyMonth', N'SaturdayDutyGrid', N'EarlyShiftGrid',
                      N'SaturdayPayload', N'EarlyPayload', N'LoadSaturdayDuty', N'LoadEarlyShift',
-                     N'SaveSchedule', N'PushSchedule',
+                     N'SaveSchedule', N'PushSchedule', N'SaveScheduleData', N'PushScheduleData',
+                     N'AddScheduleRow', N'DeleteScheduleRow',
                      N'DutyDate', N'ShiftDate', N'ShiftName', N'EmployeeNo', N'EmployeeName', N'Remark');
 PRINT N'>> 文案已删除';
 

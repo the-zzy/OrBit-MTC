@@ -8605,20 +8605,20 @@
       "file": "Txn_AOIAutoScanBSide.sql",
       "path": "library/jiban/_procedures/Txn_AOIAutoScanBSide.sql",
       "source": "jiban-mes-prod",
-      "pulledAt": "2026-12-09T08:51:21+08:00",
-      "sha256": "ca37b0df7e0ca464310ccb7229870d5ee6f03905b4245c12359eacb652952224",
-      "size": 37664,
+      "pulledAt": "2026-12-10T18:25:04+08:00",
+      "sha256": "34b7cd93dfba81770de3021f488c66e5dfc1dd53b2a31e1b8802ba9af9ce4140",
+      "size": 38643,
       "usedBy": [
         "DSSS"
       ],
       "dbCreatedAt": "2020-05-19T21:01:38+08:00",
-      "dbModifiedAt": "2026-11-06T19:00:56+08:00",
+      "dbModifiedAt": "2026-12-10T17:54:55+08:00",
       "version": 3,
       "versionAt": "2025-09-05T17:44:58+08:00",
       "versionBy": "饶友明",
       "versionEvent": "ALTER_PROCEDURE",
       "versionSha256": "4b32e7ba2eecfd3b84c26c4238f737823da4ad1d928314f2f58e2b0a5b82f193",
-      "liveSha256": "ca37b0df7e0ca464310ccb7229870d5ee6f03905b4245c12359eacb652952224",
+      "liveSha256": "34b7cd93dfba81770de3021f488c66e5dfc1dd53b2a31e1b8802ba9af9ce4140",
       "upToDate": true,
       "matchesVersion": false
     },
@@ -10629,7 +10629,31 @@
       "liveSha256": "7e91391ed632f17aad257da79d66c96529d6d1d6f15a5ee9d1f4f1b061185858",
       "upToDate": true,
       "matchesVersion": false
+    },
+    "API_GetSolderData": {
+      "file": "API_GetSolderData.sql",
+      "path": "library/jiban/_procedures/API_GetSolderData.sql",
+      "source": "jiban-mes-prod",
+      "pulledAt": "2026-12-10T15:12:54.397112+08:00",
+      "sha256": "8f64ce4eeaae43d82c2a0e970378a0e3be6a77cd4ec6a817c7969071e08930b9",
+      "size": 2225,
+      "dbCreatedAt": "2026-11-02T16:33:23.870000",
+      "dbModifiedAt": "2026-12-10T11:00:39.733000",
+      "version": 1,
+      "usedBy": []
+    },
+    "API_UploadSolderData": {
+      "file": "API_UploadSolderData.sql",
+      "path": "library/jiban/_procedures/API_UploadSolderData.sql",
+      "source": "jiban-mes-prod",
+      "pulledAt": "2026-12-10T15:12:54.398116+08:00",
+      "sha256": "9ccdea3ab41c5fb6f8e557f1517eb18879a1c353215a13a482aa5d35587db5b8",
+      "size": 1402,
+      "dbCreatedAt": "2026-10-12T17:08:52.187000",
+      "dbModifiedAt": "2026-10-12T18:01:47.497000",
+      "version": 1,
+      "usedBy": []
     }
   },
-  "generatedAt": "2026-12-09T15:23:08+08:00"
+  "generatedAt": "2026-12-10T18:25:04+08:00"
 }

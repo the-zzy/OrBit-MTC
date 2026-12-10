@@ -3,7 +3,7 @@
 - 目标库：`jiban-mes-prod`（基板正式）
 - 交付形态：**MES 静态事务对象**（`MESTxnObject` / `PluginMESStaticTxn.dll`，PC 端一个页面两个网格）
 - 交付目录：`tasks/jiban-mes-prod/dev/duty-schedule/`
-- 状态：交付件已出（2026-12-10），**未发布到正式库**；网格增删行已按用户确认纳入
+- 状态：**2026-12-10 已发布基板正式库**（首次 `3a93f12972a94d09b358f61064ffcb6f`，客户端编译报错修正后二次 `22ed9b0f4492492fb7514deb3eef8705`，均 released）；网格增删行已按用户确认纳入
 
 ## 一、需求口径
 

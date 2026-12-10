@@ -59,6 +59,26 @@
 
 总装侧同名文件在 `tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/sql/04-WebAPI_THKanbanFlash-floor2-13*.sql`。
 
+## 2026-12-10：3/4/5 楼由 4 格扩到 6 格（与总装侧同步）
+
+发布编号 `d36ec0c0bc154623b33c34bf882d372d`（released），基板正式 `jiban-mes-prod`：
+`WebAPI_THKanbanFlash`（`sql/03-…`）、`WebAPI_THKanbanAll`（`sql/04-…`）。
+
+**为什么要改**：这两个过程跨实例读**总装**台账的 -2/-1/1/3/4/5/7 楼。总装侧已把 3/4/5 楼扩到 6 格
+（`tasks/zongzhuang-mes-prod/dev/huaixing-quectel-register/sql/04-…`，编号 `b7a64d36bd7941748905f99485da3a5d`）
+并登记了 pos 5/6 的 9 台怀兴新设备；基板侧不同步的话，这两个入口会把 pos 5/6 的房间过滤掉。
+总装库的 `WebAPI_THKanbanAll` 是同义词 → 本库同名过程，改本库即同时生效。
+
+**五处改动**（与总装版逐字相同，只有取数源不同）：房间台账 design n、挂点上限、`@Slot` 锚点表（各 4 行→6 行）、
+`__RC__` 设计格数组、`__STAT__` 方块场设计格数，3/4/5 楼一律 4 → 6。
+基板自己的二层（floor=2，上限 13）与 -2/-1/1/7 楼不动，前端骨架不动。
+
+**核对**：两个过程 `modify_date` = 2026-12-10 16:09，四处标记（`(3,6,272.4,326.9)`、上限 6、`__RC__` 6、`__STAT__` 6）
+全部命中，二层上限 13 保持不变。
+
+**回滚**：`rollback/03-…`、`rollback/04-…`（= 现网原文改 ALTER）。
+⚠️ 顺序：先回滚总装台账（`03-register-9-quectel-devices-rollback.sql`），再回滚看板。
+
 ## 待确认 / 未完成
 
 1. **画面效果没做视觉验收**：只核了过程定义与数量口径，没在客户端确认第 13 个点的气泡位置。

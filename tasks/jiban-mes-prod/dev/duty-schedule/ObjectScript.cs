@@ -1,39 +1,89 @@
-// =============================================
-// 需求：值班/早班排班维护页（基板正式库 jiban-mes-prod）
-// 静态事务对象：DutySchedule（插件命令 SDTY）
-// 客户端脚本：月份切换加载两个网格、网格直接增删改后回传保存、触发推送
-// 依赖：Infragistics.Win.UltraWinGrid（UltraGrid）
-// =============================================
-
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using System.Windows.Forms;
+using Infragistics.Win;
 using Infragistics.Win.UltraWinGrid;
 
 namespace ScriptProj
 {
     public class OrBitClass
     {
+        // MES 事务插件接口全局对象：必须由脚本类自己声明，OrBitAPI 里没有这个成员
+        public OrBitScript.OrBitAPI Scripter = new OrBitScript.OrBitAPI();
+
         private const string GridSaturday = "SaturdayDutyGrid";
         private const string GridEarly = "EarlyShiftGrid";
 
+        // 唯一的操作列：表头「编辑」，单元格里放 新增 / 删除 / 修改 三个按钮
+        private const string EditColumn = "EditAction";
+
+        // 四人工号（服务端会再校验一次）
+        private static readonly string[] DutyEmployeeNos = new string[] { "1003439", "1003153", "1003076", "2061399" };
+
         private bool _running = false;
 
-        public OrBitClass()
+        // 是否已经加载过一次（TabActive 只首次加载）
+        private static bool _loaded = false;
+
+        // 事件挂过的网格（每个网格挂一次；重绑数据源不会摘掉事件）
+        private static Dictionary<string, bool> _hooked = new Dictionary<string, bool>();
+
+        // 每个网格一份「编辑」列弹出菜单（新增 / 修改 / 删除）
+        private static Dictionary<string, ContextMenuStrip> _menus = new Dictionary<string, ContextMenuStrip>();
+
+        // 人员列联动时防重入
+        private static bool _mirroring = false;
+
+        // 四人名单（下拉用）
+        private static List<string> _employeeNos = new List<string>();
+        private static List<string> _employeeNames = new List<string>();
+        private static ValueList _listByNo = null;
+        private static ValueList _listByName = null;
+
+        // 网格列英文名 -> 中文表头（重绑 DataSource 后 UltraGrid 会按列名重建列，表头回写中文）
+        private static readonly Dictionary<string, string> SaturdayCaptions = new Dictionary<string, string>()
         {
+            { "DutyDate", "值班日期" },
+            { "EmployeeNo", "工号" },
+            { "EmployeeName", "姓名" },
+            { "Remark", "备注" },
+            { EditColumn, "编辑" }
+        };
+
+        private static readonly Dictionary<string, string> EarlyCaptions = new Dictionary<string, string>()
+        {
+            { "ShiftDate", "早班日期" },
+            { "ShiftName", "班次" },
+            { "EmployeeNo", "工号" },
+            { "EmployeeName", "姓名" },
+            { "Remark", "备注" },
+            { EditColumn, "编辑" }
+        };
+
+        public void ScriptLoad()
+        {
+            try
+            {
+                SetDefaultMonth();
+                MakeEditable(GridSaturday, SaturdayCaptions);
+                MakeEditable(GridEarly, EarlyCaptions);
+            }
+            catch
+            {
+            }
         }
 
-        /// <summary>
-        /// 页签选中：开放网格增删行 + 加载当月数据
-        /// </summary>
+        // 页签选中：首次打开加载当月数据；之后不再自动重载，
+        // 否则用户查好月份再切页签，月份会被刷回默认
         public void TabActive()
         {
             try
             {
-                PrepareGrid(GridSaturday);
-                PrepareGrid(GridEarly);
+                if (_loaded) return;
+                _loaded = true;
+                SetDefaultMonth();
                 Reload();
             }
             catch (Exception ex)
@@ -42,45 +92,7 @@ namespace ScriptProj
             }
         }
 
-        /// <summary>
-        /// 按钮主入口：按名字分派
-        /// </summary>
-        public void ButtonClick(string ButtonName)
-        {
-            if (_running) return;
-
-            try
-            {
-                _running = true;
-
-                if (string.Equals(ButtonName, "SaveSchedule", StringComparison.OrdinalIgnoreCase))
-                {
-                    DoSave();
-                }
-                else if (string.Equals(ButtonName, "PushSchedule", StringComparison.OrdinalIgnoreCase))
-                {
-                    Scripter.RunMethod("PushSchedule");
-                    Scripter.ShowMessage("已推送当月排班到企业微信群。", false);
-                }
-                else if (string.Equals(ButtonName, "LoadSaturdayDuty", StringComparison.OrdinalIgnoreCase))
-                {
-                    Scripter.RunMethod("LoadSaturdayDuty");
-                    Scripter.RunMethod("LoadEarlyShift");
-                }
-            }
-            catch (Exception ex)
-            {
-                Scripter.ShowMessage("操作失败：" + ex.Message, true);
-            }
-            finally
-            {
-                _running = false;
-            }
-        }
-
-        /// <summary>
-        /// 月份回车：重新加载两个网格
-        /// </summary>
+        // 月份回车：重新加载两个网格
         public void EnterPressed()
         {
             try
@@ -93,47 +105,540 @@ namespace ScriptProj
             }
         }
 
+        // 按钮主入口：按方法名分派
+        public void ButtonClick(string ButtonName)
+        {
+            if (_running) return;
+
+            try
+            {
+                _running = true;
+
+                if (ButtonName == null) return;
+                string name = ButtonName.ToUpper();
+
+                if (name == "SAVESCHEDULE")
+                {
+                    DoSave();
+                }
+                else if (name == "PUSHSCHEDULE")
+                {
+                    Scripter.RunMethod("PushScheduleData");
+                    Scripter.ShowMessage("已推送当月排班到企业微信群。", false);
+                }
+                else if (name == "LOADSATURDAYDUTY")
+                {
+                    Reload();
+                }
+            }
+            catch (Exception ex)
+            {
+                Scripter.ShowMessage("操作失败：" + ex.Message, true);
+            }
+            finally
+            {
+                _running = false;
+            }
+        }
+
         // ============================================================
         // 内部实现
         // ============================================================
+
+        // 月份默认当月（yyyy-MM）；用户改了月份就不覆盖
+        private void SetDefaultMonth()
+        {
+            try
+            {
+                string cur = Scripter.GetParameterValue("DutyMonth");
+                if (cur != null && cur.Trim().Length > 0) return;
+
+                Scripter.SetParameterValue("DutyMonth", DateTime.Now.ToString("yyyy-MM"));
+            }
+            catch (Exception)
+            {
+            }
+        }
 
         private void Reload()
         {
             Scripter.RunMethod("LoadSaturdayDuty");
             Scripter.RunMethod("LoadEarlyShift");
-            PrepareGrid(GridSaturday);
-            PrepareGrid(GridEarly);
+            MakeEditable(GridSaturday, SaturdayCaptions);
+            MakeEditable(GridEarly, EarlyCaptions);
         }
 
-        /// <summary>
-        /// 网格允许新增行 / 删除行 / 编辑单元格
-        /// </summary>
-        private void PrepareGrid(string gridName)
+        // 网格改成：
+        //   日期列   Style = DropDownCalendar  点开日历选择，不手输
+        //   工号/姓名 Style = DropDownList      点开下拉选四人，两列联动
+        //   末尾一列 「编辑」，单元格里内嵌 新增 / 删除 / 修改 三个按钮
+        //   整张表始终可编辑（客户端本身允许编辑，脚本不再锁行）
+        private void MakeEditable(string gridName, Dictionary<string, string> captions)
         {
             UltraGrid grid = FindGrid(gridName);
             if (grid == null) return;
 
             try
             {
-                grid.AllowAddRows = true;
-                grid.AllowDeleteRows = true;
-                grid.DataSource = EnsureEditable(grid.DataSource);
+                bool isEarly = (gridName == GridEarly);
+                string dateCol = isEarly ? "ShiftDate" : "DutyDate";
+
+                DataTable table = GetWritableTable(grid);
+                if (table == null) return;
+
+                // 日期列改成 DateTime，单元格才能挂日历控件
+                ConvertDateColumn(table, dateCol);
+
+                if (!table.Columns.Contains(EditColumn)) table.Columns.Add(EditColumn, typeof(string));
+
+                foreach (DataRow r in table.Rows)
+                {
+                    r[EditColumn] = "编辑";
+                }
+
+                LoadEmployees();
+                BuildValueLists();
+
+                grid.DataSource = table;
+
+                EnableGridOps(grid);
+                ApplyColumns(grid, gridName, captions, dateCol);
+                HookEvents(grid, gridName);
             }
             catch (Exception)
             {
-                // 控件不支持时忽略，不影响其余功能
+                // 控件不可用时忽略，不影响其余功能
             }
         }
 
-        /// <summary>
-        /// 取网格控件：优先按参数名找，找不到就退到第一个 UltraGrid
-        /// </summary>
+        // 打开网格的编辑开关（Band 和 Layout 都设一遍）
+        private void EnableGridOps(UltraGrid grid)
+        {
+            try
+            {
+                if (grid.DisplayLayout != null && grid.DisplayLayout.Bands.Count > 0)
+                {
+                    UltraGridOverride ov = grid.DisplayLayout.Bands[0].Override;
+                    if (ov != null) ApplyOverride(ov);
+                }
+
+                UltraGridOverride lov = grid.DisplayLayout.Override;
+                if (lov != null) ApplyOverride(lov);
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void ApplyOverride(UltraGridOverride ov)
+        {
+            ov.AllowUpdate = DefaultableBoolean.True;
+            ov.AllowDelete = DefaultableBoolean.True;
+            ov.AllowAddNew = AllowAddNew.TemplateOnBottom;
+            ov.RowSelectors = DefaultableBoolean.True;
+            ov.CellClickAction = CellClickAction.Edit;
+        }
+
+        // 列样式：表头中文 + 日期日历 + 人员下拉 + 「编辑」列内嵌三个按钮
+        private void ApplyColumns(UltraGrid grid, string gridName, Dictionary<string, string> captions, string dateCol)
+        {
+            try
+            {
+                if (grid.DisplayLayout == null || grid.DisplayLayout.Bands.Count == 0) return;
+
+                foreach (UltraGridColumn col in grid.DisplayLayout.Bands[0].Columns)
+                {
+                    string key = col.Key;
+                    if (key == null) continue;
+
+                    string cap;
+                    if (captions.TryGetValue(key, out cap))
+                    {
+                        // v16.2 的 UltraGridColumn.Caption 是对象，表头文字走 Header.Caption
+                        col.Header.Caption = cap;
+                    }
+
+                    if (key == dateCol)
+                    {
+                        // 日期：点开日历选择
+                        col.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.DropDownCalendar;
+                        col.Format = "yyyy-MM-dd";
+                    }
+                    else if (key == "EmployeeNo")
+                    {
+                        // 工号：下拉选择
+                        col.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.DropDownList;
+                        if (_listByNo != null) col.ValueList = _listByNo;
+                    }
+                    else if (key == "EmployeeName")
+                    {
+                        // 姓名：下拉选择
+                        col.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.DropDownList;
+                        if (_listByName != null) col.ValueList = _listByName;
+                    }
+                    else if (key == EditColumn)
+                    {
+                        // 「编辑」列：一个行内按钮，点开弹出 新增 / 删除 / 修改 三项
+                        // （这个 Infragistics 版本的 col.Editor 只接受 EmbeddableEditorBase，
+                        //   没有容器型编辑器，单元格里嵌不进三个并排按钮）
+                        col.Style = Infragistics.Win.UltraWinGrid.ColumnStyle.EditButton;
+                        col.CellActivation = Infragistics.Win.UltraWinGrid.Activation.AllowEdit;
+                        col.Width = 80;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        // 「编辑」列的弹出菜单：新增 / 修改 / 删除（每个网格一份，只建一次）
+        private ContextMenuStrip GetRowMenu(string gridName)
+        {
+            if (_menus.ContainsKey(gridName)) return _menus[gridName];
+
+            ContextMenuStrip menu = null;
+
+            try
+            {
+                menu = new ContextMenuStrip();
+
+                ToolStripMenuItem add = new ToolStripMenuItem("新增");
+                add.Click += delegate(object sender, EventArgs e) { DoAddRow(gridName); };
+
+                ToolStripMenuItem edit = new ToolStripMenuItem("修改");
+                edit.Click += delegate(object sender, EventArgs e) { DoEditRow(gridName); };
+
+                ToolStripMenuItem del = new ToolStripMenuItem("删除");
+                del.Click += delegate(object sender, EventArgs e) { DoDeleteRow(gridName); };
+
+                menu.Items.Add(add);
+                menu.Items.Add(edit);
+                menu.Items.Add(del);
+            }
+            catch (Exception)
+            {
+                menu = null;
+            }
+
+            _menus[gridName] = menu;
+            return menu;
+        }
+
+        // 点「编辑」列：弹出三项菜单（按钮点击和单元格点击都挂，哪个先到用哪个）
+        private void ShowRowMenu(string gridName, object sender, UltraGridCell cell)
+        {
+            try
+            {
+                if (cell == null || cell.Column == null) return;
+                if (cell.Column.Key != EditColumn) return;
+
+                UltraGrid grid = sender as UltraGrid;
+                if (grid == null) return;
+
+                ContextMenuStrip menu = GetRowMenu(gridName);
+                if (menu == null) return;
+
+                // 已经弹着就不再弹一次
+                if (menu.Visible) return;
+
+                if (cell.Row != null) grid.ActiveRow = cell.Row;
+
+                menu.Show(grid, grid.PointToClient(Cursor.Position));
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        // 挂事件：人员列联动 + 「编辑」列菜单（每个网格挂一次）
+        private void HookEvents(UltraGrid grid, string gridName)
+        {
+            if (_hooked.ContainsKey(gridName)) return;
+            _hooked[gridName] = true;
+
+            try
+            {
+                grid.AfterCellUpdate += new CellEventHandler(OnPersonCellChanged);
+                grid.CellChange += new CellEventHandler(OnPersonCellChanged);
+                grid.CellListSelect += new CellEventHandler(OnPersonCellChanged);
+
+                grid.ClickCellButton += delegate(object sender, CellEventArgs e)
+                {
+                    if (e != null) ShowRowMenu(gridName, sender, e.Cell);
+                };
+
+                grid.ClickCell += delegate(object sender, ClickCellEventArgs e)
+                {
+                    if (e != null) ShowRowMenu(gridName, sender, e.Cell);
+                };
+            }
+            catch (Exception)
+            {
+                _hooked.Remove(gridName);
+            }
+        }
+
+        // ============================================================
+        // 「编辑」列三个按钮
+        // ============================================================
+
+        // 新增：在当前网格末尾加一行空行
+        private void DoAddRow(string gridName)
+        {
+            try
+            {
+                UltraGrid grid = FindGrid(gridName);
+                if (grid == null) return;
+
+                DataTable table = GetWritableTable(grid);
+                if (table == null)
+                {
+                    Scripter.ShowMessage("网格数据不可写，无法新增。", true);
+                    return;
+                }
+
+                bool isEarly = (gridName == GridEarly);
+
+                DataRow row = table.NewRow();
+                if (isEarly && table.Columns.Contains("ShiftName")) row["ShiftName"] = "早班";
+                row[EditColumn] = "编辑";
+                table.Rows.Add(row);
+
+                Scripter.ShowMessage("已新增一行：选好日期和人员后点【保存】。", false);
+            }
+            catch (Exception ex)
+            {
+                Scripter.ShowMessage("新增失败：" + ex.Message, true);
+            }
+        }
+
+        // 修改：把光标定位到这一行的日期单元格，直接进入选择
+        private void DoEditRow(string gridName)
+        {
+            try
+            {
+                UltraGrid grid = FindGrid(gridName);
+                if (grid == null) return;
+
+                UltraGridRow row = grid.ActiveRow;
+                if (row == null)
+                {
+                    Scripter.ShowMessage("请先点一下要修改的那一行。", true);
+                    return;
+                }
+
+                string dateCol = (gridName == GridEarly) ? "ShiftDate" : "DutyDate";
+
+                try
+                {
+                    UltraGridCell cell = row.Cells[dateCol];
+                    if (cell != null)
+                    {
+                        grid.ActiveCell = cell;
+                        grid.PerformAction(Infragistics.Win.UltraWinGrid.UltraGridAction.EnterEditModeAndDropdown);
+                    }
+                }
+                catch (Exception)
+                {
+                }
+
+                Scripter.ShowMessage("已定位到这一行：直接选日期和人员，改完点【保存】。", false);
+            }
+            catch (Exception ex)
+            {
+                Scripter.ShowMessage("定位失败：" + ex.Message, true);
+            }
+        }
+
+        // 删除：删当前行（确认后从数据源移除，点保存才作废）
+        private void DoDeleteRow(string gridName)
+        {
+            try
+            {
+                UltraGrid grid = FindGrid(gridName);
+                if (grid == null) return;
+
+                UltraGridRow row = grid.ActiveRow;
+                if (row == null)
+                {
+                    Scripter.ShowMessage("请先点一下要删除的那一行。", true);
+                    return;
+                }
+
+                if (IsAddRow(row))
+                {
+                    Scripter.ShowMessage("这一行还没保存，不用删。", false);
+                    return;
+                }
+
+                DataRow dr = GetDataRow(row);
+                if (dr == null)
+                {
+                    Scripter.ShowMessage("这一行取不到数据，无法删除。", true);
+                    return;
+                }
+
+                DialogResult result = MessageBox.Show("确定删除这一行？点【保存】后才会真正作废。", "删除",
+                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result != DialogResult.Yes) return;
+
+                DataTable table = dr.Table;
+                table.Rows.Remove(dr);
+
+                Scripter.ShowMessage("已删除这一行，点【保存】才会真正作废。", false);
+            }
+            catch (Exception ex)
+            {
+                Scripter.ShowMessage("删除失败：" + ex.Message, true);
+            }
+        }
+
+        private bool IsAddRow(UltraGridRow row)
+        {
+            try
+            {
+                return row.IsTemplateAddRow || row.IsAddRow;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        private DataRow GetDataRow(UltraGridRow row)
+        {
+            try
+            {
+                DataRowView view = row.ListObject as DataRowView;
+                if (view != null) return view.Row;
+            }
+            catch (Exception)
+            {
+            }
+            return null;
+        }
+
+        // 工号 / 姓名任选一个，另一个自动跟着变
+        private void OnPersonCellChanged(object sender, CellEventArgs e)
+        {
+            if (_mirroring) return;
+            if (e == null || e.Cell == null || e.Cell.Column == null || e.Cell.Row == null) return;
+
+            try
+            {
+                string key = e.Cell.Column.Key;
+                if (key != "EmployeeNo" && key != "EmployeeName") return;
+
+                DataRow dr = GetDataRow(e.Cell.Row);
+                if (dr == null) return;
+
+                string no = Convert.ToString(dr["EmployeeNo"]).Trim();
+                string name = Convert.ToString(dr["EmployeeName"]).Trim();
+
+                int idx = -1;
+                if (key == "EmployeeNo" && no.Length > 0) idx = _employeeNos.IndexOf(no);
+                if (key == "EmployeeName" && name.Length > 0) idx = _employeeNames.IndexOf(name);
+                if (idx < 0) return;
+
+                _mirroring = true;
+                try
+                {
+                    dr["EmployeeNo"] = _employeeNos[idx];
+                    dr["EmployeeName"] = _employeeNames[idx];
+                }
+                finally
+                {
+                    _mirroring = false;
+                }
+            }
+            catch (Exception)
+            {
+                _mirroring = false;
+            }
+        }
+
+        // ============================================================
+        // 数据源处理
+        // ============================================================
+
+        // 取网格数据源里那张表；DataSet 则复制一份出来（脚本改的是副本，不动服务端返回的数据）
+        private DataTable GetWritableTable(UltraGrid grid)
+        {
+            object src = grid.DataSource;
+            DataTable table = null;
+
+            DataSet ds = src as DataSet;
+            if (ds != null)
+            {
+                if (ds.Tables.Count == 0) return null;
+                table = ds.Tables[0].Copy();
+            }
+            else
+            {
+                table = src as DataTable;
+            }
+
+            if (table == null) return null;
+
+            // Copy 出来的行状态是 Added，AcceptChanges 后才是普通已存在行，
+            // 不然网格会把它们也当成新增行
+            try
+            {
+                table.AcceptChanges();
+            }
+            catch (Exception)
+            {
+            }
+
+            return table;
+        }
+
+        // 日期列由字符串改成 DateTime，单元格才能挂日历控件
+        private void ConvertDateColumn(DataTable table, string colName)
+        {
+            if (!table.Columns.Contains(colName)) return;
+
+            DataColumn old = table.Columns[colName];
+            if (old.DataType == typeof(DateTime)) return;
+
+            int ordinal = old.Ordinal;
+            List<object> values = new List<object>();
+
+            foreach (DataRow r in table.Rows)
+            {
+                string s = Convert.ToString(r[colName]).Trim();
+                DateTime d;
+                if (DateTime.TryParse(s, out d)) values.Add(d);
+                else values.Add(DBNull.Value);
+            }
+
+            table.Columns.Remove(old);
+
+            DataColumn nc = new DataColumn(colName, typeof(DateTime));
+            table.Columns.Add(nc);
+            nc.SetOrdinal(ordinal);
+
+            for (int i = 0; i < table.Rows.Count; i++)
+            {
+                table.Rows[i][colName] = values[i];
+            }
+
+            try
+            {
+                table.AcceptChanges();
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        // 取网格控件：先按网格参数名找，找不到就退到页面上第一个 UltraGrid
         private UltraGrid FindGrid(string gridName)
         {
             try
             {
-                Control c = Scripter.MESTxnPanel.Controls[gridName];
-                UltraGrid g = c as UltraGrid;
+                UltraGrid g = Scripter.MESTxnPanel.Controls[gridName] as UltraGrid;
                 if (g != null) return g;
             }
             catch (Exception)
@@ -155,61 +660,93 @@ namespace ScriptProj
             return null;
         }
 
-        /// <summary>
-        /// 网格数据源换成可写的 DataTable，才能新增行
-        /// </summary>
-        private object EnsureEditable(object source)
+        // 取四人名单（工号 + 姓名）；查不到就用固定四人
+        private void LoadEmployees()
         {
-            DataTable table = null;
+            if (_employeeNos.Count > 0) return;
 
-            DataSet ds = source as DataSet;
-            if (ds != null && ds.Tables.Count > 0)
-            {
-                table = ds.Tables[0];
-            }
-            else
-            {
-                table = source as DataTable;
-            }
-
-            if (table == null) return source;
-
-            // 已经可写就直接用
             try
             {
-                table.BeginLoadData();
-                table.EndLoadData();
-                return table;
+                string q = ((char)39).ToString();
+                StringBuilder sql = new StringBuilder();
+                sql.Append("SELECT RTRIM(EmployeeNo) AS EmployeeNo, RTRIM(UserDescription) AS EmployeeName ");
+                sql.Append("FROM dbo.SysUser WITH(NOLOCK) WHERE LTRIM(RTRIM(EmployeeNo)) IN (");
+                for (int i = 0; i < DutyEmployeeNos.Length; i++)
+                {
+                    if (i > 0) sql.Append(",");
+                    sql.Append(q).Append(DutyEmployeeNos[i]).Append(q);
+                }
+                sql.Append(") ORDER BY EmployeeNo");
+
+                DataSet ds = Scripter.GetSqlDataSet(sql.ToString());
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    foreach (DataRow r in ds.Tables[0].Rows)
+                    {
+                        _employeeNos.Add(Convert.ToString(r["EmployeeNo"]).Trim());
+                        _employeeNames.Add(Convert.ToString(r["EmployeeName"]).Trim());
+                    }
+                }
             }
             catch (Exception)
             {
-                return source;
+            }
+
+            if (_employeeNos.Count > 0) return;
+
+            // 兜底：固定四人
+            _employeeNos.Add("1003439"); _employeeNames.Add("卓镇宇");
+            _employeeNos.Add("1003153"); _employeeNames.Add("熊思思");
+            _employeeNos.Add("1003076"); _employeeNames.Add("杨欣雨");
+            _employeeNos.Add("2061399"); _employeeNames.Add("饶友明");
+        }
+
+        // 工号列、姓名列各一个下拉列表（显示值 = 写入值）
+        private void BuildValueLists()
+        {
+            if (_listByNo != null && _listByName != null) return;
+
+            try
+            {
+                ValueList byNo = new ValueList();
+                ValueList byName = new ValueList();
+
+                for (int i = 0; i < _employeeNos.Count; i++)
+                {
+                    byNo.ValueListItems.Add(_employeeNos[i], _employeeNos[i]);
+                    byName.ValueListItems.Add(_employeeNames[i], _employeeNames[i]);
+                }
+
+                _listByNo = byNo;
+                _listByName = byName;
+            }
+            catch (Exception)
+            {
+                _listByNo = null;
+                _listByName = null;
             }
         }
 
-        /// <summary>
-        /// 保存：读两个网格 → JSON → 交给服务端方法
-        /// </summary>
+        // ============================================================
+        // 保存
+        // ============================================================
+
+        // 保存：读两个网格 -> JSON -> 交给服务端隐藏方法
         private void DoSave()
         {
             UltraGrid sat = FindGrid(GridSaturday);
             UltraGrid early = FindGrid(GridEarly);
 
-            string satJson = BuildSaturdayJson(sat);
-            string earlyJson = BuildEarlyJson(early);
+            Scripter.SetParameterValue("SaturdayPayload", BuildSaturdayJson(sat));
+            Scripter.SetParameterValue("EarlyPayload", BuildEarlyJson(early));
 
-            Scripter.SetParameterValue("SaturdayPayload", satJson);
-            Scripter.SetParameterValue("EarlyPayload", earlyJson);
-
-            Scripter.RunMethod("SaveSchedule");
+            Scripter.RunMethod("SaveScheduleData");
 
             Reload();
             Scripter.ShowMessage("保存完成。", false);
         }
 
-        /// <summary>
-        /// 周六值班网格 → JSON：[{"d":"2026-12-05","n":"1003439","m":"卓镇宇","k":"备注"}]
-        /// </summary>
+        // 周六值班网格 -> JSON：[{"d":"2026-12-05","n":"1003439","m":"卓镇宇","k":"备注"}]
         private string BuildSaturdayJson(UltraGrid grid)
         {
             StringBuilder sb = new StringBuilder();
@@ -220,12 +757,13 @@ namespace ScriptProj
             {
                 if (IsDeleted(row)) continue;
 
-                string date = Cell(row, "DutyDate");
-                string no = Cell(row, "EmployeeNo");
-                string name = Cell(row, "EmployeeName");
+                string date = CellDate(row, "DutyDate");
+                string no;
+                string name;
+                ResolvePerson(row, out no, out name);
                 string remark = Cell(row, "Remark");
 
-                // 新增的空行直接跳过
+                // 整行都空 = 用户没填，跳过
                 if (date.Length == 0 && no.Length == 0 && name.Length == 0) continue;
 
                 if (!first) sb.Append(",");
@@ -242,9 +780,7 @@ namespace ScriptProj
             return sb.ToString();
         }
 
-        /// <summary>
-        /// 早班网格 → JSON：[{"d":"2026-12-01","s":"早班","n":"1003439","m":"卓镇宇","k":"备注"}]
-        /// </summary>
+        // 早班网格 -> JSON：[{"d":"2026-12-01","s":"早班","n":"1003439","m":"卓镇宇","k":"备注"}]
         private string BuildEarlyJson(UltraGrid grid)
         {
             StringBuilder sb = new StringBuilder();
@@ -255,10 +791,11 @@ namespace ScriptProj
             {
                 if (IsDeleted(row)) continue;
 
-                string date = Cell(row, "ShiftDate");
+                string date = CellDate(row, "ShiftDate");
                 string shift = Cell(row, "ShiftName");
-                string no = Cell(row, "EmployeeNo");
-                string name = Cell(row, "EmployeeName");
+                string no;
+                string name;
+                ResolvePerson(row, out no, out name);
                 string remark = Cell(row, "Remark");
 
                 if (date.Length == 0 && no.Length == 0 && name.Length == 0) continue;
@@ -278,6 +815,24 @@ namespace ScriptProj
             return sb.ToString();
         }
 
+        // 工号、姓名两列联动兜底：只要有一列选了就补齐另一列，
+        // 不依赖事件是否触发（事件没触发时保存前也会补齐）
+        private void ResolvePerson(UltraGridRow row, out string no, out string name)
+        {
+            no = Cell(row, "EmployeeNo");
+            name = Cell(row, "EmployeeName");
+
+            int idx = -1;
+            if (no.Length > 0) idx = _employeeNos.IndexOf(no);
+            if (idx < 0 && name.Length > 0) idx = _employeeNames.IndexOf(name);
+
+            if (idx >= 0)
+            {
+                no = _employeeNos[idx];
+                name = _employeeNames[idx];
+            }
+        }
+
         private List<UltraGridRow> SafeRows(UltraGrid grid)
         {
             List<UltraGridRow> rows = new List<UltraGridRow>();
@@ -287,7 +842,12 @@ namespace ScriptProj
             {
                 foreach (UltraGridRow row in grid.Rows)
                 {
-                    if (row != null) rows.Add(row);
+                    if (row == null) continue;
+
+                    // 底部的新增行模板不是数据行，不提交
+                    if (IsAddRow(row)) continue;
+
+                    rows.Add(row);
                 }
             }
             catch (Exception)
@@ -297,9 +857,7 @@ namespace ScriptProj
             return rows;
         }
 
-        /// <summary>
-        /// 被用户删掉的行不提交（服务端按「网格里没有的行 = 作废」处理）
-        /// </summary>
+        // 被用户删掉的行不提交（服务端按「网格里没有的行 = 作废」处理）
         private bool IsDeleted(UltraGridRow row)
         {
             try
@@ -318,7 +876,7 @@ namespace ScriptProj
             {
                 if (row.Cells[key] == null) return "";
                 object v = row.Cells[key].Value;
-                if (v == null) return "";
+                if (v == null || v == DBNull.Value) return "";
                 return Convert.ToString(v).Trim();
             }
             catch (Exception)
@@ -327,9 +885,26 @@ namespace ScriptProj
             }
         }
 
-        /// <summary>
-        /// JSON 字符串转义
-        /// </summary>
+        // 日期单元格是 DateTime，统一按 yyyy-MM-dd 输出
+        private string CellDate(UltraGridRow row, string key)
+        {
+            try
+            {
+                if (row.Cells[key] == null) return "";
+                object v = row.Cells[key].Value;
+                if (v == null || v == DBNull.Value) return "";
+
+                if (v is DateTime) return ((DateTime)v).ToString("yyyy-MM-dd");
+
+                return Convert.ToString(v).Trim();
+            }
+            catch (Exception)
+            {
+                return "";
+            }
+        }
+
+        // JSON 字符串转义
         private static string Esc(string s)
         {
             if (s == null) return "";

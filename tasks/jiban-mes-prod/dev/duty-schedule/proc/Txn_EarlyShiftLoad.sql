@@ -32,20 +32,29 @@ BEGIN
         DECLARE @MonthStart DATE = NULL;
         DECLARE @MonthEnd   DATE = NULL;
 
-        SET @MonthStart = TRY_CONVERT(DATE, LTRIM(RTRIM(@DutyMonth)) + '-01', 120);
-        IF @MonthStart IS NOT NULL
-            SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
+        /* 月份参数由客户端传入，格式可能是 yyyy-MM / yyyy-MM-dd / yyyy/MM/dd / 完整时间戳，
+           统一解析成当月一号；解析不出就当月。 */
+        DECLARE @RawMonth NVARCHAR(40) = LTRIM(RTRIM(ISNULL(@DutyMonth, N'')));
+        DECLARE @ParsedDate DATE = NULL;
 
-        IF @MonthStart IS NULL OR @MonthEnd IS NULL
+        IF @RawMonth <> N''
         BEGIN
-            SELECT CAST(N'' AS NVARCHAR(10))   AS ShiftDate,
-                   CAST(N'' AS NVARCHAR(20))   AS ShiftName,
-                   CAST(N'' AS NVARCHAR(50))   AS EmployeeNo,
-                   CAST(N'' AS NVARCHAR(50))   AS EmployeeName,
-                   CAST(N'' AS NVARCHAR(200))  AS Remark;
-            SET @I_ReturnMessage = N'ServerMessage:未指定月份';
-            RETURN 0;
+            SET @ParsedDate = TRY_CONVERT(DATE, @RawMonth, 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 111);
+            IF @ParsedDate IS NULL
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 112);
         END;
+
+        IF @ParsedDate IS NOT NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(@ParsedDate), MONTH(@ParsedDate), 1);
+
+        IF @MonthStart IS NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1);
+
+        SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
 
         SELECT CONVERT(VARCHAR(10), t.ShiftDate, 23) AS ShiftDate,
                RTRIM(t.ShiftName)                   AS ShiftName,
@@ -58,7 +67,8 @@ BEGIN
           AND t.ShiftDate <  @MonthEnd
         ORDER BY t.ShiftDate, t.ShiftName;
 
-        SET @I_ReturnMessage = N'ServerMessage:读取成功';
+        /* 读取是页面打开时的常规动作，不回提示消息（客户端会把 ServerMessage 弹成提示框） */
+        SET @I_ReturnMessage = N'';
         RETURN 0;
     END TRY
     BEGIN CATCH

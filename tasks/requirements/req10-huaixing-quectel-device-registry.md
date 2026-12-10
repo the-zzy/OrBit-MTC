@@ -1,6 +1,6 @@
 ---
 title: 需求10：怀兴（移远）温湿度设备清单核对与 MES 台账登记
-status: 未完成（2026-12-08；平台设备清单未取到，客户新设备是否已上平台无法确认；MES 侧各库台账均无新设备登记）
+status: 进行中（2026-12-10 平台清单已取到：兆驰 2 产品 18 台、新激活 11 台；3 台已登记进总装 TPDD 台账并上线 ddf7c0dea7be4ddf9c5ad1a53e7d95b9；其余 8 台新设备 + WT308W 4 台待定）
 type: 新功能开发
 library: zongzhuang-mes-prod（总装正式为现有链路所在；数码厂区为 0 基础）
 link: tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/
@@ -56,6 +56,26 @@ recorded: 2026-12-08
 ⚠️ `70089` 两种含义**无法区分**：① 设备不在该 productKey 下；② 这把 AK 对该产品没权限（AK 可见 79 个产品）。要分辨只能拿到产品清单（`/v2/quecproductmgr/r3/openapi/products`，同样走不通）。
 
 ## 二、待办（未完成部分）
+
+> **2026-12-10 更新（重要）**：平台设备清单**已取到**。关键突破 = **本机可直连 `iot-api.quectelcn.com`**，
+> 之前"库内 CLR 直连走不通"是因为**库服务器无公网出口**，不是接口不通。
+> 用 `fetch-zhaochi-devices.py` 在本机跑通：平台可见产品 81 个，名字含「兆驰」的 2 个，
+> `p11zM5`(HD-9W兆驰) 13 台 + `p11xUW`(兆驰股份-WT308W) 5 台 = **18 台**。
+> 其中 **2026-12-08 ~ 12-10 新激活 11 台**（`2CC68283E***`），最晚两台 `2CC68283E7CB`(12-10 11:21)、
+> `2CC68283E7D5`(12-10 10:57) 就是"刚连接上"的。
+> 之前怀疑的 `50cf14fbd5a5` **不在平台任何兆驰产品下**，不是新设备。
+> 完整清单与口径见 `tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/out/README-2026-12-10.md`。
+> ⇒ 下面第 1 项（跑清单脚本）**已完成**；MES 台账登记仍未做。
+>
+> **2026-12-10 口径修正**：用户指出"**不是名字含兆驰，是分组**"。
+> 已按分组口径复核：分组接口 = `GET /v2/quecproductmgr/r1/openapi/project/overview`，
+> 本账号名下**只有 1 个分组**（`projectId=QP001LYY`，`productNum=81`），
+> `GET .../project/QP001LYY/product/overview` 组下 81 个产品，**含 HD-9W兆驰(p11zM5) 与 兆驰股份-WT308W(p11xUW)** ——
+> 用户口径成立。**"设备组"(`/v2/devicegroup/...`) 本账号恒返回 total=0，不是本账号口径**。
+> 在线设备按 `deviceStatus=1` 实测：**刚连上的是 `2CC68283E7CB`（12-10 11:21 创建、12:03 仍在线）**，
+> 另有 `2CC68283EC9F`、`2CC68283E684` 在线。
+> 详细接口路径与两种口径对比见
+> `tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/out/README-2026-12-10-分组口径.md`。
 
 1. **跑通设备清单脚本**（主要卡点）。`tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/fetch-zhaochi-devices.py` 已写好，只做过语法检查，**本会话未能执行**（`.venv` 执行被 harness 安全检查挡住）。首次运行若报「没有产品名里含兆驰的产品」，脚本会列出可见产品 `productKey | 名称`，据此用 `--product-key` 精确指定。
 2. **向怀兴/供应商要设备清单**（模板已备好：`tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/inbox/设备清单-模板.csv`），至少要有 `deviceKey`。

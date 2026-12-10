@@ -38,15 +38,29 @@ BEGIN
         DECLARE @MonthStart DATE = NULL;
         DECLARE @MonthEnd   DATE = NULL;
 
-        SET @MonthStart = TRY_CONVERT(DATE, LTRIM(RTRIM(@DutyMonth)) + '-01', 120);
-        IF @MonthStart IS NOT NULL
-            SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
+        /* 月份参数由客户端传入，格式可能是 yyyy-MM / yyyy-MM-dd / yyyy/MM/dd / 完整时间戳，
+           统一解析成当月一号；解析不出就当月。 */
+        DECLARE @RawMonth NVARCHAR(40) = LTRIM(RTRIM(ISNULL(@DutyMonth, N'')));
+        DECLARE @ParsedDate DATE = NULL;
 
-        IF @MonthStart IS NULL OR @MonthEnd IS NULL
+        IF @RawMonth <> N''
         BEGIN
-            SET @I_ReturnMessage = N'ServerMessage:未指定月份，无法推送';
-            RETURN -1;
+            SET @ParsedDate = TRY_CONVERT(DATE, @RawMonth, 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 111);
+            IF @ParsedDate IS NULL
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 112);
         END;
+
+        IF @ParsedDate IS NOT NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(@ParsedDate), MONTH(@ParsedDate), 1);
+
+        IF @MonthStart IS NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1);
+
+        SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
 
         /* 开关 */
         DECLARE @Enabled NVARCHAR(50) = N'1';
@@ -122,13 +136,15 @@ BEGIN
         DECLARE @PushMsg NVARCHAR(MAX) = N'';
         DECLARE @WXReturn NVARCHAR(200) = N'';
         DECLARE @Result INT = 0;
+        /* EXEC 的参数值只能是常量或变量，表达式要先算好 */
+        DECLARE @KeyTrim VARCHAR(100) = RTRIM(@WXKey);
 
         IF @SatCount > 0
         BEGIN
             SET @PushMsg = N'【周六值班排班】' + CONVERT(VARCHAR(7), @MonthStart, 120) + NCHAR(10) + @SatMsg;
 
             EXEC @Result = dbo.API_SendWXGroupMsg
-                @Key = RTRIM(@WXKey),
+                @Key = @KeyTrim,
                 @Msg = @PushMsg,
                 @Workcode = @Mentions,
                 @Type = 'text',
@@ -146,7 +162,7 @@ BEGIN
             SET @PushMsg = N'【每月早班排班】' + CONVERT(VARCHAR(7), @MonthStart, 120) + NCHAR(10) + @EarlyMsg;
 
             EXEC @Result = dbo.API_SendWXGroupMsg
-                @Key = RTRIM(@WXKey),
+                @Key = @KeyTrim,
                 @Msg = @PushMsg,
                 @Workcode = @Mentions,
                 @Type = 'text',

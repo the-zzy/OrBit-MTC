@@ -43,7 +43,8 @@ BEGIN
         (
             PlanDate DATE NOT NULL,
             ProductId CHAR(12) NOT NULL,
-            ModelName NVARCHAR(50) NOT NULL,
+            ModelName NVARCHAR(50) NOT NULL,   -- 真正的品号（Product.prdname）
+            OrderNo   NVARCHAR(50) NOT NULL,   -- 订单号（DIPPlan.ModelName 位，Excel 没填时为 0，这里置空）
             WorkcenterName NVARCHAR(50) NOT NULL,
             ToolTypeId VARCHAR(12) NOT NULL,
             ToolGroupId VARCHAR(12) NOT NULL,
@@ -51,10 +52,11 @@ BEGIN
             PRIMARY KEY (PlanDate, ProductId, WorkcenterName, ToolTypeId)
         );
 
-        INSERT INTO @Need (PlanDate, ProductId, ModelName, WorkcenterName, ToolTypeId, ToolGroupId, NeedQty)
+        INSERT INTO @Need (PlanDate, ProductId, ModelName, OrderNo, WorkcenterName, ToolTypeId, ToolGroupId, NeedQty)
         SELECT d.PlanDate,
                d.ProductId,
-               MAX(ISNULL(NULLIF(d.ModelName, N''), ISNULL(p.prdname, N''))),
+               MAX(ISNULL(NULLIF(p.prdname, N''), ISNULL(d.ModelName, N''))),
+               MAX(ISNULL(NULLIF(d.ModelName, N''), N'')),
                ISNULL(d.WorkcenterName, N''),
                gi.ToolTypeid,
                gi.ToolGroupId,
@@ -115,22 +117,23 @@ BEGIN
         /* ---------- 4. 输出：按 @PlanDate 有无决定汇总 / 明细 ---------- */
         IF @d IS NULL
         BEGIN
-            /* 主网格：一天一行 */
+            /* 主网格：每天 x 每个工装类型 一行（这类型这天需要多少、现有多少、缺多少）
+               2026-12-10 按现场口径改：原来是一天一行（只有类型数），看不出每种类型各差多少 */
             SELECT
                 t.PlanDate AS ToolingPlanDate,
+                t.ToolTypeName AS ToolTypeName,
                 CAST((SELECT COUNT(*) FROM (SELECT DISTINCT n2.ProductId, n2.WorkcenterName
                                            FROM @Need n2 WHERE n2.PlanDate = t.PlanDate) z) AS INT) AS PairCnt,
-                CAST(COUNT(*) AS INT) AS ToolTypeCnt,
-                SUM(t.NeedQty) AS NeedQty,
-                SUM(CASE WHEN t.ShortageQty > 0 THEN t.ShortageQty ELSE 0 END) AS ShortageQty,
-                CASE WHEN SUM(CASE WHEN t.ShortageQty > 0 THEN 1 ELSE 0 END) = 0 THEN N'满足' ELSE N'不满足' END AS IsSatisfied,
-                ISNULL(STUFF((SELECT N'、' + t2.ToolTypeName + N'缺' + CAST(t2.ShortageQty AS NVARCHAR(20)) + N'套'
-                              FROM @TypeStatus t2
-                              WHERE t2.PlanDate = t.PlanDate AND t2.ShortageQty > 0
-                              FOR XML PATH('')), 1, 1, N''), N'') AS IssueDesc
+                t.NeedQty AS NeedQty,
+                CAST(t.AvailableQty AS DECIMAL(18,2)) AS AvailableQty,
+                /* 缺口只显示正的（负数=富余，交给「现有可用」列看），与原汇总口径一致 */
+                CASE WHEN t.ShortageQty > 0 THEN t.ShortageQty ELSE 0 END AS ShortageQty,
+                t.IsSatisfied,
+                CASE WHEN t.ShortageQty > 0
+                     THEN N'缺' + CAST(t.ShortageQty AS NVARCHAR(20)) + N'套'
+                     ELSE N'' END AS IssueDesc
             FROM @TypeStatus t
-            GROUP BY t.PlanDate
-            ORDER BY t.PlanDate;
+            ORDER BY t.PlanDate, t.ShortageQty DESC, t.ToolTypeName;
         END
         ELSE
         BEGIN
@@ -138,6 +141,7 @@ BEGIN
             SELECT
                 n.PlanDate AS ToolingPlanDate,
                 n.ModelName AS ToolingModelName,
+                ISNULL(NULLIF(n.OrderNo, N'0'), N'') AS OrderNo,
                 n.WorkcenterName,
                 ISNULL(uc.UserCodeName, N'') AS ToolTypeName,
                 ISNULL(g.GroupName, N'') AS ToolGroupName,
@@ -158,7 +162,8 @@ BEGIN
             /* 当天有计划但没挂工具类别组的品号 */
             SELECT
                 d.PlanDate AS ToolingPlanDate,
-                MAX(ISNULL(NULLIF(d.ModelName, N''), ISNULL(p.prdname, N''))) AS ToolingModelName,
+                MAX(ISNULL(NULLIF(p.prdname, N''), ISNULL(d.ModelName, N''))) AS ToolingModelName,
+                ISNULL(NULLIF(MAX(d.ModelName), N'0'), N'') AS OrderNo,
                 ISNULL(d.WorkcenterName, N'') AS WorkcenterName,
                 N'' AS ToolTypeName,
                 N'' AS ToolGroupName,

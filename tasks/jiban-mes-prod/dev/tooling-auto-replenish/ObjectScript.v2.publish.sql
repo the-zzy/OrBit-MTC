@@ -1,7 +1,7 @@
 SET NOCOUNT ON;
 UPDATE dbo.MESTxnObject
 SET ObjectScript = N'// ============================================================
-// 需求5：套模、工装数量自动补充及申请 —— 客户端脚本 v3.4（只读正表；只取第一轮周一~周日 7 天；识别品号/线别/工单号/订单号；页面「计划日期」输入框已隐藏、不再过滤导入；导入后只出主网格汇总；明细只由网格参数级联 [ToolingCheckByDate] 触发一次，RowSelected 不再查明细，日期优先取同名页面参数 ToolingPlanDate）
+// 需求5：套模、工装数量自动补充及申请 —— 客户端脚本 v3.8（只读正表 sheet，不读已完工/其它 sheet；只取第一轮星期一到星期日 7 天；识别品号/线别/工单号/订单号；只保留线别是 D+数字 且工单号/订单号都是纯数字的计划行，跳过正表下半段混进来的已完工数据和别的客户区块；页面「计划日期」输入框已隐藏、不再过滤导入；导入后主网格按「天 x 工装类型」出准备情况；明细只由网格参数级联 [ToolingCheckByDate] 触发一次）
 // 对象：ToolingPrepCheck（静态事务对象，PC 端）
 // 放到 MESTxnObject.ObjectScript（namespace ScriptProj / class OrBitClass）
 //
@@ -325,6 +325,7 @@ namespace ScriptProj
             dt.Columns.Add("PlanQty", typeof(string));
 
             int rows = 0;
+            int skipped = 0;
             for (int r = headerRow + 1; r <= sheet.Rows.Count; r++)
             {
                 string prd = GetText(sheet, r, colPrd);
@@ -333,6 +334,18 @@ namespace ScriptProj
                 string line = GetText(sheet, r, colLine);
                 string mo = GetText(sheet, r, colMo);
                 string orderNo = colOrder > 0 ? GetText(sheet, r, colOrder) : "";
+                /* v3.8 只保留**真正的计划行**：
+                     · 线别必须是 D + 数字（D01~D25，PMC 计划表里的正常线体）
+                     · 工单号、订单号都必须是纯数字
+                   「正表」sheet 的下半段（第 1487~1849 行）混着已完工的数据
+                   （线别写着「返工/拆解/测试」、投完日期=结案），还有别的客户区块，
+                   它们不是生产计划 —— 只按「品号非空」判定会把它们一起导进去。
+                   本地读 PMC 原件实测：有品号的行 1854 → 线体是 D+数字的 1411 → 计划行 471。 */
+                if (!IsLineCode(line) || !IsCodeNumber(mo) || !IsCodeNumber(orderNo))
+                {
+                    skipped++;
+                    continue;
+                }
 
                 foreach (KeyValuePair<int, string> kv in dateCols)
                 {
@@ -364,7 +377,8 @@ namespace ScriptProj
             Scripter.SetParameterValue("ToolingFileUrl", dlg.FileName);
             Scripter.SetParameterValue("ToolingLineCount", rows.ToString());
 
-            Scripter.ShowMessage("已读取 " + rows + " 条计划（批次 " + _batchNo + "），点「导入并核对」继续。", false);
+            Scripter.ShowMessage("已读取 " + rows + " 条计划（批次 " + _batchNo
+                                 + "，跳过 " + skipped + " 行非计划行：工单号/订单号不是数字），点「导入并核对」继续。", false);
         }
 
         // ============================================================
@@ -468,7 +482,7 @@ namespace ScriptProj
             }
 
             // v3.1：副网格不再自动填 —— 明细由「点主网格某一行」触发（RowSelected → ToolingCheckByDate）
-            return "已自动核对（" + fromDate + " 起 " + WINDOW_DAYS + " 天）：" + sumRows + " 天准备情况，合计缺口 " + sumShort + " 套。点上面某一天可看当天明细。";
+            return "已自动核对（" + fromDate + " 起 " + WINDOW_DAYS + " 天）：" + sumRows + " 条工装准备情况（按天 x 工装类型），合计缺口 " + sumShort + " 套。点上面某一天可看当天明细。";
         }
 
         // ---------- 取返回消息 ----------
@@ -875,6 +889,41 @@ namespace ScriptProj
             if (o == null)
                 return "";
             return Convert.ToString(o).Trim();
+        }
+
+        // 线别是不是正常线体：D + 数字（D01 / D16 / D25）
+        private static bool IsLineCode(string s)
+        {
+            if (s == null)
+                return false;
+            s = s.Trim();
+            if (s.Length < 2 || s[0] != (char)68)   // 大写字母 D
+                return false;
+            for (int i = 1; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c < (char)48 || c > (char)57)
+                    return false;
+            }
+            return true;
+        }
+
+        // 单号类字段（工单号 / 订单号）是不是纯数字：>=6 位、全是数字
+        // ⚠️ 源码里不能出现字面单引号，数字用 (char)48 / (char)57
+        private static bool IsCodeNumber(string s)
+        {
+            if (s == null)
+                return false;
+            s = s.Trim();
+            if (s.Length < 6)
+                return false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c < (char)48 || c > (char)57)
+                    return false;
+            }
+            return true;
         }
 
         // 预览：把前几行读到的内容拼成文字，供现场截图回传

@@ -42,15 +42,29 @@ BEGIN
         DECLARE @MonthStart DATE = NULL;
         DECLARE @MonthEnd   DATE = NULL;
 
-        SET @MonthStart = TRY_CONVERT(DATE, LTRIM(RTRIM(@DutyMonth)) + '-01', 120);
-        IF @MonthStart IS NOT NULL
-            SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
+        /* 月份参数由客户端传入，格式可能是 yyyy-MM / yyyy-MM-dd / yyyy/MM/dd / 完整时间戳，
+           统一解析成当月一号；解析不出就当月。 */
+        DECLARE @RawMonth NVARCHAR(40) = LTRIM(RTRIM(ISNULL(@DutyMonth, N'')));
+        DECLARE @ParsedDate DATE = NULL;
 
-        IF @MonthStart IS NULL OR @MonthEnd IS NULL
+        IF @RawMonth <> N''
         BEGIN
-            SET @I_ReturnMessage = N'ServerMessage:未指定月份，无法保存';
-            RETURN -1;
+            SET @ParsedDate = TRY_CONVERT(DATE, @RawMonth, 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 120);
+            IF @ParsedDate IS NULL AND LEN(@RawMonth) >= 7
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 111);
+            IF @ParsedDate IS NULL
+                SET @ParsedDate = TRY_CONVERT(DATE, SUBSTRING(@RawMonth, 1, 7) + '-01', 112);
         END;
+
+        IF @ParsedDate IS NOT NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(@ParsedDate), MONTH(@ParsedDate), 1);
+
+        IF @MonthStart IS NULL
+            SET @MonthStart = DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1);
+
+        SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
 
         /* ---------- 1. 周六值班：解析网格 JSON ---------- */
         DECLARE @Sat TABLE (
@@ -62,7 +76,9 @@ BEGIN
         );
 
         INSERT INTO @Sat (DutyDate, EmployeeNo, EmployeeName, Remark)
-        SELECT TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 23),
+        SELECT COALESCE(TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 23),
+                        TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 111),
+                        TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(j.d)), 10), 120)),
                LTRIM(RTRIM(j.n)),
                LTRIM(RTRIM(j.m)),
                LTRIM(RTRIM(j.k))
@@ -130,7 +146,9 @@ BEGIN
         );
 
         INSERT INTO @Early (ShiftDate, ShiftName, EmployeeNo, EmployeeName, Remark)
-        SELECT TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 23),
+        SELECT COALESCE(TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 23),
+                        TRY_CONVERT(DATE, LTRIM(RTRIM(j.d)), 111),
+                        TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(j.d)), 10), 120)),
                ISNULL(NULLIF(LTRIM(RTRIM(j.s)), N''), N'早班'),
                LTRIM(RTRIM(j.n)),
                LTRIM(RTRIM(j.m)),
