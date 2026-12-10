@@ -167,10 +167,11 @@ function openModule(id) {
 
 const actionName = {
   query: '查表',
-  procedure: '看存储过程',
   execute: '执行存储过程',
+  write: '表增改',
+  procwrite: '过程拉取更新',
 }
-const actions = ['query', 'procedure', 'execute']
+const actions = ['query', 'execute', 'write', 'procwrite']
 
 function allowed(env, action) {
   return env.tools.some((tool) => tool.endsWith(`-${action}`))
@@ -518,7 +519,8 @@ onUnmounted(() => {
                     <li v-for="action in actions" :key="action" :class="{ yes: allowed(env, action) }">
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path v-if="action === 'query'" d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14" />
-                        <path v-else-if="action === 'procedure'" d="M8 6c-2.2 1.4-2.2 3-2.2 6s0 4.6 2.2 6M16 6c2.2 1.4 2.2 3 2.2 6s0 4.6-2.2 6" />
+                        <path v-else-if="action === 'write'" d="M4 19.5l4.5-1L19.5 7.5 16.5 4.5 5.5 15.5 4 19.5zM14.5 6.5l3 3" />
+                        <path v-else-if="action === 'procwrite'" d="M9 6l-5 6 5 6M15 6l5 6-5 6" />
                         <path v-else d="M8 6.2v11.6L18 12 8 6.2z" />
                       </svg>
                       <span>{{ actionName[action] }}</span>

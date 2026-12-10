@@ -11,7 +11,7 @@ description: >-
 
 只读。不建表，不改过程，不给每个按钮单独出文件。要新建或改这个标准元，转 `.claude/skills/dev-standard-metadata/SKILL.md`。
 
-查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套库。正式库走工作台标准拉取，不另写字段查询。这套库没有 `procedure`、工作台也拉不到过程时，用法写「这套库看不了过程，说不清怎么用」。
+查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套库。正式库走工作台标准拉取，不另写字段查询。这套库拉不到过程时，用法写「这套库看不了过程，说不清怎么用」。
 
 ## 先看有没有旧稿
 
@@ -76,7 +76,7 @@ LEFT JOIN dbo.SysText AS tx WITH (NOLOCK) ON tx.TextModule = m.MethodName AND tx
 WHERE g.MetadataId = @MetadataId;
 ```
 
-用 `procedure` 读非空的 `TreeView`、`MainView`、`MainSave`、`MainDelete` 和每个 `SQLDoMethod`。读的时候只抓三样：它维护哪张业务，人要先满足什么条件，点下去写成什么。
+用 `procedure_pull` 把非空的 `TreeView`、`MainView`、`MainSave`、`MainDelete` 和每个 `SQLDoMethod` 拉到 var/procs/{MCP名}/，再读文件。读的时候只抓三样：它维护哪张业务，人要先满足什么条件，点下去写成什么。
 
 - 列表里能看见什么、谁看不见：看 `TreeView`
 - 点开一条之后填什么：看 `MainView` 和能看见的字段

@@ -21,6 +21,15 @@ class Harness
         string file = args[0];
         string dll = args[1];
 
+        Assembly asm = Assembly.LoadFrom(dll);
+        Type t = asm.GetType("ScriptProj.OrBitClass");
+        object inst = Activator.CreateInstance(t);
+        MethodInfo mRead = t.GetMethod("ReadTargetSheet", BindingFlags.NonPublic | BindingFlags.Instance);
+        MethodInfo mHeader = t.GetMethod("FindHeaderRow", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo mDate = t.GetMethod("FindDateRow", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo mCols = t.GetMethod("BuildDateCols", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo mReadCore = t.GetMethod("ReadSheetCore", BindingFlags.NonPublic | BindingFlags.Instance);
+
 
         Console.WriteLine("=== 0. 直接 SELECT * FROM [整表名] 对照 ===");
         foreach (string nm in new string[] { "正表$", "已完工$" })
@@ -61,18 +70,10 @@ class Harness
         ListSheetNames(file).ForEach(delegate(string n) { Console.WriteLine("   [" + n + "]  endsWith$=" + n.EndsWith("$")); });
 
         Console.WriteLine("=== 2. 逐个 sheet 用 v2 的定位逻辑跑 ===");
-        Assembly asm = Assembly.LoadFrom(dll);
-        Type t = asm.GetType("ScriptProj.OrBitClass");
-        object inst = Activator.CreateInstance(t);
-        MethodInfo mRead = t.GetMethod("ReadBestSheet", BindingFlags.NonPublic | BindingFlags.Instance);
-        MethodInfo mHeader = t.GetMethod("FindHeaderRow", BindingFlags.NonPublic | BindingFlags.Static);
-        MethodInfo mDate = t.GetMethod("FindDateRow", BindingFlags.NonPublic | BindingFlags.Static);
-        MethodInfo mCols = t.GetMethod("BuildDateCols", BindingFlags.NonPublic | BindingFlags.Static);
-        MethodInfo mReadByName = t.GetMethod("ReadSheetByName", BindingFlags.NonPublic | BindingFlags.Instance);
 
         foreach (string nm in ListSheetNames(file))
         {
-            DataTable dt = (DataTable)mReadByName.Invoke(inst, new object[] { file, nm });
+            DataTable dt = (DataTable)mReadCore.Invoke(inst, new object[] { file, nm });
             if (dt == null || dt.Rows.Count == 0) { Console.WriteLine("  [" + nm + "] 读不到"); continue; }
             int hr = (int)mHeader.Invoke(null, new object[] { dt });
             int dr = -1; int cols = 0; string rng = "";

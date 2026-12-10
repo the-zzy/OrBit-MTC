@@ -224,7 +224,7 @@ END
    **不是 `PluginName`、不是 `PluginDescription`、不是对象名**。
    2026-12-04 连错三版：按 `PluginName` 插 → 空；按 `PluginDescription` 插 → 还是空（反查老插件时
    `SysText` 里碰巧有同名行，那是给元对象界面用的，拿巧合当证据）；按 `PluginId` 插 → 才对。
-   **拿不准就 `procedure` 读一次 `SysPluginMainView` 确认，别猜。**
+   **拿不准就 `procedure_pull` 把 `SysPluginMainView` 拉到 var/procs/{MCP名}/ 再读文件确认，别猜。**
    完整约定、插入模板和验证 SQL 见 `dev-plugin` §3.1。
    > `dev-mobile-txn` 同理（两边结构同一套），`dev-standard-metadata` 新建插件时也一样。
 7. `ObjectScript` / `UIStyle` 单独 UPDATE（`MESTxnObjectSaveData` 不写这两列）。

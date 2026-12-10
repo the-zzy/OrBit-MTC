@@ -168,7 +168,7 @@ LEFT OUTER JOIN SysText ON SysPlugIn.PluginId = SysText.TextModule
 ```
 
 关联键是**插件主键 `PluginId`**，不是 `PluginName`、不是 `PluginDescription`、不是元对象名。
-拿不准就 `procedure` 读一次 `SysPluginMainView` 确认，别猜。
+拿不准就 `procedure_pull` 把 `SysPluginMainView` 拉到 var/procs/{MCP名}/ 再读文件确认，别猜。
 
 **发布插件时这一行必须一起写**，否则客户端那一区整片空白。
 

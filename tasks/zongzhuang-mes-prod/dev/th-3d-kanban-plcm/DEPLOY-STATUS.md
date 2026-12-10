@@ -1,5 +1,11 @@
 # 第一批（台账侧）发布状态 · 2026-12-08（已上线）
 
+> 2026-12-09 追加第三批：台账 5 台 PLCM 设备改短名「尘埃粒子1-5」，发布编号 `a75673a0357748649deb2d1f6a11d66b`（released），
+> 文件 `sql/04-rename-dust-particle-devices.sql`，回滚 `sql/04-rename-dust-particle-devices-rollback.sql`。
+> 改动仅 `DeviceName` / `DeviceShortName` / `Location` 三列（3D 楼宇看板点位标签取 `Location`），
+> `Platform` / `Floor` / `LocationNo` 不变 ⇒ 看板挂点位置不变。核对：5 行，编号按 Floor+LocationNo 升序。
+
+
 发布清单：`sql/02a-THPlatform_ViewList.sql` → `sql/02b-tpdd-insert-plc-devices.sql`
 目标库：总装 MES 正式 `zongzhuang-mes-prod`（OrBitXIZC @ 172.16.8.31）
 发布编号：`a6a260b724b54413a60e4013754be632`（状态 released，事件 queued → publishing → released）

@@ -1,0 +1,17 @@
+[
+  {
+    "label": "现状写法（产品+时间窗）",
+    "elapsed_s": 166.27,
+    "row_count": 86309
+  },
+  {
+    "label": "V5 可SARG写法（产品+时间窗）",
+    "elapsed_s": 9.16,
+    "row_count": 343
+  },
+  {
+    "label": "V5 可SARG写法复跑",
+    "elapsed_s": 7.74,
+    "row_count": 343
+  }
+]

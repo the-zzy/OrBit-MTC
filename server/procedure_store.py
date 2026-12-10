@@ -302,10 +302,15 @@ def store_procedure(plant: str, source: str, name: str, definition: str, cursor=
     procedures = index["procedures"]
     old = procedures.get(name)
     old = old if isinstance(old, dict) else {}
-    # 同一个库目录里两个库源重名时另存，不互相覆盖
+    # 同一个库目录里两个库源重名时另存，不互相覆盖。
+    # 索引键也跟着分开，否则测试库的拉取会把正式库的条目改成测试库的来源。
     file_name = f"{name}.sql"
+    key = name
     if old.get("source") and str(old.get("source")) != str(source):
         file_name = f"{name}__{source}.sql"
+        key = f"{name}__{source}"
+        existing = procedures.get(key)
+        old = existing if isinstance(existing, dict) else {}
     path = folder / file_name
     path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -328,7 +333,7 @@ def store_procedure(plant: str, source: str, name: str, definition: str, cursor=
             version_sha = str(entry.get("versionSha256") or "")
             if version_sha:
                 entry["matchesVersion"] = entry["liveSha256"] == version_sha
-    procedures[name] = entry
+    procedures[key] = entry
     save_index(plant, index)
     return entry
 

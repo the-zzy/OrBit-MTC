@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "var" / "deployments"
 AGENT_SUBMIT = "/api/deployment/agent-submit"
 LOG = logging.getLogger(__name__)
+# 单个文件上限 1 MB，整包上限 8 MB。存储过程脚本动辄上百万字，
+# 96 KB 会把正常的过程发布卡死。
+MAX_FILE_BYTES = 1_048_576
+MAX_PACKAGE_BYTES = 8_388_608
 
 # 发布包按内容归类，只用于记录展示。
 CATEGORY_LABELS = {
@@ -64,9 +68,9 @@ def read_file(path: str, extensions: set[str]) -> tuple[str, bytes]:
     if not file.is_relative_to(ROOT / "tasks") or file.suffix.lower() not in extensions or not file.is_file():
         raise HTTPException(400, "请选择 tasks 目录下的发布或说明文件")
     with file.open("rb") as stream:
-        data = stream.read(96_001)
-    if not data or len(data) > 96_000:
-        raise HTTPException(400, "文件必须非空且不超过 96 KB")
+        data = stream.read(MAX_FILE_BYTES + 1)
+    if not data or len(data) > MAX_FILE_BYTES:
+        raise HTTPException(400, f"文件必须非空且不超过 {MAX_FILE_BYTES // 1024} KB")
     try:
         data.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -164,8 +168,8 @@ class DeploymentQueue:
                     category = classify_sql(data.decode("utf-8-sig"))
                     categories.append({"path": original, "category": category,
                                        "label": CATEGORY_LABELS[category]})
-        if sum(map(len, snapshots.values())) > 256_000:
-            raise HTTPException(400, "发布包总大小不得超过 256 KB")
+        if sum(map(len, snapshots.values())) > MAX_PACKAGE_BYTES:
+            raise HTTPException(400, f"发布包总大小不得超过 {MAX_PACKAGE_BYTES // 1024 // 1024} MB")
         with self.lock:
             for file in ARCHIVE.glob("*/record.json"):
                 previous = load_record(file.parent)

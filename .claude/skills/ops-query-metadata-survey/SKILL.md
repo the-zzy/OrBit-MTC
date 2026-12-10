@@ -13,7 +13,7 @@ description: >-
 
 只读。不建表，不改元对象，不改过程。要新建或改报表，转 `.claude/skills/dev-report-metadata/SKILL.md`。标准维护页走 `dev-standard-metadata`。
 
-查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程和结果列写「这套库看不了过程，说不清怎么用」。
+查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure_pull`（拉过程到本地文件再读）。这套库拉不到过程时，过程和结果列写「这套库看不了过程，说不清怎么用」。
 
 MES 库的这套表结构一致。表或列查不到时，停下告诉用户这是环境问题，不要自己改查别的表。
 
@@ -154,7 +154,7 @@ ORDER BY m.MethodSequence, m.MetadataMethodId;
 看 `TreeView`、`MainView`、`MainSave`、`MainDelete`：
 
 - 都为空：纯查询页。按元字段组写条件、按钮、结果列。
-- 有非空：查询 + 维护页。查询条件仍是 `SysMetadataQuery`；点开一条之后的详情、保存、删除看 `MainView`、`MainSave`、`MainDelete`。用 `procedure` 读这些过程，按标准元的读法写：列表能看见什么、详情填什么、保存检查什么、删除会怎样。
+- 有非空：查询 + 维护页。查询条件仍是 `SysMetadataQuery`；点开一条之后的详情、保存、删除看 `MainView`、`MainSave`、`MainDelete`。用 `procedure_pull` 把这些过程拉到 var/procs/{MCP名}/ 再读文件，按标准元的读法写：列表能看见什么、详情填什么、保存检查什么、删除会怎样。
 - `SubTreeView` 非空：树还有下级列表，一并读。
 - `FilterField` 非空：树按这个字段过滤。
 - `IsTreeViewStyle` 为真：打开后先有左侧列表，再查询。
@@ -165,7 +165,7 @@ ORDER BY m.MethodSequence, m.MetadataMethodId;
 
 ## 读过程
 
-对每个 `SQLDoMethod`、`SubQuerySQLMethod` 和非空的 `MainView`/`MainSave`/`MainDelete` 用 `procedure` 读。只抓这几样：
+对每个 `SQLDoMethod`、`SubQuerySQLMethod` 和非空的 `MainView`/`MainSave`/`MainDelete` 用 `procedure_pull` 拉到 var/procs/{MCP名}/ 再读文件。只抓这几样：
 
 - 过程要求哪些参数，缺了会怎样（必填校验、默认值）。
 - 从哪些表取数，关联了谁；过滤条件是什么。

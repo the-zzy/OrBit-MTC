@@ -1,7 +1,10 @@
 // ============================================================
-// 需求5：套模、工装数量自动补充及申请 —— 客户端脚本 v2.1
+// 需求5：套模、工装数量自动补充及申请 —— 客户端脚本 v3.4（只读正表；只取第一轮周一~周日 7 天；识别品号/线别/工单号/订单号；页面「计划日期」输入框已隐藏、不再过滤导入；导入后只出主网格汇总；明细只由网格参数级联 [ToolingCheckByDate] 触发一次，RowSelected 不再查明细，日期优先取同名页面参数 ToolingPlanDate）
 // 对象：ToolingPrepCheck（静态事务对象，PC 端）
 // 放到 MESTxnObject.ObjectScript（namespace ScriptProj / class OrBitClass）
+//
+//    v2.9 新增：RowSelected 记录主网格选中行（第一列=计划日期），
+//            按钮 ToolingCheckByDate 按选中日查明细填副网格。
 //
 // ⚠️ 本脚本**只负责两件事**：选择 Excel、解析正表、把计划导入服务端。
 //    核对（按天汇总 / 当天明细）由**方法行直接绑定服务端过程**完成，不走脚本。
@@ -59,6 +62,10 @@ namespace ScriptProj
         public OrBitScript.OrBitAPI Scripter = new OrBitScript.OrBitAPI();
 
         private const string SHEET_NAME = "正表";
+        // 只读「制表日期下的第一轮星期一到星期日」= 日期列里的前 7 列（11/9~11/15）
+        private const int DATE_COLUMN_LIMIT = 7;
+        // 工装需求窗口天数（含起始日）：与读取范围一致（第一轮一周）
+        private const int WINDOW_DAYS = 7;
         // 单引号字符（源码里不写字面单引号，发布时整体塞进 SQL 字面量会被截断）
         private const string Q = "\u0027";
         // 数字 0 的字符（PadLeft 用）
@@ -74,10 +81,17 @@ namespace ScriptProj
 
         // 导入批次号 = Excel 制表日期（同一批次重复导入幂等覆盖）
         private static string _batchNo = "";
+        // 文件里有哪些 sheet（读不到正表时如实告诉现场）
+        private static string _sheetNames = "";
+        // 文件覆盖的日期区间（含没有生产数量的日期），给服务端清旧数据用
+        private static string _dateFrom = "";
+        private static string _dateTo = "";
         // 制表日期（基准日）：日期行里若是「11/9」这种无年份日期，用它补年份
         private static string _baseDate = "";
         // Excel 解析出的 XML（只放目标日期那几行），放客户端内存，不经页面参数
         private static string _xmlData = "";
+        // 主网格（ToolingPrepGrid）当前选中行的计划日期（RowSelected 事件写入）
+        private static string _selectedDate = "";
 
         public void ScriptLoad()
         {
@@ -117,11 +131,90 @@ namespace ScriptProj
                 {
                     ImportPlan();
                 }
+                else if (ButtonName == "ToolingCheckByDate")
+                {
+                    // 唯一的明细触发点：由网格参数 ToolingPrepGrid 的级联配置
+                    // [ToolingCheckByDate] 自动触发（见 MESTxnObjectParameter.LinkToValueListParameter）
+                    CheckSelectedDate();
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, Scripter.PlugInCommand);
             }
+        }
+
+        /// <summary>
+        /// 网格或下拉列表选中某行的触发事件
+        /// ParameterName = 网格参数名；CellA = 选中行第一列的值；CellB = 第二列的值
+        /// ⚠️ ToolingPrepGrid 的「值列表级联参数」挂了 [ToolingCheckByDate]，
+        ///    选中行会由 MES 自动触发该方法；这里先记住日期，方法里再查明细。
+        /// </summary>
+        public void RowSelected(string ParameterName, string CellA, string CellB)
+        {
+            try
+            {
+                // v3.4：**不查明细、不打日志** —— 明细只由网格参数的级联配置 [ToolingCheckByDate] 触发，
+                // 这里只把选中行第一列（计划日期）记下来当兜底取值。
+                if (ParameterName == "ToolingPrepGrid")
+                    _selectedDate = NormalizeDate(CellA);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, Scripter.PlugInCommand);
+            }
+        }
+
+        // ---------- 按主网格选中行查当天明细 ----------
+        private void CheckSelectedDate()
+        {
+            // 日期来源：① 页面同名参数 ToolingPlanDate（网格第一列列名 = 参数名，
+            //   客户端选中行时会把它同步成选中行的值 → 与点击同步，不滞后）；
+            //   ② 兜底：脚本 RowSelected 记下的 _selectedDate（级联触发早于行选中事件时会滞后一行）。
+            string src = "页面参数";
+            string d = NormalizeDate(Convert.ToString(Scripter.GetParameterValue("ToolingPlanDate")));
+            if (d == "")
+            {
+                src = "选中行";
+                d = NormalizeDate(_selectedDate);
+            }
+            if (d == "")
+            {
+                MessageBox.Show("没有拿到网格选中行的日期，先在汇总网格里点一行。",
+                                Scripter.PlugInCommand);
+                return;
+            }
+            string sql =
+                "EXEC [dbo].[ToolingPrepCheckDoMethod] " +
+                "@I_Sender = N" + Q + "ToolingCheckByDate" + Q + ", " +
+                "@PlanDate = N" + Q + d + Q + " ";
+            DataSet ds = Scripter.GetSqlDataSet(sql);
+            if (ds == null || ds.Tables.Count == 0)
+            {
+                MessageBox.Show("查不到 " + d + " 的明细。", Scripter.PlugInCommand);
+                return;
+            }
+            DataTable t = ds.Tables[0].Copy();
+            // 服务端明细分支还返回一个「当天有计划但没挂工具类别组的品号」结果集，列结构相同就并进来
+            if (ds.Tables.Count > 1)
+            {
+                DataTable t2 = ds.Tables[1];
+                bool same = t.Columns.Count == t2.Columns.Count;
+                if (same)
+                {
+                    for (int i = 0; i < t.Columns.Count; i++)
+                    {
+                        if (t.Columns[i].ColumnName != t2.Columns[i].ColumnName) { same = false; break; }
+                    }
+                }
+                if (same)
+                {
+                    foreach (DataRow r in t2.Rows)
+                        t.ImportRow(r);
+                }
+            }
+            Scripter.SetParameterDataSet("ToolingDiffGrid", OneTable(t));
+            Scripter.ShowMessage(d + " 明细 " + t.Rows.Count + " 条（来源：" + src + "）。", false);
         }
 
         // ============================================================
@@ -140,7 +233,7 @@ namespace ScriptProj
             DataTable sheet = null;
             try
             {
-                sheet = ReadBestSheet(dlg.FileName, SHEET_NAME);
+                sheet = ReadTargetSheet(dlg.FileName, SHEET_NAME);
             }
             catch (Exception ex)
             {
@@ -149,7 +242,10 @@ namespace ScriptProj
             }
             if (sheet == null || sheet.Rows.Count < 3)
             {
-                MessageBox.Show("Excel 里没读到数据！", Scripter.PlugInCommand);
+                MessageBox.Show("Excel 里没读到「正表」这个 sheet！\r\n\r\n"
+                                + "文件里的 sheet：" + _sheetNames + "\r\n"
+                                + "请确认选的是「DIP-2车间生产计划表」这个文件（正表名可能被 PMC 改过）。",
+                                Scripter.PlugInCommand);
                 return;
             }
 
@@ -158,13 +254,15 @@ namespace ScriptProj
             if (headerRow <= 0)
             {
                 MessageBox.Show("Excel 里没找到表头行（要同时有「品号」「线别」「工单号」），请确认是「DIP-2车间生产计划表」的正表！\r\n\r\n"
+                                + _sheetNames + "\r\n"
                                 + "读到的内容（截图回传）：\r\n" + Preview(sheet, 12), Scripter.PlugInCommand);
                 return;
             }
             int colPrd = FindHeaderCol(sheet, headerRow, HEAD_PRD);
             int colLine = FindHeaderCol(sheet, headerRow, HEAD_LINE);
             int colMo = FindHeaderCol(sheet, headerRow, HEAD_MO);
-            int colModel = FindHeaderCol(sheet, headerRow, HEAD_MODEL);
+            // 识别列：品号、线别、工单号、订单号（机型不读）
+            int colOrder = FindHeaderCol(sheet, headerRow, "订单号");
             if (colPrd <= 0 || colLine <= 0 || colMo <= 0)
             {
                 MessageBox.Show("Excel 表头缺「品号」「线别」「工单号」中的列，请确认是正表！\r\n\r\n"
@@ -181,10 +279,13 @@ namespace ScriptProj
             {
                 MessageBox.Show("Excel 里没找到日期行（在表头行上方要有一排日期：序列号如 46335，或日期如 2026-11-09）。\r\n"
                                 + "请确认是「DIP-2车间生产计划表」的正表！\r\n\r\n"
+                                + _sheetNames + "\r\n"
                                 + "读到的内容（截图回传）：\r\n" + Preview(sheet, 12), Scripter.PlugInCommand);
                 return;
             }
-            Dictionary<int, string> dateCols = BuildDateCols(sheet, dateRow);
+            Dictionary<int, string> allDateCols = BuildDateCols(sheet, dateRow);
+            // 只取第一轮星期一到星期日（11/9~11/15）
+            Dictionary<int, string> dateCols = FirstWeekDates(allDateCols);
             if (dateCols.Count == 0)
             {
                 MessageBox.Show("Excel 的日期行里没读到有效日期！\r\n\r\n"
@@ -192,30 +293,27 @@ namespace ScriptProj
                 return;
             }
 
-            // 4) 只解析有用的数据：按页面「计划日期」过滤
-            string wantDate = NormalizeDate(Convert.ToString(Scripter.GetParameterValue("ToolingPlanDate")));
-            bool hasWantDate = false;
-            if (wantDate != "")
+            // 4) 日期有效性：日期列下面有生产数量（>0）才算有效，整列空或 0 的日期不管
+            //    文件覆盖的完整区间（全部日期列，含没生产量的）留给服务端清旧数据用
+            string fileFrom = "", fileTo = "";
+            foreach (KeyValuePair<int, string> kv in allDateCols)
             {
-                foreach (KeyValuePair<int, string> kv in dateCols)
-                {
-                    if (kv.Value == wantDate) { hasWantDate = true; break; }
-                }
+                if (fileFrom == "" || string.Compare(kv.Value, fileFrom) < 0) fileFrom = kv.Value;
+                if (fileTo == "" || string.Compare(kv.Value, fileTo) > 0) fileTo = kv.Value;
             }
-            if (wantDate != "" && !hasWantDate)
+            _dateFrom = fileFrom;
+            _dateTo = fileTo;
+            Dictionary<int, string> validDates = FilterDatesWithProduction(sheet, headerRow, colPrd, dateCols);
+            if (validDates.Count == 0)
             {
-                string minD = "", maxD = "";
-                foreach (KeyValuePair<int, string> kv in dateCols)
-                {
-                    if (minD == "" || string.Compare(kv.Value, minD) < 0) minD = kv.Value;
-                    if (maxD == "" || string.Compare(kv.Value, maxD) > 0) maxD = kv.Value;
-                }
-                MessageBox.Show("Excel 里没有 " + wantDate + " 这一天（这份覆盖 " + minD + " ~ " + maxD +
-                                "），请改「计划日期」，或清空它表示导入整份。", Scripter.PlugInCommand);
+                MessageBox.Show("Excel 的日期列下面没有生产数量（制作产品为空或 0），没有可导入的计划！\r\n\r\n"
+                                + "文件覆盖 " + fileFrom + " ~ " + fileTo + "。", Scripter.PlugInCommand);
                 return;
             }
+            dateCols = validDates;
 
             // 5) 数据行：表头行之后
+            //    v3.1：页面「计划日期」输入框已隐藏，不再按它过滤行 —— 整份第一周都导入
             DataTable dt = new DataTable();
             dt.Columns.Add("PlanDate", typeof(string));
             dt.Columns.Add("WorkcenterName", typeof(string));
@@ -232,12 +330,10 @@ namespace ScriptProj
                     continue;
                 string line = GetText(sheet, r, colLine);
                 string mo = GetText(sheet, r, colMo);
-                string model = colModel > 0 ? GetText(sheet, r, colModel) : "";
+                string orderNo = colOrder > 0 ? GetText(sheet, r, colOrder) : "";
 
                 foreach (KeyValuePair<int, string> kv in dateCols)
                 {
-                    if (wantDate != "" && kv.Value != wantDate)
-                        continue;
                     object qv = GetCell(sheet, r, kv.Key);
                     if (qv == null)
                         continue;
@@ -246,7 +342,8 @@ namespace ScriptProj
                         continue;
                     if (qty <= 0)
                         continue;
-                    dt.Rows.Add(kv.Value, line, mo, prd, model, qty.ToString(CultureInfo.InvariantCulture));
+                    // ModelName 位放订单号（DIPPlan 没有单独的订单号列，核对里只作显示）
+                    dt.Rows.Add(kv.Value, line, mo, prd, orderNo, qty.ToString(CultureInfo.InvariantCulture));
                     rows++;
                 }
             }
@@ -265,7 +362,7 @@ namespace ScriptProj
             Scripter.SetParameterValue("ToolingFileUrl", dlg.FileName);
             Scripter.SetParameterValue("ToolingLineCount", rows.ToString());
 
-            Scripter.ShowMessage("已读取 " + rows + " 条计划（批次 " + _batchNo + "），点「导入Excel」继续。", false);
+            Scripter.ShowMessage("已读取 " + rows + " 条计划（批次 " + _batchNo + "），点「导入并核对」继续。", false);
         }
 
         // ============================================================
@@ -290,6 +387,10 @@ namespace ScriptProj
             //    单引号字符用 Q 表示：源码里不能出现字面单引号（发布时要整体塞进 SQL 字面量）
             string safeXml = xml.Replace(Q, Q + Q);
 
+            // 文件覆盖的日期区间：服务端按这个区间清掉上一批的旧数据
+            string dateFromArg = _dateFrom == "" ? "NULL" : "N" + Q + _dateFrom + Q;
+            string dateToArg = _dateTo == "" ? "NULL" : "N" + Q + _dateTo + Q;
+
             string sql =
                 "DECLARE @return_value int, @I_ReturnMessage nvarchar(max) " +
                 "EXEC @return_value = [dbo].[ToolingPlanImportDoMethod] " +
@@ -297,6 +398,8 @@ namespace ScriptProj
                 "@I_OrBitUserId = N" + Q + userId + Q + ", " +
                 "@I_ResourceId = N" + Q + resourceId + Q + ", " +
                 "@BatchNo = N" + Q + batchNo + Q + ", " +
+                "@DateFrom = " + dateFromArg + ", " +
+                "@DateTo = " + dateToArg + ", " +
                 "@SheetName = N" + Q + SHEET_NAME + Q + ", " +
                 "@LineCount = N" + Q + lineCount + Q + ", " +
                 "@XMlData = N" + Q + safeXml + Q + " " +
@@ -310,7 +413,60 @@ namespace ScriptProj
                 MessageBox.Show(msg, Scripter.PlugInCommand);
                 return;
             }
-            Scripter.ShowMessage(msg + " 点「按天汇总」查看各天准备情况。", false);
+            // 导入完成后直接核对：按天汇总填主网格，选中日期的明细填副网格
+            string checkNote = RunCheck();
+            Scripter.ShowMessage(msg + " " + checkNote, false);
+        }
+
+        // 单表包成 DataSet，网格要的是 DataSet
+        // ⚠️ t 往往已经属于服务端返回的那个 DataSet，直接 Tables.Add 会报
+        //    「DataTable 已属于另一个 DataSet」，必须 Copy() 一份脱离原 DataSet 的副本
+        private static DataSet OneTable(DataTable t)
+        {
+            DataSet ds = new DataSet();
+            if (t != null)
+                ds.Tables.Add(t.Copy());
+            return ds;
+        }
+
+        // ---------- 导入后自动核对 ----------
+        // 汇总看窗口内（默认 7 天）各天的工装准备情况；明细看页面选中的计划日期。
+        private string RunCheck()
+        {
+            // 窗口起点：Excel 的最早日期（导入区间的起点），再退回今天
+            // ⚠️ v3.1：页面「计划日期」输入框已隐藏，不再作为起点来源
+            string fromDate = NormalizeDate(_dateFrom);
+            if (fromDate == "")
+                fromDate = DateTime.Now.ToString("yyyy-MM-dd");
+
+            // 1) 按天汇总（窗口内）
+            string sqlSum =
+                "EXEC [dbo].[ToolingPrepCheckDoMethod] " +
+                "@I_Sender = N" + Q + "ImportPlan" + Q + ", " +
+                "@PlanDate = N" + Q + Q + ", " +
+                "@From = N" + Q + fromDate + Q + ", " +
+                "@Days = " + WINDOW_DAYS.ToString() + " ";
+            DataSet dsSum = Scripter.GetSqlDataSet(sqlSum);
+            int sumRows = 0;
+            int sumShort = 0;
+            if (dsSum != null && dsSum.Tables.Count > 0)
+            {
+                DataTable t = dsSum.Tables[0];
+                sumRows = t.Rows.Count;
+                if (t.Columns.Contains("ShortageQty"))
+                {
+                    for (int i = 0; i < t.Rows.Count; i++)
+                    {
+                        int one = 0;
+                        if (int.TryParse(Convert.ToString(t.Rows[i]["ShortageQty"]), out one))
+                            sumShort += one;
+                    }
+                }
+                Scripter.SetParameterDataSet("ToolingPrepGrid", OneTable(t));
+            }
+
+            // v3.1：副网格不再自动填 —— 明细由「点主网格某一行」触发（RowSelected → ToolingCheckByDate）
+            return "已自动核对（" + fromDate + " 起 " + WINDOW_DAYS + " 天）：" + sumRows + " 天准备情况，合计缺口 " + sumShort + " 套。点上面某一天可看当天明细。";
         }
 
         // ---------- 取返回消息 ----------
@@ -414,6 +570,47 @@ namespace ScriptProj
             return cnt;
         }
 
+        // 只读「制表日期下的第一轮星期一到星期日」：日期列里的前 7 列（11/9~11/15），
+        // 后面的日期列（11/16 起）不读。
+        private static Dictionary<int, string> FirstWeekDates(Dictionary<int, string> all)
+        {
+            Dictionary<int, string> res = new Dictionary<int, string>();
+            List<int> keys = new List<int>();
+            foreach (KeyValuePair<int, string> kv in all)
+                keys.Add(kv.Key);
+            keys.Sort();
+            for (int i = 0; i < keys.Count && i < DATE_COLUMN_LIMIT; i++)
+                res[keys[i]] = all[keys[i]];
+            return res;
+        }
+
+        // 只保留「下面有生产数量（>0）」的日期列：
+        // 某个日期列整列都是空的或 0，说明那天没有生产，这个日期不算数，不导入计划。
+        private static Dictionary<int, string> FilterDatesWithProduction(DataTable sheet, int headerRow, int colPrd, Dictionary<int, string> dateCols)
+        {
+            Dictionary<int, string> result = new Dictionary<int, string>();
+            foreach (KeyValuePair<int, string> kv in dateCols)
+            {
+                bool hasQty = false;
+                for (int r = headerRow + 1; r <= sheet.Rows.Count && !hasQty; r++)
+                {
+                    if (GetText(sheet, r, colPrd) == "")
+                        continue;
+                    object qv = GetCell(sheet, r, kv.Key);
+                    if (qv == null)
+                        continue;
+                    double qty;
+                    if (!double.TryParse(Convert.ToString(qv), NumberStyles.Any, CultureInfo.InvariantCulture, out qty))
+                        continue;
+                    if (qty > 0)
+                        hasQty = true;
+                }
+                if (hasQty)
+                    result[kv.Key] = kv.Value;
+            }
+            return result;
+        }
+
         // 日期列：取日期行里**最长的一段连续列**（避免把表格里别的数字当日期）
         private static Dictionary<int, string> BuildDateCols(DataTable sheet, int dateRow)
         {
@@ -497,57 +694,10 @@ namespace ScriptProj
         // Excel 读取（OleDb，不需要 Office 程序集）
         // ============================================================
 
-        // 读多个 sheet 择优：先试目标表名，再试其它 sheet；
-        // 哪个 sheet 能同时找到「表头行」和「日期行」就用哪个。
-        private DataTable ReadBestSheet(string fileUrl, string sheetName)
-        {
-            List<string> names = ListSheetNames(fileUrl);
-            DataTable fallback = null;
-            // 第一轮只看目标 sheet（正表 / 正表$），第二轮再看其它 sheet
-            for (int pass = 0; pass < 2; pass++)
-            {
-                for (int i = 0; i < names.Count; i++)
-                {
-                    bool isTarget = IsTargetSheet(names[i], sheetName);
-                    if (pass == 0 && !isTarget)
-                        continue;
-                    DataTable dt = null;
-                    try
-                    {
-                        dt = ReadSheetByName(fileUrl, names[i]);
-                    }
-                    catch
-                    {
-                        dt = null;
-                    }
-                    if (dt == null || dt.Rows.Count == 0)
-                        continue;
-                    if (fallback == null)
-                        fallback = dt;
-                    int headerRow = FindHeaderRow(dt);
-                    if (headerRow <= 0)
-                        continue;
-                    int colPrd = FindHeaderCol(dt, headerRow, HEAD_PRD);
-                    if (FindDateRow(dt, headerRow, colPrd) > 0)
-                        return dt;
-                    // 目标 sheet 有表头行就先用它（宁可后面再报错，也不要换成别的 sheet）
-                    if (isTarget)
-                        return dt;
-                }
-            }
-            return fallback;
-        }
-
-        // 目标 sheet 的整表名：ACE 返回带 $（正表$），也可能不带（正表）
-        private static bool IsTargetSheet(string name, string sheetName)
-        {
-            if (name == null || sheetName == null)
-                return false;
-            return name == sheetName || name == sheetName + "$";
-        }
-
-        // 复制到纯 ASCII 临时目录再读（连接串按 ANSI 解析，中文路径会报错）
-        private DataTable ReadSheetByName(string fileUrl, string sheetName)
+        // 只读正表：先复制到纯 ASCII 临时目录（连接串按 ANSI 解析，中文路径会报错），
+        // 再按表名读正表（ACE 的表名可能带 $ 也可能不带，两种都试）。
+        // 读不到就如实报错，不退到别的 sheet —— 「已完工」那种表没有日期行，误读会算错计划。
+        private DataTable ReadTargetSheet(string fileUrl, string sheetName)
         {
             string srcExt = Path.GetExtension(fileUrl).ToLower();
             string readPath = fileUrl;
@@ -566,7 +716,23 @@ namespace ScriptProj
             }
             try
             {
-                return ReadSheetCore(readPath, sheetName);
+                _sheetNames = JoinNames(ListSheetNames(readPath));
+                List<string> candidates = SheetCandidates(sheetName);
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    DataTable dt = null;
+                    try
+                    {
+                        dt = ReadSheetCore(readPath, candidates[i]);
+                    }
+                    catch
+                    {
+                        dt = null;      // 这个写法读不出来，换下一种写法
+                    }
+                    if (dt != null && dt.Rows.Count > 0)
+                        return dt;
+                }
+                return null;
             }
             finally
             {
@@ -575,6 +741,30 @@ namespace ScriptProj
                     try { File.Delete(tmpPath); } catch { }
                 }
             }
+        }
+
+        // 文件里有哪些 sheet（读不到正表时如实告诉现场）
+        private static string JoinNames(List<string> names)
+        {
+            if (names == null || names.Count == 0)
+                return "(没列出来)";
+            List<string> list = new List<string>();
+            for (int i = 0; i < names.Count; i++)
+                list.Add("[" + names[i] + "]");
+            return String.Join(" ", list.ToArray());
+        }
+
+
+        // 同一个 sheet 的两种写法：ACE 一般返回整表名「正表$」，有的环境返回「正表」，
+        // 先试带 $ 的（读的是整张表，包含表头上面的日期行），再试不带 $ 的。
+        private static List<string> SheetCandidates(string sheetName)
+        {
+            List<string> list = new List<string>();
+            if (sheetName == null || sheetName == "")
+                return list;
+            list.Add(sheetName + "$");
+            list.Add(sheetName);
+            return list;
         }
 
         // 列出所有 sheet 名（去掉 $ 结尾的命名区域）
@@ -654,38 +844,12 @@ namespace ScriptProj
             {
                 if (conn == null)
                     return null;
-                string use = PickSheet(conn, sheetName);
-                if (use == null)
-                    return null;
-                OleDbDataAdapter ad = new OleDbDataAdapter("SELECT * FROM [" + use.Replace("]", "]]") + "]", conn);
+                // 按传入的名字直接读；读不出来由调用方换下一种写法重试
+                OleDbDataAdapter ad = new OleDbDataAdapter("SELECT * FROM [" + sheetName.Replace("]", "]]") + "]", conn);
                 DataTable dt = new DataTable();
                 ad.Fill(dt);
                 return dt;
             }
-        }
-
-        private string PickSheet(OleDbConnection conn, string sheetName)
-        {
-            DataTable sheets = conn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
-            if (sheets == null)
-                return null;
-            string first = null;
-            string whole = null;
-            for (int i = 0; i < sheets.Rows.Count; i++)
-            {
-                string nm = Convert.ToString(sheets.Rows[i]["TABLE_NAME"]);
-                if (nm == null || nm.Contains("_xlnm#"))
-                    continue;
-                if (nm == sheetName)
-                    return nm;
-                if (nm == sheetName + "$")
-                    whole = nm;              // ACE 的整表名：正表$
-                if (first == null && nm.EndsWith("$"))
-                    first = nm;              // 兜底：第一个整表
-            }
-            if (whole != null)
-                return whole;
-            return first;
         }
 
         private static object GetCell(DataTable sheet, int row, int col)

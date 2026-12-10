@@ -2,36 +2,40 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.OleDb;
-using System.IO;
 using System.Reflection;
 
-// 本地回归：用真文件跑 v2.1 的解析逻辑，输出解析出的计划行数与样例
+// 回归：正表解析
+//  - 日期列：全部 → 第一轮星期一到星期日（11/9~11/15）
+//  - 有效日期：列下面有生产数量（>0）
+//  - 计划行数：品号/线别/工单号/订单号 + 数量
 class H3
 {
-    static string ClientDir = @"C:\OrBit Systems MOM\OrBit-Browser+\";
-
     static void Main(string[] args)
     {
-        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        string dir = @"C:\OrBit Systems MOM\OrBit-Browser+\";
         AppDomain.CurrentDomain.AssemblyResolve += delegate(object s, ResolveEventArgs e)
         {
             string n = new AssemblyName(e.Name).Name;
-            string p = Path.Combine(ClientDir, n + ".dll");
-            if (File.Exists(p)) { try { return Assembly.LoadFrom(p); } catch { } }
+            string p = System.IO.Path.Combine(dir, n + ".dll");
+            if (System.IO.File.Exists(p)) { try { return Assembly.LoadFrom(p); } catch { } }
             return null;
         };
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
         string file = args[0];
-        Assembly asm = Assembly.LoadFrom(args[1]);
+        string dll = args[1];
+
+        Assembly asm = Assembly.LoadFrom(dll);
         Type t = asm.GetType("ScriptProj.OrBitClass");
         object inst = Activator.CreateInstance(t);
         BindingFlags bf = BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
-        MethodInfo mReadBest = t.GetMethod("ReadBestSheet", bf);
+        MethodInfo mReadBest = t.GetMethod("ReadTargetSheet", bf);
         MethodInfo mHeader = t.GetMethod("FindHeaderRow", bf);
         MethodInfo mHeaderCol = t.GetMethod("FindHeaderCol", bf);
         MethodInfo mDateRow = t.GetMethod("FindDateRow", bf);
         MethodInfo mCols = t.GetMethod("BuildDateCols", bf);
+        MethodInfo mFirstWeek = t.GetMethod("FirstWeekDates", bf);
+        MethodInfo mFilter = t.GetMethod("FilterDatesWithProduction", bf);
         MethodInfo mGetText = t.GetMethod("GetText", bf);
         MethodInfo mGetCell = t.GetMethod("GetCell", bf);
         MethodInfo mReadBatch = t.GetMethod("ReadBatchNo", bf);
@@ -43,14 +47,25 @@ class H3
         int cPrd = (int)mHeaderCol.Invoke(null, new object[] { dt, hr, "品号" });
         int cLine = (int)mHeaderCol.Invoke(null, new object[] { dt, hr, "线别" });
         int cMo = (int)mHeaderCol.Invoke(null, new object[] { dt, hr, "工单号" });
-        int cModel = (int)mHeaderCol.Invoke(null, new object[] { dt, hr, "机型" });
+        int cOrder = (int)mHeaderCol.Invoke(null, new object[] { dt, hr, "订单号" });
         string batch = (string)mReadBatch.Invoke(null, new object[] { dt, hr });
         int dr = (int)mDateRow.Invoke(null, new object[] { dt, hr, cPrd });
-        IDictionary dateCols = (IDictionary)mCols.Invoke(null, new object[] { dt, dr });
+        var allCols = (System.Collections.IDictionary)mCols.Invoke(null, new object[] { dt, dr });
+        var dateCols = (System.Collections.IDictionary)mFirstWeek.Invoke(null, new object[] { allCols });
+        var validDates = (System.Collections.IDictionary)mFilter.Invoke(null, new object[] { dt, hr, cPrd, dateCols });
 
         Console.WriteLine("sheet 行数=" + dt.Rows.Count + " 列数=" + dt.Columns.Count);
-        Console.WriteLine("表头行=" + hr + " 品号列=" + cPrd + " 线别列=" + cLine + " 工单号列=" + cMo + " 机型列=" + cModel);
-        Console.WriteLine("批次号(制表日期)=" + batch + " 日期行=" + dr + " 日期列数=" + dateCols.Count);
+        Console.WriteLine("表头行=" + hr + " 品号列=" + cPrd + " 线别列=" + cLine + " 工单号列=" + cMo + " 订单号列=" + cOrder);
+        Console.WriteLine("批次号(制表日期)=" + batch + " 日期行=" + dr);
+        Console.WriteLine("全部日期列=" + allCols.Count + " → 第一轮星期一到星期日=" + dateCols.Count);
+
+        List<string> drop = new List<string>();
+        foreach (object key in dateCols.Keys)
+        {
+            if (!validDates.Contains(key))
+                drop.Add(Convert.ToString(dateCols[key]));
+        }
+        Console.WriteLine("有效日期（有生产数量）=" + validDates.Count + (drop.Count > 0 ? " 无效=" + string.Join(",", drop.ToArray()) : ""));
 
         int rows = 0;
         int badQty = 0;
@@ -73,8 +88,8 @@ class H3
                 {
                     string line = (string)mGetText.Invoke(null, new object[] { dt, r, cLine });
                     string mo = (string)mGetText.Invoke(null, new object[] { dt, r, cMo });
-                    string model = (string)mGetText.Invoke(null, new object[] { dt, r, cModel });
-                    sample.Add(planDate + " | 线=" + line + " | 工单=" + mo + " | 品号=" + prd + " | 机型=" + model + " | 量=" + qty);
+                    string order = (string)mGetText.Invoke(null, new object[] { dt, r, cOrder });
+                    sample.Add(planDate + " | 线=" + line + " | 工单=" + mo + " | 订单=" + order + " | 品号=" + prd + " | 量=" + qty);
                 }
             }
         }

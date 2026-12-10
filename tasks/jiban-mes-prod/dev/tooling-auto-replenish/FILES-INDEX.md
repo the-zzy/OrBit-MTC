@@ -21,7 +21,8 @@
 | 文件 | 内容 | 库内状态 |
 |---|---|---|
 | `ObjectScript.cs` | 客户端 C# 脚本（**v1，已被 v2 取代**）：选 Excel → 解析正表 → 生成 XML → 调 `ToolingPlanImportDoMethod`；不做核对（核对走服务端过程直绑） | ⏭️ 已下线（v2 已上线；v1 原文见 `ObjectScript.v1.backup.txt`） |
-| `ObjectScript.v2.cs` | 客户端脚本 **v2.1**：修 sheet 选择（ACE 的整表名 `正表$` 不能跳过，`_xlnm#_FilterDatabase` 命名区域才是坑）+ 日期识别加无年份月/日（`11/9` 用制表日期补年）+ 日期行只在表头行上方找 + 优先目标 sheet；注释全用 `//`、源码无字面单引号 | ⏳ **已本地验证通过（解析 1578 行 = 正式库 DIPPlan 1578 行），发布 SQL 已生成，尚未发布**；上一版 v2（`c7bde57e…`）已上线但只修了日期识别、没修 sheet 选择，现场仍报同一个错 |
+| `ObjectScript.v2.cs` | 客户端脚本 **v2.8**：只读正表（`ReadTargetSheet`）+ **只读第一轮星期一到星期日（`FirstWeekDates`，前 7 列 = 11/9~11/15）** + 识别列 = **品号/线别/工单号/订单号**（订单号放 `ModelName` 位）+ 日期有效性（列下面有生产数量才算）+ 导入后自动核对并填两个网格；日期识别含无年份月/日；源码无字面单引号 | v2.4 已发布正式库（编号 `61908fe700c04de3aefc5e67c6c81f20`，现网 `LEN`=31181）；**v2.8 待发布**（本地回归：40 个日期列 → 第一周 7 列 → 有效日期 7 个，**解析计划行数 702**） |
+| `ToolingPlanImportDoMethod.v2.publish.sql` | 过程 `ToolingPlanImportDoMethod` 的 ALTER 版发布 SQL（源 = 过程档案 `library/jiban/_procedures/`）：插入加 `PlanQty > 0`、清旧数据按 `@DateFrom`~`@DateTo` 区间 | ⏳ 待发布（回滚源 = 本机同步前的备份 `tasks/workbench/dev/local-jiban-import/backups/ToolingPlanImportDoMethod-20261209T031548397735Z.sql`） |
 | `ObjectScript.v2.publish.sql` | 由 v2 源码生成的发布 SQL（`apply_object_script.py`，`validate_sql_parse` 通过） | ✅ 已发布 |
 | `ObjectScript.v1.backup.txt` | 发布前线上 `ObjectScript` 备份（21082 字符） | ✅ 回滚源 |
 | `rollback_v1.py` | 参数化直连回滚脚本（把 ObjectScript 写回 v1） | ✅ 可用 |
@@ -47,6 +48,9 @@
 | 文件 | 内容 |
 |---|---|
 | `status-2026-12-03.md` | **主状态文件**。含：12-03 复核结论与待拍板 5 项 → **第五节（2026-12-08 事务对象落地核对）** → **第六节（2026-12-08 外部对接不做 + 本期排除项 + 收口待确认）** |
+| `continue-2026-12-09.md` | **2026-12-09 续做盘点**：当前状态结论 + 本机存储过程同步链路覆盖情况（三个工装过程未进 `library/jiban/_procedures/` 与本机库的三条原因）+ 待确认/未完成清单 |
+| `fix-2026-12-09.md` | **2026-12-09 现场报错定位与 v2.3 修复**：根因 = 正式库跑的还是 v2（`EndsWith("$")` 跳过整表名），v2.1 从未发布；v2.3 改动 + 本地回归（1578 行）+ 发布步骤与发布前备份 |
+| `ObjectScript.v2prod.backup.txt` | **发布前**正式库现网客户端脚本原文（v2，31432 字节）——回滚源 |
 | `data-readiness.md` | 主数据体检（工具台账/工具类别/机型口径可用性） |
 | `plan-source.md` | 计划源核对（工艺 Excel vs MES 排产） |
 | `root-cause.md` | 数量不一致的根因与落地方案 |
@@ -81,3 +85,4 @@
 3. **`Product.prdname` / `ToolManage.ToolStatus` / `ToolManage.DeleteFlag` 的索引核查** —— 未查（影响 `DIPPlan` 导入全表扫描与核对聚合性能）。
 4. **`UserCode` 里全部 `URC100000%` 工装类型清单** —— 未取。
 5. **12-04 17:33 换成的「服务端过程直绑」版本现场实测输出** —— 未实测（只读库不执行过程；异常日志 0 条）。
+6. **三个工装核对过程不在 `library/jiban/_procedures/` 过程档案里，也没进本机开发库 `orbit_jiban_local`** —— 要在本机做「原库定义 vs 修改后代码」差异对照，需先补：`TPCK` 功能包登记 → 过程正文入过程档案（单批次 `CREATE PROCEDURE` 写法）→ 重启 MCP 让 `jiban-mes-prod` 的 `procedure_pull` 生效后拉现网正文。详见 `continue-2026-12-09.md` 第二节。

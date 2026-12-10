@@ -1,0 +1,59 @@
+[
+  {
+    "label": "仅主批号，无时间",
+    "params": {
+      "I_Sender": "MaterialBackDetailQuery",
+      "MLotSN": "30121005004",
+      "ProductId": "",
+      "DateCode": "",
+      "VendorId": "",
+      "ProductName": "",
+      "ProductionLotNO": "",
+      "StartDate": "",
+      "EndDate": ""
+    },
+    "elapsed_s": 15.5,
+    "row_count": 0,
+    "min_create": null,
+    "max_create": null,
+    "sample": []
+  },
+  {
+    "label": "主批号 + 结束时间 2026-12-01",
+    "params": {
+      "I_Sender": "MaterialBackDetailQuery",
+      "MLotSN": "30121005004",
+      "ProductId": "",
+      "DateCode": "",
+      "VendorId": "",
+      "ProductName": "",
+      "ProductionLotNO": "",
+      "StartDate": "",
+      "EndDate": "2026-12-01"
+    },
+    "elapsed_s": 1.69,
+    "row_count": 0,
+    "min_create": null,
+    "max_create": null,
+    "sample": []
+  },
+  {
+    "label": "主批号 + 2026-12-01 ~ 2026-12-08",
+    "params": {
+      "I_Sender": "MaterialBackDetailQuery",
+      "MLotSN": "30121005004",
+      "ProductId": "",
+      "DateCode": "",
+      "VendorId": "",
+      "ProductName": "",
+      "ProductionLotNO": "",
+      "StartDate": "2026-12-01",
+      "EndDate": "2026-12-08"
+    },
+    "elapsed_s": 1.42,
+    "row_count": 0,
+    "min_create": null,
+    "max_create": null,
+    "sample": []
+  }
+]

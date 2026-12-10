@@ -1,0 +1,30 @@
+[
+  {
+    "label": "产品 30121005004 + 2026-12-01~2026-12-09",
+    "elapsed_s": 6.21,
+    "row_count": 343,
+    "min_create": "2026-12-01 01:14:01.403000",
+    "max_create": "2026-12-08 08:38:33.930000"
+  },
+  {
+    "label": "同上复跑",
+    "elapsed_s": 6.09,
+    "row_count": 343,
+    "min_create": "2026-12-01 01:14:01.403000",
+    "max_create": "2026-12-08 08:38:33.930000"
+  },
+  {
+    "label": "物料反查产品 分支（产品 + 12-01~12-09）",
+    "elapsed_s": 0.28,
+    "row_count": 186,
+    "min_create": null,
+    "max_create": null
+  },
+  {
+    "label": "主批号 NOTEXIST（应 0 行）",
+    "elapsed_s": 0.08,
+    "row_count": 0,
+    "min_create": null,
+    "max_create": null
+  }
+]

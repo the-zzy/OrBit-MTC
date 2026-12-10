@@ -3694,6 +3694,11 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
                 "先读 .claude/skills/dev/SKILL.md 或 .claude/skills/ops/SKILL.md。"
                 "不碰工作台自身代码（server/、web/、agent/），不改 .claude 技能与规则，不跑 git。"
                 "可以改 MES 交付物、执行查库/部署脚本、写库；交付物写 tasks/{库}/{类别}/{功能}/，做完更新 tasks/README.md。"
+                "【写库工具】表增改用库 MCP 的 table_insert / table_update（preview=True 先看语句）；"
+                "删除不提供执行入口，用 table_delete_sql 生成语句交给用户自己跑。"
+                "看存储过程正文的唯一路径：先找到对应的功能（功能目录里挂的过程名），再用 procedure_pull "
+                "拉到 var/procs/{MCP名}/ 下，读那个文件；没有直接返回过程正文的工具。"
+                "procedure_create 新建过程，procedure_update 更新过程（更新前先校验修改前版本与库内现网版本一致，不一致会被拒绝）。"
             )
         if payload.mode == "plan":
             parts.append(agent_plan.AGENT_INSTRUCTIONS)

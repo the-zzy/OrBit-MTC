@@ -37,6 +37,98 @@ const fileInput = ref(null)
 const scroller = ref(null)
 const input = ref(null)
 const deploymentReview = ref(null)
+
+// 输入框高度：内容多了会自动长高，长到上限就自己滚动。
+// 用户可以拖右上角的把手改高度，拖过的值记住，下次打开还在。
+const COMPOSER_HEIGHT_KEY = 'orbit-agent-composer-height'
+const DEFAULT_COMPOSER_HEIGHT = 150
+const MIN_COMPOSER_HEIGHT = 60
+// 0 表示没手动拖过，跟着内容走；大于 0 就是用户定死的高度。
+const manualHeight = ref(0)
+const composerMaxHeight = ref(DEFAULT_COMPOSER_HEIGHT)
+let resizeState = null
+
+function clampComposerHeight(value) {
+  const cap = Math.max(240, Math.round(window.innerHeight * 0.6))
+  return Math.min(cap, Math.max(MIN_COMPOSER_HEIGHT, Math.round(value)))
+}
+
+function loadComposerHeight() {
+  try {
+    const saved = Number(localStorage.getItem(COMPOSER_HEIGHT_KEY))
+    if (saved > 0) {
+      manualHeight.value = clampComposerHeight(saved)
+      composerMaxHeight.value = manualHeight.value
+    }
+  } catch {
+    manualHeight.value = 0
+    composerMaxHeight.value = DEFAULT_COMPOSER_HEIGHT
+  }
+}
+
+function saveComposerHeight() {
+  try {
+    localStorage.setItem(COMPOSER_HEIGHT_KEY, String(manualHeight.value))
+  } catch {
+    // 隐私模式下写不进去，忽略即可。
+  }
+}
+
+// 内容多了自动长高，到上限为止；手动拖过高度就按用户定的来，超出的部分自己滚。
+function autoGrowComposer() {
+  const el = input.value
+  if (!el) return
+  if (manualHeight.value > 0) {
+    el.style.height = `${manualHeight.value}px`
+    return
+  }
+  el.style.height = 'auto'
+  const next = Math.min(el.scrollHeight, composerMaxHeight.value)
+  el.style.height = `${next}px`
+}
+
+function currentComposerHeight() {
+  if (manualHeight.value > 0) return manualHeight.value
+  return input.value?.offsetHeight || DEFAULT_COMPOSER_HEIGHT
+}
+
+function startComposerResize(event) {
+  if (event.button !== 0) return
+  event.preventDefault()
+  resizeState = { startY: event.clientY, startHeight: currentComposerHeight() }
+  window.addEventListener('pointermove', onComposerResize)
+  window.addEventListener('pointerup', endComposerResize)
+}
+
+function onComposerResize(event) {
+  if (!resizeState) return
+  // 往上拖变高，往下拖变矮。
+  manualHeight.value = clampComposerHeight(resizeState.startHeight - (event.clientY - resizeState.startY))
+  composerMaxHeight.value = manualHeight.value
+  autoGrowComposer()
+}
+
+function endComposerResize() {
+  resizeState = null
+  window.removeEventListener('pointermove', onComposerResize)
+  window.removeEventListener('pointerup', endComposerResize)
+  saveComposerHeight()
+}
+
+function nudgeComposerHeight(delta) {
+  manualHeight.value = clampComposerHeight(currentComposerHeight() + delta)
+  composerMaxHeight.value = manualHeight.value
+  saveComposerHeight()
+  autoGrowComposer()
+}
+
+// 双击把手：回到跟着内容走的样子。
+function resetComposerHeight() {
+  manualHeight.value = 0
+  composerMaxHeight.value = DEFAULT_COMPOSER_HEIGHT
+  saveComposerHeight()
+  autoGrowComposer()
+}
 const deploymentMention = '@部署记录'
 const matchesDeploymentMention = computed(() => {
   const query = draft.value.trim()
@@ -454,7 +546,7 @@ const models = computed(() => {
   return available.filter(name => !/^minimax[-\s]/i.test(name) || isVisibleMiniMaxModel(name))
 })
 function isVisibleMiniMaxModel(name) {
-  return /^minimax[-\s][mv](?:3(?:\.1)?|4)-flash$/i.test(name)
+  return /^(?:minimax[-\s][mv](?:3(?:\.1)?|4)-flash|minimax-m4)$/i.test(name)
 }
 const modelGroups = computed(() => [
   { label: 'MiniMax', items: models.value.filter(isVisibleMiniMaxModel) },
@@ -543,6 +635,7 @@ watch(slashQuery, (value) => {
 
 watch(draft, () => {
   slashFolded.value = false
+  nextTick(autoGrowComposer)
 })
 
 function onComposerFocus() {
@@ -742,6 +835,8 @@ onUnmounted(() => {
 onMounted(async () => {
   window.addEventListener('pointerdown', onPagePointer)
   window.addEventListener('visibilitychange', onVisibilityChange)
+  loadComposerHeight()
+  nextTick(autoGrowComposer)
   await chat.loadStatus()
   await loadList()
   loadQuota()
@@ -1034,16 +1129,28 @@ onMounted(async () => {
           </span>
         </div>
         <div class="composer-row">
-          <textarea
-            ref="input"
-            v-model="draft"
-            rows="2"
-            :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : status.admin === true ? '问点什么，输入 / 或 @' : '问点什么，输入 / 打开命令'"
-            :disabled="sending || (needsLibrary && !source)"
-            @paste="onPaste"
-            @focus="onComposerFocus"
-            @keydown="onComposerKey"
-          ></textarea>
+          <div class="composer-grow">
+            <button
+              type="button"
+              class="composer-grip"
+              title="拖动调整输入框高度，双击还原"
+              aria-label="调整输入框高度"
+              @pointerdown="startComposerResize"
+              @dblclick="resetComposerHeight"
+              @keydown.up.prevent="nudgeComposerHeight(24)"
+              @keydown.down.prevent="nudgeComposerHeight(-24)"
+            ></button>
+            <textarea
+              ref="input"
+              v-model="draft"
+              rows="2"
+              :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : status.admin === true ? '问点什么，输入 / 或 @' : '问点什么，输入 / 打开命令'"
+              :disabled="sending || (needsLibrary && !source)"
+              @paste="onPaste"
+              @focus="onComposerFocus"
+              @keydown="onComposerKey"
+            ></textarea>
+          </div>
           <div class="composer-bar">
             <div class="bar-left">
               <button type="button" class="slash-btn" title="命令" aria-label="命令" @click="openCommands">/</button>
@@ -1882,6 +1989,34 @@ onMounted(async () => {
 
 .composer-row { display: flex; flex-direction: column; gap: 6px; }
 
+/* 文本区外层：把手压在右上角，文本区本身按内容或用户设定的高度长。 */
+.composer-grow { position: relative; }
+.composer-grip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 18px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: ns-resize;
+}
+.composer-grip::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 10px;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--t-b3a795) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: 0.7;
+}
+.composer-grip:hover::before { opacity: 1; }
+
 /* 工具栏一行：左边命令和模型，右边权限、附件、发送。
    跟 VS Code 的输入框一致，上面是整宽文本区，下面一条对齐的按钮行。 */
 .composer-bar {
@@ -1951,10 +2086,12 @@ onMounted(async () => {
 .file { display: none; }
 
 .composer textarea {
+  display: block;
   width: 100%;
   min-height: 38px;
-  max-height: 150px;
-  padding: 2px 2px;
+  max-height: none;
+  overflow-y: auto;
+  padding: 2px 22px 2px 2px;
   border: 0;
   outline: none;
   background: transparent;

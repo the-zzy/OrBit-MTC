@@ -1,5 +1,7 @@
 """Read-only workspace diagnostics exposed over MCP."""
 
+from collections import Counter
+from datetime import datetime
 import hashlib
 import io
 import os
@@ -19,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 server = FastMCP("orbit-shell", log_level="WARNING")
 READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 WRITE_TOOLS = ToolAnnotations(readOnlyHint=False, destructiveHint=True, openWorldHint=False)
+MAX_GIT_CHARS = 12000
+GIT_HEAD_LINES = 200
+GIT_TAIL_LINES = 5
+GIT_OUT_DIR = ROOT / "var" / "git"
 
 
 def _run(executable: str, arguments: list[str], *, timeout: int = 10) -> str:
@@ -59,33 +65,6 @@ def _git_exe() -> str | None:
     return None
 
 
-def _bash_exe() -> Path | None:
-    git = _git_exe()
-    if not git:
-        return None
-    for parent in Path(git).resolve().parents:
-        candidate = parent / "bin/bash.exe"
-        if candidate.is_file():
-            return candidate
-    return None
-
-
-@server.tool(annotations=READ_ONLY)
-def bash() -> str:
-    """查看工作区的 Git Bash 路径。Git Bash 启动超时时返回换算路径。"""
-    bash_path = _bash_exe()
-    if bash_path is None:
-        raise RuntimeError("找不到 Git Bash")
-    try:
-        return _run(str(bash_path), ["--noprofile", "--norc", "-p", "-c", "builtin pwd"], timeout=3)
-    except RuntimeError as error:
-        if not isinstance(error.__cause__, subprocess.TimeoutExpired) or not ROOT.drive.endswith(":"):
-            raise
-        drive = ROOT.drive[0].lower()
-        path = ROOT.relative_to(ROOT.anchor).as_posix()
-        return f"Git Bash 启动超时。工作区换算路径：/{drive}/{path}"
-
-
 @server.tool(annotations=READ_ONLY)
 def powershell() -> str:
     """只返回 Windows PowerShell 版本，不执行任意命令；脚本验证用 validate_sql_parse。"""
@@ -101,9 +80,44 @@ def python() -> str:
     return _run(sys.executable, ["-I", "-X", "utf8", "-c", script])
 
 
+def _save_git_output(operation: str, output: str) -> str:
+    GIT_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    target = GIT_OUT_DIR / f"{operation}-{stamp}.txt"
+    target.write_text(output, encoding="utf-8")
+    try:
+        return target.relative_to(ROOT).as_posix()
+    except ValueError:
+        return target.as_posix()
+
+
+def _cap_git_output(operation: str, output: str, scope: str) -> str:
+    if len(output) <= MAX_GIT_CHARS:
+        return output or "（无输出）"
+    lines = output.splitlines()
+    parts = [
+        f"输出过长（{len(output)} 字符 / {len(lines)} 行），已截断。完整内容：{_save_git_output(operation, output)}",
+        f"范围：{scope}",
+    ]
+    if operation == "status":
+        counts = Counter(line[:2].strip() for line in lines if line.strip())
+        parts.append("变更条数：" + "，".join(f"{code} {count}" for code, count in sorted(counts.items())))
+    head = lines[:GIT_HEAD_LINES]
+    parts.append(f"前 {len(head)} 行：")
+    parts.extend(head)
+    if operation == "diff_stat":
+        parts.append("…（中间省略）…")
+        parts.append("末尾汇总：")
+        parts.extend(lines[-GIT_TAIL_LINES:])
+    parts.append("要缩小范围，给 git 工具传 path 参数。")
+    return "\n".join(parts)
+
+
 @server.tool(annotations=READ_ONLY)
-def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
-    """查看 Git 状态、变更统计或检查变更中的空白错误。"""
+def git(operation: Literal["status", "diff_stat", "diff_check"], path: str = "") -> str:
+    """查看 Git 状态、变更统计或检查变更中的空白错误。
+
+    path 可选，只看某个目录或文件。输出过长会自动截断，完整内容写到 var/git/。"""
     executable = _git_exe()
     if not executable:
         raise RuntimeError("找不到 Git")
@@ -112,11 +126,14 @@ def git(operation: Literal["status", "diff_stat", "diff_check"]) -> str:
         "diff_stat": ["diff", "--no-ext-diff", "--no-textconv", "--stat", "HEAD"],
         "diff_check": ["diff", "--no-ext-diff", "--no-textconv", "--check", "HEAD"],
     }
-    return _run(executable, [
+    scope = path.strip()
+    tail = ["--", scope] if scope else []
+    output = _run(executable, [
         "--no-pager", "--no-optional-locks",
         "-c", f"safe.directory={ROOT.as_posix()}",
-        "-c", "core.fsmonitor=false", *commands[operation],
-    ])
+        "-c", "core.fsmonitor=false", *commands[operation], *tail,
+    ], timeout=60)
+    return _cap_git_output(operation, output, scope or "整个仓库")
 
 
 @server.tool(annotations=READ_ONLY)

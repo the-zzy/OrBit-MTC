@@ -11,7 +11,7 @@ description: >-
 
 只读。不建表，不改移动事务对象，不改过程。要新建或改，转 `.claude/skills/dev-mobile-txn/SKILL.md`。
 
-查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程部分写「这套库看不了过程，说不清怎么用」。
+查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure_pull`（拉过程到本地文件再读）。这套库拉不到过程时，过程部分写「这套库看不了过程，说不清怎么用」。
 
 MES 库的这套表结构一致。表或列查不到时，停下告诉用户这是环境问题，不要自己改查别的表。
 
@@ -142,7 +142,7 @@ ORDER BY MethodSequence, MobileObjectMethodId;
 
 ## 读过程
 
-- `SQLDoTxn` 非空：用 `procedure` 读它，这就是按钮或提交真正做的事。
+- `SQLDoTxn` 非空：用 `procedure_pull` 把它拉到 var/procs/{MCP名}/ 再读文件，这就是按钮或提交真正做的事。
 - `TxnParameter`：传给过程的参数名，按顺序对上字段。
 - `RefreshGridParameter`：结果表回填到哪个参数（通常是页面上的网格）。
 - `SQLDoTxn` 为空但按钮可见：多是客户端内置动作，比如清屏、返回、切页。按按钮名写，不要硬编业务含义。

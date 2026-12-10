@@ -10,6 +10,11 @@ description: >-
 > **调用契约（Agent）**：调用 `publish_sql` 前必须先完整读本文件和 `template.md`。
 > 流程与安全要求见 `plans/sql-file-review.md`，这里只讲怎么准备请求、怎么执行和复核。
 
+> **什么时候用这个技能**：成套脚本、多语句、跨库发布走 `publish_sql`。
+> 单张表的增改、单个存储过程的新增/更新，库 MCP 已有直接写工具
+> （`table_insert` / `table_update` / `procedure_create` / `procedure_update`），
+> 那种情况不走本流程，但删除仍然只出 SQL 交给用户执行。
+
 ## 1. 先定三件事
 
 1. **类别**：每个 SQL 文件归入 表-新增 / 表-修改 / 存储过程-新增 / 存储过程-修改。
@@ -52,7 +57,7 @@ publish_sql(
 ## 5. 常见失败原因（自查）
 
 - 回滚按名称/组合键删除，不是按主键。
-- 文件不在 `tasks/` 下、不是 UTF-8，或超过 96 KB。
+- 文件不在 `tasks/` 下、不是 UTF-8，或超过 1 MB。
 - `paths` 混入回滚文件或说明文件。
 - `procedures` 漏填改过的过程，或没改却乱填。
 - 预期结果只写「插入成功」，没写影响行数和幂等行为。

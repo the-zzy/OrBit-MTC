@@ -601,6 +601,7 @@ foreach ($api in $apis) {
                 loadBalanceId            = 'WeightRandomServer'
                 authType                 = 1
                 serializeNull            = $false
+                # 可见用户：PDA 侧供应商账号（与平台导出的 WG 底本原值一致）；该账号需先在正式平台开通
                 visibleUserIds           = 'sdx01'
                 ownerUserId              = ''
                 connecterId              = ''

@@ -19,7 +19,9 @@
         "name": "",
         "columns": []
       },
-      "procedures": [],
+      "procedures": [
+        "MaterialAssIssueQuerydoMethod"
+      ],
       "pulled": {}
     }
   ],

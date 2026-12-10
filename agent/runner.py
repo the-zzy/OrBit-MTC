@@ -34,8 +34,7 @@ CODEX_MODELS = {
     "GPT-6 Luna": "gpt-6-luna",
     "GPT-5.6 Luna": "gpt-5.6-luna",
 }
-RETIRED_MODEL = "minimax-m4"
-MINIMAX_EFFORT_MODELS = {"MiniMax-M3.1-Flash"}
+MINIMAX_EFFORT_MODELS = {"MiniMax-M3.1-Flash", "MiniMax-M4"}
 
 
 def reasoning_efforts(model: str) -> tuple[str, ...]:
@@ -226,8 +225,6 @@ def model_names(config: dict[str, str] | None = None) -> list[str]:
     names: list[str] = []
     for name in [config.get("LLM_MODEL", ""), *config.get("LLM_MODELS", "").split(",")]:
         cleaned = name.strip()
-        if cleaned.casefold() == RETIRED_MODEL:
-            continue
         if cleaned and cleaned != "Codex" and cleaned not in CODEX_MODELS and cleaned not in names:
             names.append(cleaned)
     return names
@@ -257,15 +254,12 @@ def _build_env(model: str = "") -> dict[str, str]:
     config = _load_config()
     base, key = config.get("LLM_BASE_URL", ""), config.get("LLM_API_KEY", "")
     names = model_names(config)
-    if model.strip().casefold() == RETIRED_MODEL:
-        raise AgentError("没有这个模型")
     if not base or not key or not names:
         raise AgentError("还没接入大模型")
     chosen = model if model in names else names[0]
 
     def configured_alias(key: str) -> str:
-        alias = config.get(key, chosen)
-        return chosen if alias.strip().casefold() == RETIRED_MODEL else alias
+        return config.get(key, chosen)
 
     env = dict(os.environ)
     # CLI 只认自家模型名，传 MiniMax 的名字每次都会打 unrecognized_model 警告。
@@ -593,8 +587,6 @@ def stream(
         raise AgentError("请输入问题")
     if mode not in (*ALLOWED_MODES, *ADMIN_MODES):
         raise AgentError("没有这个权限档位")
-    if model.strip().casefold() == RETIRED_MODEL:
-        raise AgentError("没有这个模型")
     if reasoning_effort and reasoning_effort not in reasoning_efforts(model):
         raise AgentError("此模型不支持所选思考强度")
     if sources is not None:

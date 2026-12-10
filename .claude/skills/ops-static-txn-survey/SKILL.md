@@ -11,7 +11,7 @@ description: >-
 
 只读。不建表，不改事务对象，不改过程。要新建或改，转 `.claude/skills/dev-static-txn/SKILL.md`。PDA 走 `dev-mobile-txn`。
 
-查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure`。这套库没有 `procedure` 时，过程部分写「这套库看不了过程，说不清怎么用」。
+查库先读 `.claude/skills/mes-db/SKILL.md`，只查当前这一套 MES 库，只用 `query` 和 `procedure_pull`（拉过程到本地文件再读）。这套库拉不到过程时，过程部分写「这套库看不了过程，说不清怎么用」。
 
 MES 库的这套表结构一致。表或列查不到时，停下告诉用户这是环境问题，不要自己改查别的表。
 
@@ -135,7 +135,7 @@ ORDER BY MethodSequence, MESTxnObjectMethodId;
 
 ## 读过程和脚本
 
-- `SQLDoTxn` 非空：用 `procedure` 读它。它通常就是按钮真正做的事。
+- `SQLDoTxn` 非空：用 `procedure_pull` 把它拉到 var/procs/{MCP名}/ 再读文件。它通常就是按钮真正做的事。
 - `SQLDoTxn` 为空但按钮可见：去 `ObjectScript` 里找 `ButtonClick("按钮名")`，业务过程可能写在脚本里。
 - `DTxnSubmitTxn` 非空：提交时还会调用这个事务/过程，参数按 `DTxnSubmitParameter` 里点名的字段取值。
 - `IsThirdDllUsage = 1`：逻辑在 `ThirdDllFileName` 里，SQL 看不到。只能按参数名和描述写，并写明「逻辑在第三方 DLL，这次没展开」。

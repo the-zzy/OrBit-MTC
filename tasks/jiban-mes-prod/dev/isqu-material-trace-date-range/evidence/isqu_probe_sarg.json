@@ -1,0 +1,30 @@
+[
+  {
+    "label": "V1 现状 OR 写法（产品+时间）",
+    "elapsed_s": 2.34,
+    "row": {
+      "cnt": 343
+    }
+  },
+  {
+    "label": "V2 OR 写法 + RECOMPILE（产品+时间）",
+    "elapsed_s": 0.22,
+    "row": {
+      "cnt": 343
+    }
+  },
+  {
+    "label": "V3 可 SARG（产品+时间）",
+    "elapsed_s": 1.6,
+    "row": {
+      "cnt": 343
+    }
+  },
+  {
+    "label": "V4 可 SARG（仅时间）",
+    "elapsed_s": 0.04,
+    "row": {
+      "cnt": 220725
+    }
+  }
+]
