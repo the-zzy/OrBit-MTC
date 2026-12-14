@@ -1,6 +1,6 @@
 ---
 title: 炉后自动检查 B 面完成数量虚高（超出需求数量）
-status: 进行中（2026-12-10 修复与数据清理已上基板正式，待现场观察；机台重复出文件的原因未定位）
+status: 已完成（2026-12-10 过程修复与数据清理已上基板正式：5564→428 行、20 行误记批号改归属；12-11 重复扫描防重已发布；2026-12-14 按用户口径收口）
 type: 无 OA 异常问题
 library: jiban-mes-prod
 link: tasks/jiban-mes-prod/dev/dsss-bside-finish-qty/README.md

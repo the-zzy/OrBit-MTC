@@ -1,0 +1,1840 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "8affb29efdc45dcaecddba006cfe7715477e1650795740198ed3aff8557507c3",
+  "records": [
+    {
+      "table_name": "AIOffLineScan",
+      "row_estimate": 41399623,
+      "reserved_mb_all_indexes": "24909.343750",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_AIOffLineScan",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "AIOffLineScanId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_AIOffLineScan_MOId_WorkcenterId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MakeupCount",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "CreateDate",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "Hierarchy",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "WorkcenterId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_AIOffLineScan_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "AIOffLineScanId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotSN",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MOId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "WorkcenterId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IDX_AIOffLineScan_LotSN",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "AIOffLineScanId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MOId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "ProductId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MakeupNumber",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "Hierarchy",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainAdjustmentWarehouse",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DataChainAdjustmentWarehouse",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainAdjustmentWarehouseId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainMove",
+      "row_estimate": 414449600,
+      "reserved_mb_all_indexes": "143044.734375",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DataChainMove_1",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainMoveId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveData",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveLotid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainMove_210412",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DataChainMove",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainMoveId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMove_DataChainId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMove_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMove_UserId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "UserId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainMove_v2023",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DataChainMove3",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainMoveId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveData",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveLotid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveMoid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveUserid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "UserId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainStart_v2023",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DataChainStartTxn3",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainStartId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainStart_DataChainId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainStart_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainStart_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "SpecificationId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCAgeTestEnd",
+      "row_estimate": 39360,
+      "reserved_mb_all_indexes": "9.445312",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCAgeTestEnd",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCAgeTestEndId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCFGInStorage",
+      "row_estimate": 59,
+      "reserved_mb_all_indexes": "0.695312",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCFGInStorage",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCFGInStorageId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_DataChainId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_LotSN",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_PorductId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ProductId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_SpecificationId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SpecificationId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_WorkcenterId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkcenterId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCFGInStorage_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCOffLineScan",
+      "row_estimate": 120567128,
+      "reserved_mb_all_indexes": "55879.507812",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCOffLineScan",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCOffLineScanId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCOffLineScan_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCOffLineScan_LotSN",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCOffLineScan_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "ProductId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "SpecificationId",
+              "key_ordinal": 3,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCOffLineScan_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotSN",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MOId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "ProductId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "WorkcenterId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IDX_DCOffLineScan_MOId_WorkcenterId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCOffLineScanId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "LotId",
+              "key_ordinal": 0,
+              "is_included_column": true,
+              "is_descending_key": false
+            },
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "WorkcenterId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCPackOffLine",
+      "row_estimate": 32,
+      "reserved_mb_all_indexes": "0.023437",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCPackOffLine",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCPackOffLineId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCRepairRecord",
+      "row_estimate": 5996593,
+      "reserved_mb_all_indexes": "3897.031250",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCRepairRecord",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCRepairRecordId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCRepairRecord_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCRepairRecord_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCRepairRecord_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCRepairRecord_RII",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "RepairType",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "IsFault",
+              "key_ordinal": 3,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCRepairRecord_DefectDataid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DefectDataId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DefectSpecificationId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DefectSpecificationId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCSKDUpLineScan",
+      "row_estimate": 29283688,
+      "reserved_mb_all_indexes": "13478.179687",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCSKDUpLineScan",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCSKDUpLineScanId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCSKDUpLineScan_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCSKDUpLineScan_LotSN",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCSKDUpLineScan_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCSKDUpLineScan_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCWeightCollect",
+      "row_estimate": 652436,
+      "reserved_mb_all_indexes": "313.726562",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_DCWeightCllect",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DCWeightCollectId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_LotId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_LotSn",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotSN",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DataChainId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCWeightCollect_MOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCWeightCollect_ProductId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ProductId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DCWeightCollect_SpecificationId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SpecificationId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "MO",
+      "row_estimate": 871612,
+      "reserved_mb_all_indexes": "841.210937",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_MO",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_CreateUserId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateUserId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_CustomerId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CustomerId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_MOStatus",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOStatus",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_ParentMOId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ParentMOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_ProductId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ProductId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_SOName",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SOName",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_MOName",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOName",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_FactoryId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "FactoryId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_MOTypeId",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOTypeId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_CreateDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MO_SoName_Productid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SOName",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            },
+            {
+              "name": "ProductId",
+              "key_ordinal": 2,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MOModifyDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ModifyDate",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_MOMoErpStatus",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOERPStatus",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_FLAG",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "FLAG",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "NoStdMove",
+      "row_estimate": 1911,
+      "reserved_mb_all_indexes": "0.375000",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_NoStdMove",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "NoStdMoveid",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "RepairUnbind",
+      "row_estimate": 3451,
+      "reserved_mb_all_indexes": "1.054687",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_RepairUnbind",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "RepairUnbindId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_RepairUnbindLotid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_RepairUnbind_moid",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "SysMetadataFlow",
+      "row_estimate": 22842,
+      "reserved_mb_all_indexes": "15.343750",
+      "lob_data_space_id": 1,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_SysMetadataFlow",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SysMetadataFlowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_1",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_2",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowActionId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_3",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "UserId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_4",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ResourceName",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_5",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "PreviousWorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_6",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "PluginCommand",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_7",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ObjectPKId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_9",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "NextWorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_SysMetadataFlow_10",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ActionReasonId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "Workflow",
+      "row_estimate": 214,
+      "reserved_mb_all_indexes": "0.132812",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_Workflow",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_Workflow_1",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowRootId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_Workflow",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowRevision",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "WorkflowPath",
+      "row_estimate": 3872,
+      "reserved_mb_all_indexes": "2.546875",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_WorkflowPath",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowPathId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowPath",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowPath_1",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "ToWorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowPath_2",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowPath_3",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SelectCondition",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowPath_4",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "IsDefaultWorkflowPath",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "WorkflowRoot",
+      "row_estimate": 213,
+      "reserved_mb_all_indexes": "0.226562",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_WorkflowRoot",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowRootId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowRoot",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "DefaultWorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowRoot_WorkflowName",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowName",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "WorkflowStep",
+      "row_estimate": 2929,
+      "reserved_mb_all_indexes": "1.742187",
+      "lob_data_space_id": 0,
+      "has_showplan": 1,
+      "indexes": [
+        {
+          "name": "PK_WorkflowStep",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowStepId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowStep_1",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SpecificationId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowStep_2",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "SubWorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowStep_3",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WorkflowId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WorkflowStep",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "has_filter": false,
+          "columns": [
+            {
+              "name": "WWTableId",
+              "key_ordinal": 1,
+              "is_included_column": false,
+              "is_descending_key": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

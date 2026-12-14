@@ -1,0 +1,23 @@
+
+-- =============================================
+-- Author:		<Wang AL>
+-- Create date: <2020.03.03>
+-- Description:	
+-- =============================================
+CREATE  PROCEDURE [dbo].[MIIncomingOrderIQCCheckMainView] @I_PKId CHAR(12) = ''				--主键
+--以上变量为系统服务固定接口参数，必须在每一个MainView过程中实现.
+AS
+BEGIN
+	-- This Stored Procedure is created by OrBit-MetaObject engine
+    SET NOCOUNT ON;
+    SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+	--执行MainView,注意：以下过程必须根据业务的需求进行调整
+	--如果您不了解MainView过程如何编写，请参考我们提供的示例_SampleProjectMainView
+
+    SELECT  IQCCheckinLotId, IQCOrdername, PoName, Sequence, ProductName, IsSAP, CheckQty, Deliveryordername, ETENS,
+            Lgort, SapMesg
+    FROM    IQCCheckinLot
+    WHERE   IQCCheckinLotId = @I_PKId;
+    RETURN 0;
+
+END;

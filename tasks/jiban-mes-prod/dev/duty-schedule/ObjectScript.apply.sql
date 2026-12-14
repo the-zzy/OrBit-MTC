@@ -29,11 +29,11 @@ namespace ScriptProj
 
         private bool _running = false;
 
-        // 是否已经加载过一次（TabActive 只首次加载）
-        private static bool _loaded = false;
-
         // 事件挂过的网格（每个网格挂一次；重绑数据源不会摘掉事件）
         private static Dictionary<string, bool> _hooked = new Dictionary<string, bool>();
+
+        // 诊断每个阶段只打一次
+        private static Dictionary<string, bool> _diagShown = new Dictionary<string, bool>();
 
         // 每个网格一份「编辑」列弹出菜单（新增 / 修改 / 删除）
         private static Dictionary<string, ContextMenuStrip> _menus = new Dictionary<string, ContextMenuStrip>();
@@ -71,6 +71,7 @@ namespace ScriptProj
         {
             try
             {
+                ShowDiagnostic("ScriptLoad");
                 SetDefaultMonth();
                 MakeEditable(GridSaturday, SaturdayCaptions);
                 MakeEditable(GridEarly, EarlyCaptions);
@@ -80,20 +81,97 @@ namespace ScriptProj
             }
         }
 
-        // 页签选中：首次打开加载当月数据；之后不再自动重载，
-        // 否则用户查好月份再切页签，月份会被刷回默认
+        // 页签选中：服务端两个 Load 方法已设 IsAutoRunWhenTabActive=1 自动跑并刷网格，
+        // 这里不再 RunMethod（否则重复查询、还会递归触发 ButtonClick），
+        // 只补默认月份 + 把网格改成可编辑。
         public void TabActive()
         {
             try
             {
-                if (_loaded) return;
-                _loaded = true;
+                ShowDiagnostic("TabActive");
                 SetDefaultMonth();
-                Reload();
+                MakeEditable(GridSaturday, SaturdayCaptions);
+                MakeEditable(GridEarly, EarlyCaptions);
             }
             catch (Exception ex)
             {
                 Scripter.ShowMessage("页面初始化失败：" + ex.Message, true);
+            }
+        }
+
+        // 诊断：把面板里到底有什么控件打到客户端日志（每个阶段只打一次）。
+        // 2026-12-14 现场：网格有列头但没有脚本加的「编辑」列，说明脚本没碰到网格。
+        private void ShowDiagnostic(string stage)
+        {
+            if (_diagShown.ContainsKey(stage)) return;
+            _diagShown[stage] = true;
+
+            try
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.Append("[DutySchedule诊断 ").Append(stage).Append("] ");
+
+                Panel panel = Scripter.MESTxnPanel;
+                if (panel == null)
+                {
+                    sb.Append("MESTxnPanel=null");
+                }
+                else
+                {
+                    sb.Append("直接子控件=").Append(panel.Controls.Count).Append("；");
+
+                    int n = 0;
+                    foreach (Control c in panel.Controls)
+                    {
+                        if (n >= 12) break;
+                        sb.Append(c.GetType().Name).Append(":").Append(c.Name).Append("；");
+                        n++;
+                    }
+
+                    List<UltraGrid> grids = new List<UltraGrid>();
+                    CollectGrids(panel, grids);
+                    sb.Append("递归UltraGrid数=").Append(grids.Count).Append("；");
+
+                    for (int i = 0; i < grids.Count; i++)
+                    {
+                        object ds = null;
+                        try
+                        {
+                            ds = grids[i].DataSource;
+                        }
+                        catch (Exception)
+                        {
+                            ds = null;
+                        }
+
+                        sb.Append("网格").Append(i).Append("=").Append(grids[i].Name)
+                          .Append("/").Append(ds == null ? "DataSource=null" : ds.GetType().Name).Append("；");
+                    }
+
+                    string satParam = null;
+                    try
+                    {
+                        object pds = Scripter.GetParameterDataSet(GridSaturday);
+                        satParam = (pds == null) ? "null" : pds.GetType().Name;
+                    }
+                    catch (Exception ex)
+                    {
+                        satParam = "异常:" + ex.Message;
+                    }
+                    sb.Append("参数DataSet=").Append(satParam);
+                }
+
+                Scripter.ShowMessage(sb.ToString(), false);
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    Scripter.ShowMessage("[DutySchedule诊断] 异常：" + ex.Message, true);
+                }
+                catch (Exception)
+                {
+                }
             }
         }
 
@@ -122,6 +200,10 @@ namespace ScriptProj
                 if (ButtonName == null) return;
                 string name = ButtonName.ToUpper();
 
+                // ⚠️ LoadSaturdayDuty / LoadEarlyShift 不在这里处理：
+                //    这两个方法的 SQLDoTxn 直接绑了服务端过程，客户端点按钮自己会跑并刷网格；
+                //    脚本里再 RunMethod 会二次触发 ButtonClick → 递归（2026-12-14 日志实证
+                //    ButtonClick=LoadSaturdayDuty 会被回调）。
                 if (name == "SAVESCHEDULE")
                 {
                     DoSave();
@@ -131,9 +213,12 @@ namespace ScriptProj
                     Scripter.RunMethod("PushScheduleData");
                     Scripter.ShowMessage("已推送当月排班到企业微信群。", false);
                 }
-                else if (name == "LOADSATURDAYDUTY")
+                else
                 {
-                    Reload();
+                    // 查询类按钮（读取周六值班 / 读取每月早班）：服务端已刷完网格，
+                    // 这里只补一次可编辑处理，不再触发查询
+                    MakeEditable(GridSaturday, SaturdayCaptions);
+                    MakeEditable(GridEarly, EarlyCaptions);
                 }
             }
             catch (Exception ex)
@@ -183,13 +268,26 @@ namespace ScriptProj
             UltraGrid grid = FindGrid(gridName);
             if (grid == null) return;
 
+            // 脚本任何一步失败都要把网格还原成服务端给的数据，不能留空白
+            object original = null;
+            try
+            {
+                original = grid.DataSource;
+            }
+            catch (Exception)
+            {
+            }
+
             try
             {
                 bool isEarly = (gridName == GridEarly);
                 string dateCol = isEarly ? "ShiftDate" : "DutyDate";
 
-                DataTable table = GetWritableTable(grid);
+                DataTable table = GetWritableTable(grid, gridName);
                 if (table == null) return;
+
+                // 没有列的表绑上去网格会整块空白，宁可不绑
+                if (table.Columns.Count == 0) return;
 
                 // 日期列改成 DateTime，单元格才能挂日历控件
                 ConvertDateColumn(table, dateCol);
@@ -209,10 +307,41 @@ namespace ScriptProj
                 EnableGridOps(grid);
                 ApplyColumns(grid, gridName, captions, dateCol);
                 HookEvents(grid, gridName);
+
+                // 绑完检查：网格里一列都没有就还原成服务端数据，绝不留空白
+                bool ok = false;
+                try
+                {
+                    ok = grid.DisplayLayout != null
+                         && grid.DisplayLayout.Bands.Count > 0
+                         && grid.DisplayLayout.Bands[0].Columns.Count > 0;
+                }
+                catch (Exception)
+                {
+                    ok = false;
+                }
+
+                if (!ok && original != null)
+                {
+                    try
+                    {
+                        grid.DataSource = original;
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
             }
             catch (Exception)
             {
-                // 控件不可用时忽略，不影响其余功能
+                // 控件不可用时还原服务端数据，不影响其余功能
+                try
+                {
+                    if (original != null) grid.DataSource = original;
+                }
+                catch (Exception)
+                {
+                }
             }
         }
 
@@ -396,7 +525,7 @@ namespace ScriptProj
                 UltraGrid grid = FindGrid(gridName);
                 if (grid == null) return;
 
-                DataTable table = GetWritableTable(grid);
+                DataTable table = GetWritableTable(grid, gridName);
                 if (table == null)
                 {
                     Scripter.ShowMessage("网格数据不可写，无法新增。", true);
@@ -567,10 +696,33 @@ namespace ScriptProj
         // 数据源处理
         // ============================================================
 
-        // 取网格数据源里那张表；DataSet 则复制一份出来（脚本改的是副本，不动服务端返回的数据）
-        private DataTable GetWritableTable(UltraGrid grid)
+        // 取网格数据源里那张表；DataSet 则复制一份出来（脚本改的是副本，不动服务端返回的数据）。
+        // grid.DataSource 为空时，退回读网格参数自己的 DataSet（客户端可能不是通过 DataSource 绑的）。
+        private DataTable GetWritableTable(UltraGrid grid, string gridName)
         {
-            object src = grid.DataSource;
+            object src = null;
+
+            try
+            {
+                src = grid.DataSource;
+            }
+            catch (Exception)
+            {
+                src = null;
+            }
+
+            if (src == null)
+            {
+                try
+                {
+                    src = Scripter.GetParameterDataSet(gridName);
+                }
+                catch (Exception)
+                {
+                    src = null;
+                }
+            }
+
             DataTable table = null;
 
             DataSet ds = src as DataSet;
@@ -638,7 +790,12 @@ namespace ScriptProj
             }
         }
 
-        // 取网格控件：先按网格参数名找，找不到就退到页面上第一个 UltraGrid
+        // 取网格控件，按四层兜底（2026-12-14 现场：网格能显示但没有「编辑」列，
+        // 说明脚本按名字在面板直接子控件里找不到网格）：
+        //   1. 面板直接子控件里按网格参数名找
+        //   2. 递归所有子控件，按名字找
+        //   3. 递归找出全部 UltraGrid，按位置从上到下：第一个 = 周六值班，第二个 = 每月早班
+        //   4. 都没有就返回 null
         private UltraGrid FindGrid(string gridName)
         {
             try
@@ -650,19 +807,68 @@ namespace ScriptProj
             {
             }
 
+            List<UltraGrid> all = new List<UltraGrid>();
             try
             {
-                foreach (Control c in Scripter.MESTxnPanel.Controls)
-                {
-                    UltraGrid g = c as UltraGrid;
-                    if (g != null) return g;
-                }
+                CollectGrids(Scripter.MESTxnPanel, all);
             }
             catch (Exception)
             {
             }
 
-            return null;
+            for (int i = 0; i < all.Count; i++)
+            {
+                try
+                {
+                    if (string.Equals(all[i].Name, gridName, StringComparison.OrdinalIgnoreCase)) return all[i];
+                }
+                catch (Exception)
+                {
+                }
+            }
+
+            if (all.Count == 0) return null;
+
+            // 按从上到下排序，周六值班网格在上、每月早班在下
+            try
+            {
+                all.Sort(delegate(UltraGrid a, UltraGrid b)
+                {
+                    int ta = a.Top;
+                    int tb = b.Top;
+                    if (ta != tb) return ta.CompareTo(tb);
+                    return a.Left.CompareTo(b.Left);
+                });
+            }
+            catch (Exception)
+            {
+            }
+
+            int idx = (gridName == GridEarly) ? 1 : 0;
+            if (idx < all.Count) return all[idx];
+
+            return all[0];
+        }
+
+        private void CollectGrids(Control parent, List<UltraGrid> list)
+        {
+            if (parent == null) return;
+
+            try
+            {
+                foreach (Control c in parent.Controls)
+                {
+                    if (c == null) continue;
+
+                    UltraGrid g = c as UltraGrid;
+                    if (g != null) list.Add(g);
+
+                    if (c.HasChildren) CollectGrids(c, list);
+                }
+            }
+            catch (Exception)
+            {
+            }
         }
 
         // 取四人名单（工号 + 姓名）；查不到就用固定四人

@@ -1,0 +1,16 @@
+{
+  "source": "zongzhuang-mes-prod",
+  "paths": [
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/deploy.sql"
+  ],
+  "procedures": [
+    "dbo.WebAPI_THKanbanFlash"
+  ],
+  "expected_result": "deploy.sql 单批 ALTER 修改总装 dbo.WebAPI_THKanbanFlash 一项，业务表写入 0 行。生成自适应看板配置并使用新版压缩模板，维持普通与分块输出和空位隐藏；取数源（总装本库 + 跨实例读基板二层）不变。",
+  "evidence": [
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/before.sql",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/rollback.sql",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/verification.md",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/sha256.txt"
+  ]
+}

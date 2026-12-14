@@ -1,0 +1,147 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "39d4ee64bec9d4a852224374cadfda2821b07e2fd566accb4b8b822d06423f42",
+  "records": [
+    {
+      "table_name": "DailyReportDetail",
+      "row_estimate": 466946,
+      "reserved_mb_all_indexes": "91.523437",
+      "indexes": [
+        {
+          "name": "PK_DailyReportDetail",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "columns": [
+            {
+              "name": "DailyReportDetailId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_ReportDate",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "ReportDate",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DataChainMove_v2022",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "indexes": [
+        {
+          "name": "PK_DataChainMove3_v2022",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "columns": [
+            {
+              "name": "DataChainMoveId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveLotid_v2022",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveMoid_v2022",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "MOId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveData_v2022",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "CreateDate",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_DataChainMoveUserid_v2022",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "UserId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "table_name": "DCStoveStationScan_ST",
+      "row_estimate": 35000,
+      "reserved_mb_all_indexes": "8.882812",
+      "indexes": null
+    },
+    {
+      "table_name": "WIPReworkRecord",
+      "row_estimate": 0,
+      "reserved_mb_all_indexes": "0.000000",
+      "indexes": [
+        {
+          "name": "PK_WIPReworkRecord",
+          "is_primary_key": true,
+          "type_desc": "CLUSTERED",
+          "columns": [
+            {
+              "name": "WIPReworkRecordId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            }
+          ]
+        },
+        {
+          "name": "IX_WIPReworkRecord_K1",
+          "is_primary_key": false,
+          "type_desc": "NONCLUSTERED",
+          "columns": [
+            {
+              "name": "LotId",
+              "key_ordinal": 1,
+              "is_included_column": false
+            },
+            {
+              "name": "IsExe",
+              "key_ordinal": 2,
+              "is_included_column": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

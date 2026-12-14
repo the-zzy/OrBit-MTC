@@ -548,10 +548,14 @@ const models = computed(() => {
 function isVisibleMiniMaxModel(name) {
   return /^(?:minimax[-\s][mv](?:3(?:\.1)?|4)-flash|minimax-m4)$/i.test(name)
 }
+// DeepSeek-Flash 走 MiniMax 订阅端点，归到 MiniMax 组；不接 DeepSeek 自家模型。
+function isMiniMaxHostedModel(name) {
+  return isVisibleMiniMaxModel(name) || /^DeepSeek-Flash$/i.test(name)
+}
 const modelGroups = computed(() => [
-  { label: 'MiniMax', items: models.value.filter(isVisibleMiniMaxModel) },
+  { label: 'MiniMax', items: models.value.filter(isMiniMaxHostedModel) },
   { label: 'GPT', items: models.value.filter(name => /^GPT-/i.test(name)) },
-  { label: '其他模型', items: models.value.filter(name => !isVisibleMiniMaxModel(name) && !/^GPT-/i.test(name)) },
+  { label: '其他模型', items: models.value.filter(name => !isMiniMaxHostedModel(name) && !/^GPT-/i.test(name)) },
 ].filter(group => group.items.length))
 const slashQuery = computed(() => {
   if (!draft.value.startsWith('/') || draft.value.includes('\n')) return null

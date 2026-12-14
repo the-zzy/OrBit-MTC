@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import locale
 import re
 import subprocess
 import tempfile
@@ -99,6 +100,14 @@ def add_procedure_source(path: str, sql: str, apply: bool = False) -> dict:
     return {"path": label, "procedure": name, "saved": apply, "diff": diff}
 
 
+def decode_sqlcmd_output(data: bytes) -> str:
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # 旧版 Windows sqlcmd 的诊断可能仍使用系统代码页。
+        return data.decode(locale.getencoding(), errors="replace")
+
+
 def run_sql(sql: str, database: str = "master") -> str:
     if database not in ("master", DATABASE):
         raise ValueError("只允许访问固定的本机开发库")
@@ -109,7 +118,10 @@ def run_sql(sql: str, database: str = "master") -> str:
             ["sqlcmd", "-X1", "-x", "-S", "lpc:.", "-E", "-d", database, "-b", "-l", "5", "-f", "65001", "-i", str(path)],
             capture_output=True, timeout=60,
         )
-    output = (result.stdout + result.stderr).decode("utf-8", errors="replace").strip()
+    output = "\n".join(filter(None, (
+        decode_sqlcmd_output(result.stdout).strip(),
+        decode_sqlcmd_output(result.stderr).strip(),
+    )))
     if result.returncode:
         raise RuntimeError(output or f"sqlcmd exit {result.returncode}")
     return output
@@ -159,7 +171,10 @@ def database_definition(name: str) -> str:
     query = f"SET NOCOUNT ON; SELECT CONVERT(varchar(max), CONVERT(varbinary(max), OBJECT_DEFINITION(OBJECT_ID(N'dbo.{name}', N'P'))), 2);"
     result = subprocess.run(["sqlcmd", "-X1", "-x", "-S", "lpc:.", "-E", "-d", DATABASE, "-b", "-l", "5", "-y", "0", "-w", "65535", "-Q", query], capture_output=True, timeout=60)
     encoded = b"".join(result.stdout.split())
-    if result.returncode or not encoded or encoded == b"NULL":
+    if result.returncode:
+        message = decode_sqlcmd_output(result.stderr or result.stdout).strip()
+        raise ValueError(f"无法读取原定义，未执行修改：{message or f'sqlcmd exit {result.returncode}'}")
+    if not encoded or encoded == b"NULL":
         raise ValueError("过程不存在或无法读取原定义，未执行修改")
     try:
         return bytes.fromhex(encoded.decode("ascii")).decode("utf-16le")

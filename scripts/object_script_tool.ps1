@@ -122,7 +122,8 @@ function Invoke-Compile {
         [Console]::OutputEncoding = [Text.Encoding]::UTF8
         $compilerArgs = @('/nologo', '/target:library', '/codepage:65001', '/utf8output', "/out:$assemblyPath")
         $compilerArgs += $references | ForEach-Object { "/reference:$_" }
-        & $compiler @compilerArgs $SrcPath
+        # csc stdout 必须吃掉，否则混进函数返回值把退出码污染成输出数组
+        & $compiler @compilerArgs $SrcPath 2>&1 | ForEach-Object { Write-Host $_ }
         $code = $LASTEXITCODE
     }
     finally {
@@ -152,6 +153,11 @@ if ($Action -eq 'check') { exit 0 }
 if (-not $ObjectName) { throw '生成 SQL 需要 -ObjectName（事务对象名）' }
 
 $src = [IO.File]::ReadAllText($sourcePath, [Text.Encoding]::UTF8)
+
+# 客户端按 Windows 换行解析脚本，LF-only 会让脚本静默不执行（2026-12-14 实证：
+# 库里所有既有 ObjectScript 都是 CRLF，我们的 LF 版脚本一行日志都打不出来）。
+# 统一规范成 CRLF 再入库。
+$src = $src.Replace("`r`n", "`n").Replace("`n", "`r`n")
 
 # 客户端不转义单引号；我们这里也不转义，转义一次就会变成 '' 传到客户端，
 # 客户端 C# 编译器报 CS1011「空字符」。

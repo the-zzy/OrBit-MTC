@@ -13,5 +13,6 @@ BEGIN
     UNION ALL
     SELECT '透锡率' AS CheckObj
     UNION ALL
-    SELECT '目检' AS CheckObj
+    SELECT '老化' AS CheckObj
 END;
+

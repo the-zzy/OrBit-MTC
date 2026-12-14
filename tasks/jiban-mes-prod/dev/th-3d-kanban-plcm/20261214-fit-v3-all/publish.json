@@ -1,0 +1,16 @@
+{
+  "source": "jiban-mes-prod",
+  "paths": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3-all/deploy.sql"
+  ],
+  "procedures": [
+    "dbo.WebAPI_THKanbanAll"
+  ],
+  "expected_result": "deploy.sql 单批 ALTER 修改 dbo.WebAPI_THKanbanAll 一项，业务表写入 0 行。All 入口与同库 Flash(fit-v3) 同内容：自适应看板配置 + 新版压缩模板 + TRY/CATCH；取数源不变。总装库的 All 同义词指向本库，改这里总装同时生效。",
+  "evidence": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3-all/before.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3-all/rollback.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3-all/verification.md",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3-all/sha256.txt"
+  ]
+}

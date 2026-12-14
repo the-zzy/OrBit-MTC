@@ -1,0 +1,49 @@
+-- ============================================================
+-- 取数过程补丁：SolderPasteDetailQueryDoMethod
+-- 库：jiban-mes-prod（基板正式，MTCS036）
+-- 日期：2026-12-14
+-- 现象：客户端在 172.16.9.111(MTCS036) 上点「刷新」，过程直接 RETURN -1，
+--       网格 0 行、状态栏「查询完成」，看不到错误原因。
+-- 原因：过程头部有「生产服务器请转报表服务器」守卫。
+--       SysParameter '[Report Server]' = 'MTCS037'，库所在机器是 MTCS036 → 条件成立。
+--       白名单比的是 @I_OrBitUserName（用户名），而名单里写的是工号
+--       ('1002873','1003076','1003439')，两边对不上 → 守卫没被绕过。
+--
+-- 修法（二选一，按 A 优先）：
+--   A. 删掉整个守卫块 —— dev-report-metadata 技能明写「只读取数过程不要自己判断
+--      当前是生产服务器还是报表服务器，那是平台的事」。本报表走 30 天窗口，
+--      生产库上直接查也扛得住。
+--   B. 保留提示但用 @I_OrBitUserId（用户ID，工号）比对白名单；仍不确定
+--      @I_OrBitUserId 到底是不是工号，就用 A。
+--
+-- 用法：把 var/procs/jiban-mes-prod/SolderPasteDetailQueryDoMethod.sql（现网 Rev2，
+--      sha256 3cdc7d7e…493）里第 45~54 行的守卫块，整段替换成下面的内容，
+--      其余一行不动，再整体执行（CREATE → ALTER）。
+-- ============================================================
+
+-- ---------- A 方案（推荐）：整段删掉守卫 ----------
+-- 原第 45~54 行：
+--     IF CAST(SERVERPROPERTY('MachineName') AS VARCHAR) <> (
+--                                                            SELECT TOP 1
+--                                                                     ParameterValue
+--                                                                     FROM     SysParameter
+--                                                                     WHERE    ParameterName = '[Report Server]'
+--                                                          ) AND @I_OrBitUserName NOT IN ( '1002873','1003076','1003439')
+--         BEGIN
+--             SET @I_ReturnMessage = 'ServerMessage:当前为生产服务器，查询报表请转到报表服务器.';
+--             RETURN -1;
+--         END;
+--
+-- 删掉后，第 56 行起（原「-- 日期入参：客户端可能传…」）直接接上。
+
+-- ---------- B 方案：保留守卫，改按用户ID比 ----------
+--     IF CAST(SERVERPROPERTY('MachineName') AS VARCHAR) <> (
+--                                                            SELECT TOP 1
+--                                                                     ParameterValue
+--                                                                     FROM     SysParameter
+--                                                                     WHERE    ParameterName = '[Report Server]'
+--                                                          ) AND LTRIM(RTRIM(@I_OrBitUserId)) NOT IN ( '1002873','1003076','1003439')
+--         BEGIN
+--             SET @I_ReturnMessage = 'ServerMessage:当前为生产服务器，查询报表请转到报表服务器.';
+--             RETURN -1;
+--         END;

@@ -105,3 +105,21 @@
 - [ ] 温湿度是否复用怀兴/移远那条 `TemperatureDeviceData` 通道并加设备类型区分，还是基板本地另建。
 - [ ] 「搅拌转速」与「温湿度」两路设备上报，是否都走 `API_UploadSolderData`，还是拆两个过程（一个过程两种事件，事务和幂等会更复杂）。
 - [ ] 现有 `AccessoryStir` 表加列是否影响已有 `Query_AccessoryStirDoMethod`（搅拌查询）等读方。
+
+---
+
+## 六、已定口径（2026-12-11 用户确认）
+
+| 项 | 决定 | 实现含义 |
+|---|---|---|
+| **报表「线体」列** | **取领用操作的线体** | 用 `AccessoryGetUse.WorkcenterId` → `Workcenter.WorkcenterName`，**不是** `AccessoryStir.WorkcenterId` |
+| **设备搅拌记录** | **不需要线体** | `AccessoryStir.WorkcenterId` 保持默认空串，Upload 分支不改、不建工位映射表 |
+| 搅拌转速 | 仍缺 | 设备 `MixerSolder` 报文无转速字段（实测 3 条报文只有 `action / data.{location,sn,stage,station,systemId,userId} / language / requestTime / userId`），`AccessoryStir` 也无该列 → 报表该列先留空 |
+
+补充说明：
+
+- `AccessoryStir.WorkcenterId` 列默认值就是 `('')`，设备记录写入空串等价于用默认值。
+- 设备报的 `station`=F138 / `location`=TT01 在 `Resource`、`Workcenter` 表里都查不到对应主键，不做映射。
+- 人工搅拌记录的线体是产线（如 `WKC1000001MI`=S39 / SMT 39线、`WKC1000001J4`=S23 / SMT 23线），与设备工位不是同一口径。
+- 报表口径：一瓶多次领用时线体取**最新一条**领用记录；该瓶尚未领用时线体为空。
+- 产线领取人用 `LEFT JOIN PersonInfo`（设备工号如 `Z17028143` 在 `PersonInfo` 查不到，`INNER JOIN` 会漏记录）。

@@ -1,0 +1,138 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-11T10:53:47.720882+08:00",
+  "results": {
+    "AccessoryStir": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 933,
+          "rows_30d": 4128,
+          "rows_90d": 10265,
+          "latest_in_window": "2026-12-10 22:51:57.290000"
+        }
+      ]
+    },
+    "AccessoryOutRefrigerator": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 937,
+          "rows_30d": 4229,
+          "rows_90d": 10643,
+          "latest_in_window": "2026-12-10 20:44:57.193000"
+        }
+      ]
+    },
+    "AccessoryGetUse": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 935,
+          "rows_30d": 4130,
+          "rows_90d": 10268,
+          "latest_in_window": "2026-12-10 22:52:02.263000"
+        }
+      ]
+    },
+    "AccessoryIssue": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "AgingCabinetLoadMaintLog": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "PcbSideCheck": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 463,
+          "rows_30d": 1851,
+          "rows_90d": 5163,
+          "latest_in_window": "2026-12-10 23:46:52.433000"
+        }
+      ]
+    },
+    "AOIUploadData": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 765080,
+          "rows_30d": 3124117,
+          "rows_90d": 8032731,
+          "latest_in_window": "2026-12-10 23:59:48.920000"
+        }
+      ]
+    },
+    "DCBotMinScan": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 257135,
+          "rows_30d": 1110280,
+          "rows_90d": 3034950,
+          "latest_in_window": "2026-12-10 23:59:21.550000"
+        }
+      ]
+    },
+    "WorkflowDefect": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 13107,
+          "rows_30d": 52204,
+          "rows_90d": 137697,
+          "latest_in_window": "2026-12-10 23:59:54.423000"
+        }
+      ]
+    },
+    "VendorDeliveryRes": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 1990,
+          "rows_30d": 9409,
+          "rows_90d": 25049,
+          "latest_in_window": "2026-12-10 21:49:45.720000"
+        }
+      ]
+    },
+    "PickingListItemLot": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 30,
+          "rows_30d": 13827,
+          "rows_90d": 54454,
+          "latest_in_window": "2026-12-10 15:12:52.203000"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "bb17a7dd7282c1044f2e483b4f10979c52fb0d834e0edcdd83c2e6b0586d167e",
+  "records": [
+    {
+      "workflow_id": null,
+      "mapping_status": "no_workflow_binding",
+      "report_mo_keys_90": 1163,
+      "report_mo_keys_30": 486,
+      "positive_rows_90": 2539,
+      "positive_rows_30": 972,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000124",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 278,
+      "report_mo_keys_30": 125,
+      "positive_rows_90": 1569,
+      "positive_rows_30": 674,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000101",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 302,
+      "report_mo_keys_30": 91,
+      "positive_rows_90": 1482,
+      "positive_rows_30": 428,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011P",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 912,
+      "report_mo_keys_30": 344,
+      "positive_rows_90": 1318,
+      "positive_rows_30": 503,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011E",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 598,
+      "report_mo_keys_30": 241,
+      "positive_rows_90": 1116,
+      "positive_rows_30": 470,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000003P",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 713,
+      "report_mo_keys_30": 282,
+      "positive_rows_90": 947,
+      "positive_rows_30": 308,
+      "last_report_date_in_window": "2026-12-09"
+    },
+    {
+      "workflow_id": "WKF10000011K",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 53,
+      "report_mo_keys_30": 27,
+      "positive_rows_90": 606,
+      "positive_rows_30": 251,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000103",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 272,
+      "report_mo_keys_30": 98,
+      "positive_rows_90": 428,
+      "positive_rows_30": 150,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011O",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 120,
+      "report_mo_keys_30": 42,
+      "positive_rows_90": 380,
+      "positive_rows_30": 120,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011S",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 187,
+      "report_mo_keys_30": 80,
+      "positive_rows_90": 317,
+      "positive_rows_30": 120,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000054",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 179,
+      "report_mo_keys_30": 39,
+      "positive_rows_90": 303,
+      "positive_rows_30": 79,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000120",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 110,
+      "report_mo_keys_30": 44,
+      "positive_rows_90": 246,
+      "positive_rows_30": 114,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011J",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 121,
+      "report_mo_keys_30": 83,
+      "positive_rows_90": 223,
+      "positive_rows_30": 146,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF1000000ZR",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 90,
+      "report_mo_keys_30": 9,
+      "positive_rows_90": 167,
+      "positive_rows_30": 17,
+      "last_report_date_in_window": "2026-11-18"
+    },
+    {
+      "workflow_id": "WKF10000010U",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 48,
+      "report_mo_keys_30": 15,
+      "positive_rows_90": 135,
+      "positive_rows_30": 44,
+      "last_report_date_in_window": "2026-12-08"
+    },
+    {
+      "workflow_id": "WKF1000000ZM",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 61,
+      "report_mo_keys_30": 20,
+      "positive_rows_90": 116,
+      "positive_rows_30": 45,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF1000000ZV",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 48,
+      "report_mo_keys_30": 4,
+      "positive_rows_90": 113,
+      "positive_rows_30": 10,
+      "last_report_date_in_window": "2026-11-26"
+    },
+    {
+      "workflow_id": "WKF10000011U",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 64,
+      "report_mo_keys_30": 19,
+      "positive_rows_90": 107,
+      "positive_rows_30": 32,
+      "last_report_date_in_window": "2026-12-07"
+    },
+    {
+      "workflow_id": "WKF10000012I",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 20,
+      "report_mo_keys_30": 17,
+      "positive_rows_90": 96,
+      "positive_rows_30": 74,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF10000011V",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 47,
+      "report_mo_keys_30": 16,
+      "positive_rows_90": 93,
+      "positive_rows_30": 39,
+      "last_report_date_in_window": "2026-12-08"
+    },
+    {
+      "workflow_id": "WKF100000100",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 43,
+      "report_mo_keys_30": 5,
+      "positive_rows_90": 67,
+      "positive_rows_30": 9,
+      "last_report_date_in_window": "2026-11-25"
+    },
+    {
+      "workflow_id": "WKF100000116",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 22,
+      "report_mo_keys_30": 9,
+      "positive_rows_90": 39,
+      "positive_rows_30": 18,
+      "last_report_date_in_window": "2026-12-09"
+    },
+    {
+      "workflow_id": "WKF1000000ZZ",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 20,
+      "report_mo_keys_30": 4,
+      "positive_rows_90": 30,
+      "positive_rows_30": 6,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF1000000ZP",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 8,
+      "report_mo_keys_30": 3,
+      "positive_rows_90": 29,
+      "positive_rows_30": 8,
+      "last_report_date_in_window": "2026-12-02"
+    },
+    {
+      "workflow_id": "WKF100000123",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 7,
+      "report_mo_keys_30": 1,
+      "positive_rows_90": 22,
+      "positive_rows_30": 4,
+      "last_report_date_in_window": "2026-11-27"
+    },
+    {
+      "workflow_id": "WKF100000110",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 10,
+      "report_mo_keys_30": 6,
+      "positive_rows_90": 14,
+      "positive_rows_30": 10,
+      "last_report_date_in_window": "2026-12-10"
+    },
+    {
+      "workflow_id": "WKF100000105",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 10,
+      "report_mo_keys_30": 3,
+      "positive_rows_90": 12,
+      "positive_rows_30": 5,
+      "last_report_date_in_window": "2026-12-08"
+    },
+    {
+      "workflow_id": "WKF10000011R",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 11,
+      "report_mo_keys_30": 7,
+      "positive_rows_90": 11,
+      "positive_rows_30": 7,
+      "last_report_date_in_window": "2026-11-12"
+    },
+    {
+      "workflow_id": "WKF10000011L",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 2,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 9,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-10-06"
+    },
+    {
+      "workflow_id": "WKF10000011B",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 7,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 8,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-10-23"
+    },
+    {
+      "workflow_id": "WKF10000011N",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 5,
+      "report_mo_keys_30": 3,
+      "positive_rows_90": 8,
+      "positive_rows_30": 4,
+      "last_report_date_in_window": "2026-12-01"
+    },
+    {
+      "workflow_id": "WKF10000011F",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 2,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 5,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-09-29"
+    },
+    {
+      "workflow_id": "WKF100000059",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 1,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 4,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-10-15"
+    },
+    {
+      "workflow_id": "WKF10000010E",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 1,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 1,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-10-28"
+    },
+    {
+      "workflow_id": "WKF100000125",
+      "mapping_status": "has_workflow_binding",
+      "report_mo_keys_90": 1,
+      "report_mo_keys_30": 0,
+      "positive_rows_90": 1,
+      "positive_rows_30": 0,
+      "last_report_date_in_window": "2026-10-27"
+    }
+  ]
+}

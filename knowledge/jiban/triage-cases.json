@@ -1,0 +1,74 @@
+[
+  {
+    "title": "炉后 B 面完工数或重复扫码",
+    "match": ["B面完工", "B面产量", "炉后重复扫码", "B面重复扫描"],
+    "entry": "DSSS → 炉后 B 面自动检查 → Txn_AOIAutoScanBSide",
+    "check": "按 MOId、LotSN、规程和面别核对 DCBotMinScan，并对照 PCBOnSMT.BUsedQty。",
+    "interpret": "重复板应跳过写入和过站。最终完工数按 LotSN 取最大 FrameQnty 后求和；用实际按钮分清中间返回与最终返回。",
+    "evidence": ["snapshot/sql/dbo/Txn_AOIAutoScanBSide.sql:841", "snapshot/sql/dbo/Txn_AOIAutoScanBSide.sql:953", "triage-reviewed/production.md"]
+  },
+  {
+    "title": "DSSS 普通清尾没有动作",
+    "match": ["普通清尾", "清尾没反应", "清尾没动作"],
+    "entry": "DSSS → 确认普通清尾还是二手 IC 清尾",
+    "check": "按实际按钮确认是否绑定 Txn_DCMOClearTail，再核对执行的过程版本。",
+    "interpret": "快照中普通清尾过程第 56 行无条件返回。二手 IC 清尾走独立过程，需单独核对写入。",
+    "evidence": ["snapshot/sql/dbo/Txn_DCMOClearTail.sql:56", "triage-reviewed/production.md"]
+  },
+  {
+    "title": "B 面工单、车号或板条码核对失败",
+    "match": ["车号与工单不匹配", "B面工单核对", "板条码已核验"],
+    "entry": "CKPCB → ScanVerify → PDA_PcbSideCheck",
+    "check": "用 WorkOrderB 与 CartNo 对照 SmtProductionMark，并查同一 PCB 条码的既有 PcbSideCheck。",
+    "interpret": "该工单与车号须对应待 A 面状态。重复已核验与工单车号不匹配是不同分支。",
+    "evidence": ["snapshot/sql/dbo/PDA_PcbSideCheck.sql:76", "snapshot/sql/dbo/PDA_PcbSideCheck.sql:104"]
+  },
+  {
+    "title": "DIP 下线报未写号",
+    "match": ["没有写号测试记录", "下线未写号", "下线报未写号", "DIP写号下线"],
+    "entry": "DIPO / DPOF → Txn_DIPOffLineScan；DIPON 绑定独立过程",
+    "check": "核对当前 LotId、WorkflowId、WorkflowStepId、默认入边规程及 WriteDataTest。",
+    "interpret": "共享下线过程在默认入边起点规程为 SPE10000024M 时检查写号记录存在性。",
+    "evidence": ["snapshot/sql/dbo/Txn_DIPOffLineScan.sql:467", "triage-reviewed/production.md"]
+  },
+  {
+    "title": "点收完成后找不到可用库存",
+    "match": ["点收后没库存", "点收后无库存", "点收后库存不可用", "点收后无法上架"],
+    "entry": "VEDD / VEDO → 点收与上架；VDLY / IQCDO → 来料检验",
+    "check": "按 LotSN 或 BoxSN 核对点收项、送货项、库位和 WW_RMInventory 的 CellId、WorkcenterId、IsStorage。",
+    "interpret": "先确定扫码落到点收、检验或上架哪个阶段，再找下一次状态写入。",
+    "evidence": ["snapshot/sql/dbo/PDA_DeliveryReceiveWMS.sql:339", "snapshot/sql/dbo/PDA_DeliveryReceiveWMS.sql:1472", "triage-reviewed/logistics.md"]
+  },
+  {
+    "title": "辅料提交 SAP 的结果不明",
+    "match": ["辅料提交SAP", "辅料SAP", "辅料上传SAP"],
+    "entry": "ALFL → SAPFuLiangTiJiaODoMethod → Proc_CallWebServiceSAPMD",
+    "check": "保留领料单主键，沿领料明细、本地提交状态和同次 SAP 接口记录核对。",
+    "interpret": "过程调用记录与 SAP 确认需要分别查证。先确定同一领料单在两侧的状态，再处理重试。",
+    "evidence": ["snapshot/sql/dbo/SAPFuLiangTiJiaODoMethod.sql:42", "snapshot/sql/dbo/SAPFuLiangTiJiaODoMethod.sql:238", "triage-reviewed/logistics.md"]
+  },
+  {
+    "title": "锡膏搅拌提示解冻时间未到",
+    "match": ["解冻时间未到", "未超过4个小时", "锡膏解冻", "锡膏不能搅拌"],
+    "entry": "AGUA → 客户端按钮回调 → Txn_AccessoryStirDoMethod",
+    "check": "按同一辅料条码查未取消的出冰箱记录，以及料号解冻配置和操作时钟。",
+    "interpret": "代码同时检查固定 4 小时门槛和料号配置，合格后仍会检查空瓶回收和重复搅拌。",
+    "evidence": ["snapshot/sql/dbo/Txn_AccessoryStirDoMethod.sql:86", "snapshot/sql/dbo/Txn_AccessoryStirDoMethod.sql:165", "logic-reviewed/accessories-equipment.md"]
+  },
+  {
+    "title": "AGV 界面成功，但小车没动作",
+    "match": ["AGV没动作", "AGV呼叫成功", "AGV小车不动", "小车无动作"],
+    "entry": "CAGVC → PDA_CallAGVCarDoMethod；AGVT 是另一组任务追踪",
+    "check": "用时间、工单和 AGVCallRouteNo 找 AGVControlCenter，核对 IsUpLoad、UpLoadDate、UpLoadDesc。",
+    "interpret": "外部返回 state 非 ok 时仍可能出现界面成功；再核对外部任务是否收到与执行。",
+    "evidence": ["snapshot/sql/dbo/PDA_CallAGVCarDoMethod.sql:127", "triage-reviewed/platform.md"]
+  },
+  {
+    "title": "PC 有入口，手持端没有或动作不同",
+    "match": ["手持端没有功能", "手持端没有入口", "同名功能按钮不同", "PC有手持端没有", "OrDroid找不到功能"],
+    "entry": "PC 查 SysPlugIn；OrDroid 查 OrDroidPlugin、SysMenuOD 和移动对象关联",
+    "check": "先确认实际渠道和发布 ID，再查该渠道的菜单组、授权及按序挂载的对象。",
+    "interpret": "同名命令可以绑定不同对象、参数和动作；用实际渠道的配置和运行结果判定。",
+    "evidence": ["snapshot/tables/OrDroid_MobileObject.jsonl", "snapshot/tables/SysMenuOD.jsonl", "triage-reviewed/platform.md"]
+  }
+]

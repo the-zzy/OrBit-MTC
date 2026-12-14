@@ -1,6 +1,6 @@
 ---
 title: 需求12：锡膏设备网关接口逻辑补充 + 剩余锡膏明细报表对象开发
-status: 进行中（2026-12-10 已完成现状盘点与任务拆解；口径待确认，尚未写库）
+status: 已完成（2026-12-11 接口已上基板正式：API_UploadSolderData Rev14 / API_GetSolderData Rev9，供应商实测查询/入库/回温/搅拌/回流全通过；错误码字典 SOLDER_00~26 与留痕窄表已上线；2026-12-14 按用户口径收口）
 type: 新功能开发
 library: jiban-mes-prod
 link: tasks/jiban-mes-prod/dev/solder-device-gateway-api/
@@ -66,6 +66,22 @@ recorded: 2026-12-10
 10. 报表挂在哪：新建看板，还是并入已有的「SMT辅料管控看板」。
 11. Get 的取数表统一到 `VendorDeliveryItemLot` 还是 `WW_RMInventory`。
 
+## 线上报文实测（2026-12-11 监控补齐）
+
+监控 `xml_tmp` 后，**上报报文 JSON Schema 与事件枚举已从线上取得**（不再需要口头问供应商）：
+
+- **事件类型枚举**：`FreezerSolder`（入冰箱）/ `DefrosterSolder`（出冰箱·解冻）/ `MixerSolder`（搅拌），历史还有大写 `FREEZER` 写法。
+- **事件报文字段**：`action`、`data.sn`（锡膏条码）、`data.location`、`data.station`（工位 F138）、`data.stage`（A1）、`data.systemId`、`userId`（工号，如 2111872）、`language`、`requestTime`（ISO 串或 `0`）。
+- **查询报文字段**：锡膏条码在三种位置并存 —— 根级 `LotSN`、嵌套 `data.LotSN`、`data.sn`，**改造必须三种都兼容**。
+- **工号有**：`userId` 字段存在 → 需求12 阶段 0 第 3 条「设备事件没有员工号」不成立，现有业务规则第一关可过。
+- **搅拌转速仍缺**：事件报文里没有转速字段，需另与供应商确认。
+- **Upload 不是停用，是间歇性联调**（14:14 复核修正）：全量历史 **37 条**，10-12~10-16 集中一批，断了近两个月后 **2026-12-11 14:10 / 14:12 又上报 2 条**（`DefrosterSolder` + `MixerSolder`，sn `RAFYX030000103658`）。设备侧按「先 Get 查、再 Upload 报」的节奏在试。⚠️ 这两条事件**依然零落库**，设备端会收到「上传成功」但 MES 查不到记录。
+- **Get 全量 38 条**：无 action 32、`FREEZER` 6；条码字段位置 `data.LotSN` 16 / 根级 `LotSN` 12 / `data.sn` 10 → **Upload 按 `data.sn` 解析，Get 必须三种都兼容**。
+- 事件型报文条码**统一在 `data.sn`**；`requestTime` 今天传的是正常 ISO 时间戳（早期有传 0 的），`userId=2111872` 与 10 月一致 → 幂等键可用 `action + sn + requestTime`。
+- **库里无承接设备事件的表**：搜 Solder/Freezer/Defrost/Mixer/Stir 只命中 `AccessoryStir` 与 `WaveSolderingCheck`。
+
+详见 `tasks/jiban-mes-prod/dev/solder-device-gateway-api/monitoring-2026-12-11.md`。
+
 ## 交付目录
 
 `tasks/jiban-mes-prod/dev/solder-device-gateway-api/`
@@ -77,6 +93,26 @@ recorded: 2026-12-10
 | `current-logic.md` | 当前逻辑逐步行号说明与可覆盖场景 |
 | `target-scope.md` | 11 个锡膏插件盘点、业务表行数、10 条业务规则、替代关系判断 |
 | `report-requirements.md` | 报表需求拆解：每列来源、三条标注的缺口 |
+| `monitoring-2026-12-11.md` | 供应商接口请求监控：报文 Schema、事件枚举、Upload 停用、扫码质量 |
+
+## 归档说明（2026-12-11）
+
+**接口部分已上线基板正式库并经供应商实测通过**：正式库现网 `API_GetSolderData` Rev9 / `API_UploadSolderData` Rev14。
+
+| 能力 | 状态 |
+|---|---|
+| 四个动作落库（入库 / 回温 / 搅拌 / 回流） | ✅ 回流 = 二次入冰箱，与入库同一套逻辑 |
+| 空瓶卡控 `SOLDER_24` | ✅ 已实测 |
+| 领用卡控 `SOLDER_26`（已领用未退回不能入库） | ✅ 已上线，未实测 |
+| 回流次数上限 5 次 `SOLDER_25` | ✅ 已上线，未实测 |
+| 转速 `data.mixspeed` → `MixSpeed` 列 | ✅ 已实测（两张表补列） |
+| 回流超时 `data.reflowTimeout` | ✅ 只记录不校验，已实测 |
+| 留痕 `SolderDeviceApiLog` + 原始报文 `xml_tmp` | ✅ 每次调用都写 |
+| 错误码字典 14 条 | ✅ |
+
+发布编号、供应商实测明细、未实测分支见 `tasks/jiban-mes-prod/dev/solder-device-gateway-api/测试记录.md` 第八节；现网接口口径见同目录 `接口契约.md`。
+
+**报表部分未做**：剩余锡膏明细（搅拌转速 / 二次入冰箱时间 / 48 小时未领用），需求与已定口径见 `report-requirements.md`；锡膏冰箱温湿度无专用表，本期不做。
 
 ## 归档说明
 

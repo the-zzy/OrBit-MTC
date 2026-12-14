@@ -5,6 +5,7 @@ param(
     [ValidateRange(1, 120)][int]$ConnectTimeoutSeconds = 5
 )
 
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $root = Split-Path $PSScriptRoot -Parent
 
 function Read-EnvFile($path) {

@@ -1,0 +1,136 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-11T10:54:46.079576+08:00",
+  "results": {
+    "picking_daily": {
+      "status": "ok",
+      "rows": [
+        {
+          "record_day": "2026-11-11",
+          "created_rows": 6,
+          "with_stockout_timestamp": 6
+        },
+        {
+          "record_day": "2026-11-12",
+          "created_rows": 420,
+          "with_stockout_timestamp": 420
+        },
+        {
+          "record_day": "2026-11-13",
+          "created_rows": 499,
+          "with_stockout_timestamp": 499
+        },
+        {
+          "record_day": "2026-11-14",
+          "created_rows": 1722,
+          "with_stockout_timestamp": 1722
+        },
+        {
+          "record_day": "2026-11-17",
+          "created_rows": 1075,
+          "with_stockout_timestamp": 1075
+        },
+        {
+          "record_day": "2026-11-18",
+          "created_rows": 1439,
+          "with_stockout_timestamp": 1439
+        },
+        {
+          "record_day": "2026-11-20",
+          "created_rows": 18,
+          "with_stockout_timestamp": 18
+        },
+        {
+          "record_day": "2026-11-21",
+          "created_rows": 247,
+          "with_stockout_timestamp": 247
+        },
+        {
+          "record_day": "2026-11-23",
+          "created_rows": 2042,
+          "with_stockout_timestamp": 2042
+        },
+        {
+          "record_day": "2026-11-24",
+          "created_rows": 568,
+          "with_stockout_timestamp": 568
+        },
+        {
+          "record_day": "2026-11-25",
+          "created_rows": 2,
+          "with_stockout_timestamp": 2
+        },
+        {
+          "record_day": "2026-11-26",
+          "created_rows": 136,
+          "with_stockout_timestamp": 136
+        },
+        {
+          "record_day": "2026-11-27",
+          "created_rows": 1813,
+          "with_stockout_timestamp": 1813
+        },
+        {
+          "record_day": "2026-11-30",
+          "created_rows": 1790,
+          "with_stockout_timestamp": 1790
+        },
+        {
+          "record_day": "2026-12-01",
+          "created_rows": 430,
+          "with_stockout_timestamp": 430
+        },
+        {
+          "record_day": "2026-12-02",
+          "created_rows": 1581,
+          "with_stockout_timestamp": 1581
+        },
+        {
+          "record_day": "2026-12-03",
+          "created_rows": 9,
+          "with_stockout_timestamp": 9
+        },
+        {
+          "record_day": "2026-12-04",
+          "created_rows": 2,
+          "with_stockout_timestamp": 2
+        },
+        {
+          "record_day": "2026-12-05",
+          "created_rows": 1,
+          "with_stockout_timestamp": 1
+        },
+        {
+          "record_day": "2026-12-09",
+          "created_rows": 25,
+          "with_stockout_timestamp": 25
+        },
+        {
+          "record_day": "2026-12-10",
+          "created_rows": 2,
+          "with_stockout_timestamp": 2
+        }
+      ]
+    },
+    "picking_stockout": {
+      "status": "ok",
+      "rows": [
+        {
+          "rows_7d": 30,
+          "rows_30d": 13827,
+          "latest_in_window": "2026-12-10 15:12:52.203000"
+        }
+      ]
+    },
+    "accessory_issue_status": {
+      "status": "ok",
+      "rows": [
+        {
+          "records": 1,
+          "latest_created": "2022-04-19 11:48:32.980000",
+          "latest_uploaded": null
+        }
+      ]
+    }
+  }
+}

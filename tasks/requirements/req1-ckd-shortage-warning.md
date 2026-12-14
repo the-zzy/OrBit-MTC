@@ -1,6 +1,6 @@
 ---
 title: 需求1：基板 CKD 物料漏发预警推送
-status: 进行中（2026-12-02；程序侧已完；剩 ESB 编排导入等平台人工步骤，见 完成步骤.md）
+status: 已完成（2026-12-14 按用户口径收口；程序侧与配载差异子页已上基板正式；ESB 编排导入等平台人工步骤见 tasks/jiban-mes-prod/dev/kd-order-finish/完成步骤.md）
 type: 新功能开发
 library: jiban-mes-prod
 link: tasks/jiban-mes-prod/dev/kd-order-finish/

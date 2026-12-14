@@ -12,20 +12,37 @@ const report = ref(null)
 const error = ref('')
 const loading = ref(false)
 let controller
+const archive = ref(null)
+const archiveError = ref('')
+const archiveLoading = ref(false)
+let archiveController
 
-const sorts = {
-  totalMs: '累计耗时', avgMs: '平均耗时', maxMs: '最长耗时',
-  calls: '调用次数', timeouts: '超时次数', errors: '其他报错',
-}
+const archiveLabels = [
+  ['matched', '有完整留档'], ['active', '执行中'], ['pending', '仅有占位'],
+  ['removed', '有删除或清理记录'], ['writeFailed', '审计记录为写档失败'],
+  ['missingFile', '缺会话文件'], ['missingTrace', '文件中无对应回合'],
+  ['unreadable', '会话文件读取失败'], ['untraceable', '审计缺追踪编号'],
+]
+
+const resultColumns = [
+  ['timeouts', '超时'], ['failures', '工具报错'], ['declined', '用户拒绝'], ['blocked', '执行拦截'],
+]
+const encodingColumn = ['encodingWarnings', '疑似乱码']
+const encodingAvailable = computed(() => Array.isArray(report.value?.failureReasons))
+const trendMetrics = computed(() => [
+  ['calls', '调用'], ...resultColumns, ...(encodingAvailable.value ? [encodingColumn] : []),
+])
+const sorts = computed(() => [
+  ...trendMetrics.value, ['totalMs', '累计耗时'], ['avgMs', '平均耗时'], ['maxMs', '最长耗时'],
+])
 const rows = computed(() => (report.value?.rows ?? [])
   .filter(row => category.value === '全部' || row.category === category.value)
   .sort((a, b) => {
-    const value = row => sort.value.endsWith('Ms') && !row.timed ? -1 : row[sort.value]
+    const value = row => sort.value.endsWith('Ms') && !row.timed ? -1 : (row[sort.value] ?? 0)
     return value(b) - value(a) || b.calls - a.calls || a.name.localeCompare(b.name)
   }))
-const metrics = computed(() => [
-  ['调用', 'calls'], ['超时', 'timeouts'], ['其他报错', 'errors'], ['有耗时记录', 'timed'],
-].map(([label, key]) => [label, rows.value.reduce((sum, row) => sum + row[key], 0)]))
+const metrics = computed(() => [...trendMetrics.value, ['timed', '有耗时记录']]
+  .map(([key, label]) => [label, rows.value.reduce((sum, row) => sum + (row[key] ?? 0), 0)]))
 
 const categories = computed(() => [...new Set((report.value?.rows ?? []).map(row => row.category))].sort())
 const groups = computed(() => categories.value.map(name => {
@@ -53,7 +70,7 @@ const trend = computed(() => {
   const totals = new Map()
   for (const item of report.value.daily ?? []) {
     if (category.value !== '全部' && item.category !== category.value) continue
-    totals.set(item.date, (totals.get(item.date) ?? 0) + item[metric.value])
+    totals.set(item.date, (totals.get(item.date) ?? 0) + (item[metric.value] ?? 0))
   }
   return Array.from({ length: report.value.days }, (_, index) => {
     const date = new Date(Date.parse(report.value.from) + index * 86400000).toISOString().slice(0, 10)
@@ -62,6 +79,16 @@ const trend = computed(() => {
 })
 const peak = computed(() => Math.max(1, ...trend.value.map(day => day.count)))
 const hasTiming = computed(() => rows.value.some(row => row.timed > 0))
+const failureReasons = computed(() => {
+  const totals = new Map()
+  for (const entry of report.value?.failureReasons ?? []) {
+    if (category.value === '全部' || entry.category === category.value) {
+      totals.set(entry.reason, (totals.get(entry.reason) ?? 0) + entry.count)
+    }
+  }
+  return [...totals].sort(([labelA, countA], [labelB, countB]) =>
+    countB - countA || labelA.localeCompare(labelB, 'zh-CN'))
+})
 
 function selectRange() {
   if (days.value === 'custom') {
@@ -74,6 +101,9 @@ function selectRange() {
 
 async function load() {
   controller?.abort()
+  archiveController?.abort()
+  archive.value = null
+  archiveError.value = ''
   const request = new AbortController()
   controller = request
   loading.value = true
@@ -94,6 +124,25 @@ async function load() {
   }
 }
 
+async function loadArchive() {
+  if (!report.value || archiveLoading.value) return
+  const request = new AbortController()
+  archiveController = request
+  archiveLoading.value = true
+  archiveError.value = ''
+  try {
+    const params = new URLSearchParams({ start: report.value.from, end: report.value.to })
+    const response = await fetch(`/api/agent/archive-coverage?${params}`, { signal: request.signal })
+    const data = await response.json()
+    if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : '留档对账失败')
+    if (!request.signal.aborted) archive.value = data
+  } catch (cause) {
+    if (!request.signal.aborted) archiveError.value = cause.message
+  } finally {
+    if (archiveController === request) archiveLoading.value = false
+  }
+}
+
 const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 function duration(ms) {
   if (ms == null) return '—'
@@ -103,7 +152,10 @@ function duration(ms) {
 }
 
 onMounted(load)
-onUnmounted(() => controller?.abort())
+onUnmounted(() => {
+  controller?.abort()
+  archiveController?.abort()
+})
 </script>
 
 <template>
@@ -122,7 +174,7 @@ onUnmounted(() => controller?.abort())
         <option v-for="item in new Set(['全部', ...categories, category])" :key="item">{{ item }}</option>
       </select></label>
       <label>排名依据 <select v-model="sort">
-        <option v-for="(label, key) in sorts" :key="key" :value="key">{{ label }}</option>
+        <option v-for="[key, label] in sorts" :key="key" :value="key">{{ label }}</option>
       </select></label>
       <button type="button" :disabled="loading" @click="load">{{ days === 'custom' ? '应用日期' : '刷新' }}</button>
     </div>
@@ -132,11 +184,11 @@ onUnmounted(() => controller?.abort())
       <dl class="metrics">
         <div v-for="[label, total] in metrics" :key="label"><dt>{{ label }}</dt><dd>{{ number.format(total) }}</dd></div>
       </dl>
-      <p class="note">{{ report.from }} 至 {{ report.to }}（北京时间）。耗时按工具发起至结果返回计算，旧记录缺少耗时时显示「—」。超时根据工具错误结果识别。</p>
+      <p class="note">{{ report.from }} 至 {{ report.to }}（北京时间）。结果按留档中的工具返回识别。缺少耗时的记录显示「—」。</p>
       <div class="charts">
         <section class="chart">
           <header><h2>每日趋势</h2><label>指标 <select v-model="metric">
-            <option value="calls">调用</option><option value="timeouts">超时</option><option value="errors">其他报错</option>
+            <option v-for="[key, label] in trendMetrics" :key="key" :value="key">{{ label }}</option>
           </select></label></header>
           <div class="trend">
             <div v-for="(day, index) in trend" :key="day.date" class="day" :title="`${day.date} · ${day.count} 次`">
@@ -167,20 +219,36 @@ onUnmounted(() => controller?.abort())
           <p v-if="!shares.length">暂无调用记录</p>
         </section>
       </div>
+      <section v-if="failureReasons.length" aria-labelledby="failure-reasons-title">
+        <h2 id="failure-reasons-title" class="detail-title">工具报错原因</h2>
+        <p class="note">根据工具返回匹配原因。疑似乱码单独计数，可能出现在成功或失败的输出中。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">报错原因</th><th scope="col">次数</th></tr></thead>
+            <tbody>
+              <tr v-for="[label, count] in failureReasons" :key="label">
+                <th scope="row">{{ label }}</th><td>{{ number.format(count) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       <h2 class="detail-title">各类型工具明细</h2>
       <p v-if="rows.length && !hasTiming" class="note">所选记录暂无耗时样本。耗时列会在有记录时显示。</p>
       <div v-if="rows.length" class="table-wrap">
         <table>
           <thead><tr><th scope="col">工具</th><th scope="col">调用</th><th scope="col">成功</th>
-            <th scope="col">超时</th><th scope="col">其他报错</th><th scope="col">结果未知</th>
+            <th v-for="[key, label] in resultColumns" :key="key" scope="col">{{ label }}</th>
+            <th scope="col">结果未知</th><th v-if="encodingAvailable" scope="col">{{ encodingColumn[1] }}</th>
             <template v-if="hasTiming"><th scope="col">耗时样本</th><th scope="col">累计耗时</th>
               <th scope="col">平均耗时</th><th scope="col">最长耗时</th></template></tr></thead>
           <tbody v-for="group in groups" :key="group.name">
-            <tr class="group"><th scope="rowgroup" :colspan="hasTiming ? 10 : 6">{{ group.name }} · {{ number.format(group.calls) }} 次</th></tr>
+            <tr class="group"><th scope="rowgroup" :colspan="4 + resultColumns.length + (encodingAvailable ? 1 : 0) + (hasTiming ? 4 : 0)">{{ group.name }} · {{ number.format(group.calls) }} 次</th></tr>
             <tr v-for="row in group.items" :key="row.name">
               <th scope="row">{{ row.name }}</th>
-              <td>{{ row.calls }}</td><td>{{ row.successes }}</td><td>{{ row.timeouts }}</td>
-              <td>{{ row.errors }}</td><td>{{ row.unknown }}</td>
+              <td>{{ row.calls }}</td><td>{{ row.successes }}</td>
+              <td v-for="[key] in resultColumns" :key="key">{{ row[key] ?? 0 }}</td>
+              <td>{{ row.unknown }}</td><td v-if="encodingAvailable">{{ row.encodingWarnings }}</td>
               <template v-if="hasTiming"><td>{{ row.timed }}</td><td>{{ duration(row.timed ? row.totalMs : null) }}</td>
                 <td>{{ duration(row.avgMs) }}</td><td>{{ duration(row.maxMs) }}</td></template>
             </tr>
@@ -188,6 +256,24 @@ onUnmounted(() => controller?.abort())
         </table>
       </div>
       <p v-else>所选时间和工具类型没有执行记录。</p>
+      <section v-if="report.canCheckArchives" aria-labelledby="archive-coverage-title">
+        <h2 id="archive-coverage-title" class="detail-title">会话留档对账</h2>
+        <p class="note">按当前日期范围核对全部会话，使用会话编号和追踪编号匹配执行审计与留档。</p>
+        <button type="button" :disabled="archiveLoading" @click="loadArchive">
+          {{ archiveLoading ? '正在对账…' : archive ? '重新对账' : '检查留档' }}
+        </button>
+        <p v-if="archiveError" role="alert">{{ archiveError }}</p>
+        <template v-if="archive">
+          <p v-if="!archive.auditAvailable" role="status">未找到执行审计文件。</p>
+          <dl class="metrics">
+            <div><dt>审计执行</dt><dd>{{ number.format(archive.audited) }}</dd></div>
+            <div v-for="[key, label] in archiveLabels" :key="key">
+              <dt>{{ label }}</dt><dd>{{ number.format(archive.totals[key]) }}</dd>
+            </div>
+            <div><dt>占位缺审计</dt><dd>{{ number.format(archive.orphanPending) }}</dd></div>
+          </dl>
+        </template>
+      </section>
     </template>
   </section>
 </template>

@@ -1,0 +1,8 @@
+-- =====================================================================
+-- 回滚：多 productKey 清单参数
+-- 目标库：总装 MES 正式 OrBitXIZC（zongzhuang-mes-prod / 172.16.8.31）
+--
+-- 过程回滚后不读这个键，这一行留着无害（旧过程只认 [TH Monitor QuecProductKey]）；
+-- 只有想彻底还原参数时才执行下面这条（需要时去掉注释）。
+-- =====================================================================
+-- DELETE FROM dbo.SysParameter WHERE ParameterName = N'[TH Monitor QuecProductKeys]';

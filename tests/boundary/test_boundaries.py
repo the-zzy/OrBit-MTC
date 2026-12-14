@@ -485,6 +485,13 @@ class BoundaryTest(unittest.TestCase):
         self.assertIn("Read(**/secrets/**)", ",".join(command))
         self.assertNotIn("--dangerously-skip-permissions", command)
 
+    def test_dev_mode_writes_test_db_and_keeps_deployment_entry(self) -> None:
+        command = runner._command("dev", "", ["jiban-mes-test"], deployment=(8765, "token"))
+        servers = json.loads(command[command.index("--mcp-config") + 1])["mcpServers"]
+        self.assertIn("orbit-deployment", servers)
+        self.assertNotIn("--read-only", servers["jiban-mes-test"]["args"])
+        self.assertIn("orbit-local-sql", servers)
+
     def test_disconnect_does_not_kill_the_running_turn(self) -> None:
         # 页面切走、刷新、关掉：SSE 断了，但这一轮要接着跑完。
         # 之前一断就掐 CLI 进程，切个页面这一轮的活就白干了。

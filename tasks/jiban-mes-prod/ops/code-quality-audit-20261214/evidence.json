@@ -1,0 +1,277 @@
+{
+  "captured_at": "2026-12-14T14:13:11+08:00",
+  "items": [
+    {
+      "issues": "F01/F05",
+      "path": "library/jiban/_procedures/MESTxnObjectScriptDoMethod.sql",
+      "file_sha256": "34297ec61c36aa4cb9d918565446d6835490a6370c96a5c17e0b9bfb2856d5e1",
+      "ranges": [
+        {
+          "start": 48,
+          "end": 76,
+          "text": "48: --创建数据对象实体表  \n49:     IF EXISTS ( SELECT  name\n50:                 FROM    sysobjects\n51:                 WHERE   name = 'MData_Script' AND type = 'u' )\n52:     BEGIN\n53:         DROP TABLE MData_Script;\n54:     END; \n55:     CREATE TABLE MData_Script ( MDatatext VARCHAR(MAX) );\n56: \n57: \n58:     INSERT  INTO MData_Script ( MDatatext )\n59:     VALUES  ( '\n60: --**==================================================------\n61: --****************************************************------\n62: --**注意：执行脚本前请先删除 事物对象数据\n63: --****************************************************------\n64: --**==================================================------\n65: ' ); \n66: --创建存储过程实体表  \n67:     IF EXISTS ( SELECT  name\n68:                 FROM    sysobjects\n69:                 WHERE   name = 'MProcedure_Script' AND type = 'u' )\n70:     BEGIN\n71:         DROP TABLE MProcedure_Script;\n72:     END; \n73:     CREATE TABLE MProcedure_Script\n74:         (\n75:           MProceduretext VARCHAR(MAX)\n76:         );"
+        },
+        {
+          "start": 187,
+          "end": 198,
+          "text": "187: -- 允许配置高级选项\n188:     EXEC sp_configure\n189:         'show advanced options' ,\n190:         1;\n191: -- 重新配置\n192:     RECONFIGURE;\n193: -- 启用xp_cmdshell\n194:     EXEC sp_configure\n195:         'xp_cmdshell' ,\n196:         1;\n197: --重新配置\n198:     RECONFIGURE; "
+        },
+        {
+          "start": 209,
+          "end": 239,
+          "text": "209:     DECLARE @MDataStr NVARCHAR(500);\n210:     DECLARE @MTableStr NVARCHAR(500);\n211:     DECLARE @MProcedureStr NVARCHAR(500);\n212:     SET @MDataStr = 'bcp \"select * from [' + ISNULL(@dbName, 'OrBitXIZC') + '].[dbo].[MData_Script]\" queryout \"' + @ExportURL + '2MESTxn_MData.sql\" -S' + @SERVERNAME + ' -T -c -t,';\n213:     SET @MProcedureStr = 'bcp \"select * from [' + ISNULL(@dbName, 'OrBitXIZC') + '].[dbo].[MProcedure_Script]\" queryout \"' + @ExportURL + '1MESTxn_MProcedure.sql\" -S' + @SERVERNAME + ' -T -c -t,';\n214: \n215:     SET @I_ReturnMessage = 'ServerMessage:' + ISNULL(@I_ReturnMessage, '') + '生成脚本：';\n216: ----================生成脚本============--------\n217:     DECLARE @result INT;  \n218: \n219: ----================生成存储过程脚本============--------\n220:     SET @result = -1;\n221:     EXEC @result = xp_cmdshell\n222:         @MProcedureStr; \n223:     IF ( @result = 0 )\n224:         SET @I_ReturnMessage = @I_ReturnMessage + '\n225: 1MESTxn_MProcedure.sql 成功...';\n226:     ELSE\n227:         SET @I_ReturnMessage = @I_ReturnMessage + '\n228: 1MESTxn_MProcedure.sql 失败...';\n229: \n230: --================生成元对象数据脚本============--------\n231:     SET @result = -1;\n232:     EXEC @result = xp_cmdshell\n233:         @MDataStr;  \n234:     IF ( @result = 0 )\n235:         SET @I_ReturnMessage = @I_ReturnMessage + '\n236: 2MESTxn_MData.sql 成功...';\n237:     ELSE\n238:         SET @I_ReturnMessage = @I_ReturnMessage + '\n239: 2MESTxn_MData.sql 失败...'; "
+        },
+        {
+          "start": 244,
+          "end": 264,
+          "text": "244: --用完后,要记得将xp_cmdshell禁用(从安全角度安全考虑)\n245: -- 允许配置高级选项\n246:     EXEC sp_configure\n247:         'show advanced options' ,\n248:         1;\n249: -- 重新配置\n250:     RECONFIGURE;\n251: -- 禁用xp_cmdshell\n252:     EXEC sp_configure\n253:         'xp_cmdshell' ,\n254:         1;\n255: --重新配置\n256:     RECONFIGURE;\n257: \n258: --删除临时表 \n259:     DROP TABLE #TableTemp;\n260: --删除实体表\n261:     DROP TABLE MData_Script; \n262:     DROP TABLE MProcedure_Script;\n263: \n264:     RETURN 0;"
+        }
+      ]
+    },
+    {
+      "issues": "F03",
+      "path": "library/jiban/_procedures/KDOrderExpandItemDoMethod.sql",
+      "file_sha256": "4e94b6245ff674361da45d8875a029c0dee013ba96a735c731b51b6cb59116e9",
+      "ranges": [
+        {
+          "start": 278,
+          "end": 322,
+          "text": "278:             WHILE @@FETCH_STATUS = 0\n279:             BEGIN\n280: \n281:                 SET @UOMId = '';\n282:                 SET @ModuleName = '';\n283:                 SET @MProductName = '';\n284:                 SET @CustomerNumber = '';\n285:                 SET @EnglishDescription = '';\n286:                 SET @FieldsA = '';\t\n287:                 SET @FieldsB = '';\n288:                 SET @SingleWeight = 0;  \n289:                 SET @IsIgnore = 0;\n290: \n291: \t\t\t\t--获取BOM组件信息\n292:                 SELECT  @ModuleName = ModuleName, @CustomerNumber = CustomerNumber,\n293:                         @EnglishDescription = EnglishDescription, @FieldsA = FieldsA, @FieldsB = FieldsB,\n294:                         @SingleWeight = SingleWeight, @IsIgnore = IsIgnore, @QtyPack = QtyPack\n295:                 FROM    BOMItem\n296:                 WHERE   BOMItem.BOMId = @BOMId AND BOMItem.ProductId = @MProductId;\n297: \t\t\t\t\n298:                 SELECT  @MSOName = b.SOName\n299:                 FROM    MOItem a WITH ( NOLOCK )\n300:                 INNER JOIN MO b WITH ( NOLOCK ) ON a.MOId = b.MOId\n301:                 WHERE   a.MOItemId = @MOItemId;\n302: \n303:                 SELECT  @UOMId = UsageUOMId, @MProductName = [dbo].[RemoveZero](ProductRoot.ProductName)\n304:                 FROM    Product\n305:                 INNER JOIN ProductRoot ON ProductRoot.ProductRootId = Product.ProductRootId\n306:                 WHERE   ProductId = @MProductId;\n307: \n308:                 IF ISNULL(@ModuleName, '') = ''\n309:                 BEGIN\n310:                     SET @ModuleName = @MProductName;\n311:                     SET @IsBom = 0;\n312:                 END;\n313:                 ELSE\n314:                 BEGIN\n315:                     SET @IsBom = 1;\n316:                 END;\n317: \t\t\t\t\n318: \n319:                 IF @QtyPack = 0\n320:                     SET @QtyPack = @BOMQtyRequired;\n321: \n322:                 SET @ItemQtyRequired = @QtyPack * @MOPackQty;"
+        },
+        {
+          "start": 405,
+          "end": 446,
+          "text": "405:             WHILE @@FETCH_STATUS = 0\n406:             BEGIN\n407:                 SET @UOMId = '';\n408:                 SET @ModuleName = '';\n409:                 SET @MProductName = '';\n410:                 SET @CustomerNumber = '';\n411:                 SET @EnglishDescription = '';\n412:                 SET @FieldsA = '';\t\n413:                 SET @FieldsB = '';\n414:                 SET @SingleWeight = 0;  \n415:                 SET @IsIgnore = 0;\n416: \n417: \t\t\t\t--获取BOM组件信息\n418:                 SELECT  @ModuleName = ModuleName, @CustomerNumber = CustomerNumber,\n419:                         @EnglishDescription = EnglishDescription, @FieldsA = FieldsA, @FieldsB = FieldsB,\n420:                         @SingleWeight = SingleWeight, @IsIgnore = IsIgnore, @QtyPack = QtyPack\n421:                 FROM    BOMItem\n422:                 WHERE   BOMItem.BOMId = @BOMId AND BOMItem.ProductId = @MProductId;\n423: \n424:                 IF ISNULL(@ModuleName, '') = ''\n425:                     SET @ModuleName = @MProductName;\n426: \n427: \t\t\t\t--add by wangrt 2025-03-17\n428: \t\t\t\tIF ISNULL(@EnglishDescription,'') = ''\n429: \t\t\t\tBEGIN\n430: \t\t\t\t\tSELECT @EnglishDescription = EngDesc\n431: \t\t\t\t\tFROM dbo.Product\n432: \t\t\t\t\tWHERE ProductId = @MProductId\n433: \t\t\t\tEND\n434: \n435:                 IF @QtyPack = 0\n436:                     SET @QtyPack = @BOMQtyRequired;\n437: \n438:                 SELECT  @UOMId = UsageUOMId, @MProductName = [dbo].[RemoveZero](ProductRoot.ProductName)\n439:                 FROM    Product\n440:                 INNER JOIN ProductRoot ON ProductRoot.ProductRootId = Product.ProductRootId\n441:                 WHERE   ProductId = @MProductId;\n442: \n443:                 IF ISNULL(@ModuleName, '') = ''\n444:                     SET @ModuleName = @MProductName;\n445: \n446:                 SET @ItemQtyRequired = @QtyPack * @MOPackQty;"
+        }
+      ]
+    },
+    {
+      "issues": "F04",
+      "path": "library/jiban/_procedures/CommodityInspectionItemSaveData.sql",
+      "file_sha256": "76b87176a2e0d0600daa3a6872c78df7d7186bee816f435da7b44f2c560380a4",
+      "ranges": [
+        {
+          "start": 119,
+          "end": 143,
+          "text": "119: \t\t\t\t CommodityInspectionPerson,\n120: \t\t\t\t BatchNumber,\t\t\t\t\n121: \t\t\t\t IsOriginal,\n122: \t\t\t\t UserId,\n123: \t\t\t\t CommodityInspectionDate,\n124: \t\t\t\t Devision,\n125: \t\t\t\t DepartName,Attechment,pol,BackShellng,BackBoardng,PreBoxng,ServicesWeb\n126:       )Values(\n127: \t\t\t\t @I_PKId,\n128: \t\t\t\t @I_ParentPKId,\n129: \t\t\t\t @Models,\n130: \t\t\t\t @SerialNumber,\n131: \t\t\t\t @IdentifyTheSingle,\n132: \t\t\t\t @AppearanceProblem,\n133: \t\t\t\t @SwingingBase,\n134: \t\t\t\t @RemoteControl,\n135: \t\t\t\t @InstructionBook,\n136: \t\t\t\t @Remarks,\n137: \t\t\t     @PersonNumber,\n138: \t\t\t\t @BatchNumber,\t\t\t\t\n139: \t\t\t\t @IsOriginal,\n140: \t\t\t\t @I_OrBitUserId,\n141: \t\t\t\t CONVERT(CHAR,GETDATE(),23),\n142: \t\t\t\t @Devision,\n143: \t\t\t\t @DepartName,@Attechment,@pol,@BackShellng,@BackBoardng,@PreBoxng,@ServicesWeb"
+        }
+      ]
+    },
+    {
+      "issues": "F04",
+      "path": "library/jiban/_procedures/Txn_CommodityInspectionInputDoMethod.sql",
+      "file_sha256": "38f947ad596df7919858c3d351791abfdc333c4c743cc4d2822fe47fa8fc00fc",
+      "ranges": [
+        {
+          "start": 250,
+          "end": 278,
+          "text": "250: \t\t\t\t\t Remarks,\n251: \t\t\t\t\t CommodityInspectionPerson,\n252: \t\t\t\t\t ResourceId,\n253: \t\t\t\t\t UserId,\n254: \t\t\t\t\t CommodityInspectionDate,\n255: \t\t\t\t\t SwingingBase,\n256: \t\t\t\t\t RemoteControl,\n257: \t\t\t\t\t InstructionBook,\n258: \t\t\t\t\t ObligateOptions1,\n259: \t\t\t\t\t ObligateOptions2,\n260: \t\t\t\t\t ObligateOptions3,modifydate\n261: \t\t  )Values(\n262: \t\t\t\t\t @CommodityInspectionItemId,\n263: \t\t\t\t\t @I_ParentPKId,\n264: \t\t\t\t\t @Models,\n265: \t\t\t\t\t @SerialNumber,\n266: \t\t\t\t\t @IsOriginal,\n267: \t\t\t\t\t @IsAtt,\n268: \t\t\t\t\t @ReturnedMaterialBadnessReason,\n269: \t\t\t\t\t @RealBadnessReason,\n270: \t\t\t\t\t @IdentifyTheSingle,\n271: \t\t\t\t\t @BatchNumber,\n272: \t\t\t\t\t @AppearanceProblem,\n273: \t\t\t\t\t @Remarks,\n274: \t\t\t\t\t @PersonNumber,\n275: \t\t\t\t\t @I_ResourceId,\n276: \t\t\t\t\t @I_OrBitUserId,\n277: \t\t\t\t\t CONVERT(varchar(100), GETDATE(), 111),\n278: \t\t\t\t\t @TSwingingBase,"
+        }
+      ]
+    },
+    {
+      "issues": "F04",
+      "path": "library/jiban/_procedures/CommodityInspectionWIPQueryDoMethod.sql",
+      "file_sha256": "b25457c5b9c58914bc90d6dc8871b89b588e1858cbb4250587ab28e1c7fd77df",
+      "ranges": [
+        {
+          "start": 144,
+          "end": 198,
+          "text": "144:     if ISNULL (@DataChainListId,'') ='02-批号明细(WIPCurrentDate)'\n145: \tbegin\n146: \n147: \t      if ISNULL (@StartDate,'')='' \n148: \t\t  begin\n149: \t\t       set @I_ReturnMessage='ServerMessage:请选择开始日期'\n150: \t           return -1\n151: \t\t  end\n152: \t  \t  if ISNULL (@EndDate,'')='' \n153: \t\t  begin\n154: \t\t       set @I_ReturnMessage='ServerMessage:请选择结束日期'\n155: \t\t\t   return -1\n156: \t\t  end\n157: \t\n158: \t\t   --商检报告工位\n159: \t\t  if exists(select 1 from CommodityInspectionItem where CommodityInspectionItem.CommodityInspectionDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0)\n160: \t\t  begin\n161: \t\t     select @Qty= COUNT(CommodityInspectionItemId) from CommodityInspectionItem where CommodityInspectionItem.CommodityInspectionDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0 \n162: \t\t     insert into @Tb2(Process,Qty)\n163: \t\t\t select '商检报告' as Process ,cast (@Qty as nvarchar) as Qty\n164: \t\t\t                 \n165: \t\t  end\n166: \t\t  --维修工位\n167: \t\t  if exists(select 1 from CommodityInspectionRepair where CommodityInspectionRepair.RepairDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0)\n168: \t\t  begin\n169: \t\t     select @Qty= COUNT(CommodityInspectionRepairId) from CommodityInspectionRepair where CommodityInspectionRepair.RepairDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0 \n170: \t\t     insert into @Tb2(Process,Qty)\n171: \t\t\t select '维修' as Process ,cast (@Qty as nvarchar) as Qty             \n172: \t\t  end\n173: \t  \t  --测试工位\n174: \t\t  if exists(select 1 from CommodityInspectionTest where CommodityInspectionTest.TestDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0)\n175: \t\t  begin\n176: \t\t\t select @Qty= COUNT(CommodityInspectionTestId) from CommodityInspectionTest where CommodityInspectionTest.TestDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0 \n177: \t\t     insert into @Tb2(Process,Qty)\n178: \t\t\t select '测试' as Process ,cast (@Qty as nvarchar) as Qty               \n179: \t\t  end\n180: \t  \t  --包装工位\n181: \t\t  if exists(select 1 from CommodityInspectionPack where CommodityInspectionPack.PackDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0)\n182: \t\t  begin\n183: \t\t     select @Qty= COUNT(CommodityInspectionPackId) from CommodityInspectionPack where CommodityInspectionPack.PackDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0 \n184: \t\t     insert into @Tb2(Process,Qty)\n185: \t\t\t select '包装' as Process , cast (@Qty as nvarchar) as Qty                 \n186: \t\t  end\n187: \t\t  --PCB 维修工位\n188: \t\t  if exists(select 1 from CommodityInspectionPCBRepair where CommodityInspectionPCBRepair.RepairDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0)\n189: \t\t  begin\n190: \t\t     select @Qty= COUNT(CommodityInspectionPCBRepairId) from CommodityInspectionPCBRepair where CommodityInspectionPCBRepair.RepairDate between  CONVERT(varchar(100), @StartDate, 111)  and  CONVERT(varchar(100), @EndDate, 111) and IsCancel=0 \n191: \t\t     insert into @Tb2(Process,Qty)\n192: \t\t\t select 'PCB 维修' as Process , cast (@Qty as nvarchar) as Qty                 \n193: \t\t  end\n194: \n195: \n196: \n197: \n198: \t\t  select Process, CONVERT(varchar(100), @StartDate, 111) as StartDate, CONVERT(varchar(100), @EndDate, 111) as EndDate,Qty 总数 from @tb2 order by Id"
+        }
+      ]
+    },
+    {
+      "issues": "F06",
+      "path": "library/jiban/_procedures/AssemblyVagueQueryDoMethod.sql",
+      "file_sha256": "71a55e422b02a5ead35c9a82ce2aa6696ba309da0b382525205b88f3576f7feb",
+      "ranges": [
+        {
+          "start": 65,
+          "end": 117,
+          "text": "65:         SET @VagueCollectSN = ISNULL(@VagueCollectSN, '');\n66:         SET @CollectSN = RTRIM(LTRIM(@VagueCollectSN));\n67:         IF RIGHT(@CollectSN, 1) <> '%'\n68:         BEGIN\n69:             SET @CollectSN = @CollectSN + '%';\n70:         END;\n71: \n72: \t\t--SN 模糊查询\n73: \t\tif @I_Sender='AssemblyBySNQuery'\n74: \t\tbegin\t\n75: \t\t\tSELECT  MO.SOName AS SOName,\n76: \t\t\t\t\tProductRoot.ProductName AS ProductName, Lot.LotSN, WorkflowStep.WorkflowStepName,\n77: \t\t\t\t\tTA.ItemName AS CollectItemName, TA.CollectSN, TA.Operator, PersonInfo.PersonName,\n78: \t\t\t\t\tWorkcenter.WorkcenterName, TA.AssemblyTime\n79: \t\t\tFROM    DataChainAssembly TA WITH ( NOLOCK )\n80: \t\t\tLEFT JOIN Lot WITH ( NOLOCK ) ON Lot.LotId = TA.LotId\n81: \t\t\tLEFT JOIN MO WITH ( NOLOCK ) ON MO.MOId = TA.MOId\n82: \t\t\tLEFT JOIN Product WITH ( NOLOCK ) ON Product.ProductId = TA.ProductId\n83: \t\t\tLEFT JOIN ProductRoot WITH ( NOLOCK ) ON ProductRoot.ProductRootId = Product.ProductRootId\n84: \t\t\tLEFT JOIN WorkflowStep WITH ( NOLOCK ) ON WorkflowStep.WorkflowStepId = TA.WorkflowStepId\n85: \t\t\tLEFT JOIN PersonInfo WITH ( NOLOCK ) ON TA.Operator = PersonInfo.PersonNumber\n86: \t\t\tLEFT JOIN Workcenter WITH ( NOLOCK ) ON TA.WorkcenterId = Workcenter.WorkcenterId\n87: \t\t\tWHERE   TA.IsCancel = 0\n88: \t\t\t\t\tAND Lot.LotStatus = '1'\n89: \t\t\t\t\tAND Lot.LotSN LIKE @CollectSN\n90: \t\t\tRETURN 0;\t\t\n91: \t\tend\n92: \n93: \t--判断是否输入头4位\n94:         IF CHARINDEX('#', @CollectSN) <> 0\n95:             BEGIN\n96:                 IF CHARINDEX('#', @CollectSN) <= 3\n97:                     BEGIN\n98:                         SET @I_ReturnMessage = 'ServerMessage:所输入的【模糊条件】必须大于4位，且头四位不能为【模糊通配符】，请检查！！。输入【模糊条件】例子为：515CA6380M06/1010149#5%  ，其中#表示1个字符，%表示0个或多个字符。请输入正确的、严格的模糊查询条件，以免查询数据太大，导致长时间无反应或查询失败！';\n99:                         RETURN -1;\n100:                     END;\n101:             END;\n102:         IF CHARINDEX('%', @CollectSN) <> 0\n103:             BEGIN\n104:                 IF CHARINDEX('%', @CollectSN) <= 3\n105:                     BEGIN\n106:                         SET @I_ReturnMessage = 'ServerMessage:所输入的【模糊条件】必须大于4位，且头四位不能为【模糊通配符】，请检查！！。输入【模糊条件】例子为：515CA6380M06/1010149#5%  ，其中#表示1个字符，%表示0个或多个字符。请输入正确的、严格的模糊查询条件，以免查询数据太大，导致长时间无反应或查询失败！';\n107:                         RETURN -1;\n108:                     END;\n109:             END;\n110: \n111:         SET @CollectSN = REPLACE(@CollectSN, '#', '_');\n112: \t\n113:         IF ISNULL(@TotalBits, 0) = 0\n114:             BEGIN\n115:                 SET @I_ReturnMessage = 'ServerMessage:没有输入总位数，请检查！';\n116:                 RETURN -1;\n117:             END;"
+        }
+      ]
+    },
+    {
+      "issues": "R01/R02",
+      "path": "library/jiban/_procedures/API_UploadSolderData.sql",
+      "file_sha256": "ce09f44791b35dd6a1284245c529a5679913b46fb0468fc0bdca1d8ee5a73505",
+      "ranges": [
+        {
+          "start": 173,
+          "end": 190,
+          "text": "173:               参数为空 / 非 JSON / 缺条码 / 未知动作等失败也要能查到）\n174:            ========================================================= */\n175:         BEGIN\n176:             BEGIN TRY\n177:                 SET @LogId = RIGHT('000000000000' + CONVERT(VARCHAR(20), NEXT VALUE FOR dbo.SolderDeviceApiLog_PK), 12);\n178:                 INSERT INTO dbo.SolderDeviceApiLog\n179:                     ( LogId, ProcName, Action, PluginCommand, AccessoryBarcodeScan, IdempotencyKey, EventTime, IsSuccess,\n180:                       ErrorCode, Message, TargetTable, TargetPKId, DeviceStation, DeviceLocation, DeviceStage, OperatorNo, RequestJson, CreateDate )\n181:                 VALUES\n182:                     ( @LogId, 'API_UploadSolderData', @ActionKey, @PluginCommand, @Barcode, @IdemKey, @EventTime, 0,\n183:                       NULL, NULL, NULL, NULL, @Station, @Location, @Stage, @OperatorNo, @InputParParameter, GETDATE() );\n184:                 SET @HasLogRow = 1;\n185:             END TRY\n186:             BEGIN CATCH\n187:                 -- 留痕表不可用时不阻断业务\n188:                 SET @LogId = '';\n189:                 SET @HasLogRow = 0;\n190:             END CATCH;"
+        },
+        {
+          "start": 216,
+          "end": 253,
+          "text": "216:         -- 幂等：目标表已有该条码的有效记录（人工已做过的动作同样算命中）\n217:         IF @ErrCode IS NULL\n218:         BEGIN\n219:             -- 入库：只有窗口内的记录才算重复上报（窗口取值待业务确认，现取 5 分钟）\n220:             IF @IsFridgeIn = 1 AND EXISTS (\n221:                     SELECT 1 FROM dbo.AccessoryInRefrigerator\n222:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0\n223:                       AND CreateDate >= DATEADD(MINUTE, -@IdemWindowMinutes, GETDATE()))\n224:                 SET @IsIdempotent = 1;\n225:             ELSE IF @ActionKey = 'DEFROSTERSOLDER' AND EXISTS (\n226:                     SELECT 1 FROM dbo.AccessoryOutRefrigerator\n227:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0)\n228:                 SET @IsIdempotent = 1;\n229:             ELSE IF @ActionKey = 'MIXERSOLDER' AND EXISTS (\n230:                     SELECT 1 FROM dbo.AccessoryStir\n231:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0)\n232:                 SET @IsIdempotent = 1;\n233:         END;\n234: \n235:         -- 入库：已有有效记录但超出幂等窗口 -> 再次入库（退回冰箱），不是重复上报\n236:         IF @ErrCode IS NULL AND @IsFridgeIn = 1 AND @IsIdempotent = 0\n237:             AND EXISTS (SELECT 1 FROM dbo.AccessoryInRefrigerator\n238:                         WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0)\n239:             SET @IsReIn = 1;\n240: \n241:         -- 回流次数上限：同一条码已成功落库的回流次数达上限则拒绝\n242:         -- 统计口径：留痕表里 Action = REFLOWSOLDER 且已落库（TargetTable = AccessoryInRefrigerator）的行\n243:         IF @ErrCode IS NULL AND @IsIdempotent = 0 AND @ActionKey = 'REFLOWSOLDER'\n244:         BEGIN\n245:             SELECT @ReflowCount = COUNT(*)\n246:             FROM dbo.SolderDeviceApiLog\n247:             WHERE Action = 'REFLOWSOLDER'\n248:               AND AccessoryBarcodeScan = @Barcode\n249:               AND IsSuccess = 1\n250:               AND TargetTable = 'AccessoryInRefrigerator';\n251: \n252:             IF @ReflowCount >= @ReflowMax\n253:                 SET @ErrCode = N'SOLDER_25';"
+        },
+        {
+          "start": 293,
+          "end": 366,
+          "text": "293:         IF @ErrCode IS NULL AND @IsIdempotent = 0\n294:         BEGIN\n295:             IF @IsFridgeIn = 1\n296:             BEGIN\n297:                 SET @TargetTable = 'AccessoryInRefrigerator';\n298: \n299:                 IF @IsReIn = 1\n300:                 BEGIN\n301:                     -- B 分支：再次入库（退回冰箱）—— 入冰箱记录不新增，只刷新\n302:                     -- 之前的出冰箱记录失效（影响 48 小时未领用与解冻状态口径）\n303:                     UPDATE dbo.AccessoryOutRefrigerator\n304:                     SET IsCancel = 1, IsUsed = 1\n305:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0;\n306: \n307:                     UPDATE dbo.AccessoryInRefrigerator\n308:                     SET CreateDate = GETDATE(), IsOut = 0\n309:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0;\n310: \n311:                     SET @TargetPKId = '';\n312:                     SELECT TOP 1 @TargetPKId = AccessoryInRefrigeratorId\n313:                     FROM dbo.AccessoryInRefrigerator\n314:                     WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0\n315:                     ORDER BY CreateDate DESC;\n316:                 END\n317:                 ELSE\n318:                 BEGIN\n319:                     -- A 分支：首次入库\n320:                     SET @Pk = dbo.Fn_GetObjectPKId(12, 'AccessoryInRefrigerator', NEXT VALUE FOR dbo.AccessoryInRefrigerator_PK);\n321:                     INSERT INTO dbo.AccessoryInRefrigerator\n322:                         ( AccessoryInRefrigeratorId, AccessoryBarcodeScan, ProductId, ScanOperator,\n323:                           ResourceId, UserId, CreateDate, MixSpeed )\n324:                     VALUES\n325:                         ( @Pk, @Barcode, @ProductId, @OperatorNo, '', @UserId, GETDATE(), @MixSpeed );\n326:                     SET @TargetPKId = @Pk;\n327: \n328:                     -- 出冰箱记录标记为已用（48 小时未领用口径依赖此位）\n329:                     UPDATE dbo.AccessoryOutRefrigerator\n330:                     SET IsUsed = 1\n331:                     WHERE AccessoryBarcodeScan = @Barcode AND IsUsed = 0;\n332:                 END;\n333:             END\n334:             ELSE IF @ActionKey = 'DEFROSTERSOLDER'\n335:             BEGIN\n336:                 SET @TargetTable = 'AccessoryOutRefrigerator';\n337: \n338:                 SET @Pk = dbo.Fn_GetObjectPKId(12, 'AccessoryOutRefrigerator', NEXT VALUE FOR dbo.AccessoryOutRefrigerator_PK);\n339:                 -- 2026-12-11 CreateDate 取报文 requestTime（设备实际回温时刻），领用/搅拌的 4 小时从这里算。\n340:                 -- 设备时间超前 5 分钟或早于 30 天视为异常，退回服务器时间；IsUsed / IsCancel 仍走表默认值\n341:                 DECLARE @OutRefCreateDate DATETIME = CASE\n342:                     WHEN @EventTime BETWEEN DATEADD(DAY, -30, GETDATE()) AND DATEADD(MINUTE, 5, GETDATE())\n343:                          THEN @EventTime ELSE GETDATE() END;\n344:                 INSERT INTO dbo.AccessoryOutRefrigerator\n345:                     ( AccessoryOutRefrigeratorId, AccessoryBarcodeScan, ProductId, ScanOperator,\n346:                       ResourceId, UserId, CreateDate )\n347:                 VALUES\n348:                     ( @Pk, @Barcode, @ProductId, @OperatorNo, '', @UserId, @OutRefCreateDate );\n349:                 SET @TargetPKId = @Pk;\n350: \n351:                 UPDATE dbo.AccessoryInRefrigerator\n352:                 SET IsOut = 1\n353:                 WHERE AccessoryBarcodeScan = @Barcode AND IsCancel = 0;\n354:             END\n355:             ELSE\n356:             BEGIN\n357:                 SET @TargetTable = 'AccessoryStir';\n358: \n359:                 SET @Pk = dbo.Fn_GetObjectPKId(12, 'AccessoryStir', NEXT VALUE FOR dbo.AccessoryStir_PK);\n360:                 -- WorkcenterId / ResourceId 留空（设备报文没有 MES 线体主键）\n361:                 INSERT INTO dbo.AccessoryStir\n362:                     ( AccessoryStirId, AccessoryBarcodeScan, ProductId, WorkcenterId, ScanOperator,\n363:                       ResourceId, BottleIsReturn, UserId, CreateDate, MixSpeed )\n364:                 VALUES\n365:                     ( @Pk, @Barcode, @ProductId, '', @OperatorNo, '', 0, @UserId, GETDATE(), @MixSpeed );\n366:                 SET @TargetPKId = @Pk;"
+        }
+      ]
+    },
+    {
+      "issues": "R03",
+      "path": "library/jiban/_procedures/CheQueryDoMethod.sql",
+      "file_sha256": "213c2eef1f300b17f38145ac890060b3a9d4ee6373824383c530943d5de3a96d",
+      "ranges": [
+        {
+          "start": 42,
+          "end": 64,
+          "text": "42: \tif @I_Sender='CreaDateMethod'\n43: \tbegin\n44: \t\tif ISNULL(@EndDate,'')=''\n45: \t\tbegin\n46: \t\t\tselect NAME,tel as 司机电话,CHECODE 车牌号,状态=case [STATUS] when 0 then '正在入厂' when 1 then '正在装车' when 2 then '厂外待候中' when 3 then '已离厂' end,\n47: \t\t\tCREATEDATE as 登记时间,INDATE as  入厂时间,OUTDATE  as  离厂时间,\n48: \t\t\tISNULL(DATEDIFF(MINUTE,CREATEDATE,ISNULL(INDATE,getdate())),0) as 等待时间分钟,\n49: \t\t\tISNULL(DATEDIFF(MINUTE,INDATE,ISNULL(OUTDATE,getdate())),0) as 装车时间分钟\n50: \t\t\tfrom che\n51: \t\t\twhere CONVERT(nvarchar(10),ISNULL(CREATEDATE,''),112)=CONVERT(nvarchar(12),@BeginDate,112)\n52: \t\t\torder by CREATEDATE\n53: \t\tend\n54: \t\telse\n55: \t\tbegin\n56: \t\t\tselect NAME,tel as 司机电话,CHECODE 车牌号,状态=case [STATUS] when 0 then '正在入厂' when 1 then '正在装车' when 2 then '厂外待候中' when 3 then '已离厂' end,\n57: \t\t\tCREATEDATE as 登记时间,INDATE as  入厂时间,OUTDATE  as  离厂时间,\n58: \t\t\tISNULL(DATEDIFF(MINUTE,CREATEDATE,ISNULL(INDATE,getdate())),0) as 等待时间分钟,\n59: \t\t\tISNULL(DATEDIFF(MINUTE,INDATE,ISNULL(OUTDATE,getdate())),0) as 装车时间分钟\n60: \t\t\tfrom che\n61: \t\t\twhere (CONVERT(nvarchar(10),ISNULL(CREATEDATE,''),112)>=CONVERT(nvarchar(12),@BeginDate,112))\n62: \t\t\tand (CONVERT(nvarchar(10),ISNULL(CREATEDATE,''),112)<=CONVERT(nvarchar(12),@EndDate,112))\n63: \t\t\torder by CREATEDATE\n64: \t\tend"
+        }
+      ]
+    },
+    {
+      "issues": "R04",
+      "path": "library/jiban/_procedures/PDA_ShipPalletRemoveDoMethod.sql",
+      "file_sha256": "375c7ba6293b3780f06fd76a1f3e9820373a212ab87ab249a2b22e3d33cdc471",
+      "ranges": [
+        {
+          "start": 30,
+          "end": 34,
+          "text": "30: BEGIN\n31: \n32: \tSET NOCOUNT ON;\n33: \tSET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED\n34: "
+        },
+        {
+          "start": 72,
+          "end": 115,
+          "text": "72: \tif not exists (select 1 from ShipPallet where PalletSN= @ScanPalletSN  and IsCancel=0  )\n73: \tbegin\n74: \t\t        set @I_ReturnMessage='ServerMessage:您扫描的栈板号：'+@ScanPalletSN+' 没有栈板扫描,不需要判断是否属于此栈板号 【 '+@ScanPalletSN+' 】!'\n75: \t\t\t\t\tselect '' as ScanPalletSN,'' as BoxSN\n76: \t\t\t\tset @I_ExceptionFieldName = 'ScanPalletSN'\n77: \t\t\t\treturn -1\n78:     end\n79: \n80: \t--处理扫描箱号（同一个栈板下）\n81: \tif not exists (select 1 from ShipPallet where BoxSN= @BoxSN and IsCancel=0)\n82: \tbegin\n83: \t\tset @I_ReturnMessage='ServerMessage:您扫描的箱号：'+@BoxSN +' 非法不存在没有栈板下线或者!'\n84: \t\tselect '' as BoxSN\n85: \t\tset @I_ExceptionFieldName = 'BoxSN'\n86: \t\treturn -1\n87:     end\n88: \n89: \tselect @PalletSN=PalletSN ,@ProductId =ProductId from ShipPallet where  BoxSN= @BoxSN and IsCancel=0\n90: \n91: \tif @ScanPalletSN<>@PalletSN\n92: \tbegin\n93: \t    set @I_ReturnMessage='ServerMessage:您扫描的箱号：【 '+@BoxSN+' 】'+'不属于栈板号：【 '+@PalletSN+' 】'\n94: \t\tselect '' as BoxSN\n95: \t\tset @I_ExceptionFieldName = 'BoxSN'\n96: \t\treturn -1\n97: \tend\n98: \telse\n99: \tbegin\n100: \t        \n101: \t\t\tif  exists (select 1 from ShipPalletCombineHistory where BoxSN= @BoxSN and IsCancel=0)\n102: \t\t\tbegin\n103: \t\t\t\tset @I_ReturnMessage='ServerMessage:移除成功,您扫描的箱号：【 '+@BoxSN+' 】'+'属于栈板号：【 '+@PalletSN+' 】'\n104: \t\t\t\tselect @Query=COUNT(1) from ShipPalletCombineHistory where PalletSN=@ScanPalletSN and  IsCancel=0\n105: \t\t\t\tselect CAST(@Query as nvarchar(10)) as ScanQty,'' as BoxSN\n106: \t\t\t\tset @I_ExceptionFieldName = 'BoxSN'\n107: \t\t\t\t\n108: \t\t\t\treturn 0\n109: \t\t\tend\n110: \t\t\telse\n111: \t\t\tbegin\n112: \t\t\t     exec SysGetObjectPKId '','ShipPalletCombineHistory',@ShipPalletCombineHistoryId output\n113: \n114: \t\t\t\t insert into ShipPalletCombineHistory(ShipPalletCombineHistoryId,PalletSN,BoxSN,ProductId,ResourceId,Operator)\n115: \t\t\t\t values(@ShipPalletCombineHistoryId,@PalletSN,@BoxSN,@ProductId,@I_ResourceId,@Operator)"
+        }
+      ]
+    },
+    {
+      "issues": "R06",
+      "path": "library/jiban/_procedures/PDA_SetDataChainQuery.sql",
+      "file_sha256": "43c7e4409b84c8b7b9db2b1698fffb79fe09cd3b84939c9008755ab57c49e51d",
+      "ranges": [
+        {
+          "start": 51,
+          "end": 68,
+          "text": "51: \tdeclare mycursor  cursor for\n52:      select '['+ rtrim(convert(char,a.CreateDate,23)) + ' = ' + rtrim(c.SpecificationName) + ']'  from datachain a\n53: \t\t\t  left join specificationroot c on(c.DefaultSpecificationId = a.SpecificationId)\n54: \t\t\t   where  a.lotid = @lotid order by convert(char,a.CreateDate,23) desc\n55:     open mycursor\n56: \tfetch next from mycursor into @msg\n57: \twhile  @@fetch_status=0 \n58: \tbegin\n59: \t   set @returnmsg = rtrim(@returnmsg)  + '    ' + rtrim(@msg) \n60: \t   fetch next from mycursor into @msg\n61: \tend         \n62: \n63: \t select '' as lotsn\n64: \tset @I_ReturnMessage= 'ServerMessage:' + @lotsn + ':' +   @returnmsg\n65: \tset @I_ExceptionFieldName='lotsn'\n66: \treturn 0\n67: \n68: END"
+        }
+      ]
+    },
+    {
+      "issues": "F02",
+      "path": "library/jiban/AGUA/object.json",
+      "file_sha256": "db62bb37df3835c19d66995a04b12105e6c186c7a1a0bb2bc4f7031058b2d78a",
+      "pointer": "/txn/objects/0/sections/object/rows/0/ObjectScript",
+      "json_line": 2717,
+      "script_sha256": "30e34c0ee80ec892d8a534b5306d9455820727392a5fea09572888f738e93a8c",
+      "ranges": [
+        {
+          "start": 308,
+          "end": 345,
+          "text": "308: \t\tpublic int DataMethod( ref string returnMessage)\n309:         {\t\t\n310: \t\t    int result=-1;\n311: \t\t\tstring AccessoryBarcodeScan=Scripter.GetParameterValue(\"AccessoryBarcodeScan\");\n312: \t\t    string WorkcenterName=Scripter.GetParameterValue(\"WorkcenterName\");\n313: \t\t\tstring ScanOperator=Scripter.GetParameterValue(\"ScanOperator\");\n314: \t\t\tstring OrBitUserId=Scripter.OrBitUserId;\n315: \t\t\tstring PlugInCommand=Scripter.PlugInCommand;\n316: \t\t\tstring ResourceId=Scripter.ResourceId;\n317: \t\t\ttry\n318: \t\t\t{\n319: \t\t\t\tstring str=@\"DECLARE @return_value int,\n320: \t\t\t\t\t\t\t\t\t@I_ReturnMessage nvarchar(max)\n321: \n322: \t\t\t\t\t\tEXEC @return_value = [dbo].[Txn_AccessoryStirDoMethod]\n323: \t\t\t\t\t\t\t@I_ReturnMessage =@I_ReturnMessage OUTPUT,\n324: \t\t\t\t\t\t\t@I_OrBitUserId = N'\"+OrBitUserId+@\"',  \n325: \t\t\t\t\t\t\t@I_PlugInCommand = N'\"+PlugInCommand+@\"',  \n326: \t\t\t\t\t\t\t@I_ResourceId = N'\"+ResourceId+@\"',\n327: \t\t\t\t\t\t\t@AccessoryBarcodeScan = N'\"+AccessoryBarcodeScan+@\"',\n328: \t\t\t\t\t\t\t@WorkcenterName = N'\"+WorkcenterName+@\"',\n329: \t\t\t\t\t\t\t@ScanOperator = N'\"+ScanOperator+@\"'\n330:                      SELECT   @return_value as N'return_value',\n331:                              @I_ReturnMessage as N'I_ReturnMessage'\";\t\t\t\t\n332: \n333: \t\t\t\t//执行 SQL 语句\n334: \t\t        DataSet ds=Scripter.GetSqlDataSet(str);\n335: \t\t\t\t\n336: \t\t\t\treturnMessage=Convert.ToString(ds.Tables[0].Rows[0][\"I_ReturnMessage\"]);\n337: \t\t\t\t\n338: \t\t\t\tresult=int.Parse(Convert.ToString(ds.Tables[0].Rows[0][\"return_value\"]));\n339: \t\t\t\n340: \t\n341: \t\t\t}\n342: \t\t\tcatch(Exception ex)\n343: \t\t\t{\n344: \t\t\t\treturnMessage=ex.Message;\t\t\t\n345: \t\t\t}"
+        }
+      ]
+    },
+    {
+      "issues": "F02",
+      "path": "library/jiban/BIME/object.json",
+      "file_sha256": "f19784affb00a6770d017bca3a44690398aa6828811eb0c29618e75280babb63",
+      "pointer": "/txn/objects/0/sections/object/rows/0/ObjectScript",
+      "json_line": 2712,
+      "script_sha256": "07574974e9e0a711d720399baec57952937d8ff5aebec9568b4fc7d3ae7fa6f8",
+      "ranges": [
+        {
+          "start": 498,
+          "end": 523,
+          "text": "498: \t            string FuncName=Scripter.GetParameterValue(\"FuncName\");\n499: \t\t\t\tstring ScheduleNo=Scripter.GetParameterValue(\"ScheduleNo\");\n500: \t\t\t\tstring TableName=Scripter.GetParameterValue(\"TableName\");\n501: \t\t\t\tstring SheetName=Scripter.GetParameterValue(\"SheetName\").Replace(\"'\",\"\");\n502: \t\t\t\tstring LineCount=Scripter.GetParameterValue(\"LineCount\");\n503: \t\t\t\txmlData = xmlData.Replace(\"'\",\"''\");\n504: \t\t\t\n505: \t\t\t\ttry\n506: \t\t\t\t{\n507: \t\t\t\tstring str=@\"DECLARE @return_value int,\n508: \t\t\t\t\t\t\t\t\t @I_ReturnMessage nvarchar(max)\t\t\t\t\t\t\t\n509: \t\t\t\t\t\tEXEC @return_value = [dbo].[ImportExcelCommonDoMethod]\n510: \t\t\t\t\t\t\t@I_ReturnMessage = @I_ReturnMessage output ,\n511: \t\t\t\t\t\t\t@I_OrBitUserId = N'\"+I_OrBitUserId+@\"',\n512: \t\t\t\t\t\t\t@I_ResourceId = N'\"+I_ResourceId+@\"',\t\t\n513: \t\t\t\t\t\t\t@SyncGUID=N'\"+SyncGUID+@\"',\t\n514: \t\t\t\t\t\t\t@DocNo=N'\"+ScheduleNo+@\"',\t\n515: \t\t\t\t\t\t\t@FuncName=N'\"+FuncName+@\"',\t\n516: \t\t\t\t\t\t\t@TableName=N'\"+TableName+@\"',\n517: \t\t\t\t\t\t\t@SheetName=N'\"+SheetName+@\"',\n518: \t\t\t\t\t\t\t@LineCount=\"+LineCount+@\",\n519: \t\t\t\t\t\t\t@XMlData=N'\"+xmlData+@\"'\n520: \t\t\t\t\t\n521: \t\t\t\t\t\tselect @I_ReturnMessage as N'I_ReturnMessage',@return_value as N'return_value' \";\t\t\t\t\n522: \t\t\t\t\t//执行 SQL 语句\n523: \t\t\t\t\tDataSet dss=Scripter.GetSqlDataSet(str);"
+        }
+      ]
+    },
+    {
+      "issues": "F02",
+      "path": "library/jiban/CNCT/object.json",
+      "file_sha256": "a127003b47b934a91d389a385dfba07381accf55f857eae259ba6e4fe0a4ab39",
+      "pointer": "/txn/objects/0/sections/object/rows/0/ObjectScript",
+      "json_line": 4828,
+      "script_sha256": "cd9313551b1fb8b7cd3be5c28f894ee122b5731479829cf04e0cb2a74b33de68",
+      "ranges": [
+        {
+          "start": 455,
+          "end": 478,
+          "text": "455: \t\t\tOrderName=Scripter.GetParameterValue(\"OrderName\");\n456: \t\t\tstring Operator=Scripter.GetParameterValue(\"Operator\");\n457:             string I_ResourceId=Scripter.ResourceId;\n458: \t\t\tstring TLotSN=Scripter.GetParameterValue(\"TLotSN\");\n459: \t\t\t\n460: \t\t\ttry\n461: \t\t\t{\n462: \t\t\t\tstring str=@\"DECLARE @return_value int,\n463: \t\t\t\t\t\t\t\t\t@I_ReturnMessage nvarchar(max)\n464: \n465: \t\t\t\t\t\tEXEC @return_value = [dbo].[Txn_DCPrintLabelAuto]\n466: \t\t\t\t\t\t\t@I_ReturnMessage =@I_ReturnMessage OUTPUT,\n467: \t\t\t\t\t\t\t@Operator = N'\"+Operator+@\"',\t\t\t\t\t\t\t\n468: \t\t\t\t\t\t\t@I_ResourceId = N'\"+I_ResourceId+@\"',\n469: \t\t\t\t\t\t    @OrderName = N'\"+OrderName+@\"',\n470: \t\t\t\t\t\t\t@LotSN =N'\"+TLotSN+@\"',\n471: \t\t\t\t\t\t\t@kgWeight =N'\"+kgWeight+@\"',\n472:                             @LabelId =N'\"+LabelId+@\"'\n473: \n474:                      SELECT   @return_value as N'return_value',\n475:                              @I_ReturnMessage as N'I_ReturnMessage' \";\t\t\t\t\n476: \n477: \t\t\t\t//执行 SQL 语句\n478: \t\t\t\trds=Scripter.GetSqlDataSet(str);"
+        }
+      ]
+    },
+    {
+      "issues": "F07/F08/R05/R08/R09",
+      "path": "library/jiban/DSSS/object.json",
+      "file_sha256": "62bb31d1a9484c17b8b55a406e08358c7302da46ee0c5bbdd47b1b0ea2db46a1",
+      "pointer": "/txn/objects/4/sections/object/rows/0/ObjectScript",
+      "json_line": 46605,
+      "script_sha256": "8834a92d53a97ed2ca0ad76b8d622478009f6202ad465c3a7a68bb374355a6a9",
+      "ranges": [
+        {
+          "start": 57,
+          "end": 95,
+          "text": "57: \t    private List<string> GetTextFiles(string dir)\n58: \t    {\n59: \t\t\tstring[] files = Directory.GetFiles(dir, \"*.txt\");\t\n60: \n61: \t        List<string> strList = new List<string>(files);//files.ToList();\n62: \t\t\tList<string> strRemove = new List<string>();\n63: \t\t\t\n64: \t\t\ttry\n65: \t\t\t{\n66: \t\t\t\tfor (int i = strList.Count-1 ; i>= 0; i--)\n67: \t\t        {\n68: \t\t            if (strList[i].IndexOf(\"_已读\") != -1)\n69: \t\t            {\n70: \t\t\t\t\t\tstrRemove.Add(strList[i].ToString());\n71: \t\t                continue;\n72: \t\t            }\n73: \t\t            FileInfo fi = new FileInfo(strList[i]);\n74: \t\t            int dtDiff = DateTime.Compare(fi.CreationTime,DateTime.Now.AddMinutes(-1d));\n75: \t\t\t\t\t// 近10秒内生成的文件， 暂不处理\n76: \t\t            if (dtDiff > 0)\n77: \t\t            {\n78: \t\t\t\t\t\tstrRemove.Add(strList[i].ToString());\n79: \t\t                continue;\n80: \t\t            }\n81: \t\t        }\n82: \t\t\t\t\n83: //\t\t\t\tforeach(string vRemove in strRemove)\n84: //\t\t\t\t{\n85: //\t\t\t\t\tstrList.Remove(vRemove);\n86: //\t\t\t\t}\n87: \t\t\t}\n88: \t        catch (Exception ex)\n89: \t        {\n90: \t\t\t\t//aTimer.Stop();\n91: \t\t\t\tIsRunning=false;\n92: \t            MessageBox.Show(ex.Message);\n93: \t\t\t\t//Scripter.MESTxnPanel.Controls[\"btn_BtnStop\"].Text = \"启用同步\";\n94: \t        }\n95: \t        return strList;\t      "
+        },
+        {
+          "start": 127,
+          "end": 205,
+          "text": "127: \t                string[] dataLineString = File.ReadAllLines(fileList[k].ToString(), Encoding.UTF8);\n128: \t\t\t\t\tScripter.SetControlStyle(\"CheckResult\",\"TextBox\");\n129: \t\t\t\t\tScripter.SetParameterValue(\"CheckResult\",\"\");\n130: \t\t\t\t\t\n131: \t                if (dataLineString != null)\n132: \t                {\n133: \t                    int lineNum = dataLineString.Length;\n134: \t                    for (int i = 0; i < lineNum; i++)\n135: \t                    {\n136: \t\t\t\t\t\t\tstring strNGDesc = \"\";\n137: \t                        //把文本文件保存到表里\n138: \t                        string[] vField = dataLineString[i].Split(new char[] { ';' });\n139: \t                        if (vField != null)\n140: \t                        {\n141: \t                            if (vField.Length<2)\n142: \t                            {\n143: \t                                continue;\n144: \t                            }\n145: \t\t\t\t\t\t\t\tDataRow dr = CurrDt.NewRow();\n146: \t                            dr[0] = Convert.ToString(vField[0]);  //条码编号\n147: \t                            dr[1] = Convert.ToString(vField[1]);  //检查状态\n148: \t\t\t\t\t\t\t\t//多个NG扫描的状态\n149: \t\t\t\t\t\t\t\tfor (int m=2; m < vField.Length - 1; m++)\n150: \t\t\t\t\t\t\t\t{\n151: \t\t\t\t\t\t\t\t\tstrNGDesc = strNGDesc + Convert.ToString(vField[m]);\n152: \t\t\t\t\t\t\t\t\tif (m != vField.Length - 2)\n153: \t                                {\n154: \t                                    strNGDesc = strNGDesc + \"#\";\n155: \t                                }\n156: \t\t\t\t\t\t\t\t}\t\n157: \t\t\t\t\t\t\t\tdr[2] = strNGDesc;\n158: \t\t\t\t\t\t\t\tCurrDt.Rows.Add(dr);\n159: \t                        }\n160: \t                    }\n161: \t\t\t\t\t\t// 判定是OK还是NG\n162: \t\t\t\t\t\tDataRow[] arrayNG = CurrDt.Select(\"CheckStatus='NG'\");\n163: \t\t\t\t\t\t\n164: \t\t\t\t\t\tstring fileName = Path.GetFileNameWithoutExtension(fileList[k].ToString());\n165: \t\t\t\t\t\t//MessageBox.Show(\"arrayNG.Length:\"+arrayNG.Length);\n166: \t                    if (arrayNG.Length < 1)\n167: \t\t\t\t\t\t{\t// 判定OK\n168: \t\t\t\t\t\t\tif (AOITestIsOK(fileName.Substring(0,1))==-1)\n169: \t\t\t\t\t\t\t{\n170: \t\t\t\t\t\t\t\tIsRunning = false;\n171: \t\t\t\t\t\t\t\treturn;\n172: \t\t\t\t\t\t\t}\n173: \t\t\t\t\t\t}\n174: \t\t\t\t\t\telse  \n175: \t\t\t\t\t\t{\t//判定NG\t\n176: \t\t\t\t\t\t\tif(AOITestIsNG()==-1)\n177: \t\t\t\t\t\t\t{\n178: \t\t\t\t\t\t\t\tIsRunning = false;\n179: \t\t\t\t\t\t\t\treturn;\n180: \t\t\t\t\t\t\t}\n181: \t\t\t\t\t\t}\n182: \t\t\t\t\t\t\n183: \t                }\n184: \t\t\t\t\tif (File.Exists(fileList[k].ToString()))\n185: \t\t\t\t\t{\n186: \t                \t//File.Move(fileList[k].ToString(), fileList[k].ToString() + \"_已读\");\t\n187: \t\t\t\t\t\tvDir = Path.GetDirectoryName(fileList[k].ToString()) + @\"\\YD\\\";\n188: \t\t\t            vFileName = Path.GetFileName(fileList[k].ToString());\t\t\t\t\t\t\n189: \t\t\t            if (!Directory.Exists(vDir))\n190: \t\t\t            {\n191: \t\t\t                Directory.CreateDirectory(vDir);\n192: \t\t\t            }\n193: \t\t\t\t        File.Move(fileList[k].ToString(), vDir + vFileName  + \"_已读\");\n194: \t\t\t\t\t\tfileList.RemoveAt(k);\n195: \t\t\t\t\t}\n196: \t            }\n197: \t\t\t\tIsRunning = false;\n198: \t        }\n199: \t        catch (Exception ex)\n200: \t        {\n201: \t\t\t\t//aTimer.Stop();\n202: \t\t\t\tIsRunning=false;\n203: \t\t\t\t// MessageBox.Show(\"ERROR1\");\n204: \t            MessageBox.Show(ex.Message);\n205: \t\t\t\t//Scripter.MESTxnPanel.Controls[\"btn_BtnStop\"].Text = \"启用同步\";"
+        },
+        {
+          "start": 210,
+          "end": 281,
+          "text": "210: \t\tprivate int AOITestIsOK(string PCBType)\n211: \t\t{\n212: \t\t\t//检测AOI是否有漏板\n213: \t\t\tIsMakeupNumber(CurrDt.Rows.Count);\t\t\t\t\t\t\t\n214: \t\t\tif(GetReturnValue()!=0)\n215: \t\t\t{\n216: \t\t\t\treturn -1;\n217: \t\t\t}\n218: \t\t\t\n219: \t\t\tfor (int j=0; j< CurrDt.Rows.Count; j++)\n220: \t\t\t{\n221: \t\t\t\t//MessageBox.Show(\"Row:\"+ CurrDt.Rows.Count.ToString() + \"Cuur ROW: \" + j.ToString());\n222: \t\t\t\tScripter.SetControlStyle(\"LotSN\",\"TextBox\");\n223: \t\t\t\tScripter.SetParameterValue(\"LotSN\",CurrDt.Rows[j][\"LotSN\"].ToString());\n224: \t\t\t\t\n225: \t\t\t\tScripter.SetControlStyle(\"ReturnValue\",\"TextBox\");\n226: \t\t\t\tScripter.SetParameterValue(\"ReturnValue\",\"-1\");\n227: \t\t\t\n228: \t\t\t\t// 1. 调用窗体上的过程弹出错误\n229: \t\t\t\tif (!PCBType.Equals(\"M\") && !PCBType.Equals(\"C\"))\n230: \t\t\t\t{\n231: \t\t\t\t\tPCBType =\"\";\n232: \t\t\t\t}\n233: \t\t\t\t\n234: \t\t\t\tstring UIPCBType = Scripter.GetParameterValue(\"PCBType\").ToString();\n235: \t\t\t\tif (UIPCBType==\"\")\n236: \t\t\t\t{\n237: \t\t\t\t\tScripter.SetControlStyle(\"PCBType\",\"TextBox\");\n238: \t\t\t\t\tScripter.SetParameterValue(\"PCBType\",PCBType);\n239: \t\t\t\t}\t\n240: \t\t\t\t\n241: \t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"A\")\n242: \t\t\t\t\tScripter.RunMethod(\"AOIAutoScan\");\n243: \t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"AB\")\n244: \t\t\t\t\tScripter.RunMethod(\"AOIAutoScan\");\n245: \t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"B\")\n246: \t\t\t\t\tScripter.RunMethod(\"AOIAutoScanBSide\");\n247: \t\t\t\t\n248: \t\t\t\tThread.Sleep(300);\n249: \t\t\t\t// 2. 停用定时器\t\n250: \t\t\t\tif(GetReturnValue()!=0)\n251: \t\t\t\t{\n252: \t\t\t\t\treturn -1;\n253: \t\t\t\t}\n254: \t\t\t\t// 扫描已经达到拼板数，扫描提交条码\n255: \t\t\t\tif (j + 1 == CurrDt.Rows.Count)\n256: \t\t\t\t{\n257: \t\t\t\t\tif (!PCBType.Equals(\"M\") && !PCBType.Equals(\"C\"))\n258: \t\t\t\t\t{\n259: \t\t\t\t\t\tPCBType =\"\";\n260: \t\t\t\t\t}\n261: \t\t\t\t\tScripter.SetControlStyle(\"PCBType\",\"TextBox\");\n262: \t\t\t\t\tScripter.SetParameterValue(\"PCBType\",PCBType);\n263: \t\t\t\t\t\n264: \t\t\t\t\tScripter.SetControlStyle(\"LotSN\",\"TextBox\");\n265: \t\t\t\t\tScripter.SetParameterValue(\"LotSN\",\"SUBMIT\");\n266: \t\t\t\t\t// 1. 调用窗体上的过程弹出错误\n267: \t\t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"A\")\n268: \t\t\t\t\t\tScripter.RunMethod(\"AOIAutoScan\");\n269: \t\t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"AB\")\n270: \t\t\t\t\t\tScripter.RunMethod(\"AOIAutoScan\");\n271: \t\t\t\t\tif (Scripter.GetParameterValue(\"Side\") == \"B\")\n272: \t\t\t\t\t\tScripter.RunMethod(\"AOIAutoScanBSide\");\n273: \t\t\t\t\tThread.Sleep(300);\n274: \t\t\t\t\t// 2. 停用定时器\t\t\n275: \t\t\t\t\tif(GetReturnValue()!=0)\n276: \t\t\t\t\t{\n277: \t\t\t\t\t\treturn -1;\n278: \t\t\t\t\t}\t\t\t\t\t\t\t\t\n279: \t\t\t\t}\n280: \t\t\t}\n281: \t\t\treturn 0;"
+        }
+      ]
+    },
+    {
+      "issues": "F07/R08",
+      "path": "library/jiban/DSSS/object.json",
+      "file_sha256": "62bb31d1a9484c17b8b55a406e08358c7302da46ee0c5bbdd47b1b0ea2db46a1",
+      "pointer": "/txn/objects/1/sections/object/rows/0/ObjectScript",
+      "json_line": 42734,
+      "script_sha256": "bdcb626bf32baf3e659b0d5519f8671d5df8e412954a3ebbe00f01456f304ecd",
+      "ranges": [
+        {
+          "start": 57,
+          "end": 101,
+          "text": "57: \t    private List<string> GetTextFiles(string dir)\n58: \t    {\n59: \t        // 用 *.* 取全部文件，再手动过滤，兼容 .txt 和 .txt_已读 / .txt_已读(1)\n60: \t        string[] files = Directory.GetFiles(dir, \"*.*\");\t\n61: \n62: \t        List<string> strList = new List<string>();\n63: \n64: \t        try\n65: \t        {\n66: \t            for (int i = 0; i < files.Length; i++)\n67: \t            {\n68: \t                string fullName = files[i];\n69: \t                string name = Path.GetFileName(fullName);\n70: \n71: \t                // 只保留文件名中包含 \".txt\" 的文件\n72: \t                // 兼容：xxx.txt / xxx.txt_已读 / xxx.txt_已读(1) / xxx.txt_已读_已读 ...\n73: \t                if (name.IndexOf(\".txt\", StringComparison.OrdinalIgnoreCase) < 0)\n74: \t                {\n75: \t                    continue;\n76: \t                }\n77: \n78: \t                FileInfo fi = new FileInfo(fullName);\n79: \n80: \t                // 过滤\"最近 10 秒内创建\"的文件，防止读到正在写入的文件\n81: \t                if (DateTime.Compare(fi.CreationTime, DateTime.Now.AddSeconds(-10d)) > 0)\n82: \t                {\n83: \t                    continue;\n84: \t                }\n85: \n86: \t                // 过滤\"最近 10 秒内修改\"的文件，双重保险\n87: \t                if (DateTime.Compare(fi.LastWriteTime, DateTime.Now.AddSeconds(-10d)) > 0)\n88: \t                {\n89: \t                    continue;\n90: \t                }\n91: \n92: \t                strList.Add(fullName);\n93: \t            }\n94: \t        }\n95: \t        catch (Exception ex)\n96: \t        {\n97: \t            IsRunning = false;\n98: \t            MessageBox.Show(ex.Message);\n99: \t        }\n100: \n101: \t        return strList;\t      "
+        },
+        {
+          "start": 188,
+          "end": 250,
+          "text": "188: \t\t\t\t\tif (File.Exists(fileList[k].ToString()))\n189: \t\t\t\t\t{\n190: \t\t\t\t\t\tvDir = Path.GetDirectoryName(fileList[k].ToString()) + @\"\\YD\\\";\n191: \t\t\t            vFileName = Path.GetFileName(fileList[k].ToString());\n192: \n193: \t\t\t            // ===== 手动剥离 _已读 / _已读(1) / _已读_已读 ... 后缀 =====\n194: \t\t\t            while (true)\n195: \t\t\t            {\n196: \t\t\t                // 情况1：以 _已读 结尾\n197: \t\t\t                if (vFileName.EndsWith(\"_已读\", StringComparison.OrdinalIgnoreCase))\n198: \t\t\t                {\n199: \t\t\t                    vFileName = vFileName.Substring(0, vFileName.Length - \"_已读\".Length);\n200: \t\t\t                    continue;\n201: \t\t\t                }\n202: \n203: \t\t\t                // 情况2：以 _已读(数字) 结尾\n204: \t\t\t                int lastParen = vFileName.LastIndexOf('(');\n205: \t\t\t                if (lastParen > 0 && vFileName.EndsWith(\")\", StringComparison.Ordinal))\n206: \t\t\t                {\n207: \t\t\t                    string numPart = vFileName.Substring(lastParen + 1, vFileName.Length - lastParen - 2);\n208: \t\t\t                    bool isAllDigits = numPart.Length > 0;\n209: \t\t\t                    for (int n = 0; n < numPart.Length; n++)\n210: \t\t\t                    {\n211: \t\t\t                        if (!char.IsDigit(numPart[n])) { isAllDigits = false; break; }\n212: \t\t\t                    }\n213: \t\t\t                    if (isAllDigits)\n214: \t\t\t                    {\n215: \t\t\t                        string beforeParen = vFileName.Substring(0, lastParen);\n216: \t\t\t                        if (beforeParen.EndsWith(\"_已读\", StringComparison.OrdinalIgnoreCase))\n217: \t\t\t                        {\n218: \t\t\t                            vFileName = beforeParen;\n219: \t\t\t                            continue;\n220: \t\t\t                        }\n221: \t\t\t                    }\n222: \t\t\t                }\n223: \t\t\t                break;\n224: \t\t\t            }\n225: \t\t\t            // ===== 剥离结束 =====\n226: \n227: \t\t\t            if (!Directory.Exists(vDir))\n228: \t\t\t            {\n229: \t\t\t                Directory.CreateDirectory(vDir);\n230: \t\t\t            }\n231: \n232: \t\t\t            // 目标文件名：清理后的原文件名 + _已读\n233: \t\t\t            string destPath = Path.Combine(vDir, vFileName + \"_已读\");\n234: \n235: \t\t\t            // 若目标已存在，自动加 (1)(2)... 序号\n236: \t\t\t            if (File.Exists(destPath))\n237: \t\t\t            {\n238: \t\t\t                string nameNoExt = Path.GetFileNameWithoutExtension(vFileName);\n239: \t\t\t                string ext = Path.GetExtension(vFileName);\n240: \t\t\t                int seq = 1;\n241: \t\t\t                do\n242: \t\t\t                {\n243: \t\t\t                    destPath = Path.Combine(vDir, string.Format(\"{0}_已读({1}){2}\", nameNoExt, seq, ext));\n244: \t\t\t                    seq++;\n245: \t\t\t                }\n246: \t\t\t                while (File.Exists(destPath));\n247: \t\t\t            }\n248: \n249: \t\t\t\t        File.Move(fileList[k].ToString(), destPath);\n250: \t\t\t\t\t\tfileList.RemoveAt(k);"
+        }
+      ]
+    },
+    {
+      "issues": "R05",
+      "path": "library/jiban/CKWC/object.json",
+      "file_sha256": "dccc591f7d9dc766871ceb7613937622ad8d981d534996ddc5273375594fee07",
+      "pointer": "/txn/objects/0/sections/object/rows/0/ObjectScript",
+      "json_line": 5822,
+      "script_sha256": "2e9d8c03482da34889b2362b3cfb1769f7229e604706dc8081922d92579e54c3",
+      "ranges": [
+        {
+          "start": 163,
+          "end": 181,
+          "text": "163:         public void ButtonClick(string ButtonName)\n164:         {\n165: \t\t\t#region 清空\n166: \t\t\tif (ButtonName==\"Clear\")\n167: \t\t\t{\n168: \t\t\t\tCDt.Clear();\n169: \t\t\t\tCDs.Clear();\n170: \t\t\t\tScripter.SetControlStyle(\"Operator\",\"[Enable|1]\");\n171: \t\t\t\tScripter.SetControlStyle(\"MatIssueNo\",\"[Enable|1]\");\n172: \t\t\t\tScripter.SetControlStyle(\"ProductName\",\"[Enable|1]\");\n173: \t\t\t\tScripter.SetControlStyle(\"WeightBoxsn\",\"[Enable|1]\");\n174: //\t\t\t\tScripter.SetControlStyle(\"PackingNumber\",\"[Enable|1]\");\n175: //\t\t\t\tScripter.SetParameterValue(\"AvgWeight\",\"\");\n176: //\t\t\t\tScripter.SetParameterValue(\"StrWeight\",\"\");\n177: //\t\t\t\tScripter.SetParameterValue(\"StrQuantity\",\"\");\n178: //\t\t\t\tScripter.SetParameterValue(\"YetWeighNumber\",\"0\");\n179: \t\t\t\tScripter.RunMethod(\"GetKdOrderItem\");\n180: \t\t\t\tSystem.Threading.Thread.Sleep(1000);\n181: \t\t\t}"
+        }
+      ]
+    },
+    {
+      "issues": "F04",
+      "path": "library/jiban/CDST/object.json",
+      "file_sha256": "1a7d972d995a0871514b52deaa2daf3219b159c7ecd8599a5be1fe51e4cfa076",
+      "ranges": [
+        {
+          "start": 325,
+          "end": 338,
+          "text": "325:             \"primaryKey\": false,\n326:             \"description\": \"商检Id\"\n327:           },\n328:           {\n329:             \"name\": \"CommodityInspectionDate\",\n330:             \"type\": \"nvarchar(50)\",\n331:             \"nullable\": true,\n332:             \"identity\": false,\n333:             \"primaryKey\": false,\n334:             \"description\": \"商检时间\"\n335:           },\n336:           {\n337:             \"name\": \"Models\",\n338:             \"type\": \"nvarchar(50)\","
+        }
+      ]
+    }
+  ]
+}

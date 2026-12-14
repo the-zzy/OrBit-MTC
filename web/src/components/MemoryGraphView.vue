@@ -1,7 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import ForceGraph3D from '3d-force-graph'
-import * as THREE from 'three'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 
 const ROLE_COLORS = {
   core: '#3987e5',
@@ -16,7 +14,7 @@ const ROLE_LABELS = {
 
 const graphHost = ref(null)
 const stage = ref(null)
-const document = ref({ meta: {}, nodes: [], links: [] })
+const document = shallowRef({ meta: {}, nodes: [], links: [] })
 const loading = ref(true)
 const error = ref('')
 const selectedId = ref('')
@@ -26,7 +24,14 @@ const searchMessage = ref('')
 const suggestionsOpen = ref(false)
 const suggestionIndex = ref(0)
 const showTechnical = ref(false)
-const tableMode = ref(false)
+const mode = ref('list')
+const listPage = ref(0)
+const graphLoading = ref(false)
+const graphError = ref('')
+const pageSize = 40
+let ForceGraph3D
+let THREE
+let disposed = false
 
 let graph = null
 let resizeObserver = null
@@ -63,6 +68,17 @@ function scoreNode(node, term) {
     ['English', node.english, 86],
     ...(node.commands || []).map((command) => ['命令', command, 82]),
     ...(node.keywords || []).map((keyword) => ['关键词', keyword, 76]),
+    ...(node.bindings || []).flatMap((entry) => [
+      ['本地功能', entry.label, 88],
+      ['元对象', entry.object, 85],
+      ...entry.keywords.map((keyword) => ['配置', keyword, 75]),
+      ...entry.procedures.map((procedure) => ['过程', procedure.name, 84]),
+    ]),
+    ...(node.publications || []).flatMap((entry) => [
+      ['发布名称', entry.name, 88],
+      ...entry.objects.map((name) => ['快照对象', name, 76]),
+      ...entry.bindings.map(([label]) => ['快照绑定', label, 75]),
+    ]),
   ]
   let best = { score: 0, hint: '' }
   for (const [name, value, weight] of fields) {
@@ -85,7 +101,7 @@ function scoreNode(node, term) {
   return best
 }
 
-const searchSuggestions = computed(() => {
+const searchMatches = computed(() => {
   const term = query.value.trim().toLowerCase()
   if (!term) return []
   return visibleNodes.value
@@ -99,8 +115,12 @@ const searchSuggestions = computed(() => {
         || left.label.length - right.label.length
         || left.code.localeCompare(right.code)
     })
-    .slice(0, 10)
 })
+const searchSuggestions = computed(() => searchMatches.value.slice(0, 10))
+const listedNodes = computed(() => (query.value.trim() ? searchMatches.value : visibleNodes.value)
+  .filter((node) => node.kind === 'function'))
+const listPageCount = computed(() => Math.max(1, Math.ceil(listedNodes.value.length / pageSize)))
+const pageNodes = computed(() => listedNodes.value.slice(listPage.value * pageSize, (listPage.value + 1) * pageSize))
 
 const selectedNode = computed(() => nodeById.value.get(selectedId.value) || null)
 const selectedLinks = computed(() => {
@@ -167,7 +187,7 @@ function makeNodeObject(node) {
   const color = ROLE_COLORS[node.role] || ROLE_COLORS.core
   const geometry = node.kind === 'plugin'
     ? new THREE.BoxGeometry(7, 7, 7)
-    : new THREE.SphereGeometry(node.kind === 'concept' ? 3.4 : 4.4, 24, 18)
+    : new THREE.SphereGeometry(node.kind === 'concept' ? 3.4 : 4.4, 10, 8)
   const material = new THREE.MeshStandardMaterial({
     color,
     emissive: color,
@@ -198,7 +218,6 @@ function applyEmphasis() {
 function selectNode(node, moveCamera = false) {
   if (!node) return
   if (node.kind === 'plugin') showTechnical.value = true
-  tableMode.value = false
   selectedId.value = node.id
   const liveNode = graph?.graphData().nodes.find((item) => item.id === node.id) || node
   if (moveCamera && graph && Number.isFinite(liveNode.x)) {
@@ -290,6 +309,7 @@ function resizeGraph() {
 function initializeGraph() {
   if (!graphHost.value || graph) return
   graph = ForceGraph3D()(graphHost.value)
+    .cooldownTicks(110)
     .backgroundColor('#0d0d0d')
     .showNavInfo(false)
     .nodeThreeObject(makeNodeObject)
@@ -342,8 +362,6 @@ async function loadGraph() {
     if (!response.ok) throw new Error(`接口 ${response.status}`)
     document.value = await response.json()
     loading.value = false
-    await nextTick()
-    initializeGraph()
   } catch (err) {
     loading.value = false
     error.value = err instanceof Error ? err.message : '功能逻辑图读取失败'
@@ -357,10 +375,27 @@ watch(query, () => {
   suggestionIndex.value = 0
   suggestionsOpen.value = Boolean(query.value.trim())
 })
-watch(tableMode, async (enabled) => {
-  if (!graph) return
-  if (enabled) graph.pauseAnimation()
-  else {
+watch([query, domain], () => { listPage.value = 0 })
+watch(mode, async (view) => {
+  if (view !== 'graph') {
+    graph?.pauseAnimation()
+    return
+  }
+  if (!graph && !graphLoading.value) {
+    graphLoading.value = true
+    graphError.value = ''
+    try {
+      const [renderer, three] = await Promise.all([import('3d-force-graph'), import('three')])
+      ForceGraph3D = renderer.default
+      THREE = three
+      await nextTick()
+      if (!disposed && mode.value === 'graph') initializeGraph()
+    } catch {
+      graphError.value = '三维图加载失败，可切回功能清单。'
+    } finally {
+      graphLoading.value = false
+    }
+  } else if (graph) {
     await nextTick()
     resizeGraph()
     graph.resumeAnimation()
@@ -369,6 +404,7 @@ watch(tableMode, async (enabled) => {
 
 onMounted(loadGraph)
 onUnmounted(() => {
+  disposed = true
   resizeObserver?.disconnect()
   if (graph) {
     graph.pauseAnimation()
@@ -393,14 +429,14 @@ onUnmounted(() => {
     <header class="logic-toolbar">
       <div class="logic-heading">
         <h1>功能逻辑</h1>
-        <span>{{ functionCount }} 个功能 · {{ visibleLinks.length }} 条可见关系</span>
+        <span>{{ functionCount }} 个功能节点 · {{ document.meta.publicationCount || 0 }} 个发布入口 · {{ visibleLinks.length }} 条可见关系</span>
       </div>
       <div class="search-wrap">
         <label class="search-box">
-          <span class="sr-only">搜索并定位功能，支持代码、中文、English 或插件命令</span>
+          <span class="sr-only">搜索并定位功能，支持命令、名称、对象、按钮、表或存储过程</span>
           <input
             v-model="query"
-            placeholder="搜索代码 / 中文 / English / 命令"
+            placeholder="搜索命令、名称、按钮、表或过程"
             @focus="focusSearch"
             @blur="closeSuggestions"
             @keydown.down.prevent="moveSuggestion(1)"
@@ -439,11 +475,11 @@ onUnmounted(() => {
       <button type="button" :class="{ on: showTechnical }" :aria-pressed="showTechnical" @click="showTechnical = !showTechnical">
         共同插件
       </button>
-      <button type="button" :class="{ on: tableMode }" :aria-pressed="tableMode" @click="tableMode = !tableMode">
-        {{ tableMode ? '返回 3D' : '关系表' }}
-      </button>
-      <button type="button" @click="fitView">适配视图</button>
-      <button type="button" @click="resetLayout">重新布局</button>
+      <button type="button" :aria-pressed="mode === 'list'" @click="mode = 'list'">功能清单</button>
+      <button type="button" :aria-pressed="mode === 'relations'" @click="mode = 'relations'">关系表</button>
+      <button type="button" :aria-pressed="mode === 'graph'" @click="mode = 'graph'">3D 图</button>
+      <button v-if="mode === 'graph'" type="button" @click="fitView">适配视图</button>
+      <button v-if="mode === 'graph'" type="button" @click="resetLayout">重新布局</button>
     </header>
 
     <div class="logic-subbar">
@@ -460,8 +496,27 @@ onUnmounted(() => {
         <button type="button" @click="loadGraph">重试</button>
       </div>
       <template v-else>
-        <div v-show="!tableMode" ref="graphHost" class="graph-host" aria-label="可拖动的三维功能关系图" />
-        <div v-if="tableMode" class="relation-table-wrap">
+        <div v-show="mode === 'graph'" ref="graphHost" class="graph-host" aria-label="可拖动的三维功能关系图" />
+        <p v-if="mode === 'graph' && (graphLoading || graphError)" class="state">{{ graphError || '正在加载三维图…' }}</p>
+        <div v-if="mode === 'list'" class="relation-table-wrap">
+          <table>
+            <thead><tr><th>命令</th><th>名称</th><th>领域</th><th>渠道</th></tr></thead>
+            <tbody>
+              <tr v-for="node in pageNodes" :key="node.id">
+                <td><button type="button" class="node-link" @click="selectNode(node)">{{ node.code }}</button></td>
+                <td>{{ node.label }}</td><td>{{ node.domainLabel }}</td>
+                <td>{{ [...new Set(node.publications?.map(entry => entry.channel))].join(' / ') || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p v-if="!listedNodes.length">当前范围没有匹配功能。</p>
+          <div class="list-pager">
+            <button type="button" :disabled="listPage === 0" @click="listPage--">上一页</button>
+            <span>{{ listPage + 1 }} / {{ listPageCount }} 页 · {{ listedNodes.length }} 个功能节点</span>
+            <button type="button" :disabled="listPage + 1 >= listPageCount" @click="listPage++">下一页</button>
+          </div>
+        </div>
+        <div v-if="mode === 'relations'" class="relation-table-wrap">
           <table>
             <thead><tr><th>来源</th><th>关系</th><th>目标</th><th>类型</th><th>依据</th></tr></thead>
             <tbody>
@@ -477,7 +532,7 @@ onUnmounted(() => {
           <p v-if="!visibleLinks.length" class="state">当前筛选范围内没有关系。</p>
         </div>
 
-        <aside v-if="selectedNode && !tableMode" class="node-detail">
+        <aside v-if="selectedNode" class="node-detail">
           <button type="button" class="close" aria-label="关闭节点详情" @click="clearSelection">×</button>
           <span class="eyebrow">{{ selectedNode.domainLabel }} · {{ selectedNode.kind === 'concept' ? '概念补充' : ROLE_LABELS[selectedNode.role] }}</span>
           <h2>{{ selectedNode.code }} <small>{{ selectedNode.label }}</small></h2>
@@ -487,6 +542,31 @@ onUnmounted(() => {
           <p v-if="selectedNode.commands?.length > 1" class="plugin">命令：{{ selectedNode.commands.join(' / ') }}</p>
           <p v-if="selectedNode.table" class="plugin">数据表：{{ selectedNode.table }}</p>
           <p v-if="selectedNode.plugin" class="plugin">{{ selectedNode.plugin }}</p>
+          <section v-if="selectedNode.bindings?.length" class="local-bindings">
+            <h3>{{ selectedNode.reviewedLogic ? '已梳理逻辑与本地配置' : '本地配置索引' }}</h3>
+            <details v-for="entry in selectedNode.bindings" :key="entry.command">
+              <summary>{{ entry.command }} · {{ entry.label }} · {{ entry.procedures.length }} 个过程引用</summary>
+              <p>{{ [entry.kind, entry.channel, entry.object].filter(Boolean).join(' · ') }}</p>
+              <p v-if="!entry.procedures.length">此功能的本地配置暂无可识别的过程引用。</p>
+              <ul>
+                <li v-for="procedure in entry.procedures" :key="procedure.name">
+                  <code>{{ procedure.name }}</code> · {{ procedure.available ? '本地有源码' : '本地无定义' }}
+                </li>
+              </ul>
+            </details>
+          </section>
+          <section v-if="selectedNode.publications?.length">
+            <h3>发布配置与过程绑定</h3>
+            <details v-for="entry in selectedNode.publications" :key="entry.id">
+              <summary>{{ entry.channel }} · {{ entry.command }} · {{ entry.name }}</summary>
+              <p>{{ [entry.kind, entry.plugin_file, ...entry.objects].filter(Boolean).join(' · ') }}</p>
+              <p v-if="entry.issues">{{ entry.issues }}</p>
+              <p v-if="entry.script_count">{{ entry.script_count }} 段内嵌脚本</p>
+              <ul><li v-for="[label, kind] in entry.bindings" :key="label">
+                {{ label }}{{ kind === 'unresolved-config' ? ' · 快照未解析' : '' }}
+              </li></ul>
+            </details>
+          </section>
           <h3>{{ selectedLinks.length }} 条关联</h3>
           <ul>
             <li v-for="link in selectedLinks" :key="link.id">
@@ -659,6 +739,8 @@ onUnmounted(() => {
 .node-detail .english { margin-top: 0; color: var(--muted); }
 .node-detail .plugin { display: inline-block; padding: 4px 7px; border: 1px solid var(--border); border-radius: 3px; font-size: 11px; }
 .node-detail h3 { margin: 20px 0 8px; font-size: 13px; }
+.node-detail summary { cursor: pointer; overflow-wrap: anywhere; padding: 5px 0; }
+.list-pager { display: flex; align-items: center; gap: 12px; padding: 12px; }
 .node-detail ul { margin: 0; padding: 0; list-style: none; }
 .node-detail li { padding: 8px 0; border-top: 1px solid var(--border); }
 .node-detail li button { display: grid; grid-template-columns: 1fr; gap: 2px; width: 100%; padding: 0; border: 0; text-align: left; }

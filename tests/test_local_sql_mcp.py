@@ -26,6 +26,17 @@ class LocalSqlTests(unittest.TestCase):
         self.assertIn("-X1", command)
         self.assertIn("-x", command)
 
+    def test_sqlcmd_diagnostics_keep_utf8_and_windows_codepage_output(self):
+        completed = subprocess.CompletedProcess(
+            [], 1, "已读取\n".encode("utf-8"), "消息 102，语法错误".encode("gbk"),
+        )
+        with patch.object(local.locale, "getencoding", return_value="cp936"), patch.object(
+            local.subprocess, "run", return_value=completed,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "已读取\n消息 102，语法错误"):
+                local.run_sql("SELECT 1")
+            with self.assertRaisesRegex(ValueError, "消息 102，语法错误"):
+                local.database_definition("Example")
     def test_repository_definition_parses_without_executing(self):
         name, body, _ = local.read_procedure("library/jiban/_procedures/CustomerSaveData.sql")
         self.assertEqual(name, "CustomerSaveData")

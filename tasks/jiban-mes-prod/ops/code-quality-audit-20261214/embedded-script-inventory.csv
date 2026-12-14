@@ -1,0 +1,19 @@
+﻿command,name,path,pointer,lines,sha256
+AGUA,锡膏搅拌,library/jiban/AGUA/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,353,30e34c0ee80ec892d8a534b5306d9455820727392a5fea09572888f738e93a8c
+BCOS,Barcodes collect on specification,library/jiban/BCOS/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,507,980e296c25a6d30b263fb321606f16488703c6af65ba672bff53a33939f52801
+BHFT,BHFT数据采集,library/jiban/BHFT/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,146,7b1290a256cf0bb407a9f33b8075b743479522e54f9324ebda7ec46a80023b0e
+BIME,批量导入EXCEL,library/jiban/BIME/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,550,07574974e9e0a711d720399baec57952937d8ff5aebec9568b4fc7d3ae7fa6f8
+BOXP,OnlineBoxPrint,library/jiban/BOXP/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,221,8c5684a0bc5b3a6e72a7abb2ff28f900fcaf34920b92e5da4159ba10aefa77af
+CDRT,读码器调试,library/jiban/CDRT/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,484,bf4dbfbfbab81125e3ae54a0523cd92ce94bbd58741fb9469ac43415d7ac0635
+CICH,客验抽检,library/jiban/CICH/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,189,ce68a097b26769b68dcc8fe70244a16b282cf713abd7ca0c8b2c5c03e4c26b56
+CKWC,CKD BOX Weight Collect,library/jiban/CKWC/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,555,2e9d8c03482da34889b2362b3cfb1769f7229e604706dc8081922d92579e54c3
+CLPT,自定义标签打印,library/jiban/CLPT/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,122,d4f0ac72ae73fb4a0c52e0ca74014630e8daf8582df3ad6aa0ab91ca8c6d5760
+CNCT,连号采集,library/jiban/CNCT/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,540,cd9313551b1fb8b7cd3be5c28f894ee122b5731479829cf04e0cb2a74b33de68
+DCCC,DC CantainerCamaraScan,library/jiban/DCCC/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,180,208f4f7a702822412ed885eeab55c59fd5164eb20c8807fa3621039c600e80ac
+DFCT,成品称重扫描,library/jiban/DFCT/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,553,deac3fb7932b17c4567c1a56368a763398bcd11cdc2c538ffb68156a6ea562d4
+DFCT,成品称重扫描,library/jiban/DFCT/object.json,/txn/objects/1/sections/object/rows/0/ObjectScript,311,52a490fb4a29b12f0ccd8ff6a0a2e1f5a88896caf90f12c2c975f6baf50286ad
+DMBC,多码合一采集 BAK,library/jiban/DMBC/object.json,/txn/sections/object/rows/0/ObjectScript,250,6f4adc036cc3473469ed0a55e11dea78fa3ebbc86b2715aca54f6a1f710d7aec
+DSSS,炉后目检,library/jiban/DSSS/object.json,/txn/objects/0/sections/object/rows/0/ObjectScript,206,741cd7778216425b58ca520b95d61b1600958aa94a3688af99f089f8c8724162
+DSSS,炉后目检,library/jiban/DSSS/object.json,/txn/objects/1/sections/object/rows/0/ObjectScript,650,bdcb626bf32baf3e659b0d5519f8671d5df8e412954a3ebbe00f01456f304ecd
+DSSS,炉后目检,library/jiban/DSSS/object.json,/txn/objects/2/sections/object/rows/0/ObjectScript,165,c1542ae54fa2ecab1e65c08f4539fd43c90c9c7050fdbdce0f0070ff0990f731
+DSSS,炉后目检,library/jiban/DSSS/object.json,/txn/objects/4/sections/object/rows/0/ObjectScript,670,8834a92d53a97ed2ca0ad76b8d622478009f6202ad465c3a7a68bb374355a6a9

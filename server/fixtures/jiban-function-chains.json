@@ -3,6 +3,27 @@
   "source": "jiban-mes-prod",
   "reviewedOn": "2026-12-03",
   "functions": {
+    "ASQU": {
+      "label": "采集项查询", "object": "Assembly Query", "domain": "production",
+      "keywords": ["批号模糊查询", "采集项模糊查询", "写号", "MAC地址"],
+      "summary": "采集项和批号模糊查询共用一个过程，由按钮名区分。批号分支直接按 LotSN 做 LIKE 查询，空值会扩成通配符，且该分支先于位数校验返回。",
+      "training": "",
+      "chains": [["采集项查询", "DataChainAssemblyQueryDoMethod"], ["订单采集查询", "OrderAssemblyQueryDoMethod"], ["批号模糊查询 / 采集项模糊查询", "AssemblyVagueQueryDoMethod", "DataChainAssembly"]]
+    },
+    "KDYN": {
+      "label": "国外CKD订单", "object": "KDOrderInfo", "domain": "warehouse",
+      "keywords": ["工单明细同步", "BOM组件", "包装数量", "QtyPack", "需求量"],
+      "summary": "同步工单明细时按是否展开选择组件来源，查询 BOM 包装数并写入订单明细。组件无 BOM 匹配时需留意包装数可能沿用上一轮。",
+      "training": "",
+      "chains": [["同步工单明细", "KDOrderExpandItemDoMethod", "MOItem / BOMItem", "KDOrderItem"]]
+    },
+    "MESO": {
+      "label": "MES事务对象", "object": "MESTxnObject", "domain": "system",
+      "keywords": ["导出事务对象", "生成事务对象脚本", "过程脚本", "值列表导出"],
+      "summary": "脚本生成从事务参数和方法配置收集值列表与执行过程，生成元对象数据和过程导出文件。核对调用权限、共享中间表和固定输出文件名后再评估该入口。",
+      "training": "",
+      "chains": [["生成事务对象脚本", "MESTxnObjectScriptDoMethod", "MESTxnObjectParameter / MESTxnObjectMethod", "MData_Script / MProcedure_Script"]]
+    },
     "ACLWB": {
       "label": "老化柜负载维保统计", "object": "AgingCabinetLoadMaintStats", "domain": "equipment",
       "keywords": ["资产条码", "负载编码", "维保汇总", "维修报废更换", "AgingCabinetLoadMaintLog"],

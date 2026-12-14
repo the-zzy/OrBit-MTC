@@ -1,0 +1,395 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-11T10:51:13.134579+08:00",
+  "results": {
+    "table_access": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryGetUse",
+          "index_name": "PK_AccessoryGetUse",
+          "table_rows": 387934,
+          "leading_column": "AccessoryGetUseId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryGetUse",
+          "index_name": "IX_AccessoryGetUse",
+          "table_rows": 387934,
+          "leading_column": "AccessoryBarcodeScan"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryGetUse",
+          "index_name": "IX_AccessoryGetUse_1",
+          "table_rows": 387934,
+          "leading_column": "IsCancel"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryIssue",
+          "index_name": null,
+          "table_rows": 1,
+          "leading_column": null
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryOutRefrigerator",
+          "index_name": "PK_AccessoryOutRefrigerator",
+          "table_rows": 406012,
+          "leading_column": "AccessoryOutRefrigeratorId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryOutRefrigerator",
+          "index_name": "IX_AccessoryOutRefrigerator",
+          "table_rows": 406012,
+          "leading_column": "AccessoryBarcodeScan"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryOutRefrigerator",
+          "index_name": "IX_AccessoryOutRefrigerator_1",
+          "table_rows": 406012,
+          "leading_column": "IsCancel"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AccessoryStir",
+          "index_name": "PK_AccessoryStir",
+          "table_rows": 298845,
+          "leading_column": "AccessoryStirId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AgingCabinetLoadMaintLog",
+          "index_name": "PK_AgingCabinetLoadMaintLog",
+          "table_rows": 0,
+          "leading_column": "AgingCabinetLoadMaintLogId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AgingCabinetLoadMaintLog",
+          "index_name": "IX_AgingCabinetLoadMaintLog_AssetDetailId",
+          "table_rows": 0,
+          "leading_column": "AssetDetailId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AgingCabinetLoadMaintLog",
+          "index_name": "IX_AgingCabinetLoadMaintLog_LoadCode",
+          "table_rows": 0,
+          "leading_column": "LoadCode"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AOIUploadData",
+          "index_name": "PK_AOIUploadData",
+          "table_rows": 163781754,
+          "leading_column": "AOIUploadDataId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AOIUploadData",
+          "index_name": "Index_LotSN",
+          "table_rows": 163781754,
+          "leading_column": "PCB_SN"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "AOIUploadData",
+          "index_name": "Index_CreateDate",
+          "table_rows": 163781754,
+          "leading_column": "CreateDate"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "DCBotMinScan",
+          "index_name": "PK_DCBotMinScan",
+          "table_rows": 71302517,
+          "leading_column": "DCBotMinScanId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "DCBotMinScan",
+          "index_name": "IX_DCBotMinScan_CreateDate",
+          "table_rows": 71302517,
+          "leading_column": "CreateDate"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "DCBotMinScan",
+          "index_name": "IX_DCBotMinScan_MOId",
+          "table_rows": 71302517,
+          "leading_column": "MOId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "DCBotMinScan",
+          "index_name": "IX_DCBotMinScan_Lotsn",
+          "table_rows": 71302517,
+          "leading_column": "LotSN"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PcbSideCheck",
+          "index_name": "PK_PcbSideCheck",
+          "table_rows": 8484,
+          "leading_column": "PcbSideCheckId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PcbSideCheck",
+          "index_name": "IX_PcbSideCheck_CartNo",
+          "table_rows": 8484,
+          "leading_column": "CartNo"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PcbSideCheck",
+          "index_name": "IX_PcbSideCheck_WorkOrderB",
+          "table_rows": 8484,
+          "leading_column": "WorkOrderB"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PcbSideCheck",
+          "index_name": "IX_PcbSideCheck_CheckTime",
+          "table_rows": 8484,
+          "leading_column": "CheckTime"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PcbSideCheck",
+          "index_name": "IX_PcbSideCheck_IsConfirmed",
+          "table_rows": 8484,
+          "leading_column": "IsConfirmed"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "PK_PickingListItemLot",
+          "table_rows": 2731544,
+          "leading_column": "PickingListItemLotId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot",
+          "table_rows": 2731544,
+          "leading_column": "CreateDate"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_1",
+          "table_rows": 2731544,
+          "leading_column": "LotId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_2",
+          "table_rows": 2731544,
+          "leading_column": "LotSN"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_3",
+          "table_rows": 2731544,
+          "leading_column": "PickingListItemId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_4",
+          "table_rows": 2731544,
+          "leading_column": "ProductId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_5",
+          "table_rows": 2731544,
+          "leading_column": "StockOutUserId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemLot_6",
+          "table_rows": 2731544,
+          "leading_column": "StockOutName"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "PickingListItemLot",
+          "index_name": "IX_PickingListItemlot _WWId",
+          "table_rows": 2731544,
+          "leading_column": "WWId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "PK_VendorDeliveryRes",
+          "table_rows": 912436,
+          "leading_column": "VendorDeliveryResID"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryResdivision",
+          "table_rows": 912436,
+          "leading_column": "Divisionid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryResCreateuserid",
+          "table_rows": 912436,
+          "leading_column": "Createuserid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_IQCUserId",
+          "table_rows": 912436,
+          "leading_column": "IQCUserid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_DeliveryType",
+          "table_rows": 912436,
+          "leading_column": "DeliveryType"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_VendorIdUserId",
+          "table_rows": 912436,
+          "leading_column": "Vendorid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_oldid",
+          "table_rows": 912436,
+          "leading_column": "OldVendordeliveryresid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_SiteId",
+          "table_rows": 912436,
+          "leading_column": "Siteid"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryResSrmpost",
+          "table_rows": 912436,
+          "leading_column": "SrmPostflag"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryResCreate",
+          "table_rows": 912436,
+          "leading_column": "CreateDate"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "VendorDeliveryRes",
+          "index_name": "IX_VendorDeliveryRes_DeliveryOrderName",
+          "table_rows": 912436,
+          "leading_column": "Deliveryordername"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "WorkflowDefect",
+          "index_name": "PK_WorkflowDefect",
+          "table_rows": 6761208,
+          "leading_column": "WorkflowDefectId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "WorkflowDefect",
+          "index_name": "IX_WorkflowDefect_LotSN",
+          "table_rows": 6761208,
+          "leading_column": "LotSN"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "WorkflowDefect",
+          "index_name": "IX_WorkflowDefect_MOId",
+          "table_rows": 6761208,
+          "leading_column": "MOId"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "WorkflowDefect",
+          "index_name": "IX_WorkflowDefect_CreateDate",
+          "table_rows": 6761208,
+          "leading_column": "CreateDate"
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "server_time": "2026-12-11 10:51:13.353000",
+          "table_name": "WorkflowDefect",
+          "index_name": "IX_WorkflowDefect_LotIdIsEXE",
+          "table_rows": 6761208,
+          "leading_column": "LotId"
+        }
+      ]
+    }
+  }
+}

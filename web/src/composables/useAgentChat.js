@@ -125,6 +125,16 @@ function applyEvent(event, reply, state, onPlan) {
       stderr: event.stderr || '',
     }
     reply.tools.forEach((item) => { item.running = false })
+  } else if (event.type === 'turn_status') {
+    if (event.traceId) reply.traceId = event.traceId
+    reply.meta = {
+      ...reply.meta,
+      outcome: event.outcome,
+      failureMessage: event.failureMessage || '',
+      archived: event.archived,
+      traceId: reply.traceId,
+    }
+    reply.tools.forEach((item) => { item.running = false })
   } else if (event.type === 'error') {
     reply.error = event.message || '出错了'
     if (event.stderr) reply.stderr = event.stderr
@@ -340,7 +350,9 @@ export function useAgentChat({ getContext, onPlan } = {}) {
         applyEvent(event, reply, state, adopt)
         onEvent?.()
       })
-      if (!reply.timeline.length && !reply.error) reply.timeline.push({ kind: 'text', text: '模型没有返回内容。' })
+      if (!reply.timeline.length && !reply.error && !reply.meta?.outcome) {
+        reply.timeline.push({ kind: 'text', text: '模型没有返回内容。' })
+      }
     } catch (err) {
       if (err?.name === 'AbortError') reply.timeline.push({ kind: 'text', text: '（已停止）' })
       else state.error = err instanceof Error ? err.message : '发送失败，请稍后重试。'
@@ -381,7 +393,8 @@ export function useAgentChat({ getContext, onPlan } = {}) {
       await readEvents(response, (event) => {
         // 服务端先报这一轮是谁：用户说了什么、用的哪个库。
         if (event.type === 'live_begin') {
-          state.messages.push({ role: 'user', content: event.userText || '' })
+          if (event.traceId) state.messages = state.messages.filter((item) => item.traceId !== event.traceId)
+          state.messages.push({ role: 'user', content: event.userText || '', traceId: event.traceId || '' })
           if (event.mode) state.mode = event.mode
           if (event.source !== undefined) state.source = event.source || ''
           reply = reactive({ role: 'assistant', timeline: [], tools: [], meta: null, error: '', model: event.model || '', traceId: event.traceId || '', stderr: '', exitCode: null })
@@ -422,12 +435,16 @@ export function useAgentChat({ getContext, onPlan } = {}) {
   }
 
   // 停当前这段的回合。
-  // 断开 SSE 只是没人看了，不会掐进程；要真停，得跟服务端说一声。
-  function stop() {
+  // 保持 SSE 连接，以服务端的最终状态为准。
+  async function stop() {
     const state = activeState()
     if (!state) return
-    fetch(`/api/agent/stop/${encodeURIComponent(state.id)}`, { method: 'POST' }).catch(() => {})
-    state.controller?.abort()
+    try {
+      const response = await fetch(`/api/agent/stop/${encodeURIComponent(state.id)}`, { method: 'POST' })
+      if (!response.ok) throw new Error('停止请求失败')
+    } catch {
+      state.error = '停止请求失败，请重试。'
+    }
   }
 
   // 新起一段：当前这段不掐断，它继续在后台跑，内容都留着。

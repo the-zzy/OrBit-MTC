@@ -13,6 +13,46 @@ from server import deployment_review as deployment
 
 
 class DeploymentTest(unittest.TestCase):
+    def test_same_test_sql_is_not_resubmitted_when_result_is_unconfirmed(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            tasks = root / "tasks"
+            tasks.mkdir()
+            (tasks / "deploy.sql").write_text("SELECT 1", encoding="utf-8")
+            (tasks / "copy.sql").write_text("SELECT 1", encoding="utf-8")
+            catalog = root / "db" / "catalog"
+            catalog.mkdir(parents=True)
+            (catalog / "sample-test").touch()
+            queue = deployment.DeploymentQueue()
+            self.addCleanup(queue.worker.shutdown)
+            with (patch.multiple(deployment, ROOT=root, ARCHIVE=root / "archive"),
+                  patch.object(queue.worker, "submit") as submit):
+                first = queue.enqueue(deployment.DeployRequest(
+                    source="sample-test", paths=["tasks/deploy.sql"], expected_result="发布测试库", procedures=[],
+                ), "boss", "chat1")
+                deployment.save(root / "archive" / first["id"], first, "unconfirmed")
+                second = queue.enqueue(deployment.DeployRequest(
+                    source="sample-test", paths=["tasks/copy.sql"], expected_result="补充发布说明", procedures=[],
+                ), "boss", "chat1")
+                self.assertEqual(second["id"], first["id"])
+                self.assertEqual(second["status"], "unconfirmed")
+                submit.assert_called_once()
+
+    def test_restart_only_resumes_jobs_that_never_started(self):
+        with tempfile.TemporaryDirectory() as work:
+            archive = Path(work)
+            for state in ("queued", "publishing"):
+                folder = archive / state
+                folder.mkdir()
+                deployment.save(folder, {"flow": "publish"}, state)
+            queue = deployment.DeploymentQueue()
+            self.addCleanup(queue.worker.shutdown)
+            with patch.object(deployment, "ARCHIVE", archive), patch.object(queue.worker, "submit") as submit:
+                queue.resume()
+            self.assertEqual(submit.call_count, 1)
+            self.assertEqual(submit.call_args.args[1], archive / "queued")
+            self.assertEqual(deployment.load_record(archive / "publishing")["status"], "unconfirmed")
+
     def test_only_top_level_go_separates_reviewed_batches(self):
         first = "SELECT 'one\n-- keep\nGO\ntwo'; /* nested /* comment */\nGO\n*/\n"
         second = "SELECT [literal]]name];\n"

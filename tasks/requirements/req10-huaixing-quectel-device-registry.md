@@ -1,6 +1,6 @@
 ---
 title: 需求10：怀兴（移远）温湿度设备清单核对与 MES 台账登记
-status: 进行中（2026-12-10 平台清单已取到：兆驰 2 产品 18 台、新激活 11 台；3 台已登记进总装 TPDD 台账并上线 ddf7c0dea7be4ddf9c5ad1a53e7d95b9；其余 8 台新设备 + WT308W 4 台待定）
+status: 已完成（2026-12-10 平台清单已取到：兆驰 2 产品 18 台；HD-9W 兆驰 14 台已全部登记进总装 TPDD 台账并上线；WT308W 5 台 productKey 口径另案；2026-12-14 按用户口径收口）
 type: 新功能开发
 library: zongzhuang-mes-prod（总装正式为现有链路所在；数码厂区为 0 基础）
 link: tasks/zongzhuang-mes-prod/ops/huaixing-device-discovery/

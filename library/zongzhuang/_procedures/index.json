@@ -690,7 +690,36 @@
       "liveSha256": "31cbeb8b7f132944610eb678888709c76ae2b2053dad8dce403bd50cc518d01d",
       "upToDate": true,
       "matchesVersion": true
+    },
+    "APIBP_QuectelEnvPull": {
+      "file": "APIBP_QuectelEnvPull.sql",
+      "path": "library/zongzhuang/_procedures/APIBP_QuectelEnvPull.sql",
+      "source": "zongzhuang-mes-prod",
+      "pulledAt": "2026-12-14T17:31:11+08:00",
+      "sha256": "245d090cc6908822e1c28ab9bedf0c395c5248ce5a2e26c23a77b13205542b5c",
+      "size": 40341,
+      "status": "已发布总装正式库：2026-12-14 16:50 多 productKey（bf6e80a5efc5462bbf842c82516e6e47）；17:31 命中 key 记忆（32eb2fbad600485993b8fc6f05b08245）",
+      "note": "2026-12-14：多 productKey 清单参数；台账新增 ProductKey 列记住每台命中的 key，先试记忆、失败再按清单试并回写。",
+      "usedBy": [
+        "tasks/zongzhuang-mes-prod/dev/quectel-std-from-device/",
+        "tasks/zongzhuang-mes-prod/dev/quectel-multiproductkey/",
+        "tasks/zongzhuang-mes-prod/dev/quectel-key-memory/"
+      ]
+    },
+    "WebAPI_THKanbanFlash": {
+      "file": "WebAPI_THKanbanFlash.sql",
+      "path": "library/zongzhuang/_procedures/WebAPI_THKanbanFlash.sql",
+      "source": "zongzhuang-mes-prod",
+      "pulledAt": "2026-12-14T17:45:56+08:00",
+      "sha256": "9cadcbd169f12609a4c983273bdce3587f326d710c681650bef4ad8c9340398d",
+      "size": 103561,
+      "status": "已发布总装正式库：2026-12-14 09:41 fit-v3；17:38 二层最新一条合并成一次远端过程（a0c6d87c0d374064ba39824893886c07）；17:45 当天曲线抽样改常量（45e66e1324ac4f95a50bcf28ce32bcd5）",
+      "note": "总装 3D 看板：二层最新一条改一次 OPENQUERY 调基板 dbo.WebAPI_THDeviceLatest（远端不可用时退回逐间房取数）；当天曲线抽样 1..24 改常量 VALUES。实测单次 2.5~3.5 秒降到约 0.5 秒。",
+      "usedBy": [
+        "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/",
+        "tasks/zongzhuang-mes-prod/dev/th-kanban-remote-latest/"
+      ]
     }
   },
-  "generatedAt": "2026-12-09T08:51:23+08:00"
+  "generatedAt": "2026-12-14T09:42:31+08:00"
 }

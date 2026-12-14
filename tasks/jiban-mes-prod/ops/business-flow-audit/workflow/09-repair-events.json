@@ -1,0 +1,13 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "5fe1228034aaa26162d34921f243f1a166e785489ddbe8c5051e873ae366f8da",
+  "records": [
+    {
+      "workflow_id": null,
+      "records_90": 115446,
+      "records_30": 39798,
+      "last_record_in_window": "2026-12-10T23:56:52.917000"
+    }
+  ]
+}

@@ -456,6 +456,34 @@ function cell(value) {
 }
 
 const meta = computed(() => props.message.meta)
+const outcomeLabels = {
+  cancelled: '本轮已停止',
+  interrupted: '本轮中断，留档中只有用户请求',
+  incomplete: '本轮结束时未收到完整回复',
+  overloaded: '模型服务繁忙',
+  rate_limited: '模型服务限流',
+  certificate_error: '模型服务证书校验失败',
+  policy_blocked: '执行被策略拦截',
+  worker_failed: '工作台执行异常',
+  process_failed: '助手进程执行失败',
+  unknown_error: '助手执行失败',
+  archive_failed: '本轮留档失败',
+}
+const turnStatus = computed(() => {
+  const result = meta.value
+  if (result?.outcome === 'cancelled' || result?.outcome === 'interrupted') {
+    return { state: 'info', text: outcomeLabels[result.outcome] }
+  }
+  const error = result?.failureMessage || props.message.error || outcomeLabels[result?.outcome]
+    || (result?.exitCode ? `助手请求失败 · 退出码 ${result.exitCode}` : '')
+  if (error) return { state: 'error', text: error }
+  if (result?.outcome === 'completed') {
+    const hasReply = props.message.timeline?.some((step) => step.kind === 'text' && step.text?.trim())
+    return hasReply ? { state: 'success', text: '助手已结束本轮回复' }
+      : { state: 'info', text: '本轮已结束，模型未返回正文' }
+  }
+  return null
+})
 
 // token 一律按 M（百万）单位显示，三位有效数字。
 // 长对话里缓存命中会堆到几千万，原始数字又长又占地方。
@@ -749,19 +777,18 @@ function money(cost) {
     </Teleport>
 
     <OperationStatus v-for="(item, index) in procedureDiffs" :key="procedureDiffId(item)" state="success">
-      本次对话已部署存储过程：<button type="button" class="procedure-diff-link" @click="openProcedureDiff(item)">查看差异{{ procedureDiffs.length > 1 ? ` ${index + 1}` : '' }}</button>
+      存储过程变更记录 <button type="button" class="procedure-diff-link" @click="openProcedureDiff(item)">查看差异{{ procedureDiffs.length > 1 ? ` ${index + 1}` : '' }}</button>
     </OperationStatus>
-    <OperationStatus v-if="meta && !procedureDiffs.length" state="success">本次对话未部署存储过程</OperationStatus>
-    <OperationStatus v-if="message.error || meta?.exitCode" state="error">
-      {{ message.error || `助手请求失败 · 退出码 ${meta.exitCode}` }}
+    <OperationStatus v-if="turnStatus" :state="turnStatus.state">
+      {{ turnStatus.text }}
     </OperationStatus>
-    <OperationStatus v-else-if="meta" state="success">助手已完成回复</OperationStatus>
+    <OperationStatus v-if="meta?.archived === false && meta.outcome !== 'archive_failed'" state="error">本轮留档失败</OperationStatus>
     <details v-if="message.stderr" class="tool-stderr">
       <summary>进程 stderr</summary>
       <pre>{{ message.stderr }}</pre>
     </details>
     <p v-if="meta && !quiet" class="tool-meta">
-      {{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s
+      <span v-if="meta.turns !== undefined">{{ meta.turns }} 轮 · {{ seconds(meta.durationMs) }}s</span>
       <span v-if="money(meta.cost)" :title="'按 ' + (meta.cost.basis || '') + ' 折算'"> · {{ money(meta.cost) }}</span>
       <span v-if="tokens(meta.usage)"> · {{ tokens(meta.usage) }}</span>
       <span v-if="meta.traceId" class="trace-id" :title="'trace ' + meta.traceId"> · trace {{ meta.traceId.slice(0, 8) }}</span>

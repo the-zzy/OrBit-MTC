@@ -1,0 +1,413 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-14T08:42:40.642072+08:00",
+  "results": {
+    "shipping_access": {
+      "status": "ok",
+      "rows": [
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "PK_CKDPackingBox",
+          "leading_column": "CKDPackingBoxId"
+        },
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "IX_CKDPackingBoxboxinfo",
+          "leading_column": "Kdboxinfoid"
+        },
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "IX_CKDPackingBoxorderid",
+          "leading_column": "KDOrderInfoId"
+        },
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "IX_CKDPackingBoxsn",
+          "leading_column": "BoxSn"
+        },
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "IX_CKDPackingBoxIssuid",
+          "leading_column": "BrazilMatIssueId"
+        },
+        {
+          "table_name": "CKDPackingBox",
+          "table_rows": 92241,
+          "index_name": "IX_CKDPackingBox",
+          "leading_column": "KDBoxTypeid"
+        },
+        {
+          "table_name": "DataChainInStorage",
+          "table_rows": 889616,
+          "index_name": "PK_DataChainInStorage",
+          "leading_column": "DataChainInStorageId"
+        },
+        {
+          "table_name": "DataChainInStorage",
+          "table_rows": 889616,
+          "index_name": "IX_DataChainInStorage_DataChainId",
+          "leading_column": "DataChainId"
+        },
+        {
+          "table_name": "DataChainInStorage",
+          "table_rows": 889616,
+          "index_name": "IX_DataChainInStorage_LotId",
+          "leading_column": "LotId"
+        },
+        {
+          "table_name": "DataChainInStorage",
+          "table_rows": 889616,
+          "index_name": "IX_DataChainInStorage_CreateDate",
+          "leading_column": "CreateDate"
+        },
+        {
+          "table_name": "DataChainInStorage",
+          "table_rows": 889616,
+          "index_name": "IX_DataChainInStorage_ProductId",
+          "leading_column": "ProductId"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "PK_DeliveryOrder",
+          "leading_column": "DeliveryOrderId"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_DeliveryOrderName",
+          "leading_column": "DeliveryOrderName"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_FactoryId",
+          "leading_column": "FactoryId"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_CustomerId",
+          "leading_column": "CustomerId"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_CreateDate",
+          "leading_column": "Createdate"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_DeleteFlag",
+          "leading_column": "DeleteFlag"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_UpNumber",
+          "leading_column": "UpNumber"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_Releaseid",
+          "leading_column": "DeliveryReleaseId"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_ModifyDate",
+          "leading_column": "ModifyDate"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrder_CType",
+          "leading_column": "CType"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrderMesDoname",
+          "leading_column": "MESDOName"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrderStatus",
+          "leading_column": "DeliveryOrderStatus"
+        },
+        {
+          "table_name": "DeliveryOrder",
+          "table_rows": 990623,
+          "index_name": "IX_DeliveryOrderOrigid",
+          "leading_column": "OrganID"
+        },
+        {
+          "table_name": "DIPFGLotLog",
+          "table_rows": 497982,
+          "index_name": "PK_DIPFGLotLog",
+          "leading_column": "DIPFGLotLogId"
+        },
+        {
+          "table_name": "DIPFGLotQCConfirm",
+          "table_rows": 484545,
+          "index_name": "PK_DIPFGLotQCConfirm",
+          "leading_column": "DIPFGLotQCConfirmId"
+        },
+        {
+          "table_name": "OQACheckItem",
+          "table_rows": 159574,
+          "index_name": "PK_OQCCheckItem",
+          "leading_column": "OQACheckItemId"
+        },
+        {
+          "table_name": "OQACheckItem",
+          "table_rows": 159574,
+          "index_name": "IX_OQACheckItem",
+          "leading_column": "LotSN"
+        },
+        {
+          "table_name": "OQACheckItem",
+          "table_rows": 159574,
+          "index_name": "IX_OQACheckItem_1",
+          "leading_column": "LotId"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "PK_PredictInStorage",
+          "leading_column": "PredictInStorageId"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorageDate",
+          "leading_column": "PredictInStorageDate"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_FactoryName",
+          "leading_column": "FactoryName"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_SiteId",
+          "leading_column": "SiteId"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_SOName",
+          "leading_column": "SOName"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_OrderName",
+          "leading_column": "OrderName"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_MOId",
+          "leading_column": "MOId"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_CreateDate",
+          "leading_column": "CreateDate"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_K1",
+          "leading_column": "SiteId"
+        },
+        {
+          "table_name": "PredictInStorage",
+          "table_rows": 383477,
+          "index_name": "IX_PredictInStorage_ProductId",
+          "leading_column": "ProductId"
+        },
+        {
+          "table_name": "ShipBox",
+          "table_rows": 47659888,
+          "index_name": "PK_ShipBox",
+          "leading_column": "ShipBoxId"
+        },
+        {
+          "table_name": "ShipBox",
+          "table_rows": 47659888,
+          "index_name": "IX_ShipBox_LotId",
+          "leading_column": "LotId"
+        },
+        {
+          "table_name": "ShipBox",
+          "table_rows": 47659888,
+          "index_name": "IX_ShipBox_LotSN",
+          "leading_column": "LotSN"
+        },
+        {
+          "table_name": "ShipBox",
+          "table_rows": 47659888,
+          "index_name": "IX_ShipBox_CreateDate",
+          "leading_column": "CreateDate"
+        },
+        {
+          "table_name": "ShipBox",
+          "table_rows": 47659888,
+          "index_name": "IX_ShipBox_BoxSN_IsCancel",
+          "leading_column": "BoxSN"
+        },
+        {
+          "table_name": "ShipPallet",
+          "table_rows": 14755618,
+          "index_name": "PK_ShipPallet",
+          "leading_column": "ShipPalletId"
+        },
+        {
+          "table_name": "ShipPallet",
+          "table_rows": 14755618,
+          "index_name": "IX_ShipPallet_BoxSN",
+          "leading_column": "BoxSN"
+        },
+        {
+          "table_name": "ShipPallet",
+          "table_rows": 14755618,
+          "index_name": "IX_ShipPallet_CreateDate",
+          "leading_column": "CreateDate"
+        },
+        {
+          "table_name": "ShipPallet",
+          "table_rows": 14755618,
+          "index_name": "IX_ShipPallet_PalletSN_IsCancel",
+          "leading_column": "PalletSN"
+        },
+        {
+          "table_name": "ShipPallet",
+          "table_rows": 14755618,
+          "index_name": "IX_ShipPallet_PalletRFID",
+          "leading_column": "PalletRFID"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "PK_WW_FGInventory",
+          "leading_column": "WW_FGInventoryId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_LotId",
+          "leading_column": "LotId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_LotSN",
+          "leading_column": "LotSN"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_ProductId",
+          "leading_column": "ProductId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_MOId",
+          "leading_column": "MOId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_InStepId",
+          "leading_column": "InStepId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_CreateDate",
+          "leading_column": "CreateDate"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_OutStepId",
+          "leading_column": "OutStepId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_DeliveryOrderId",
+          "leading_column": "DeliveryOrderId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_DeliveryOrderItemId",
+          "leading_column": "DeliveryOrderItemId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_MO_Status_OrderyId",
+          "leading_column": "MOId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_PSDI",
+          "leading_column": "ProductId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_OQAOrderId",
+          "leading_column": "OQAOrderId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_WorkcenterId",
+          "leading_column": "WorkcenterId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_StatusOutDate",
+          "leading_column": "OutDate"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_CellId",
+          "leading_column": "CellId"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_TBoxSN",
+          "leading_column": "TBoxSN"
+        },
+        {
+          "table_name": "WW_FGInventory",
+          "table_rows": 126772,
+          "index_name": "IX_WW_FGInventory_PredictInStorageId",
+          "leading_column": "PredictInStorageId"
+        }
+      ]
+    }
+  }
+}

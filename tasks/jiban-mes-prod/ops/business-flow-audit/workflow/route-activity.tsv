@@ -1,0 +1,215 @@
+workflow_id	workflow_root_id	workflow_name	workflow_revision	workflow_type	is_active	is_collaboration	is_test	step_count	path_count	mo_created_30	mo_created_90	mo_qty_done_positive_30	mo_qty_done_positive_90	daily_positive_rows_30	daily_positive_rows_90	daily_positive_mos_30	daily_positive_mos_90	skd_scan_rows_2026_12_10
+WKF10000003S	WFR10000002W	AV EMR 总装流程	1.0	ASS	true	false	false	14	14	0	0	0	0	0	0	0	0	0
+WKF10000004U	WFR10000003Q	AV 总装流程(IP1567_华数高清云终端_CA_路由器AP)	1.0	成品	true	false	false	8	16	0	0	0	0	0	0	0	0	0
+WKF1000000ZD	WFR1000000XM	AV 总装流程(IP15A1)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF10000006B	WFR10000004V	AV 总装流程(JJ世界)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF10000006S	WFR100000056	AV 总装流程(LGE_HS2868)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF100000061	WFR10000004N	AV 总装流程(LGE_IP1585)	1.0	成品	true	false	false	14	21	0	0	0	0	0	0	0	0	0
+WKF100000063	WFR10000004P	AV 总装流程(LGE_IP2072)	1.0	成品	true	false	false	14	24	0	0	0	0	0	0	0	0	0
+WKF10000005B	WFR100000042	AV 总装流程(LGE_OTT)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF100000055	WFR10000003X	AV 总装流程(MSD3Z173)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF10000004G	WFR10000003G	AV 总装流程(SmartDtv)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF100000066	WFR10000004S	AV 总装流程(SmartDtv无总装上线)	1.0	成品	true	false	false	12	17	0	0	0	0	0	0	0	0	0
+WKF10000006R	WFR100000055	AV 总装流程(爱奇艺)	1.0	成品	true	false	false	14	22	0	0	0	0	0	0	0	0	0
+WKF1000000Z5	WFR1000000XH	AV 总装流程(爱奇艺4G)	1.0	成品	true	false	false	16	28	0	0	0	0	0	0	0	0	0
+WKF10000004B	WFR10000003C	AV 总装流程(百视通)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF10000007B	WFR10000005O	AV 总装流程(百视通)(无总装上线)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF100000079	WFR10000005M	AV 总装流程(潮流)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF10000004L	WFR10000003L	AV 总装流程(电力猫)	1.0	成品	true	false	false	15	26	0	0	0	0	0	0	0	0	0
+WKF10000004J	WFR10000003J	AV 总装流程(电力猫)(伴侣)	1.0	成品	true	false	false	8	15	0	0	0	0	0	0	0	0	0
+WKF10000006F	WFR10000004Y	AV 总装流程(电力猫)(辅订单)	1.0	成品	true	false	false	15	26	0	0	0	0	0	0	0	0	0
+WKF10000006D	WFR10000004W	AV 总装流程(电力猫)(无总装上线)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF10000004I	WFR10000003I	AV 总装流程(电力猫+WIFI)	1.0	成品	true	false	false	15	25	0	0	0	0	0	0	0	0	0
+WKF10000004K	WFR10000003K	AV 总装流程(电力猫+WIFI)(伴侣)	1.0	成品	true	false	false	7	14	0	0	0	0	0	0	0	0	0
+WKF10000006G	WFR10000004Z	AV 总装流程(电力猫+WIFI)(辅订单)	1.0	成品	true	false	false	15	26	0	0	0	0	0	0	0	0	0
+WKF10000006E	WFR10000004X	AV 总装流程(电力猫+WIFI)(无总装上线)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF10000005A	WFR100000041	AV 总装流程(电力猫-SKU)	1.0	成品	true	false	false	14	23	0	0	0	0	0	0	0	0	0
+WKF100000046	WFR100000038	AV 总装流程(飞越)	1.0	成品	true	false	false	12	19	0	0	0	0	0	0	0	0	0
+WKF1000000ZE	WFR1000000XN	AV 总装流程(飞越_IP15A2_P60)	1.0	成品	true	false	false	11	12	0	0	0	0	0	0	0	0	0
+WKF10000003Y	WFR100000031	AV 总装流程(烽火)	1.0	成品	true	false	false	12	19	0	0	0	0	0	0	0	0	0
+WKF100000070	WFR10000005E	AV 总装流程(烽火写号校验)	1.0	成品	true	false	false	14	25	0	0	0	0	0	0	0	0	0
+WKF10000004N	WFR10000003N	AV 总装流程(高清视信)	1.0	成品	true	false	false	12	19	0	0	0	0	0	0	0	0	0
+WKF100000062	WFR10000004O	AV 总装流程(华数高清伴侣)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF10000004M	WFR10000003M	AV 总装流程(佳视百)	1.0	成品	true	false	false	12	19	0	0	0	0	0	0	0	0	0
+WKF100000065	WFR10000004R	AV 总装流程(佳视百)(校号)	1.0	成品	true	false	false	13	22	0	0	0	0	0	0	0	0	0
+WKF100000072	WFR10000005G	AV 总装流程(佳视百_Conax_DC601)	1.0	成品	true	false	false	13	22	0	0	0	0	0	0	0	0	0
+WKF100000064	WFR10000004Q	AV 总装流程(佳视百DS_703)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF10000004R	WFR10000003P	AV 总装流程(佳视百OTT)	1.0	成品	true	false	false	13	22	0	0	0	0	0	0	0	0	0
+WKF10000003U	WFR10000002X	AV 总装流程(浪潮)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF10000004O	WFR10000003O	AV 总装流程(浪潮)(DGLC30)	1.0	成品	true	false	false	15	26	0	0	0	0	0	0	0	0	0
+WKF10000006Z	WFR10000005D	AV 总装流程(浪潮)(DGLC38)	1.0	成品	true	false	false	15	26	0	0	0	0	0	0	0	0	0
+WKF1000000ZJ	WFR1000000XR	AV 总装流程(浪潮D2000）	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF100000052	WFR10000003U	AV 总装流程(浪潮HMG2100)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF10000005Y	WFR10000004K	AV 总装流程(浪潮IPBS7200)	1.0	成品	true	false	false	12	17	0	0	0	0	0	0	0	0	0
+WKF100000058	WFR10000003Z	AV 总装流程(浪潮STB-9832C7)	1.0	成品	true	false	false	13	22	0	0	0	0	0	0	0	0	0
+WKF100000043	WFR100000035	AV 总装流程(浪潮连号)	1.0	成品	true	false	false	13	18	0	0	0	0	0	0	0	0	0
+WKF10000004D	WFR10000003E	AV 总装流程(路由器)	1.0	成品	true	false	false	14	22	0	0	0	0	0	0	0	0	0
+WKF10000006H	WFR100000050	AV 总装流程(路由器)(无总装上线)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF10000006X	WFR10000005B	AV 总装流程(路由器)(无总装上线无成品包装)	1.0	成品	true	false	false	12	16	0	0	0	0	0	0	0	0	0
+WKF1000000ZC	WFR1000000XL	AV 总装流程(芒果TV)	1.0	成品	true	false	false	16	29	0	0	0	0	0	0	0	0	0
+WKF10000003V	WFR10000002Y	AV 总装流程(普通机顶盒)	1.0	成品	true	false	false	12	15	0	0	0	0	0	0	0	0	0
+WKF10000006N	WFR100000051	AV 总装流程(普通机顶盒)(成品包装)	1.0	成品	true	false	false	11	14	0	0	0	0	0	0	0	0	0
+WKF10000006U	WFR100000058	AV 总装流程(普通机顶盒)(装箱扫描)	1.0	成品	true	false	false	10	10	0	0	0	0	0	0	0	0	0
+WKF100000047	WFR100000039	AV 总装流程(四达)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF10000006Y	WFR10000005C	AV 总装流程(四达)(无总装上线)	1.0	成品	true	false	false	12	17	0	0	0	0	0	0	0	0	0
+WKF100000041	WFR100000033	AV 总装流程(四达配CA卡)	1.0	成品	true	false	false	14	22	0	0	0	0	0	0	0	0	0
+WKF100000048	WFR10000003A	AV 总装流程(天猫)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF100000050	WFR10000003T	AV 总装流程(天猫)(快递盒)	1.0	成品	true	false	false	14	22	0	0	0	0	0	0	0	0	0
+WKF100000056	WFR10000003Y	AV 总装流程(天猫M16S)	1.0	成品	true	false	false	12	17	0	0	0	0	0	0	0	0	0
+WKF10000003E	WFR10000002J	AV 总装流程(通用流程)	1.0	成品	true	false	false	15	28	0	0	0	0	0	0	0	0	0
+WKF1000000ZF	WFR1000000XO	AV 总装流程(写号-校号-成品包装-采集打印)	1.0	成品	true	false	false	13	20	0	0	0	0	0	0	0	0	0
+WKF10000006T	WFR100000057	AV 总装流程(中继器)(无总装上线)(复制)	1.0	成品	true	false	false	12	17	0	0	0	0	0	0	0	0	0
+WKF100000071	WFR10000005F	AV 总装流程(中移DGCM01)	1.0	成品	true	false	false	13	21	0	0	0	0	0	0	0	0	0
+WKF1000000ZG	WFR1000000XP	AV 总装流程(中移DGCM01_插卡)	1.0	成品	true	false	false	12	19	0	0	0	0	0	0	0	0	0
+WKF1000000ZH	WFR1000000XQ	AV 总装流程(中移DGCM02_校园卡)	1.0	成品	true	false	false	13	22	0	0	0	0	0	0	0	0	0
+WKF1000000ZA	WFR1000000XJ	AV 总装流程(总装上线-校号-包装)	1.0	成品	true	false	false	14	25	0	0	0	0	0	0	0	0	0
+WKF1000000ZB	WFR1000000XK	AV 总装流程(总装上线-写号-包装)	1.0	成品	true	false	false	15	28	0	0	0	0	0	0	0	0	0
+WKF10000011J	WFR1000000ZH	DIP-WIFI测试	1.0	基板	true	false	false	8	10	83	245	10	119	146	223	83	121	0
+WKF10000002X	WFR100000027	DOC-审批流程	1.0		true	true	false	7	11	0	0	0	0	0	0	0	0	0
+WKF1000000ZU	WFR1000000Y2	IQC来料特采流程	1.0		true	true	false	7	10	0	0	0	0	0	0	0	0	0
+WKF100000039	WFR10000002E	IT设备请购流程	1.0		true	true	false	4	4	0	0	0	0	0	0	0	0	0
+WKF10000011I	WFR1000000ZG	LED晶显Mini 箱体组装New	1.0		true	false	false	6	5	0	0	0	0	0	0	0	0	0
+WKF100000042	WFR100000034	OQA抽检流程	1.0		true	true	false	7	6	0	0	0	0	0	0	0	0	0
+WKF10000002W	WFR100000026	PM-项目审批示例流程	1.0		true	true	false	6	7	0	0	0	0	0	0	0	0	0
+WKF100000115	WFR1000000Z5	TCON板测试工作流（废弃）	1.0	基板	true	false	false	6	7	0	0	0	0	0	0	0	0	0
+WKF10000003R	WFR10000002V	TV EMR 总装流程	1.0	成品	false	false	false	10	9	0	0	0	0	0	0	0	0	0
+WKF1000000ZK	WFR1000000XS	TV EMR返工流程	1.0	成品	true	false	false	13	14	0	0	0	0	0	0	0	0	0
+WKF10000003G	WFR10000002L	TV 总装流程	1.0	成品	false	false	false	12	11	0	0	0	0	0	0	0	0	0
+WKF10000005F	WFR100000046	TV 总装流程 (散件屏模组）	1.0	散件屏模组	false	false	false	12	12	0	0	0	0	0	0	0	0	0
+WKF10000005O	WFR10000004E	TV 总装流程(101等方案无网口网络机系列机型)	1.0	成品	false	false	false	17	20	0	0	0	0	0	0	0	0	0
+WKF10000005K	WFR10000004A	TV 总装流程(11月以前试用)	1.0	成品	false	false	false	13	13	0	0	0	0	0	0	0	0	0
+WKF10000010S	WFR1000000YV	TV 总装流程(BBY Fire TV专用*DSN比对 )	1.0	成品	true	false	false	17	23	0	0	0	0	0	0	0	0	0
+WKF10000010T	WFR1000000YW	TV 总装流程(BBY Fire TV专用*DSN比对*LOGO确认 )	1.0	成品	true	false	false	18	25	0	0	0	0	0	0	0	0	0
+WKF100000109	WFR1000000YD	TV 总装流程(CKD)	1.0	散件屏模组	false	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF100000053	WFR10000003V	TV 总装流程（JVC等客户*连号)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000010A	WFR1000000YE	TV 总装流程(SKD)	1.0	散件屏模组	false	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF10000004H	WFR10000003H	TV 总装流程(不绑定附件)	1.0	成品	false	false	false	18	21	0	0	0	0	0	0	0	0	0
+WKF10000005T	WFR10000004H	TV 总装流程(长虹三洋*电子监管码)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000005D	WFR100000044	TV 总装流程(长虹三洋￥11月以前试用))	1.0	成品	false	false	false	14	18	0	0	0	0	0	0	0	0	0
+WKF10000004Y	WFR10000003S	TV 总装流程(读取或烧录MAC-不绑附件)	1.0	成品	false	false	false	15	17	0	0	0	0	0	0	0	0	0
+WKF100000073	WFR10000005H	TV 总装流程(非网络机+TV总装下线)—试用	1.0	成品	false	false	false	18	21	0	0	0	0	0	0	0	0	0
+WKF100000077	WFR10000005K	TV 总装流程(非网络机+遥控器+TV总装下线)—试用	1.0	成品	false	false	false	19	22	0	0	0	0	0	0	0	0	0
+WKF10000005L	WFR10000004B	TV 总装流程(非网络机通用)	1.0	成品	true	false	false	17	21	0	0	0	0	0	0	0	0	0
+WKF10000010G	WFR1000000YJ	TV 总装流程(非网络机通用*LOGO确认)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000010K	WFR1000000YN	TV 总装流程(非网络机通用*LOGO确认*COF板采集)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000006O	WFR100000052	TV 总装流程(非网络机通用*带蓝牙遥控器)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000010J	WFR1000000YM	TV 总装流程(非网络机通用COF板采集)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000004C	WFR10000003D	TV 总装流程(海尔￥11月以前试用)	1.0	成品	false	false	false	12	11	0	0	0	0	0	0	0	0	0
+WKF10000005S	WFR10000004G	TV 总装流程(华数*飞越)	1.0	成品	false	false	false	17	20	0	0	0	0	0	0	0	0	0
+WKF10000005Q	WFR10000004F	TV 总装流程(联想客户)	1.0	成品	false	false	false	17	20	0	0	0	0	0	0	0	0	0
+WKF10000010C	WFR1000000YF	TV 总装流程(三星屏备件)	1.0	备件	true	false	false	18	23	0	0	0	0	0	0	0	0	0
+WKF10000010H	WFR1000000YK	TV 总装流程(散件假机*LOGO确认)	1.0	散件屏模组	true	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF10000010O	WFR1000000YR	TV 总装流程(散件假机*LOGO确认*COF板绑定)	1.0	散件屏模组	true	false	false	16	19	0	0	0	0	0	0	0	0	0
+WKF10000005H	WFR100000048	TV 总装流程(散件假机*绑定附件)	1.0	散件屏模组	true	false	false	15	19	0	0	0	0	0	0	0	0	0
+WKF10000010N	WFR1000000YQ	TV 总装流程(散件假机*绑定附件*COF板采集)	1.0	散件屏模组	true	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF10000005I	WFR100000049	TV 总装流程(散件假机*不绑定附件)	1.0	散件屏模组	false	false	false	11	13	0	0	0	0	0	0	0	0	0
+WKF10000005X	WFR10000004J	TV 总装流程(散件屏模组*绑定附件)	1.0	散件屏模组	false	false	false	15	17	0	0	0	0	0	0	0	0	0
+WKF10000005V	WFR10000004I	TV 总装流程(散件屏模组*不绑定附件)	1.0	散件屏模组	false	false	false	14	15	0	0	0	0	0	0	0	0	0
+WKF10000004X	WFR10000003R	TV 总装流程(四达客户)	1.0	成品	true	false	false	20	24	0	0	0	0	0	0	0	0	0
+WKF10000006V	WFR100000059	TV 总装流程(四达客户*非网络机*含校号)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000006W	WFR10000005A	TV 总装流程(四达客户*网络机*含写号 校号)	1.0	成品	true	false	false	22	26	0	0	0	0	0	0	0	0	0
+WKF100000044	WFR100000036	TV 总装流程(通用)	1.0	成品	false	false	false	13	17	0	0	0	0	0	0	0	0	0
+WKF100000074	WFR10000005I	TV 总装流程(网络机+TV总装下线)—试用	1.0	成品	false	false	false	19	22	0	0	0	0	0	0	0	0	0
+WKF100000076	WFR10000005J	TV 总装流程(网络机+遥控器+TV总装下线)—试用	1.0	成品	false	false	false	20	23	0	0	0	0	0	0	0	0	0
+WKF10000010L	WFR1000000YO	TV 总装流程(网络机通用*COF板采集)	1.0	成品	true	false	false	20	25	0	0	0	0	0	0	0	0	0
+WKF10000010F	WFR1000000YI	TV 总装流程(网络机通用*LOGO确认)	1.0	成品	true	false	false	20	25	0	0	0	0	0	0	0	0	0
+WKF10000010M	WFR1000000YP	TV 总装流程(网络机通用*LOGO确认*COF板采集)	1.0	成品	true	false	false	21	26	0	0	0	0	0	0	0	0	0
+WKF10000005M	WFR10000004C	TV 总装流程(网络机通用*外购板卡)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000006P	WFR100000053	TV 总装流程(网络机通用*外购板卡*带蓝牙遥控器)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000005N	WFR10000004D	TV 总装流程(网络机通用*自制板卡)	1.0	成品	true	false	false	19	24	0	0	0	0	0	0	0	0	0
+WKF10000006Q	WFR100000054	TV 总装流程(网络机通用*自制板卡*带蓝牙遥控器)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000007A	WFR10000005N	TV 总装流程(小米屏备件-LCM)	1.0	备件	true	false	false	18	23	0	0	0	0	0	0	0	0	0
+WKF100000060	WFR10000004M	TV 总装流程(装箱)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000005C	WFR100000043	TV 总装流程-标准	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF1000000ZQ	WFR1000000XY	TV总装流程（CKD订单）	1.0	散件屏模组	false	false	false	14	17	0	0	0	0	0	0	0	0	0
+WKF100000067	WFR10000004T	TV总装流程（NPI）	1.0		true	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF10000006A	WFR10000004U	TV总装流程（NPI含写号）	1.0		true	false	false	17	23	0	0	0	0	0	0	0	0	0
+WKF1000000Z4	WFR1000000XG	TV总装流程(非网络机通用绑定工装板)	1.0	成品	true	false	false	18	22	0	0	0	0	0	0	0	0	0
+WKF10000010P	WFR1000000YS	TV总装流程(非网络机通用绑定工装板*COF板采集)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000010I	WFR1000000YL	TV总装流程(非网络机通用绑定工装板*LOGO确认)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF10000010Q	WFR1000000YT	TV总装流程(非网络机通用绑定工装板*LOGO确认*COF板采集)	1.0	成品	true	false	false	20	24	0	0	0	0	0	0	0	0	0
+WKF10000010Y	WFR1000000Z0	TV总装流程(网络机通用绑定工装板)	1.0	成品	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF100000025	WFR10000001E	WES-原材料管理工作流程	1.1		true		false	10	10	0	0	0	0	0	0	0	0	0
+WKF10000002T	WFR10000001E	WES-原材料管理工作流程	1.2		true	false	false	11	14	0	0	0	0	0	0	0	0	0
+WKF10000003A	WFR10000002F	办公设备请购流程	1.0		true	true	false	4	3	0	0	0	0	0	0	0	0	0
+WKF100000045	WFR100000037	产品异常处理流程	1.0		true	true	false	0	0	0	0	0	0	0	0	0	0	0
+WKF10000003Z	WFR100000032	订单预置数据审核流程	1.0		true	true	false	5	5	0	0	0	0	0	0	0	0	0
+WKF10000004E	WFR10000003F	发货报盘审核流程	1.0		true	true	false	5	4	0	0	0	0	0	0	0	0	0
+WKF10000011M	WFR1000000ZK	发生范德萨	1.0		true	false	false	0	0	0	0	0	0	0	0	0	0	0
+WKF10000003H	WFR10000002M	辅料管控流程	1.0		true	false	false	13	17	0	0	0	0	0	0	0	0	0
+WKF10000002Z	WFR100000028	工单审批核定流程	1.0		true	true	false	6	12	0	0	0	0	0	0	0	0	0
+WKF100000105	WFR1000000YA	基板 SKD 包装流程	1.0		true	false	false	11	12	4	17	1	9	5	12	3	10	1173
+WKF10000010D	WFR1000000YG	基板 SKD 包装流程(智能机)	1.0		true	false	false	12	13	0	0	0	0	0	0	0	0	0
+WKF1000000ZS	WFR1000000Y0	基板+测试流程(AI TV)	1.0	基板	true	false	false	12	16	1	1	1	1	0	0	0	0	0
+WKF1000000ZM	WFR1000000XU	基板+测试流程(单面)AV	1.0	基板	true	false	true	10	12	111	338	6	54	45	116	20	61	0
+WKF100000119	WFR1000000Z7	基板+测试流程(单面AV SKD包装）	1.0	基板	true	false	false	16	18	0	0	0	0	0	0	0	0	0
+WKF100000106	WFR1000000YB	基板+测试流程(单面GAMMA TV)	1.0	基板	true	false	false	11	15	0	0	0	0	0	0	0	0	0
+WKF10000010E	WFR1000000YH	基板+测试流程(单面TV 非智能机)	1.0	基板	true	false	false	10	13	1	5	0	1	0	1	0	1	0
+WKF100000108	WFR1000000YC	基板+测试流程(单面TV 写号SKD包装)	1.0		true	false	false	17	20	0	0	0	0	0	0	0	0	0
+WKF1000000ZR	WFR1000000XZ	基板+测试流程(单面TV)	1.0	基板	true	false	false	11	14	15	124	4	27	17	167	9	90	0
+WKF1000000ZL	WFR1000000XT	基板+测试流程(双面)AV	1.0	基板	true	false	true	12	16	4	19	0	5	0	0	0	0	0
+WKF10000012A	WFR100000104	基板+测试流程+高压+老化(单面TV SKD包装流程）	1.0	基板	true	false	false	20	25	0	0	0	0	0	0	0	0	0
+WKF100000128	WFR100000103	基板+测试流程+高压+老化(单面TV)	1.0	基板	true	false	false	13	16	0	0	0	0	0	0	0	0	0
+WKF10000011U	WFR1000000ZS	基板+测试流程+老化(单面TV SKD包装流程）	1.0	基板	true	false	false	19	24	32	102	3	70	32	107	19	64	8514
+WKF10000011S	WFR1000000ZQ	基板+测试流程+老化(单面TV)	1.0	基板	true	false	false	12	15	72	247	19	140	120	317	80	187	0
+WKF10000011T	WFR1000000ZR	基板+测试流程+老化+写号(单面TV SKD包装流程）	1.0	基板	true	false	false	20	25	0	0	0	0	0	0	0	0	0
+WKF100000103	WFR1000000Y9	基板+电源板测试	1.0	基板	true	false	false	12	15	120	422	36	252	150	428	98	272	0
+WKF10000011B	WFR1000000Z9	基板+电源板测试(SKD包装）流程	1.0	基板	true	false	false	17	21	2	16	2	15	0	8	0	7	0
+WKF100000125	WFR100000100	基板+电源板测试+高压	1.0	基板	true	false	false	13	16	2	3	0	0	0	1	0	1	0
+WKF100000126	WFR100000101	基板+电源板测试+高压+老化 SKD包装流程(复制)	1.0	基板	true	false	false	19	24	0	0	0	0	0	0	0	0	0
+WKF10000011P	WFR1000000ZN	基板+电源板测试+老化	1.0	基板	true	false	false	12	15	212	909	85	296	503	1318	344	912	0
+WKF10000011R	WFR1000000ZP	基板+电源板测试+老化 SKD包装流程	1.0	基板	true	false	false	18	23	132	201	2	15	7	11	7	11	7934
+WKF100000127	WFR100000102	基板+电源板测试+老化+高压测试 SKD包装流程	1.0	基板	true	false	false	19	24	0	0	0	0	0	0	0	0	0
+WKF10000011Q	WFR1000000ZO	基板+电源板测试+老化流程(废弃）	1.0	基板	true	false	false	12	15	0	0	0	0	0	0	0	0	0
+WKF10000011L	WFR1000000ZJ	基板+晶显纯贴片测试流程	1.0	基板	true	false	false	9	10	2	3	0	1	0	9	0	2	0
+WKF10000011K	WFR1000000ZI	基板+晶显电源板测试流程	1.0	基板	true	false	false	15	17	59	141	1	12	251	606	27	53	3430
+WKF10000012B	WFR100000105	基板+晶显电源板测试流程(试产)	1.0	基板	true	false	false	16	20	0	0	0	0	0	0	0	0	0
+WKF10000005Z	WFR10000004L	基板SKD包装流程TV手压测试	1.0		true	false	false	12	13	0	0	0	0	0	0	0	0	0
+WKF1000000ZO	WFR1000000XW	基板SKD写号+GAMMA包装流程	1.0		true	false	true	13	16	0	0	0	0	0	0	0	0	0
+WKF1000000ZT	WFR1000000Y1	基板SKD写号包装AV	1.0		true	false	false	11	12	0	0	0	0	0	0	0	0	0
+WKF100000102	WFR1000000Y8	基板SKD写号包装流程	1.0		true	false	false	13	17	0	0	0	0	0	0	0	0	0
+WKF10000011O	WFR1000000ZM	基板SMT+测试流程(单面AV)	1.0	基板	true	false	false	13	17	81	260	1	22	120	380	42	120	0
+WKF100000116	WFR1000000Z6	基板SMT+测试流程(单面TV 通孔回流)	1.0	基板	true	false	false	9	12	55	204	23	128	18	39	9	22	0
+WKF10000011A	WFR1000000Z8	基板SMT+测试流程(单面TV 通孔回流SKD)	1.0	基板	true	false	false	17	21	5	16	4	12	0	0	0	0	0
+WKF10000012K	WFR100000108	基板SMT+测试流程(单面TV 无写号 通孔回流SKD)	1.0	基板	true	false	false	15	18	3	3	0	0	0	0	0	0	0
+WKF100000120	WFR1000000ZW	基板SMT+点屏升级（TV 单面)	1.0	基板	true	false	false	9	12	111	292	27	110	114	246	44	110	0
+WKF100000121	WFR1000000ZX	基板SMT+点屏升级（TV 单面)(复制)	1.0	基板	true	false	false	9	11	2	5	1	3	0	0	0	0	0
+WKF100000113	WFR1000000Z4	基板SMT+写号+点屏（越南） SKD工作流	1.0	基板	true	false	false	10	14	18	80	2	50	0	0	0	0	0
+WKF10000011H	WFR1000000ZF	基板SMT+写号+手压测试(TV单面通孔回流SKD）	1.0	基板	true	false	false	17	21	1	10	0	0	0	0	0	0	902
+WKF10000011E	WFR1000000ZC	基板SMT+写号测试（TV单面 通孔回流）	1.0	基板	true	false	false	10	13	318	977	73	296	470	1116	241	598	0
+WKF10000011F	WFR1000000ZD	基板SMT+写号测试（TV单面 通孔回流SKD）	1.0	基板	true	false	false	15	17	0	47	0	9	0	5	0	2	88
+WKF1000000ZV	WFR1000000Y3	基板WIFI校准流程	1.0	基板	true	false	false	10	12	19	65	1	24	10	113	4	48	0
+WKF1000000ZP	WFR1000000XX	基板测试流程(DIP)	1.0	基板	true	false	true	11	13	3	17	1	7	8	29	3	8	0
+WKF100000110	WFR1000000Z1	基板电源板测试流程(DIP)	1.0	基板	true	false	false	10	12	7	26	2	9	10	14	6	10	0
+WKF10000012I	WFR100000107	基板捷豹流程(SMT)	1.0	基板	true	false	false	16	19	34	40	3	6	74	96	17	20	0
+WKF100000123	WFR1000000ZY	基板流程(DIP AV+老化）	1.0	基板	true	false	false	10	12	12	60	0	1	4	22	1	7	0
+WKF100000054	WFR10000003W	基板流程(DIP)	1.0	基板	true	false	false	10	11	133	427	19	204	79	303	39	179	0
+WKF100000059	WFR100000040	基板流程(SMT)	1.0	基板	true	false	false	6	7	21	55	0	8	0	4	0	1	0
+WKF10000011D	WFR1000000ZB	基板流程(单面 SKD包装)	1.0	基板	true	false	false	9	11	0	0	0	0	0	0	0	0	0
+WKF10000003P	WFR10000002T	基板流程(单面)	1.0	基板	true	false	false	10	13	560	1952	163	897	308	947	282	713	0
+WKF10000003F	WFR10000002K	基板流程(双面)	1.0	基板	true	false	false	15	21	0	0	0	0	0	0	0	0	0
+WKF10000010R	WFR1000000YU	基板流程+AV写号（单面）	1.0	基板	true	false	false	13	18	0	0	0	0	0	0	0	0	0
+WKF10000010V	WFR1000000YY	基板流程+WIFI测试(单面 SKD包装)	1.0	基板	true	false	false	17	20	0	0	0	0	0	0	0	0	0
+WKF100000101	WFR1000000Y7	基板流程+WIFI测试(单面)	1.0	基板	true	false	false	11	14	139	747	19	86	428	1482	91	302	0
+WKF100000111	WFR1000000Z2	基板流程+WIFI测试+WIFI校准(单面)	1.0	基板	true	false	false	11	13	0	0	0	0	0	0	0	0	0
+WKF100000124	WFR1000000ZZ	基板流程+WIFI测试+老化(单面))	1.0	基板	true	false	false	12	15	133	690	11	88	674	1569	125	278	0
+WKF10000011N	WFR1000000ZL	基板流程+测试+WIFI测试(单面)	1.0	基板	true	false	false	13	15	38	46	0	1	4	8	3	5	0
+WKF10000012D	WFR100000106	基板流程+老化（TV单面）	1.0	基板	true	false	false	11	14	0	0	0	0	0	0	0	0	0
+WKF10000011G	WFR1000000ZE	基板流程+写号+手压测试（TV单面SKD包装）	1.0	基板	true	false	false	19	23	0	0	0	0	0	0	0	0	0
+WKF100000100	WFR1000000Y6	基板流程+写号测试（TV单面）	1.0	基板	true	false	false	11	14	27	157	7	64	9	67	5	43	0
+WKF10000011C	WFR1000000ZA	基板流程+写号测试（TV单面SKD包装）	1.0	基板	true	false	false	17	20	0	1	0	0	0	0	0	0	0
+WKF1000000ZZ	WFR1000000Y5	基板流程+写号测试（单面）	1.0	基板	true	false	false	10	12	6	15	0	5	6	30	4	20	0
+WKF10000011W	WFR1000000ZU	基板流程+写号测试+老化（TV单面 SKD包装流程）	1.0	基板	true	false	false	21	27	0	0	0	0	0	0	0	0	0
+WKF10000011V	WFR1000000ZT	基板流程+写号测试+老化（TV单面）	1.0	基板	true	false	false	13	17	1	34	1	13	39	93	16	47	0
+WKF10000011Y	WFR1000000ZV	基板流程+写号测试+老化+手压测试（TV单面 SKD包装流程)	1.0	基板	true	false	false	22	28	1	5	0	0	0	0	0	0	977
+WKF10000010X	WFR1000000YZ	基板外发+测试流程(单面GAMMA TV)	1.0	基板	true	false	false	11	15	0	0	0	0	0	0	0	0	0
+WKF100000112	WFR1000000Z3	基板外发+写号测试（TV单面）	1.0	基板	true	false	false	9	11	0	24	0	22	0	0	0	0	0
+WKF10000010U	WFR1000000YX	基板外发板(AV)+WIFI测试	1.0	基板	true	false	false	8	9	11	82	0	21	44	135	15	48	0
+WKF1000000ZN	WFR1000000XV	基板外发板(AV)+测试	1.0	基板	true	false	true	9	11	0	0	0	0	0	0	0	0	0
+WKF1000000ZW	WFR1000000Y4	基板外发板(TV)+测试	1.0	基板	true	false	false	8	9	0	0	0	0	0	0	0	0	0
+WKF100000078	WFR10000005L	基板外发上线下线	1.0	成品	true	false	false	8	10	50	150	12	90	0	0	0	0	0
+WKF10000003C	WFR10000002H	设备报废流程	1.0		true	true	false	3	2	0	0	0	0	0	0	0	0	0
+WKF10000003D	WFR10000002I	设备处置流程	1.0		true	true	false	3	2	0	0	0	0	0	0	0	0	0
+WKF10000003B	WFR10000002G	设备维修申请	1.0		true	true	false	4	3	0	0	0	0	0	0	0	0	0
+WKF100000038	WFR10000002D	生产设备请购流程	1.0		true	true	false	6	5	0	0	0	0	0	0	0	0	0
+WKF1000000Z9	WFR1000000XI	锡膏管控作业流程	1.0		true	false	false	13	17	0	0	0	0	0	0	0	0	0

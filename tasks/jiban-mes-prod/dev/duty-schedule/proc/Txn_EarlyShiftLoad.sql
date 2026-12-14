@@ -56,16 +56,34 @@ BEGIN
 
         SET @MonthEnd = DATEADD(MONTH, 1, @MonthStart);
 
-        SELECT CONVERT(VARCHAR(10), t.ShiftDate, 23) AS ShiftDate,
-               RTRIM(t.ShiftName)                   AS ShiftName,
-               RTRIM(t.EmployeeNo)                  AS EmployeeNo,
-               RTRIM(t.EmployeeName)                AS EmployeeName,
-               RTRIM(t.Remark)                      AS Remark
-        FROM dbo.MonthlyEarlyShiftSchedule AS t WITH(NOLOCK)
-        WHERE t.IsCancel = 0
-          AND t.ShiftDate >= @MonthStart
-          AND t.ShiftDate <  @MonthEnd
-        ORDER BY t.ShiftDate, t.ShiftName;
+        /* 当月有数据就回数据；没有也回一行带类型的空行 ——
+           客户端在 0 行结果集下不建列，网格会整块空白（2026-12-11 现场反馈）。 */
+        IF EXISTS (
+            SELECT 1 FROM dbo.MonthlyEarlyShiftSchedule AS x WITH(NOLOCK)
+            WHERE x.IsCancel = 0
+              AND x.ShiftDate >= @MonthStart
+              AND x.ShiftDate <  @MonthEnd
+        )
+        BEGIN
+            SELECT CONVERT(VARCHAR(10), t.ShiftDate, 23) AS ShiftDate,
+                   RTRIM(t.ShiftName)                   AS ShiftName,
+                   RTRIM(t.EmployeeNo)                  AS EmployeeNo,
+                   RTRIM(t.EmployeeName)                AS EmployeeName,
+                   RTRIM(t.Remark)                      AS Remark
+            FROM dbo.MonthlyEarlyShiftSchedule AS t WITH(NOLOCK)
+            WHERE t.IsCancel = 0
+              AND t.ShiftDate >= @MonthStart
+              AND t.ShiftDate <  @MonthEnd
+            ORDER BY t.ShiftDate, t.ShiftName;
+        END
+        ELSE
+        BEGIN
+            SELECT CAST(N'' AS NVARCHAR(10))  AS ShiftDate,
+                   CAST(N'' AS NVARCHAR(20))  AS ShiftName,
+                   CAST(N'' AS NVARCHAR(50))  AS EmployeeNo,
+                   CAST(N'' AS NVARCHAR(50))  AS EmployeeName,
+                   CAST(N'' AS NVARCHAR(200)) AS Remark;
+        END;
 
         /* 读取是页面打开时的常规动作，不回提示消息（客户端会把 ServerMessage 弹成提示框） */
         SET @I_ReturnMessage = N'';

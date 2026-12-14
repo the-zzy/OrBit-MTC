@@ -1,0 +1,16 @@
+{
+  "source": "jiban-mes-prod",
+  "paths": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/deploy.sql"
+  ],
+  "procedures": [
+    "dbo.WebAPI_THKanbanFlash"
+  ],
+  "expected_result": "deploy.sql 修改基板 Flash 过程一项，业务表写入 0 行。看板按可视区等比居中，保留未绑定空位隐藏。",
+  "evidence": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/before.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/rollback.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/verification.md",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/sha256.txt"
+  ]
+}

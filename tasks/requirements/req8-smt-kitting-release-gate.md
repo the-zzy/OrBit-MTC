@@ -1,6 +1,6 @@
 ---
 title: 需求8：SMT 套料检查作为上料放行前置条件（套料门禁）
-status: 进行中（2026-12-03；核对功能、新插件 SMTK 与撤销核对已发基板正式库；查询报表（插件 SKRP + 查询元对象 + 1 页签 4 按钮，已挂 TV 通用查询组）+ QUMR 页签 1 个按钮，同日发正式库；换料门禁已按影子模式发正式库 —— 只记录不拦，GateEnabled=0 / ShadowMode=1）
+status: 已完成（2026-12-03 核对功能、插件 SMTK 与撤销核对已发基板正式库；查询报表已挂 TV 通用查询组；换料门禁已发正式库（库内现为 GateEnabled=1 / ShadowMode=0 真拦截）；2026-12-14 按用户口径收口）
 type: 新功能开发
 library: jiban-mes-prod
 link: tasks/jiban-mes-prod/dev/smt-kitting-release-gate/plan.md

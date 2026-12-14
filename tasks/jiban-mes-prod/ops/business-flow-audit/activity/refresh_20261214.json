@@ -1,0 +1,60 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-14T08:41:40.732837+08:00",
+  "results": {
+    "refresh_20261214": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "AOIUploadData",
+          "record_day": "2026-12-11",
+          "record_count": 112131
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "AOIUploadData",
+          "record_day": "2026-12-12",
+          "record_count": 95365
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "AOIUploadData",
+          "record_day": "2026-12-13",
+          "record_count": 61219
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "PickingListItemLot",
+          "record_day": "2026-12-11",
+          "record_count": 1
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "VendorDeliveryRes",
+          "record_day": "2026-12-11",
+          "record_count": 659
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "VendorDeliveryRes",
+          "record_day": "2026-12-12",
+          "record_count": 268
+        },
+        {
+          "database_name": "OrBitXIZC",
+          "verified_at": "2026-12-14 08:41:43.923000",
+          "metric": "VendorDeliveryRes",
+          "record_day": "2026-12-13",
+          "record_count": 5
+        }
+      ]
+    }
+  }
+}

@@ -185,6 +185,8 @@ class MesDatabase:
             for item in self.catalog.get("TOOLS", "").split(",")
             if item.strip()
         }
+        if "procwrite" in self.tools:
+            self.tools.add("procpull")
         if read_only:
             self.tools.discard("execute")
             self.tools.discard("write")
@@ -874,7 +876,7 @@ def create_server(database: MesDatabase) -> FastMCP:
         def table_delete_sql(table: str, where: dict = {}) -> dict:
             return database.table_delete_sql(table, where)
 
-    if database.allows("procwrite"):
+    if database.allows("procpull"):
         @server.tool(description=(
             f"从 {database.scope} 拉取存储过程到本地文件 var/procs/{database.source}/{{过程名}}.sql。"
             "看过程正文的唯一路径：先找到对应的功能（功能目录里引用的过程名），再拉到这里，用 Read/Grep 看文件；"
@@ -883,6 +885,7 @@ def create_server(database: MesDatabase) -> FastMCP:
         def procedure_pull(name: str) -> dict:
             return database.procedure_pull(name)
 
+    if database.allows("procwrite"):
         @server.tool(description=(
             f"按工作区里的 .sql 文件在 {database.scope} 新建存储过程，成功后把现网版本拉回本地文件。"
             "文件里的过程名要和 name 一致。"

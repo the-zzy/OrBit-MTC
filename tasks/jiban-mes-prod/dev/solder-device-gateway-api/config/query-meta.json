@@ -1,0 +1,32 @@
+{
+  "env": "jiban-mes-prod",
+  "metadata_name": "SolderPasteDetailQuery",
+  "metadata_desc": "锡膏流转明细",
+  "object_id": "SOB10000016G",
+  "plugin_command": "AYSD",
+  "plugin_desc": "SolderPasteDetailQuery",
+  "plugin_name": { "zh": "锡膏流转明细", "en": "Solder Paste Detail" },
+  "field_group": {
+    "name": "SolderPasteDetail Default Group",
+    "zh": "锡膏流转明细",
+    "en": "Solder Paste Detail",
+    "sequence": "01",
+    "height": 320,
+    "columns": 1
+  },
+  "conditions": [
+    { "field": "AccessoryBarcodeScan", "type": "C", "sequence": "01", "zh": "辅料条码", "en": "Accessory Barcode" },
+    { "field": "ProductName", "type": "C", "sequence": "02", "zh": "产品名称", "en": "Product Name" },
+    { "field": "WorkcenterName", "type": "C", "sequence": "03", "value_list": "WorkcenterSMT_ViewList", "zh": "线体", "en": "Workcenter" },
+    { "field": "DateFrom", "type": "D", "sequence": "04", "zh": "开始日期", "en": "Start Date" },
+    { "field": "DateTo", "type": "D", "sequence": "05", "zh": "结束日期", "en": "End Date" }
+  ],
+  "method": {
+    "name": "Refresh",
+    "do_method": "SolderPasteDetailQueryDoMethod",
+    "sequence": "01",
+    "auto_run": true,
+    "preview": true,
+    "show_row_index": true
+  }
+}

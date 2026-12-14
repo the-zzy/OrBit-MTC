@@ -1,0 +1,16 @@
+{
+  "source": "zongzhuang-mes-prod",
+  "paths": [
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/deploy.sql"
+  ],
+  "procedures": [
+    "dbo.WebAPI_THKanbanFlash"
+  ],
+  "expected_result": "deploy.sql 修改总装 Flash 过程一项，业务表写入 0 行。看板按可视区等比居中，保留未绑定空位隐藏；取数源（总装本库 + 跨实例读基板二层）不变。",
+  "evidence": [
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/before.sql",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/rollback.sql",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/verification.md",
+    "tasks/zongzhuang-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v2/sha256.txt"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "jiban-mes-prod",
+  "paths": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214/deploy.sql"
+  ],
+  "expected_result": "deploy.sql 修改 dbo.WebAPI_THKanbanFlash 一项，业务表写入 0 行。隐藏三至五楼右翼第一个未绑定槽位并按图表容器等比居中，保留参数和分块返回格式，增加异常处理。",
+  "procedures": [
+    "dbo.WebAPI_THKanbanFlash"
+  ],
+  "evidence": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214/rollback.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214/WebAPI_THKanbanFlash.before.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214/sha256.txt",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214/verification.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "jiban-mes-prod",
+  "paths": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/deploy.sql"
+  ],
+  "expected_result": "deploy.sql 单批 ALTER 修改 dbo.WebAPI_THKanbanFlash 一项，业务表写入 0 行。生成自适应看板配置并使用新版压缩模板，维持普通与分块输出和空位隐藏。",
+  "procedures": [
+    "dbo.WebAPI_THKanbanFlash"
+  ],
+  "evidence": [
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/before.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/rollback.sql",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/verification.md",
+    "tasks/jiban-mes-prod/dev/th-3d-kanban-plcm/20261214-fit-v3/sha256.txt"
+  ]
+}

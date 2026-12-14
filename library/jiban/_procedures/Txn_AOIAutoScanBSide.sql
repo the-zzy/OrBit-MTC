@@ -1,4 +1,29 @@
 -- =============================================
+-- 变更：炉后自动检查 B 面重复扫描防重（2026-12-11）
+-- 变更点（两处，口径相同：同一批号 + 同一面别 + 同一规格才算重复）
+--   1) 单板扫描的早退判断：规格条件由固定的 `SpecificationId = 'SPE10000019B'`
+--      改成 `ISNULL(SpecificationId,'') = ISNULL(@LotSpecificationId,'')`。
+--   2) 游标循环体开头加逐板判重：扫提交条码(SUBMIT)批量写入前，
+--      已扫过的板跳过（不写记录、不过站、不加 PCBOnSMT.BUsedQty），整批照常返回成功。
+-- 原因：
+--   原写法只认炉后目检这一种规格。16 位板码没有 Lot 记录，规格是 12 个空格，
+--   判断永远不命中，同一批号被 AOI 反复出结果文件时一行行重复写入 DCBotMinScan。
+--   而拼板产品单板扫描只把批号攒进 @HideList 就返回，记录是扫 SUBMIT 时由游标循环写的，
+--   那一段原先完全没有判重 —— 实测 2026-12-11 08:38:16.450 一次提交写 4 块板，
+--   08:39:06.453 又一次提交把其中 3 块重写了一遍。
+--   实测 2026-12-11：工单 001011270116 B 面 5668 行 / 4843 个批号，单个批号最多被扫 28 次；
+--   工单 001011279507（规格=SPE10000019B）1742 行 / 1742 批号，零重复。
+-- 为什么是「同规格」而不是「空规格也算重复」：
+--   同一批号会跨工序各扫一次。工单 00101272906 的板码 1011272906-00242~00266
+--   在 2026-11-04 先以空规格扫了两次，22:42 有了 Lot 记录后又按炉后目检(SPE10000019B)扫了一次；
+--   托批 5JB 更是先炉前(SPE10000025P)再炉后目检(SPE10000019B)。
+--   规格不同 = 工序不同，必须放行，否则卡线。
+--   '5JB%' 排除项保持不变。
+-- 其余逻辑逐字不动（仅 CREATE PROCEDURE 改写为 ALTER PROCEDURE，换行统一为 CRLF）。
+-- 回滚见同目录 Txn_AOIAutoScanBSide.dedup-guard.rollback.sql
+-- =============================================
+
+-- =============================================
 -- 变更：炉后自动检查 B 面完成数量按批号去重（2026-12-10）
 -- 变更点：末尾 @FinishQty 由 COUNT(FrameQnty) 改为按 LotSN 去重后 SUM(MAX(FrameQnty))
 --   原写法按记录行数计，同一块板被重复扫描时每次都加一，数量虚高。
@@ -89,6 +114,7 @@ BEGIN
     DECLARE @intminute INT= 0;
     DECLARE @BOTBackflushId CHAR(12) = '';
     DECLARE @DCBotMinScanId CHAR(12) = '';
+    DECLARE @SkipList NVARCHAR(MAX) = '';
     DECLARE @Customerid VARCHAR(12)= '';
     DECLARE @CloseBackflush BIT = 0;
     DECLARE @PCBOnSMTId CHAR(12) = '';
@@ -417,7 +443,7 @@ BEGIN
                     FROM    dbo.BOTBackflush
                     WHERE   lotSN = @LotSN ) OR EXISTS ( SELECT 1
                                                          FROM   dbo.DCBotMinScan
-                                                         WHERE  LotSN = @LotSN AND Side = @Side AND SpecificationId = 'SPE10000019B' ) AND @LotSN NOT LIKE '5JB%'
+                                                         WHERE  LotSN = @LotSN AND Side = @Side AND ISNULL(SpecificationId, '') = ISNULL(@LotSpecificationId, '') ) AND @LotSN NOT LIKE '5JB%'
         BEGIN
             SELECT  '' AS LotSN, 'error.png' AS WarnImage, -1 AS ReturnValue; 
             SET @I_ReturnMessage = '批号已扫描过，请检查！';
@@ -811,6 +837,14 @@ BEGIN
         @PWorkflowStepId, @Qty;
     WHILE @@FETCH_STATUS = 0
     BEGIN
+        -- 2026-12-11 重复扫描防重：同一批号 + 同一面别 + 同一规格已经扫过，则跳过本板
+        --   不写 DCBotMinScan、不过站、不加 PCBOnSMT.BUsedQty，也不中断整批提交
+        IF NOT EXISTS ( SELECT  1
+                        FROM    dbo.DCBotMinScan WITH (NOLOCK)
+                        WHERE   LotSN = @PLotSN
+                                AND Side = @Side
+                                AND ISNULL(SpecificationId, '') = ISNULL(@PSpecificationId, '') )
+        BEGIN
         IF ISNULL(@PSpecificationId, '') = 'SPE10000019B' --aoi 炉前
         BEGIN
             EXEC dbo.TxnBase_DataChainMainLine
@@ -887,6 +921,12 @@ BEGIN
         SET     ProductDate = GETDATE()
         WHERE   LotSN = @PLotSN;
 		
+        END
+        ELSE
+        BEGIN
+            SET @SkipList = @SkipList + @PLotSN + ';';
+        END;
+
         FETCH NEXT FROM cursor2 
 		INTO @PLotId, @PLotSN, @PLotStatus, @PMOId, @MOItemId, @PProductId, @PSpecificationId, @PWorkflowId,
             @PWorkflowStepId, @Qty;
@@ -904,6 +944,9 @@ BEGIN
     SET @I_ReturnMessage = 'ServerMessage:产品批号 [' + ISNULL(@ParentLotSN, '') + '] 过站扫描成功，成功传送到下一站. 耗时 ' + RTRIM(CAST(DATEDIFF(SECOND,
                                                                                                         @StartTime,
                                                                                                         @EndTime) AS VARCHAR)) + ' 秒.';
+    IF ISNULL(@SkipList, '') <> ''
+        SET @I_ReturnMessage = @I_ReturnMessage + ' 已跳过重复批号：' + @SkipList;
+
     -- 2026-12-10 修正：按批号去重后再求和
     --   原写法 COUNT(FrameQnty) 按记录行数计，同一块板被重复扫描时每次都加一；
     --   FrameQnty 是该行代表的板数，故按批号去重后取最大值再求和。

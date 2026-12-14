@@ -1,0 +1,42 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "3052034cfa99e06e106388b0f66c4a7d6bf412aba0a85de3a7676b5e611b5b68",
+  "records": [
+    {
+      "workflow_id": "WKF10000011U",
+      "scan_rows": 8514,
+      "last_scan_in_window": "2026-12-10T22:30:02.047000"
+    },
+    {
+      "workflow_id": "WKF10000011R",
+      "scan_rows": 7934,
+      "last_scan_in_window": "2026-12-10T23:59:58.500000"
+    },
+    {
+      "workflow_id": "WKF10000011K",
+      "scan_rows": 3430,
+      "last_scan_in_window": "2026-12-10T22:20:00.503000"
+    },
+    {
+      "workflow_id": "WKF100000105",
+      "scan_rows": 1173,
+      "last_scan_in_window": "2026-12-10T21:46:38.880000"
+    },
+    {
+      "workflow_id": "WKF10000011Y",
+      "scan_rows": 977,
+      "last_scan_in_window": "2026-12-10T10:30:39.923000"
+    },
+    {
+      "workflow_id": "WKF10000011H",
+      "scan_rows": 902,
+      "last_scan_in_window": "2026-12-10T16:35:40.643000"
+    },
+    {
+      "workflow_id": "WKF10000011F",
+      "scan_rows": 88,
+      "last_scan_in_window": "2026-12-10T10:44:52.527000"
+    }
+  ]
+}

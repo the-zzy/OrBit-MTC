@@ -117,6 +117,40 @@ class ConversationArchiveTests(unittest.TestCase):
         self.assertEqual(body["mode"], "plan")
         self.assertEqual(body["source"], "jiban-mes-prod")
 
+    def test_interrupted_turn_is_visible_and_final_record_replaces_fallback_placeholder(self):
+        write_conversation(self.conversations)
+        trace_id = "trace-fallback"
+        pending = {"traceId": trace_id, "user": "继续排查", "running": True}
+        record = {"traceId": trace_id, "user": "继续排查", "meta": {"outcome": "cancelled"}}
+        app.start_turn_record(CONVERSATION_ID, pending)
+        url = f"/api/agent/conversations/{CONVERSATION_ID}"
+        self.assertEqual(self.client.get(url).json()["messages"][-1]["meta"]["outcome"], "interrupted")
+
+        with patch.object(Path, "replace", side_effect=PermissionError):
+            app.finish_turn_record(CONVERSATION_ID, record, trace_id)
+
+        messages = self.client.get(url).json()["messages"]
+        self.assertEqual([item["role"] for item in messages], ["user", "assistant", "user", "assistant"])
+        self.assertEqual(messages[-1]["meta"]["outcome"], "cancelled")
+        self.assertEqual(self.client.get(f"/api/agent/traces/{trace_id}").json()["record"], record)
+
+    def test_finish_preserves_existing_records_on_read_failure(self):
+        write_conversation(self.conversations)
+        open_path = Path.open
+
+        def fail_read(path, mode="r", *args, **kwargs):
+            if path.suffix == ".jsonl" and mode == "r":
+                raise PermissionError("read blocked")
+            return open_path(path, mode, *args, **kwargs)
+
+        record = {"traceId": "trace-read-failure", "user": "新一轮"}
+        with patch.object(Path, "open", fail_read):
+            app.finish_turn_record(CONVERSATION_ID, record, record["traceId"])
+
+        records = app.read_records(self.conversations / f"{CONVERSATION_ID}.jsonl")
+        self.assertEqual(records[0]["user"], "看看 CKDYN 怎么走")
+        self.assertEqual(records[1], record)
+
     def test_open_reads_the_library_from_older_tool_names(self):
         record = {
             "timestamp": "2026-11-20T10:00:00+08:00",

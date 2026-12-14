@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 
+from .jiban_function_index import function_index
+
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "standard-metadata-graph.json"
 CHAINS = FIXTURE.with_name("jiban-function-chains.json")
+PUBLISHED = FIXTURE.with_name("jiban-function-catalog.json")
 router = APIRouter(prefix="/api/memory", tags=["memory-graph"])
 
 DOMAIN_LABELS = {
@@ -19,6 +23,52 @@ DOMAIN_LABELS = {
 
 def reviewed_chains() -> dict:
     return json.loads(CHAINS.read_text(encoding="utf-8-sig"))
+
+
+def indexed_functions():
+    stamp = PUBLISHED.stat()
+    return function_index(), read_publications(stamp.st_mtime_ns, stamp.st_size)
+
+
+@lru_cache(maxsize=1)
+def read_publications(_mtime_ns, _size):
+    publications = {}
+    for entry in json.loads(PUBLISHED.read_text(encoding="utf-8")):
+        publications.setdefault(entry["command"], []).append(entry)
+    return publications
+
+
+def add_local_bindings(document: dict, catalog: dict) -> None:
+    functions, publications = indexed_functions()
+    by_command = {}
+    for node in document["nodes"]:
+        if node.get("kind") == "function":
+            for command in {node["code"], *node.get("commands", [])}:
+                by_command.setdefault(command, []).append(node)
+    for command in sorted(functions.keys() | publications.keys()):
+        published = publications.get(command, [])
+        entry = functions.get(command)
+        first = published[0] if published else {}
+        targets = by_command.get(command)
+        if not targets:
+            targets = [{
+                "id": f"jiban:library:{command}", "code": command,
+                "label": entry["label"] if entry else first["name"],
+                "english": entry["object"] if entry else "", "commands": [command], "domain": "unclassified",
+                "domainLabel": "待归类", "role": "core", "kind": "function",
+            }]
+            document["nodes"].extend(targets)
+        for node in targets:
+            if entry:
+                node.setdefault("bindings", []).append({"command": command, **entry})
+            node.setdefault("publications", []).extend(published)
+            node["reviewedLogic"] = any(item in catalog["functions"] for item in node["commands"])
+    nodes = document["nodes"]
+    document["meta"].update(
+        nodeCount=len(nodes), functionCount=sum(n["kind"] == "function" for n in nodes),
+        commandCount=len(set(by_command) | set(functions) | set(publications)),
+        localCommandCount=len(functions), publicationCount=sum(map(len, publications.values())),
+    )
 
 
 def add_reviewed_chains(document: dict, catalog: dict) -> None:
@@ -84,6 +134,7 @@ def load_graph() -> dict:
     if not isinstance(nodes, list) or not isinstance(links, list):
         raise HTTPException(status_code=500, detail="功能逻辑测试数据格式不正确")
     add_reviewed_chains(document, catalog)
+    add_local_bindings(document, catalog)
 
     node_ids = {node.get("id") for node in nodes}
     if len(node_ids) != len(nodes) or None in node_ids:
@@ -98,9 +149,21 @@ def function_keywords(plant: str) -> dict:
     if plant != "jiban":
         return {}
     catalog = reviewed_chains()
-    return {command: list(dict.fromkeys(
-                [*entry["keywords"], *(step for chain in entry["chains"] for step in chain)]))
-            for command, entry in catalog["functions"].items()}
+    keywords = {
+        command: [step for chain in entry["chains"] for step in chain] + entry["keywords"]
+        for command, entry in catalog["functions"].items()
+    }
+    functions, publications = indexed_functions()
+    for command, entry in functions.items():
+        keywords.setdefault(command, []).extend(
+            [entry["object"], *entry["keywords"], *(p["name"] for p in entry["procedures"])]
+        )
+    for command, entries in publications.items():
+        for entry in entries:
+            keywords.setdefault(command, []).extend(
+                [entry["name"], *entry["objects"], *(label for label, _ in entry["bindings"])]
+            )
+    return {command: list(dict.fromkeys(words)) for command, words in keywords.items()}
 
 
 @router.get("/graph")

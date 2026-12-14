@@ -1,0 +1,9 @@
+/snapshot/
+/scripts-export/
+/jiban.sqlite*
+/jiban.building.sqlite*
+/catalog.md
+/logic/
+/logic-events.tsv*
+/flow-config/
+/triage/

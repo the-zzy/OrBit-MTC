@@ -1,0 +1,25 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-14T08:44:49.647788+08:00",
+  "results": {
+    "shipping_dip_types": {
+      "status": "ok",
+      "rows": [
+        {
+          "table_name": "DIPFGLotLog",
+          "event_kind": "发货",
+          "rows_7d": 1567,
+          "rows_30d": 6190,
+          "rows_90d": 17000
+        },
+        {
+          "table_name": "DIPFGLotQCConfirm",
+          "event_kind": "OK",
+          "rows_7d": 1543,
+          "rows_30d": 6179,
+          "rows_90d": 16855
+        }
+      ]
+    }
+  }
+}

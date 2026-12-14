@@ -46,17 +46,17 @@ def publish_sql(
     source: str, paths: list[str], expected_result: str, procedures: list[str],
     evidence: list[str] | None = None,
 ) -> dict:
-    """把本地 SQL 按顺序发布到指定正式环境，无需上传文件。
+    """把本地 SQL 按顺序发布到用户指定的正式或测试环境，无需上传文件。
 
     参数约定：
-    - source：已配置的正式环境名，必须是「小写环境名-prod」，如 zongzhuang-mes-prod、jiban-mes-prod。
-      不要传 probe、test、库名或主机名，也不要先用假参数试探接口。
+    - source：完整的已配置环境名，例如 jiban-mes-test 或 jiban-mes-prod。
+      先核对环境和功能，再提交 SQL。
     - paths：按执行顺序排列的 .sql 路径，相对仓库根、位于 tasks/ 下，至少 1 个；回滚脚本放 evidence，不要放进 paths。
     - expected_result：逐文件写预期影响行数和行为。
     - procedures：本次修改的存储过程名；没改存储过程就传 []。
     - evidence：回滚脚本、旧定义、测试记录等说明文件路径（.sql/.md/.txt/.json），可空。
 
-    调用后直接写入正式库，不再经过审查。只有用户明确要求上线时才调用。
+    调用后直接写入目标库。只有用户明确要求在目标库执行时才调用。
     返回 id 和 status；仍在执行时，用 id 调用 get_publish_result 直至取得最终状态。
     """
     record = request_deploy(payload={

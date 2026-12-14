@@ -313,23 +313,18 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
         "--permission-prompts", "none",
     ]
     scoped = None
-    if deployment and mode in ("dev", "admin"):
-        scoped = _database_mcp_servers(sources, read_only=mode == "admin")
-        scoped["orbit-deployment"] = _deployment_config(deployment)
-        if mode == "dev":
-            scoped["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
-        if mode in ("dev", "admin"):
-            scoped["orbit-shell"] = {
-                "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
-            }
-    if mode == "dev" and scoped is None:
+    if mode == "dev":
         scoped = _database_mcp_servers(sources, read_only=False)
         scoped["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
         scoped["orbit-shell"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)]}
+        if deployment:
+            scoped["orbit-deployment"] = _deployment_config(deployment)
     if mode == "admin":
         # 不加 --bare / --restricted / disableAllHooks：这三项会让 CLAUDE.md、
         # 项目 hooks 和技能全部不加载，模型只能靠猜，工具错误随之翻倍。
-        servers = scoped or _query_mcp_servers(sources)
+        servers = _query_mcp_servers(sources)
+        if deployment:
+            servers["orbit-deployment"] = _deployment_config(deployment)
         servers["orbit-shell"] = {
             "command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(SHELL_SERVER)],
         }
@@ -603,9 +598,9 @@ def stream(
             prompt += ("\n\n本机存储过程同步成功后，回复只说明同步结果，并提示点击工具记录的「查看差异」。"
                        "用户希望通过窗口查看原库定义和修改后代码，聊天正文不贴差异或整段 SQL。")
         if deployment:
-            prompt += ("\n\n用户明确要求把 SQL 发布到正式库时，用 orbit-deployment 的 publish_sql 传本地文件路径、"
+            prompt += ("\n\n用户明确要求向指定环境发布 SQL 时，用 orbit-deployment 的 publish_sql 传本地文件路径、"
                        "逐文件预期结果和修复的存储过程。调用即执行并写入目标库，没有二次确认。"
-                       "返回未到 released 时，用同一个 id 调用 get_publish_result 查询，拿到结果后向用户转述。")
+                       "结果不明确时先用 get_publish_result 和只读查询核对同一次发布，再决定如何处理。")
         if model in CODEX_MODELS:
             yield from _run_codex(
                 prompt, trace_id, images, model, reasoning_effort, mode, session_id, sources,
@@ -685,7 +680,7 @@ def _run_codex(
     mcp_servers = _database_mcp_servers(sources, read_only=isolated)
     if mode == "dev":
         mcp_servers["orbit-local-sql"] = {"command": str(SHELL_PYTHON), "args": ["-I", "-X", "utf8", str(LOCAL_SQL_SERVER)]}
-    if deployment and mode in ("dev", "admin"):
+    if deployment:
         mcp_servers["orbit-deployment"] = _deployment_config(deployment)
     if conversation_id:
         mcp_servers["orbit-screenshots"] = {

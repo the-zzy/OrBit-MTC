@@ -1,0 +1,11 @@
+-- =====================================================================
+-- 回滚：删除基板侧 dbo.WebAPI_THDeviceLatest
+-- 目标库：基板 MES 正式 OrBitXIZC（jiban-mes-prod / 172.16.9.111）
+--
+-- ⚠️ 顺序：必须先回滚总装侧 WebAPI_THKanbanFlash
+--    （tasks/zongzhuang-mes-prod/dev/th-kanban-remote-latest/rollback/01-WebAPI_THKanbanFlash.remote-latest.rollback.sql），
+--    再删本过程 —— 总装侧过程依赖它。
+--    删除没有执行入口，下面语句由人工执行。
+-- =====================================================================
+-- IF OBJECT_ID(N'dbo.WebAPI_THDeviceLatest', N'P') IS NOT NULL
+--     DROP PROCEDURE dbo.WebAPI_THDeviceLatest;

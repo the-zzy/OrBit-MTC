@@ -218,7 +218,7 @@ function getAiContext() {
     if (rows.length > 150) lines.push(`……其余 ${rows.length - 150} 条从略，可让用户换个关键词。`)
   } else {
     lines.push('当前没有搜索或筛选，页面按命令代码列出全部功能。')
-    lines.push('如果用户要找具体功能或命令，请让用户在页面搜索框输入关键词（支持命令代码、名称、对象名），搜索结果会自动带给你；用户打开某个功能后，你也能看到它的详情和 SQL。')
+    lines.push('查找基板功能时可按命令、名称、对象、按钮或绑定过程检索。打开命中功能后，核对配置与 SQL，再解释实际路径。')
   }
   return {
     title: `${plantLabel.value} 功能列表`,
@@ -258,7 +258,7 @@ defineExpose({
         v-model="query"
         class="search"
         type="search"
-        placeholder="系统、命令、名称或业务关键词"
+        placeholder="系统、命令、名称、业务关键词或过程"
       />
     </div>
     <div class="kinds">

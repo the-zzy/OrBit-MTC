@@ -1,0 +1,9 @@
+-- =====================================================================
+-- 回滚：台账 dbo.TemperatureDevice 去掉 ProductKey 列
+-- 目标库：总装 MES 正式 OrBitXIZC（zongzhuang-mes-prod / 172.16.8.31）
+--
+-- ⚠️ 顺序：必须先把 APIBP_QuectelEnvPull 回滚到不引用 ProductKey 的版本
+--    （rollback/02-APIBP_QuectelEnvPull.key-memory.rollback.sql），再删列。
+--    删列没有执行入口，下面语句由人工执行。
+-- =====================================================================
+-- ALTER TABLE dbo.TemperatureDevice DROP COLUMN ProductKey;

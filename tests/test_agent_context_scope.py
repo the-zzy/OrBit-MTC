@@ -136,6 +136,34 @@ class AgentContextScopeTests(unittest.TestCase):
 
         self.assertEqual(model_stream.call_args.args[2], "sess-1")
 
+    def test_release_capability_is_granted_in_dev_and_admin_modes(self):
+        client = self.admin_client()
+        with patch.object(app.agent_runner, "describe", return_value={"ready": True}), patch.object(
+            app.agent_runner, "stream", side_effect=stream_mock()
+        ) as model_stream:
+            for mode in ("dev", "admin"):
+                response = client.post("/api/agent/run", json={
+                    "conversationId": f"conv-release-{mode}", "prompt": "核对环境", "mode": mode, "source": "",
+                })
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertIn('"type": "turn_status"', response.text)
+                self.assertIn("deployment", model_stream.call_args.kwargs)
+
+    def test_overloaded_outcome_is_sent_and_persisted(self):
+        def overloaded(*args, **kwargs):
+            yield {"type": "error", "message": "API Error: 529", "exitCode": 1}
+
+        client = self.admin_client()
+        with patch.object(app.agent_runner, "describe", return_value={"ready": True}), patch.object(
+            app.agent_runner, "stream", side_effect=overloaded
+        ):
+            response = client.post("/api/agent/run", json={
+                "conversationId": "conv-overloaded", "prompt": "继续", "mode": "dev", "source": "",
+            })
+        self.assertIn('"outcome": "overloaded"', response.text)
+        messages = client.get("/api/agent/conversations/conv-overloaded").json()["messages"]
+        self.assertEqual(messages[-1]["meta"]["outcome"], "overloaded")
+
     def test_admin_switch_library_still_injects_text_history(self):
         """会话续不上时，靠文字记忆兜底：换库也不能把上一轮丢掉。"""
         client = self.admin_client()

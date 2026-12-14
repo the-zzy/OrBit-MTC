@@ -1,0 +1,126 @@
+{
+  "source": "jiban-mes-prod",
+  "captured_at": "2026-12-14T08:43:23.272082+08:00",
+  "results": {
+    "ShipPallet": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 4755,
+          "rows_30d": 19353,
+          "rows_90d": 45274,
+          "latest_in_window": "2026-12-10 21:24:42.630000"
+        }
+      ]
+    },
+    "ShipBox": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 193844,
+          "rows_30d": 887769,
+          "rows_90d": 2069885,
+          "latest_in_window": "2026-12-10 23:59:22.783000"
+        }
+      ]
+    },
+    "OQACheckItem": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "PredictInStorage": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "DIPFGLotQCConfirm": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 1543,
+          "rows_30d": 6179,
+          "rows_90d": 16855,
+          "latest_in_window": "2026-12-10 22:14:43.870000"
+        }
+      ]
+    },
+    "DIPFGLotLog": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 1567,
+          "rows_30d": 6190,
+          "rows_90d": 17000,
+          "latest_in_window": "2026-12-10 22:14:46.990000"
+        }
+      ]
+    },
+    "CKDPackingBox": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 794,
+          "rows_90d": 3605,
+          "latest_in_window": "2026-11-27 11:00:16.033000"
+        }
+      ]
+    },
+    "DeliveryOrder": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "DataChainInStorage": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    },
+    "WW_FGInventory": {
+      "status": "ok",
+      "rows": [
+        {
+          "database_name": "OrBitXIZC",
+          "rows_7d": 0,
+          "rows_30d": 0,
+          "rows_90d": 0,
+          "latest_in_window": null
+        }
+      ]
+    }
+  }
+}

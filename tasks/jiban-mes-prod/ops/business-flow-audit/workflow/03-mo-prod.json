@@ -1,0 +1,383 @@
+{
+  "source": "jiban-mes-prod",
+  "database": "OrBitXIZC",
+  "sql_sha256": "73a5eaa5dc488d11b1f70ef2d98560f15e09416f8a1b37baa06af939ac6e6470",
+  "records": [
+    {
+      "workflow_id": null,
+      "orders_90": 15275,
+      "orders_30": 5287,
+      "orders_90_qty_done_positive": 2646,
+      "orders_30_qty_done_positive": 337,
+      "last_order_created_in_window": "2026-12-10T21:54:00.730000"
+    },
+    {
+      "workflow_id": "WKF10000003P",
+      "orders_90": 1952,
+      "orders_30": 560,
+      "orders_90_qty_done_positive": 897,
+      "orders_30_qty_done_positive": 163,
+      "last_order_created_in_window": "2026-12-10T16:51:13.717000"
+    },
+    {
+      "workflow_id": "WKF10000011E",
+      "orders_90": 977,
+      "orders_30": 318,
+      "orders_90_qty_done_positive": 296,
+      "orders_30_qty_done_positive": 73,
+      "last_order_created_in_window": "2026-12-10T17:12:11.670000"
+    },
+    {
+      "workflow_id": "WKF10000011P",
+      "orders_90": 909,
+      "orders_30": 212,
+      "orders_90_qty_done_positive": 296,
+      "orders_30_qty_done_positive": 85,
+      "last_order_created_in_window": "2026-12-10T17:12:11.670000"
+    },
+    {
+      "workflow_id": "WKF100000101",
+      "orders_90": 747,
+      "orders_30": 139,
+      "orders_90_qty_done_positive": 86,
+      "orders_30_qty_done_positive": 19,
+      "last_order_created_in_window": "2026-12-09T15:35:15.157000"
+    },
+    {
+      "workflow_id": "WKF100000124",
+      "orders_90": 690,
+      "orders_30": 133,
+      "orders_90_qty_done_positive": 88,
+      "orders_30_qty_done_positive": 11,
+      "last_order_created_in_window": "2026-12-08T14:27:16.343000"
+    },
+    {
+      "workflow_id": "WKF100000054",
+      "orders_90": 427,
+      "orders_30": 133,
+      "orders_90_qty_done_positive": 204,
+      "orders_30_qty_done_positive": 19,
+      "last_order_created_in_window": "2026-12-10T17:12:11.670000"
+    },
+    {
+      "workflow_id": "WKF100000103",
+      "orders_90": 422,
+      "orders_30": 120,
+      "orders_90_qty_done_positive": 252,
+      "orders_30_qty_done_positive": 36,
+      "last_order_created_in_window": "2026-12-10T17:12:11.670000"
+    },
+    {
+      "workflow_id": "            ",
+      "orders_90": 342,
+      "orders_30": 141,
+      "orders_90_qty_done_positive": 104,
+      "orders_30_qty_done_positive": 5,
+      "last_order_created_in_window": "2026-12-10T16:50:00.550000"
+    },
+    {
+      "workflow_id": "WKF1000000ZM",
+      "orders_90": 338,
+      "orders_30": 111,
+      "orders_90_qty_done_positive": 54,
+      "orders_30_qty_done_positive": 6,
+      "last_order_created_in_window": "2026-12-10T16:17:04.337000"
+    },
+    {
+      "workflow_id": "WKF100000120",
+      "orders_90": 292,
+      "orders_30": 111,
+      "orders_90_qty_done_positive": 110,
+      "orders_30_qty_done_positive": 27,
+      "last_order_created_in_window": "2026-12-10T17:12:11.670000"
+    },
+    {
+      "workflow_id": "WKF10000011O",
+      "orders_90": 260,
+      "orders_30": 81,
+      "orders_90_qty_done_positive": 22,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-12-10T15:52:07.743000"
+    },
+    {
+      "workflow_id": "WKF10000011S",
+      "orders_90": 247,
+      "orders_30": 72,
+      "orders_90_qty_done_positive": 140,
+      "orders_30_qty_done_positive": 19,
+      "last_order_created_in_window": "2026-12-10T11:02:10.867000"
+    },
+    {
+      "workflow_id": "WKF10000011J",
+      "orders_90": 245,
+      "orders_30": 83,
+      "orders_90_qty_done_positive": 119,
+      "orders_30_qty_done_positive": 10,
+      "last_order_created_in_window": "2026-12-10T11:02:10.867000"
+    },
+    {
+      "workflow_id": "WKF100000116",
+      "orders_90": 204,
+      "orders_30": 55,
+      "orders_90_qty_done_positive": 128,
+      "orders_30_qty_done_positive": 23,
+      "last_order_created_in_window": "2026-12-10T16:51:13.717000"
+    },
+    {
+      "workflow_id": "WKF10000011R",
+      "orders_90": 201,
+      "orders_30": 132,
+      "orders_90_qty_done_positive": 15,
+      "orders_30_qty_done_positive": 2,
+      "last_order_created_in_window": "2026-12-10T16:45:10.363000"
+    },
+    {
+      "workflow_id": "WKF100000100",
+      "orders_90": 157,
+      "orders_30": 27,
+      "orders_90_qty_done_positive": 64,
+      "orders_30_qty_done_positive": 7,
+      "last_order_created_in_window": "2026-12-10T11:08:12.960000"
+    },
+    {
+      "workflow_id": "WKF100000078",
+      "orders_90": 150,
+      "orders_30": 50,
+      "orders_90_qty_done_positive": 90,
+      "orders_30_qty_done_positive": 12,
+      "last_order_created_in_window": "2026-12-10T15:52:07.743000"
+    },
+    {
+      "workflow_id": "WKF10000011K",
+      "orders_90": 141,
+      "orders_30": 59,
+      "orders_90_qty_done_positive": 12,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-12-10T08:17:12.167000"
+    },
+    {
+      "workflow_id": "WKF1000000ZR",
+      "orders_90": 124,
+      "orders_30": 15,
+      "orders_90_qty_done_positive": 27,
+      "orders_30_qty_done_positive": 4,
+      "last_order_created_in_window": "2026-12-09T17:17:08.450000"
+    },
+    {
+      "workflow_id": "WKF10000011U",
+      "orders_90": 102,
+      "orders_30": 32,
+      "orders_90_qty_done_positive": 70,
+      "orders_30_qty_done_positive": 3,
+      "last_order_created_in_window": "2026-12-08T17:40:15.670000"
+    },
+    {
+      "workflow_id": "WKF10000010U",
+      "orders_90": 82,
+      "orders_30": 11,
+      "orders_90_qty_done_positive": 21,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-04T14:48:13.303000"
+    },
+    {
+      "workflow_id": "WKF100000113",
+      "orders_90": 80,
+      "orders_30": 18,
+      "orders_90_qty_done_positive": 50,
+      "orders_30_qty_done_positive": 2,
+      "last_order_created_in_window": "2026-12-08T17:40:15.670000"
+    },
+    {
+      "workflow_id": "WKF1000000ZV",
+      "orders_90": 65,
+      "orders_30": 19,
+      "orders_90_qty_done_positive": 24,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-12-09T15:35:15.157000"
+    },
+    {
+      "workflow_id": "WKF100000123",
+      "orders_90": 60,
+      "orders_30": 12,
+      "orders_90_qty_done_positive": 1,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-23T14:49:11.823000"
+    },
+    {
+      "workflow_id": "WKF100000059",
+      "orders_90": 55,
+      "orders_30": 21,
+      "orders_90_qty_done_positive": 8,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-08T14:21:15.237000"
+    },
+    {
+      "workflow_id": "WKF10000011F",
+      "orders_90": 47,
+      "orders_30": 0,
+      "orders_90_qty_done_positive": 9,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-10-30T14:34:12.717000"
+    },
+    {
+      "workflow_id": "WKF10000011N",
+      "orders_90": 46,
+      "orders_30": 38,
+      "orders_90_qty_done_positive": 1,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-03T16:44:09.333000"
+    },
+    {
+      "workflow_id": "WKF10000012I",
+      "orders_90": 40,
+      "orders_30": 34,
+      "orders_90_qty_done_positive": 6,
+      "orders_30_qty_done_positive": 3,
+      "last_order_created_in_window": "2026-12-09T15:28:09.210000"
+    },
+    {
+      "workflow_id": "WKF10000011V",
+      "orders_90": 34,
+      "orders_30": 1,
+      "orders_90_qty_done_positive": 13,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-11-16T16:54:02.810000"
+    },
+    {
+      "workflow_id": "WKF100000110",
+      "orders_90": 26,
+      "orders_30": 7,
+      "orders_90_qty_done_positive": 9,
+      "orders_30_qty_done_positive": 2,
+      "last_order_created_in_window": "2026-12-04T18:20:13.437000"
+    },
+    {
+      "workflow_id": "WKF100000112",
+      "orders_90": 24,
+      "orders_30": 0,
+      "orders_90_qty_done_positive": 22,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-10T14:06:15.407000"
+    },
+    {
+      "workflow_id": "WKF1000000ZL",
+      "orders_90": 19,
+      "orders_30": 4,
+      "orders_90_qty_done_positive": 5,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-09T15:35:15.157000"
+    },
+    {
+      "workflow_id": "WKF1000000ZP",
+      "orders_90": 17,
+      "orders_30": 3,
+      "orders_90_qty_done_positive": 7,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-11-27T18:03:12.650000"
+    },
+    {
+      "workflow_id": "WKF100000105",
+      "orders_90": 17,
+      "orders_30": 4,
+      "orders_90_qty_done_positive": 9,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-12-08T16:38:14.177000"
+    },
+    {
+      "workflow_id": "WKF10000011A",
+      "orders_90": 16,
+      "orders_30": 5,
+      "orders_90_qty_done_positive": 12,
+      "orders_30_qty_done_positive": 4,
+      "last_order_created_in_window": "2026-11-27T14:57:11.747000"
+    },
+    {
+      "workflow_id": "WKF10000011B",
+      "orders_90": 16,
+      "orders_30": 2,
+      "orders_90_qty_done_positive": 15,
+      "orders_30_qty_done_positive": 2,
+      "last_order_created_in_window": "2026-12-04T18:20:13.437000"
+    },
+    {
+      "workflow_id": "WKF1000000ZZ",
+      "orders_90": 15,
+      "orders_30": 6,
+      "orders_90_qty_done_positive": 5,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-04T09:22:03.440000"
+    },
+    {
+      "workflow_id": "WKF10000011H",
+      "orders_90": 10,
+      "orders_30": 1,
+      "orders_90_qty_done_positive": 0,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-13T00:12:14.423000"
+    },
+    {
+      "workflow_id": "WKF10000010E",
+      "orders_90": 5,
+      "orders_30": 1,
+      "orders_90_qty_done_positive": 1,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-27T17:49:10.017000"
+    },
+    {
+      "workflow_id": "WKF10000011Y",
+      "orders_90": 5,
+      "orders_30": 1,
+      "orders_90_qty_done_positive": 0,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-16T20:42:16.740000"
+    },
+    {
+      "workflow_id": "WKF100000121",
+      "orders_90": 5,
+      "orders_30": 2,
+      "orders_90_qty_done_positive": 3,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-11-27T17:22:18.863000"
+    },
+    {
+      "workflow_id": "WKF10000011L",
+      "orders_90": 3,
+      "orders_30": 2,
+      "orders_90_qty_done_positive": 1,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-08T17:06:12.373000"
+    },
+    {
+      "workflow_id": "WKF100000125",
+      "orders_90": 3,
+      "orders_30": 2,
+      "orders_90_qty_done_positive": 0,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-11-30T17:30:03.800000"
+    },
+    {
+      "workflow_id": "WKF10000012K",
+      "orders_90": 3,
+      "orders_30": 3,
+      "orders_90_qty_done_positive": 0,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-12-04T09:03:13.060000"
+    },
+    {
+      "workflow_id": "WKF1000000ZS",
+      "orders_90": 1,
+      "orders_30": 1,
+      "orders_90_qty_done_positive": 1,
+      "orders_30_qty_done_positive": 1,
+      "last_order_created_in_window": "2026-11-19T08:24:15.753000"
+    },
+    {
+      "workflow_id": "WKF10000011C",
+      "orders_90": 1,
+      "orders_30": 0,
+      "orders_90_qty_done_positive": 0,
+      "orders_30_qty_done_positive": 0,
+      "last_order_created_in_window": "2026-09-24T17:37:09.087000"
+    }
+  ]
+}

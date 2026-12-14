@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-14T14:14:00+08:00",
+  "sql_metrics_rows": 510,
+  "function_rows": 755,
+  "embedded_scripts": 18,
+  "checklist_items": 18,
+  "source_files_changed_since_scan": [],
+  "source_files_added_since_scan": [],
+  "evidence_source_changed": [],
+  "broken_document_links": [],
+  "database_connections": 0,
+  "sql_executed": false,
+  "business_source_modified_by_this_task": false,
+  "limitations": "File consistency checks only; no SQL execution, runtime tests or online verification."
+}

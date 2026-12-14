@@ -1,0 +1,98 @@
+{
+  "source": "jiban-mes-prod",
+  "columns": [
+    "dimension",
+    "record_kind",
+    "match_kind",
+    "command",
+    "release_candidate",
+    "as_of",
+    "first_observed",
+    "last_observed",
+    "rows_7d",
+    "rows_30d",
+    "rows_90d"
+  ],
+  "rows": [
+    {
+      "dimension": "total",
+      "record_kind": "account",
+      "match_kind": null,
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-14T17:50:43.837000",
+      "last_observed": "2026-12-11T10:46:57.937000",
+      "rows_7d": 145,
+      "rows_30d": 190,
+      "rows_90d": 233
+    },
+    {
+      "dimension": "total",
+      "record_kind": "resource",
+      "match_kind": null,
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-15T10:17:26.020000",
+      "last_observed": "2026-12-11T10:46:57.923000",
+      "rows_7d": 87,
+      "rows_30d": 112,
+      "rows_90d": 126
+    },
+    {
+      "dimension": "match",
+      "record_kind": "account",
+      "match_kind": "unmapped",
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-14T17:50:43.837000",
+      "last_observed": "2026-12-11T10:46:57.937000",
+      "rows_7d": 145,
+      "rows_30d": 190,
+      "rows_90d": 233
+    },
+    {
+      "dimension": "match",
+      "record_kind": "resource",
+      "match_kind": "unmapped",
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-15T10:17:26.020000",
+      "last_observed": "2026-12-11T10:46:57.923000",
+      "rows_7d": 87,
+      "rows_30d": 112,
+      "rows_90d": 126
+    },
+    {
+      "dimension": "candidate_command",
+      "record_kind": "account",
+      "match_kind": "unmapped",
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-14T17:50:43.837000",
+      "last_observed": "2026-12-11T10:46:57.937000",
+      "rows_7d": 145,
+      "rows_30d": 190,
+      "rows_90d": 233
+    },
+    {
+      "dimension": "candidate_command",
+      "record_kind": "resource",
+      "match_kind": "unmapped",
+      "command": null,
+      "release_candidate": null,
+      "as_of": "2026-12-11T10:52:35.753000",
+      "first_observed": "2026-09-15T10:17:26.020000",
+      "last_observed": "2026-12-11T10:46:57.923000",
+      "rows_7d": 87,
+      "rows_30d": 112,
+      "rows_90d": 126
+    }
+  ],
+  "truncated": false,
+  "rowCount": 6
+}

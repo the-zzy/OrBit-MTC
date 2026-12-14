@@ -1,0 +1,104 @@
+{
+  "scope": "Local library/jiban snapshot only; no database connection or execution.",
+  "scan_time": "2026-12-14T14:06:25+08:00",
+  "standard_metadata_objects": 473,
+  "standard_metadata_pulled_at": "2026-11-19T10:15:12+08:00",
+  "function_count": 755,
+  "function_sources": {
+    "jiban-mes-prod": 755
+  },
+  "functions_marked_missing": 673,
+  "functions_with_missing_references": 498,
+  "unique_referenced_procedures": 3809,
+  "unique_missing_references": 3308,
+  "sql_files": 510,
+  "sql_lines": 77025,
+  "sql_bytes": 2997280,
+  "scripts": 18,
+  "script_commands": 14,
+  "script_lines": 6652,
+  "all_source_files": 1267,
+  "index_hash_mismatch": [],
+  "rule_file_counts": {
+    "nolock": 86,
+    "cursor": 52,
+    "while": 66,
+    "read_uncommitted": 502,
+    "xp_cmdshell": 1,
+    "reconfigure": 1,
+    "goto": 0,
+    "select_star": 48,
+    "dynamic_exec": 11,
+    "sp_executesql": 3,
+    "begin_tran": 22,
+    "begin_catch": 30,
+    "xact_abort": 2,
+    "dml": 236,
+    "null_assignment_or_comparison": 66,
+    "date_column_function": 140
+  },
+  "over_500_lines": 26,
+  "over_1000_lines": 6,
+  "largest": [
+    {
+      "procedure": "Txn_AOIAutoScan_before",
+      "lines": 2647
+    },
+    {
+      "procedure": "PDA_MaterialToStockListLotKG",
+      "lines": 1747
+    },
+    {
+      "procedure": "Txn_AOIAutoScan",
+      "lines": 1382
+    },
+    {
+      "procedure": "KDPrintOuterBoxSNDoMethod",
+      "lines": 1101
+    },
+    {
+      "procedure": "Txn_DCStoveStationScan",
+      "lines": 1091
+    },
+    {
+      "procedure": "PDA_AccessoryOutStoragebyMo2",
+      "lines": 1081
+    },
+    {
+      "procedure": "Txn_AOIAutoScanBSide",
+      "lines": 970
+    },
+    {
+      "procedure": "Txn_AOIAutoScanBSide_before",
+      "lines": 936
+    },
+    {
+      "procedure": "WebAPI_THKanbanFlash",
+      "lines": 865
+    },
+    {
+      "procedure": "Txn_DCMOClearTail",
+      "lines": 862
+    },
+    {
+      "procedure": "Cell_CreateCell_DoMethod",
+      "lines": 857
+    },
+    {
+      "procedure": "Txn_DCHalfBoxingScan_New",
+      "lines": 828
+    },
+    {
+      "procedure": "WebAPI_THKanbanAll",
+      "lines": 826
+    },
+    {
+      "procedure": "PDA_LotCheckDoMethod",
+      "lines": 808
+    },
+    {
+      "procedure": "PDA_CKDPacking_YN",
+      "lines": 786
+    }
+  ]
+}

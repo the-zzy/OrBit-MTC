@@ -1,4 +1,4 @@
-"""Archive SQL snapshots and publish them to a configured production database."""
+"""Archive SQL snapshots and publish them to a configured database."""
 
 import hashlib
 import json
@@ -56,7 +56,7 @@ def classify_sql(text: str) -> str:
 
 
 class DeployRequest(BaseModel):
-    source: str = Field(pattern=r"^[a-z0-9-]+-prod$", max_length=80)
+    source: str = Field(pattern=r"^[a-z0-9-]+-(?:prod|test)$", max_length=80)
     paths: list[str] = Field(min_length=1, max_length=20)
     expected_result: str = Field(min_length=1, max_length=4000)
     procedures: list[str] = Field(max_length=50)
@@ -66,11 +66,11 @@ class DeployRequest(BaseModel):
 def read_file(path: str, extensions: set[str]) -> tuple[str, bytes]:
     file = (ROOT / path).resolve()
     if not file.is_relative_to(ROOT / "tasks") or file.suffix.lower() not in extensions or not file.is_file():
-        raise HTTPException(400, "请选择 tasks 目录下的发布或说明文件")
+        raise HTTPException(400, f"文件 {path} 必须存在于 tasks 目录下，且扩展名为 {', '.join(sorted(extensions))}")
     with file.open("rb") as stream:
         data = stream.read(MAX_FILE_BYTES + 1)
     if not data or len(data) > MAX_FILE_BYTES:
-        raise HTTPException(400, f"文件必须非空且不超过 {MAX_FILE_BYTES // 1024} KB")
+        raise HTTPException(400, f"文件 {path} 必须非空且不超过 {MAX_FILE_BYTES // 1024} KB")
     try:
         data.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -144,7 +144,7 @@ class DeploymentQueue:
 
     def enqueue(self, payload: DeployRequest, user: str, conversation: str = "") -> dict:
         if not (ROOT / "db" / "catalog" / payload.source).is_file():
-            raise HTTPException(400, "请选择已配置的正式环境")
+            raise HTTPException(400, "请选择已配置的正式或测试环境")
         expected = payload.expected_result.strip()
         procedures = [name.strip() for name in payload.procedures]
         if not expected or any(not name or len(name) > 260 for name in procedures):
@@ -170,15 +170,18 @@ class DeploymentQueue:
                                        "label": CATEGORY_LABELS[category]})
         if sum(map(len, snapshots.values())) > MAX_PACKAGE_BYTES:
             raise HTTPException(400, f"发布包总大小不得超过 {MAX_PACKAGE_BYTES // 1024 // 1024} MB")
+        sql_hashes = [item["sha256"] for item in files if item["role"] == "sql"]
         with self.lock:
             for file in ARCHIVE.glob("*/record.json"):
                 previous = load_record(file.parent)
-                if (previous.get("flow") == "publish" and previous["user"] == user
-                        and previous["conversation"] == conversation
-                        and previous["source"] == payload.source and previous["intent"] == expected
-                        and previous.get("procedures") == procedures
-                        and previous["files"] == files
-                        and previous["status"] in ("queued", "publishing", "released", "unconfirmed")):
+                if (previous.get("flow") != "publish" or previous["user"] != user
+                        or previous["conversation"] != conversation or previous["source"] != payload.source):
+                    continue
+                prior_hashes = [item["sha256"] for item in previous["files"] if item["role"] == "sql"]
+                if previous["status"] in ("queued", "publishing", "unconfirmed") and prior_hashes == sql_hashes:
+                    return previous
+                if (previous["status"] == "released" and previous["intent"] == expected
+                        and previous.get("procedures") == procedures and previous["files"] == files):
                     return previous
             job = uuid.uuid4().hex
             folder = ARCHIVE / job
@@ -195,9 +198,9 @@ class DeploymentQueue:
     def resume(self) -> None:
         records = [(file.parent, load_record(file.parent)) for file in ARCHIVE.glob("*/record.json")]
         for folder, record in sorted(records, key=lambda item: item[1]["events"][0]["time"]):
-            if record.get("flow") == "publish" and record["status"] in ("queued", "publishing"):
+            if record.get("flow") == "publish" and record["status"] == "queued":
                 self.worker.submit(process_submission, folder, record)
-            elif record["status"] == "releasing":
+            elif record["status"] in ("publishing", "releasing"):
                 save(folder, record, "unconfirmed", error="部署期间服务重启，请先核对目标库")
 
 
