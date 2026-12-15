@@ -54,7 +54,7 @@ def publish_sql(
     - paths：按执行顺序排列的 .sql 路径，相对仓库根、位于 tasks/ 下，至少 1 个；回滚脚本放 evidence，不要放进 paths。
     - expected_result：逐文件写预期影响行数和行为。
     - procedures：本次修改的存储过程名；没改存储过程就传 []。
-    - evidence：回滚脚本、旧定义、测试记录等说明文件路径（.sql/.md/.txt/.json），可空。
+    - evidence：回滚、旧定义或测试记录路径（.sql/.md/.txt/.json）。执行文件含 ALTER 或 CREATE OR ALTER PROCEDURE 时，须附同名过程恢复原定义的回滚 SQL。
 
     调用后直接写入目标库。只有用户明确要求在目标库执行时才调用。
     返回 id 和 status；仍在执行时，用 id 调用 get_publish_result 直至取得最终状态。

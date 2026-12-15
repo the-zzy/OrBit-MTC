@@ -40,7 +40,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from agent.llm import describe, guide, stream
-from server.agent_lobby import LobbyRequest, LobbyRoom
+from server.agent_lobby import (
+    BOARD_STATUSES, ROLES, LobbyAssign, LobbyBoard, LobbyBusy, LobbyComment, LobbyMemoryCreate,
+    LobbyRequest, LobbyRoom, LobbyStatus, LobbyTaskCreate, lobby_role_description,
+)
 from agent import audit as agent_audit
 from agent import billing as agent_billing_module
 from agent import codex_rpc
@@ -2745,6 +2748,7 @@ def save_ai_exchange(
 
 
 LOBBY_ROOM = LobbyRoom(ROOT / "var" / "agent-lobby" / "messages.jsonl")
+LOBBY_BOARD = LobbyBoard(ROOT / "var" / "agent-lobby" / "tasks.json")
 
 
 @app.get("/api/agent/lobby")
@@ -2761,6 +2765,88 @@ def agent_lobby(payload: LobbyRequest) -> dict:
     if not LOBBY_ROOM.start(payload, acting_user()):
         raise HTTPException(status_code=409, detail="大厅正在讨论，请等本轮结束后再发送")
     return {"accepted": True}
+
+
+def lobby_task_call(action, *args):
+    try:
+        return action(*args)
+    except LobbyBusy as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    except KeyError:
+        raise HTTPException(status_code=404, detail="任务不存在")
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.get("/api/lobby/tasks")
+def lobby_tasks() -> dict:
+    return {
+        **LOBBY_BOARD.list_state(),
+        "statuses": list(BOARD_STATUSES),
+        "agents": [{"name": name, "description": lobby_role_description(name)} for name in ROLES],
+        "canManage": is_admin(),
+        "user": acting_user(),
+        "ready": describe()["ready"],
+    }
+
+
+@app.post("/api/lobby/tasks", status_code=201)
+def lobby_task_create(payload: LobbyTaskCreate) -> dict:
+    task = lobby_task_call(LOBBY_BOARD.create, payload, acting_user())
+    return {"task": task}
+
+
+@app.get("/api/lobby/tasks/{task_id}")
+def lobby_task_detail(task_id: str) -> dict:
+    task = lobby_task_call(LOBBY_BOARD.detail, task_id)
+    return {"task": task}
+
+
+@app.post("/api/lobby/tasks/{task_id}/assign")
+def lobby_task_assign(task_id: str, payload: LobbyAssign) -> dict:
+    if not is_admin():
+        raise HTTPException(status_code=403, detail="只有管理员可以分配任务")
+    task = lobby_task_call(
+        LOBBY_BOARD.assign, task_id, payload.assignee.strip(), acting_user(), describe()["ready"],
+    )
+    return {"task": task}
+
+
+@app.post("/api/lobby/tasks/{task_id}/status")
+def lobby_task_status(task_id: str, payload: LobbyStatus) -> dict:
+    if not is_admin():
+        raise HTTPException(status_code=403, detail="只有管理员可以更新任务状态")
+    task = lobby_task_call(LOBBY_BOARD.set_status, task_id, payload.status, acting_user())
+    return {"task": task}
+
+
+@app.post("/api/lobby/tasks/{task_id}/comments", status_code=202)
+def lobby_task_comment(task_id: str, payload: LobbyComment) -> dict:
+    task = lobby_task_call(
+        LOBBY_BOARD.comment, task_id, payload.text, acting_user(), describe()["ready"],
+    )
+    return {"task": task}
+
+
+@app.get("/api/lobby/agents/memory")
+def lobby_memory_list() -> dict:
+    return {"memories": LOBBY_BOARD.memory_state()}
+
+
+@app.post("/api/lobby/agents/{agent}/memory", status_code=201)
+def lobby_memory_add(agent: str, payload: LobbyMemoryCreate) -> dict:
+    if not is_admin():
+        raise HTTPException(status_code=403, detail="只有管理员可以配置 Agent 记忆")
+    entry = lobby_task_call(LOBBY_BOARD.add_memory, agent, payload.text, acting_user(), "manual")
+    return {"entry": entry, "memories": LOBBY_BOARD.memory_state()}
+
+
+@app.delete("/api/lobby/agents/{agent}/memory/{entry_id}")
+def lobby_memory_delete(agent: str, entry_id: str) -> dict:
+    if not is_admin():
+        raise HTTPException(status_code=403, detail="只有管理员可以配置 Agent 记忆")
+    lobby_task_call(LOBBY_BOARD.delete_memory, agent, entry_id)
+    return {"memories": LOBBY_BOARD.memory_state()}
 
 
 @app.post("/api/agent/chat")
@@ -3692,6 +3778,17 @@ async def agent_run(payload: AgentRunRequest, request: Request) -> StreamingResp
         "读文件前用文件列表或 Glob 核对路径，目录先列内容，Excel 使用表格读取入口。"
         "表名不确定先用 list_tables，关键列不确定先用 describe_table，随后用同一目标库的工具查证。"
     )
+    if not uses_codex:
+        if payload.mode == "plan":
+            parts.append(
+                "【计划工具】只用已选库的 list_tables、describe_table、query 查库。"
+                "用 Glob、Grep、Read 核对工作区资料，缺少的事实写进待确认项。"
+            )
+        else:
+            parts.append(
+                "【Windows 工具】Windows 命令和 PowerShell 脚本优先用原生 PowerShell 工具。"
+                "业务库的临时只读查询优先走目标库的 query 工具，并按 SQL 检查提示修正。"
+            )
     picked = next((item for item in user_libraries if item["id"] == payload.source), None)
     if plain:
         pass

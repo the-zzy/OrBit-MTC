@@ -185,7 +185,8 @@ class ConnectionTests(unittest.TestCase):
         # query 是一组：只读三件套一起注册。
         server = create_server(database(tools=("query",)))
         self.assertEqual(set(server._tool_manager._tools), {"query", "list_tables", "describe_table"})
-        server = create_server(database(tools=("query", "execute", "write", "procwrite")))
+        # The fake bypasses __init__, which expands procwrite to include procpull.
+        server = create_server(database(tools=("query", "execute", "write", "procpull", "procwrite")))
         self.assertEqual(
             set(server._tool_manager._tools),
             {
@@ -195,7 +196,7 @@ class ConnectionTests(unittest.TestCase):
             },
         )
         # 没在目录里开通的，一个都不给。
-        server = create_server(database(tools=("procwrite",)))
+        server = create_server(database(tools=("procpull", "procwrite")))
         self.assertEqual(
             set(server._tool_manager._tools),
             {"procedure_pull", "procedure_create", "procedure_update"},
@@ -303,13 +304,13 @@ class WriteToolTests(unittest.TestCase):
             )
         self.assertIn("显式事务", str(raised.exception))
 
-    def test_procedure_text_warns_without_try_catch(self):
+    def test_procedure_text_rejects_missing_try_catch(self):
         db = database()
-        warnings = db._check_procedure_text(
-            "CREATE PROCEDURE dbo.Example AS BEGIN SELECT 1 END",
-            "dbo.Example",
-        )
-        self.assertTrue(any("TRY/CATCH" in item for item in warnings))
+        with self.assertRaisesRegex(ValueError, "TRY/CATCH"):
+            db._check_procedure_text(
+                "CREATE PROCEDURE dbo.Example AS BEGIN SELECT 1 END",
+                "dbo.Example",
+            )
 
     def test_procedure_text_rejects_name_mismatch(self):
         db = database()

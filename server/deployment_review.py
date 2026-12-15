@@ -16,6 +16,7 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from agent import runner
+from db.procedure_rules import check_procedures, definitions
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "var" / "deployments"
@@ -78,6 +79,22 @@ def read_file(path: str, extensions: set[str]) -> tuple[str, bytes]:
     return file.relative_to(ROOT).as_posix(), data
 
 
+def check_package(files: list[dict], snapshots: dict[str, bytes]) -> None:
+    recovery = set()
+    changes = []
+    for item in files:
+        text = snapshots[item["snapshot"]].decode("utf-8-sig")
+        if item["role"] == "sql":
+            changes.extend((item["path"], proc) for proc in check_procedures(text, item["path"])
+                           if proc.verb != "create")
+        elif Path(item["path"]).suffix.lower() == ".sql":
+            recovery.update(proc.name for proc in definitions(text) if proc.verb != "create")
+    missing = [f"{path}:{proc.line} {proc.name} 缺少恢复原定义的回滚 SQL。请将同名过程的 ALTER 脚本放入 evidence。"
+               for path, proc in changes if proc.name not in recovery]
+    if missing:
+        raise ValueError("\n".join(missing))
+
+
 def save(folder: Path, record: dict, status: str, **changes) -> None:
     updated = {**record, **changes, "status": status}
     event = {"status": status, "time": datetime.now(timezone.utc).isoformat(timespec="milliseconds")}
@@ -94,15 +111,22 @@ def process_submission(folder: Path, record: dict) -> None:
     try:
         with tempfile.TemporaryDirectory() as work:
             paths = []
+            snapshots = {}
             for item in record["files"]:
                 data = (folder / item["snapshot"]).read_bytes()
                 if hashlib.sha256(data).hexdigest() != item["sha256"]:
                     save(folder, record, "blocked", error="归档快照哈希不匹配")
                     return
+                snapshots[item["snapshot"]] = data
                 if item["role"] == "sql":
                     snapshot = Path(work) / item["snapshot"]
                     snapshot.write_bytes(data)
                     paths.append(str(snapshot))
+            try:
+                check_package(record["files"], snapshots)
+            except ValueError as error:
+                save(folder, record, "blocked", error=str(error))
+                return
             with (folder / "execution.log").open("wb") as log:
                 subprocess.run(
                     [str(runner.SHELL_PYTHON), "-I", "-X", "utf8",
@@ -170,6 +194,10 @@ class DeploymentQueue:
                                        "label": CATEGORY_LABELS[category]})
         if sum(map(len, snapshots.values())) > MAX_PACKAGE_BYTES:
             raise HTTPException(400, f"发布包总大小不得超过 {MAX_PACKAGE_BYTES // 1024 // 1024} MB")
+        try:
+            check_package(files, snapshots)
+        except ValueError as error:
+            raise HTTPException(400, str(error)) from None
         sql_hashes = [item["sha256"] for item in files if item["role"] == "sql"]
         with self.lock:
             for file in ARCHIVE.glob("*/record.json"):

@@ -7,14 +7,14 @@ import PlanCard from './PlanCard.vue'
 import { useAgentChat, MAX_CONVERSATIONS } from '../composables/useAgentChat'
 import { usePlan } from '../composables/usePlan'
 import { takeAttachments, isTextFile, isExcelFile, ACCEPT } from '../utils/chatFiles'
-import { useTheme } from '../composables/useTheme'
+import { useQuota } from '../composables/useQuota'
 
 const props = defineProps({
   // 进助手前在看的那一页，提问时一起带给模型。
   getContext: { type: Function, default: () => ({}) },
 })
 const emit = defineEmits(['leave'])
-const { dark, toggle: toggleTheme } = useTheme()
+const { loadQuota } = useQuota()
 const planState = usePlan()
 const { plan: currentPlan, busy: planBusy, error: planError } = planState
 
@@ -37,6 +37,10 @@ const fileInput = ref(null)
 const scroller = ref(null)
 const input = ref(null)
 const deploymentReview = ref(null)
+const HISTORY_PAGE_SIZE = 24
+const visibleMessageCount = ref(HISTORY_PAGE_SIZE)
+const firstVisibleMessage = computed(() => Math.max(0, messages.value.length - visibleMessageCount.value))
+const visibleMessages = computed(() => messages.value.slice(firstVisibleMessage.value))
 
 // 输入框高度：内容多了会自动长高，长到上限就自己滚动。
 // 用户可以拖右上角的把手改高度，拖过的值记住，下次打开还在。
@@ -45,8 +49,9 @@ const DEFAULT_COMPOSER_HEIGHT = 150
 const MIN_COMPOSER_HEIGHT = 60
 // 0 表示没手动拖过，跟着内容走；大于 0 就是用户定死的高度。
 const manualHeight = ref(0)
-const composerMaxHeight = ref(DEFAULT_COMPOSER_HEIGHT)
+const nativeComposerSizing = window.CSS?.supports('field-sizing', 'content')
 let resizeState = null
+let composerResizeFrame = null
 
 function clampComposerHeight(value) {
   const cap = Math.max(240, Math.round(window.innerHeight * 0.6))
@@ -58,11 +63,9 @@ function loadComposerHeight() {
     const saved = Number(localStorage.getItem(COMPOSER_HEIGHT_KEY))
     if (saved > 0) {
       manualHeight.value = clampComposerHeight(saved)
-      composerMaxHeight.value = manualHeight.value
     }
   } catch {
     manualHeight.value = 0
-    composerMaxHeight.value = DEFAULT_COMPOSER_HEIGHT
   }
 }
 
@@ -74,17 +77,16 @@ function saveComposerHeight() {
   }
 }
 
-// 内容多了自动长高，到上限为止；手动拖过高度就按用户定的来，超出的部分自己滚。
-function autoGrowComposer() {
-  const el = input.value
-  if (!el) return
-  if (manualHeight.value > 0) {
-    el.style.height = `${manualHeight.value}px`
-    return
-  }
-  el.style.height = 'auto'
-  const next = Math.min(el.scrollHeight, composerMaxHeight.value)
-  el.style.height = `${next}px`
+// 旧浏览器没有 field-sizing 时，每帧最多测量一次输入框。
+function queueComposerResize() {
+  if (nativeComposerSizing || manualHeight.value || composerResizeFrame !== null) return
+  composerResizeFrame = requestAnimationFrame(() => {
+    composerResizeFrame = null
+    const el = input.value
+    if (!el || manualHeight.value) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, DEFAULT_COMPOSER_HEIGHT)}px`
+  })
 }
 
 function currentComposerHeight() {
@@ -104,8 +106,6 @@ function onComposerResize(event) {
   if (!resizeState) return
   // 往上拖变高，往下拖变矮。
   manualHeight.value = clampComposerHeight(resizeState.startHeight - (event.clientY - resizeState.startY))
-  composerMaxHeight.value = manualHeight.value
-  autoGrowComposer()
 }
 
 function endComposerResize() {
@@ -117,17 +117,14 @@ function endComposerResize() {
 
 function nudgeComposerHeight(delta) {
   manualHeight.value = clampComposerHeight(currentComposerHeight() + delta)
-  composerMaxHeight.value = manualHeight.value
   saveComposerHeight()
-  autoGrowComposer()
 }
 
 // 双击把手：回到跟着内容走的样子。
 function resetComposerHeight() {
   manualHeight.value = 0
-  composerMaxHeight.value = DEFAULT_COMPOSER_HEIGHT
   saveComposerHeight()
-  autoGrowComposer()
+  queueComposerResize()
 }
 const deploymentMention = '@部署记录'
 const matchesDeploymentMention = computed(() => {
@@ -149,6 +146,7 @@ const PERM_ICONS = {
 }
 
 const activeId = computed(() => chat.conversationId.value)
+watch(activeId, () => { visibleMessageCount.value = HISTORY_PAGE_SIZE })
 const canChat = computed(() => chat.canChat.value)
 const isPlan = computed(() => mode.value === 'plan')
 const isDev = computed(() => mode.value === 'dev')
@@ -180,21 +178,6 @@ const railTitle = computed(() => (archivedView.value ? '历史任务' : '历史�
 const currentMode = computed(() => modeTabs.value.find((item) => item.id === mode.value) || modeTabs.value[0])
 const permOpen = ref(false)
 const serverOptions = computed(() => status.value.libraries || [])
-const quota = ref({ provider: '', label: '', kind: '', ok: false, headline: '', items: [], error: '' })
-const gptQuota = ref({ label: 'GPT', ok: false, headline: '', items: [], error: '' })
-const quotaText = computed(() => {
-  if (quota.value.ok) return quota.value.headline || '额度已读取'
-  if (quota.value.error) return `${quota.value.label || '额度'}未知`
-  return '额度…'
-})
-const quotaTitle = computed(() => {
-  if (quota.value.ok) {
-    const lines = (quota.value.items || []).map((item) => `${item.label}：${item.value}`)
-    const at = quota.value.fetchedAt ? `更新于 ${quota.value.fetchedAt.replace('T', ' ')}` : ''
-    return [quota.value.headline, ...lines, at].filter(Boolean).join('\n')
-  }
-  return quota.value.error || '还没查过额度'
-})
 const pickedLibrary = computed(() => serverOptions.value.find((item) => item.id === source.value) || null)
 const planWritten = computed(() => {
   const plan = currentPlan.value
@@ -252,63 +235,6 @@ function stamp(value) {
   return sameDay ? `${pad(date.getHours())}:${pad(date.getMinutes())}` : `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
-async function loadQuota(force = false) {
-  const suffix = force ? '?force=1' : ''
-  await Promise.all([
-    loadQuotaBadge(quota, '/api/agent/billing' + suffix, '额度'),
-    loadQuotaBadge(gptQuota, '/api/agent/billing/gpt' + suffix, 'GPT'),
-  ])
-}
-
-const quotaRequests = new WeakMap()
-
-async function loadQuotaBadge(badge, url, label) {
-  const force = url.endsWith('?force=1')
-  if (!force && quotaRequests.has(badge)) return
-  const request = Symbol()
-  quotaRequests.set(badge, request)
-  try {
-    const response = await fetch(url)
-    if (!response.ok) throw new Error('查不到额度')
-    const result = await response.json()
-    if (quotaRequests.get(badge) === request) badge.value = result
-  } catch (err) {
-    if (quotaRequests.get(badge) === request) {
-      badge.value = { label, ok: false, headline: '', items: [], error: err instanceof Error ? err.message : '查不到额度' }
-    }
-  } finally {
-    if (quotaRequests.get(badge) === request) quotaRequests.delete(badge)
-  }
-}
-
-// 额度轮询：60 秒一次，页面藏起来就停，露出来立刻补一次。
-const QUOTA_POLL_MS = 60_000
-let quotaTimer = null
-
-function startQuotaPolling() {
-  stopQuotaPolling()
-  quotaTimer = window.setInterval(() => {
-    if (document.hidden) return
-    loadQuota()
-  }, QUOTA_POLL_MS)
-}
-
-function stopQuotaPolling() {
-  if (quotaTimer !== null) {
-    window.clearInterval(quotaTimer)
-    quotaTimer = null
-  }
-}
-
-function onVisibilityChange() {
-  if (document.hidden) {
-    stopQuotaPolling()
-    return
-  }
-  loadQuota()
-  startQuotaPolling()
-}
-
 async function loadList() {
   try {
     const response = await fetch('/api/agent/conversations')
@@ -327,6 +253,7 @@ async function loadList() {
 const NEAR_BOTTOM = 60
 const atBottom = ref(true)
 let programScroll = false
+let followFrame = null
 
 function isNearBottom() {
   const el = scroller.value
@@ -359,6 +286,26 @@ async function scrollToEnd(force = false) {
     el.scrollTo({ top: el.scrollHeight, behavior: 'auto' })
     atBottom.value = true
   }
+}
+
+function queueFollow(targetId) {
+  if (targetId !== activeId.value || !atBottom.value || followFrame !== null) return
+  followFrame = requestAnimationFrame(() => {
+    followFrame = null
+    if (targetId === activeId.value) scrollToEnd()
+  })
+}
+
+async function showEarlierMessages() {
+  const el = scroller.value
+  const anchor = el?.querySelector('.turn')
+  if (!anchor || !firstVisibleMessage.value) return
+  const top = anchor.getBoundingClientRect().top
+  const id = activeId.value
+  visibleMessageCount.value += HISTORY_PAGE_SIZE
+  await nextTick()
+  if (id !== activeId.value || !anchor.isConnected) return
+  el.scrollTop += anchor.getBoundingClientRect().top - top
 }
 
 function jumpToBottom() {
@@ -543,10 +490,10 @@ const slashFolded = ref(false)
 const models = computed(() => {
   const list = status.value.models || []
   const available = list.length ? list : [status.value.model].filter(Boolean)
-  return available.filter(name => !/^minimax[-\s]/i.test(name) || isVisibleMiniMaxModel(name))
+  return available.filter(name => /^DeepSeek-Flash$/i.test(name) || /^GPT-/i.test(name))
 })
 function isVisibleMiniMaxModel(name) {
-  return /^(?:minimax[-\s][mv](?:3(?:\.1)?|4)-flash|minimax-m4)$/i.test(name)
+  return /^minimax[-\s]m4$/i.test(name)
 }
 // DeepSeek-Flash 走 MiniMax 订阅端点，归到 MiniMax 组；不接 DeepSeek 自家模型。
 function isMiniMaxHostedModel(name) {
@@ -639,7 +586,7 @@ watch(slashQuery, (value) => {
 
 watch(draft, () => {
   slashFolded.value = false
-  nextTick(autoGrowComposer)
+  queueComposerResize()
 })
 
 function onComposerFocus() {
@@ -763,9 +710,7 @@ async function send() {
   await scrollToEnd(true)
   // 后台那段在流式输出时，别把当前这段的滚动位置拽走。
   const targetId = chat.conversationId.value
-  await chat.send(text, () => {
-    if (chat.conversationId.value === targetId) scrollToEnd()
-  }, shots, docs, pickedModel.value, pickedEffort.value)
+  await chat.send(text, () => queueFollow(targetId), shots, docs, pickedModel.value, pickedEffort.value)
   await scrollToEnd()
 }
 
@@ -829,22 +774,21 @@ watch(planOpen, (on) => {
 })
 
 onUnmounted(() => {
+  if (composerResizeFrame !== null) cancelAnimationFrame(composerResizeFrame)
+  if (followFrame !== null) cancelAnimationFrame(followFrame)
+  if (resizeState) endComposerResize()
   window.removeEventListener('resize', placePlan)
   window.removeEventListener('keydown', onPlanKey)
   window.removeEventListener('pointerdown', onPagePointer)
-  window.removeEventListener('visibilitychange', onVisibilityChange)
-  stopQuotaPolling()
 })
 
 onMounted(async () => {
   window.addEventListener('pointerdown', onPagePointer)
-  window.addEventListener('visibilitychange', onVisibilityChange)
   loadComposerHeight()
-  nextTick(autoGrowComposer)
+  queueComposerResize()
   await chat.loadStatus()
   await loadList()
   loadQuota()
-  startQuotaPolling()
   // 刷新页面后回到上一段对话，别让人以为正在做的事丢了。
   const restored = await chat.restoreSession()
   if (restored) await afterOpen(restored, chat.conversationId.value)
@@ -864,43 +808,43 @@ onMounted(async () => {
         {{ runningCount ? `${runningCount} 段在跑 · 最多 ${maxSlots} 段` : `同时最多 ${maxSlots} 段` }}
       </p>
       <p class="rail-title">{{ railTitle }}</p>
-      <div class="rail-list">
-        <button
+      <div :key="railTitle" class="rail-list">
+        <div
           v-for="item in railList"
           :key="item.id"
-          type="button"
           class="entry"
           :class="{ on: item.id === activeId }"
-          @click="open(item.id)"
         >
-          <strong>{{ item.title }}</strong>
-          <span v-if="item.local" class="entry-meta">本机 · {{ item.turns }} 轮</span>
-          <span v-else class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
-          <span v-if="item.running || isRunning(item.id)" class="entry-run"><i />运行中</span>
-          <span v-else-if="item.pending" class="entry-run pending"><i />没跑完</span>
-          <span v-if="!item.local" class="entry-acts">
-            <span
+          <button type="button" class="entry-open" :title="item.title" @click="open(item.id)">
+            <strong>{{ item.title }}</strong>
+            <span v-if="item.local" class="entry-meta">本机 · {{ item.turns }} 轮</span>
+            <span v-else class="entry-meta">{{ archivedView ? `归档于 ${stamp(item.archivedAt)}` : stamp(item.updatedAt) }} · {{ item.turns }} 轮</span>
+            <span v-if="item.running || isRunning(item.id)" class="entry-run"><i />运行中</span>
+            <span v-else-if="item.pending" class="entry-run pending"><i />没跑完</span>
+          </button>
+          <div v-if="!item.local" class="entry-acts">
+            <button
               v-if="!archivedView"
+              type="button"
               class="entry-act"
-              role="button"
               title="归档这段对话"
-              @click.stop="archive(item.id)"
-            >归档</span>
-            <span
+              @click="archive(item.id)"
+            >归档</button>
+            <button
               v-else
+              type="button"
               class="entry-act"
-              role="button"
               title="放回历史对话"
-              @click.stop="restore(item.id)"
-            >恢复</span>
-            <span
+              @click="restore(item.id)"
+            >恢复</button>
+            <button
+              type="button"
               class="entry-act del"
-              role="button"
               title="删除这段对话"
-              @click.stop="remove(item.id)"
-            >删除</span>
-          </span>
-        </button>
+              @click="remove(item.id)"
+            >删除</button>
+          </div>
+        </div>
         <p v-if="!railList.length" class="rail-empty">
           {{ archivedView ? '还没有归档的对话。' : '还没有历史对话，发第一句就会存下来。' }}
         </p>
@@ -920,78 +864,40 @@ onMounted(async () => {
           <span>{{ pickedModel || status.model || '模型未接入' }} · {{ pickedLibrary ? pickedLibrary.label : (needsLibrary ? '请先选库' : '全部库') }}</span>
           <button v-if="pickedLibrary && needsLibrary" type="button" class="change-lib" @click="source = ''">换库</button>
         </div>
-        <div class="head-right">
-          <div v-if="isPlan && planWritten" class="plan-dock">
-            <button
-              ref="planAnchor"
-              type="button"
-              class="plan-chip"
-              :class="{ on: planOpen }"
-              :aria-expanded="planOpen"
-              :title="currentPlan?.title || '任务卡'"
-              @click="togglePlan"
-            >
-              <span>任务卡</span>
-              <span v-if="currentPlan?.title" class="chip-title">{{ currentPlan.title }}</span>
-              <span class="chip-badge" :class="currentPlan?.status || 'collecting'">{{ planStatusLabel }}</span>
-            </button>
-            <div v-show="planOpen" class="plan-shade" @click="planOpen = false"></div>
-            <div
-              v-show="planOpen"
-              class="plan-pop"
-              role="dialog"
-              aria-label="任务卡"
-              :style="{ top: planBox.top + 'px', right: planBox.right + 'px', maxHeight: planBox.maxHeight + 'px' }"
-            >
-              <PlanCard
-                :plan="currentPlan"
-                :libraries="serverOptions"
-                :readonly="isRegular"
-                :busy="planBusy"
-                :error="planError"
-                @save="savePlan"
-                @submit="submitPlan"
-                @reopen="planState.reopen()"
-                @complete="completePlan"
-              />
-            </div>
+        <div v-if="isPlan && planWritten" class="plan-dock">
+          <button
+            ref="planAnchor"
+            type="button"
+            class="plan-chip"
+            :class="{ on: planOpen }"
+            :aria-expanded="planOpen"
+            :title="currentPlan?.title || '任务卡'"
+            @click="togglePlan"
+          >
+            <span>任务卡</span>
+            <span v-if="currentPlan?.title" class="chip-title">{{ currentPlan.title }}</span>
+            <span class="chip-badge" :class="currentPlan?.status || 'collecting'">{{ planStatusLabel }}</span>
+          </button>
+          <div v-show="planOpen" class="plan-shade" @click="planOpen = false"></div>
+          <div
+            v-show="planOpen"
+            class="plan-pop"
+            role="dialog"
+            aria-label="任务卡"
+            :style="{ top: planBox.top + 'px', right: planBox.right + 'px', maxHeight: planBox.maxHeight + 'px' }"
+          >
+            <PlanCard
+              :plan="currentPlan"
+              :libraries="serverOptions"
+              :readonly="isRegular"
+              :busy="planBusy"
+              :error="planError"
+              @save="savePlan"
+              @submit="submitPlan"
+              @reopen="planState.reopen()"
+              @complete="completePlan"
+            />
           </div>
-          <button
-            type="button"
-            class="theme-toggle"
-            :title="dark ? '切到暖色（太阳）' : '切到暗色（月亮）'"
-            :aria-label="dark ? '切到暖色' : '切到暗色'"
-            :aria-pressed="dark"
-            @click="toggleTheme"
-          >
-            <svg v-if="!dark" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.2" />
-              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" />
-            </svg>
-            <svg v-else viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
-            </svg>
-          </button>
-          <span class="lock" :title="currentMode.note">{{ currentMode.label }}</span>
-          <button
-            type="button"
-            class="quota"
-            :class="{ off: !quota.ok }"
-            :title="quotaTitle"
-            @click="loadQuota(true)"
-          >
-            {{ quotaText }}
-          </button>
-          <button
-            type="button"
-            class="quota"
-            :class="{ off: !gptQuota.ok }"
-            :title="gptQuota.error || gptQuota.headline || '读取 GPT 额度'"
-            @click="loadQuotaBadge(gptQuota, '/api/agent/billing/gpt?force=1', 'GPT')"
-          >
-            {{ gptQuota.headline || (gptQuota.error ? 'GPT 额度未知' : 'GPT 额度…') }}
-          </button>
-          <span class="live" :class="{ off: !canChat }">{{ canChat ? '可用' : '未接入' }}</span>
         </div>
       </header>
 
@@ -1060,11 +966,14 @@ onMounted(async () => {
           <p v-if="!canChat" class="setup">模型还没接入，检查 secrets/llm.env。</p>
         </div>
 
-        <article v-for="(message, index) in messages" :key="index" class="turn" :class="message.role">
+        <button v-if="firstVisibleMessage" type="button" class="earlier-messages" @click="showEarlierMessages">
+          显示更早的消息
+        </button>
+        <article v-for="(message, index) in visibleMessages" :key="`${activeId}:${firstVisibleMessage + index}`" class="turn" :class="message.role">
           <span class="role">{{ message.role === 'user' ? '你' : 'AI' }}</span>
           <div v-if="message.role === 'assistant'" class="body">
             <AgentMessage :message="message" :quiet="isRegular && isPlan" :hide-json="isPlan" />
-            <div v-if="sending && index === messages.length - 1 && !message.timeline?.length" class="working">
+            <div v-if="sending && index === visibleMessages.length - 1 && !message.timeline?.length" class="working">
               正在思考…
             </div>
           </div>
@@ -1147,6 +1056,8 @@ onMounted(async () => {
             <textarea
               ref="input"
               v-model="draft"
+              :class="{ 'auto-height': !manualHeight }"
+              :style="manualHeight ? { height: `${manualHeight}px` } : null"
               rows="2"
               :placeholder="!pickedLibrary && needsLibrary ? '先在中间选一个库' : status.admin === true ? '问点什么，输入 / 或 @' : '问点什么，输入 / 打开命令'"
               :disabled="sending || (needsLibrary && !source)"
@@ -1257,6 +1168,7 @@ onMounted(async () => {
 .rail {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
   padding: 12px;
   border: 1px solid var(--b-d4c6b4);
@@ -1290,30 +1202,37 @@ onMounted(async () => {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
   gap: 3px;
 }
 
 .entry {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+}
+
+.entry-open {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: 100%;
   min-width: 0;
-  overflow: hidden;
-  padding: 8px 58px 8px 9px;
+  padding: 8px 4px 8px 9px;
   border: 0;
-  border-radius: 2px;
+  border-radius: inherit;
   background: transparent;
   color: var(--t-3d342b);
   text-align: left;
   cursor: pointer;
 }
 
-.entry:hover { background: var(--s-ece4d7); }
+.entry:hover, .entry:focus-within { background: var(--s-ece4d7); }
 .entry.on { background: var(--s-e4dccd); }
+.entry button:focus-visible { outline-offset: -2px; }
 
 .entry strong {
   min-width: 0;
@@ -1365,22 +1284,21 @@ onMounted(async () => {
 .rail-slots.full { color: var(--t-8a3b32); }
 
 .entry-acts {
-  position: absolute;
-  top: 6px;
-  right: 7px;
   display: flex;
   align-items: center;
   gap: 4px;
+  padding-right: 6px;
 }
 
 .entry-act {
-  padding: 1px 5px;
+  padding: 4px 5px;
   border: 1px solid var(--b-d4c6b4);
   border-radius: 3px;
   background: var(--s-fdfaf3);
   color: var(--t-6f6256);
   font-size: 10.5px;
   line-height: 1.5;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1460,7 +1378,7 @@ onMounted(async () => {
 .head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--b-e2d9c9);
@@ -1479,7 +1397,7 @@ onMounted(async () => {
   cursor: pointer;
 }
 .bench:hover { color: var(--t-3d342b); }
-.head-info strong { font-size: 15px; font-weight: 650; }
+.head-info strong { font-size: 15px; font-weight: 650; white-space: nowrap; }
 .head-info span { overflow: hidden; color: var(--t-6f6256); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
 .change-lib {
@@ -1491,16 +1409,6 @@ onMounted(async () => {
   text-decoration: underline;
   cursor: pointer;
 }
-
-.live {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--s-e2ecdf);
-  color: var(--t-3f6a48);
-  font-size: 11px;
-}
-
-.live.off { background: var(--s-f0e2df); color: var(--t-8a3b32); }
 
 .feed {
   flex: 1;
@@ -1563,6 +1471,18 @@ onMounted(async () => {
 
 .suggestions button:hover { border-color: var(--b-a9b8a5); background: var(--s-f1ece1); }
 .setup { margin-top: 16px; color: var(--t-8a3b32); }
+
+.earlier-messages {
+  display: block;
+  margin: 0 auto 16px;
+  padding: 5px 12px;
+  border: 1px solid var(--b-d4c6b4);
+  border-radius: 8px;
+  background: var(--s-efe8db);
+  color: var(--t-4a4036);
+  font: inherit;
+  cursor: pointer;
+}
 
 .turn {
   display: flex;
@@ -1666,8 +1586,6 @@ onMounted(async () => {
 }
 
 .resume-lib button:hover { border-color: var(--b-3f5748); background: var(--s-e2ecdf); }
-
-.head-right { display: flex; align-items: center; gap: 8px; flex: none; }
 
 .plan-dock { position: relative; }
 
@@ -1817,58 +1735,6 @@ onMounted(async () => {
 .perm-text strong { font-size: 13px; font-weight: 650; }
 .perm-text em { color: var(--t-8a7d6f); font-size: 11.5px; font-style: normal; line-height: 1.5; }
 .perm-tick { margin-left: auto; align-self: center; color: var(--t-3f6a48); font-size: 13px; }
-
-.lock {
-  padding: 3px 9px;
-  border: 1px solid var(--b-d4c6b4);
-  border-radius: 999px;
-  background: var(--s-efe8db);
-  color: var(--t-6f6256);
-  font-size: 11px;
-}
-
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  flex: none;
-  padding: 0;
-  border: 1px solid var(--b-d4c6b4);
-  border-radius: 999px;
-  background: var(--s-efe8db);
-  color: var(--t-6f6256);
-  cursor: pointer;
-}
-.theme-toggle:hover {
-  border-color: var(--b-496552);
-  color: var(--t-496552);
-}
-.theme-toggle svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.quota {
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 3px 9px;
-  border: 1px solid var(--b-c9d6cd);
-  border-radius: 999px;
-  background: var(--s-eef3ee);
-  color: var(--t-4a6b57);
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.quota.off { background: var(--s-f0eae2); border-color: var(--b-d4c6b4); color: var(--t-8a7d6f); }
 
 .composer {
   position: relative;
@@ -2106,6 +1972,11 @@ onMounted(async () => {
   resize: none;
 }
 
+.composer textarea.auto-height {
+  field-sizing: content;
+  max-height: 150px;
+}
+
 .send {
   display: grid;
   place-items: center;
@@ -2126,8 +1997,43 @@ onMounted(async () => {
 .foot { margin: 8px 16px 12px; color: var(--t-8a7d6f); font-size: 11px; }
 
 @media (max-width: 900px) {
-  .agent-page { height: 100%; grid-template-columns: 1fr; }
-  .rail { max-height: 200px; }
+  .agent-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, min(36%, 220px)) minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  .rail {
+    display: grid;
+    grid-template:
+      "new switch" auto
+      "slots title" auto
+      "list list" minmax(0, 1fr)
+      "error error" auto / minmax(0, 1fr) auto;
+    gap: 4px 6px;
+    padding: 8px;
+  }
+  .new { grid-area: new; }
+  .rail-foot { grid-area: switch; margin: 0; }
+  .rail-slots { grid-area: slots; margin: 0; }
+  .rail-title { grid-area: title; margin: 0; }
+  .rail-list { grid-area: list; }
+  .rail-error { grid-area: error; margin: 0; }
   .chip-title { display: none; }
+  .composer-bar, .bar-left { flex-wrap: wrap; }
+  .bar-right { margin-left: auto; }
+}
+
+@media (max-width: 560px) {
+  .model-pick, .perm { position: static; }
+  .model-menu, .perm-menu {
+    right: 0;
+    left: 0;
+    width: auto;
+    max-height: min(260px, 34dvh);
+    overflow: auto;
+  }
+  .head, .feed { padding-inline: 10px; }
+  .composer { margin-inline: 8px; }
 }
 </style>

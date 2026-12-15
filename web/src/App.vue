@@ -7,6 +7,7 @@ import { functionPlants } from './functionPlants.js'
 import AiAssistant from './AiAssistant.vue'
 import LoginView from './components/LoginView.vue'
 import SkillsMap from './components/SkillsMap.vue'
+import StatusBar from './components/StatusBar.vue'
 import WorkspaceLoading from './components/WorkspaceLoading.vue'
 import { emptyFunctionRoute, functionPath, readFunctionRoute } from './utils/functionRoutes.js'
 
@@ -55,7 +56,7 @@ const loginRole = ref('')
 const modules = [
   { id: 'workbench', label: 'Workbench 工作台', short: '工作台' },
   { id: 'layout', label: 'Architecture 架构', short: '架构' },
-  { id: 'lobby', label: '架构 · Agent 大厅', short: '大厅' },
+  { id: 'lobby', label: '任务大厅', short: '大厅' },
   { id: 'agent', label: 'super-agent', short: '助手' },
   { id: 'tasks', label: 'Tasks 任务', short: '任务' },
   { id: 'scheduled', label: '定时任务', short: '定时任务' },
@@ -402,7 +403,7 @@ onUnmounted(() => {
 
 <template>
   <LoginView v-if="auth !== 'in'" :checking="auth === 'checking'" @success="enter" />
-  <div v-else class="shell">
+  <div v-else class="shell" :class="{ 'with-workspace-status': agentMode }">
     <aside class="side">
       <p class="mark">OrBit</p>
       <nav>
@@ -421,11 +422,12 @@ onUnmounted(() => {
       </div>
     </aside>
 
+    <StatusBar :class="{ 'workspace-status': agentMode }" />
     <main ref="desk" class="desk" :class="{ fill: wide, slim: agentMode, reading: current === 'skills' && skillDoc, spread: (current === 'skills' && !skillDoc) || current === 'tool-statistics' }">
       <header v-if="!wide && !agentMode" class="top"><h1>{{ title }}</h1></header>
 
       <SuperAgentView v-if="current === 'agent'" :get-context="aiPageContext" @leave="openModule('workbench')" />
-      <AgentLobby v-else-if="current === 'lobby'" :user="loginUser" />
+      <AgentLobby v-else-if="current === 'lobby'" :user="loginUser" :admin="loginRole === 'admin'" />
       <ScheduledTasks v-else-if="current === 'scheduled'" :admin="loginRole === 'admin'" />
       <ToolStatistics v-else-if="current === 'tool-statistics'" />
 
@@ -535,7 +537,7 @@ onUnmounted(() => {
       </template>
     </main>
     <div class="module-scan" aria-hidden="true"></div>
-    <AiAssistant v-if="current !== 'agent'" @open-agent="openModule('agent')" />
+    <AiAssistant v-if="!agentMode" @open-agent="openModule('agent')" />
   </div>
 </template>
 

@@ -395,13 +395,14 @@ class BoundaryTest(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
-    # --- 工具范围：不再列白名单，只留凭据限制 -------------------------
+    # --- 工具权限 -----------------------------------------------------
 
     def test_no_tool_allowlist_only_secrets_denied(self) -> None:
         for mode in ("plan", "dev", "admin"):
             command = runner._command(mode, "", ["jiban-mes-prod"])
             self.assertNotIn("--tools", command)
-            self.assertNotIn("--allowedTools", command)
+            if mode != "plan":
+                self.assertNotIn("--allowedTools", command)
             denied = command[command.index("--disallowedTools") + 1].split(",")
             self.assertEqual(denied, runner.DENY_ALWAYS)
             self.assertIn("Read(**/secrets/**)", denied)
@@ -409,12 +410,22 @@ class BoundaryTest(unittest.TestCase):
             self.assertNotIn("PowerShell", denied)
 
     def test_plan_mode_keeps_native_permission_mode(self) -> None:
-        command = ",".join(runner._command("plan", "", ["jiban-mes-prod"]))
-        self.assertIn("--permission-mode,plan", command)
-        self.assertIn("--permission-prompts,none", command)
-        # 计划档只锁 MCP 范围，不再自己维护工具禁用名单。
-        self.assertNotIn("Agent(dev-implementer)", command)
-        self.assertNotIn("Agent(ops-surveyor)", command)
+        command = runner._command("plan", "", ["jiban-mes-prod"])
+        self.assertEqual(command[command.index("--permission-mode") + 1], "plan")
+        self.assertEqual(command[command.index("--permission-prompts") + 1], "none")
+        settings = json.loads(command[command.index("--settings") + 1])
+        self.assertEqual(settings["permissions"]["disableAutoMode"], "disable")
+        self.assertEqual(set(command[command.index("--allowedTools") + 1].split(",")), {
+            "mcp__jiban-mes-prod__query",
+            "mcp__jiban-mes-prod__list_tables",
+            "mcp__jiban-mes-prod__describe_table",
+        })
+
+    def test_claude_uses_native_powershell_on_windows(self) -> None:
+        config = {"LLM_BASE_URL": "https://example.test", "LLM_API_KEY": "test", "LLM_MODEL": "test-model"}
+        with patch.object(runner, "_load_config", return_value=config), patch.object(runner.os, "name", "nt"):
+            env = runner._build_env()
+        self.assertEqual(env["CLAUDE_CODE_USE_POWERSHELL_TOOL"], "1")
 
     def test_codex_plan_launches_native_transport_with_scoped_mcp(self) -> None:
         with patch.object(runner, "_codex_path", return_value="codex"), patch.object(

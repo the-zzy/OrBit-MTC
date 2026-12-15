@@ -6,6 +6,7 @@ import json
 import locale
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import datetime, timezone
 from difflib import unified_diff
@@ -15,6 +16,11 @@ from uuid import uuid4
 from mcp.server.fastmcp import FastMCP
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from db.procedure_rules import check_procedures
+
 DATABASE = "orbit_jiban_local"
 server = FastMCP("orbit-local-sql", log_level="WARNING")
 
@@ -163,6 +169,7 @@ def read_procedure(path: str) -> tuple[str, str, bytes]:
 def create_local_procedure(path: str) -> str:
     """Create a new local procedure from a SQL file; never overwrites an existing procedure."""
     name, body, raw = read_procedure(path)
+    check_procedures(raw.decode("utf-8-sig"), path, required_name=f"dbo.{name}")
     run_sql(body, DATABASE)
     return f"created dbo.{name} sha256={hashlib.sha256(raw).hexdigest()}"
 
@@ -186,6 +193,7 @@ def database_definition(name: str) -> str:
 def update_local_procedure(path: str) -> dict:
     """Update a local dbo procedure, back it up and return a reference for the browser comparison."""
     name, body, raw = read_procedure(path)
+    check_procedures(raw.decode("utf-8-sig"), path, required_name=f"dbo.{name}")
     previous = database_definition(name)
     backup_dir = ROOT / "tasks/workbench/dev/local-jiban-import/backups"
     backup_dir.mkdir(parents=True, exist_ok=True)

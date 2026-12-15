@@ -14,7 +14,7 @@
 - **删除没有执行入口**：`table_delete_sql` 只生成 DELETE 语句交给人工在客户端执行，工具本身永远不跑 DELETE。
 - `table_update` 必须给 `where`，不给就报错，避免全表更新；`preview=True` 只返回语句不执行。
 - 存储过程：`procedure_pull` 拉取并记下修改前版本哈希（`var/procs/{MCP名}/_baseline.json`）；`procedure_create` 按工作区 `.sql` 新建；`procedure_update` 更新前校验修改前版本与库内现网版本一致，不一致直接拒绝，**更新到库成功后才覆盖本地版本**。
-- 过程正文里不能有显式事务（`BEGIN/COMMIT TRANSACTION`），缺 `TRY/CATCH` 给警告；这套库是 SQL Server 2016 RTM，不支持 `CREATE OR ALTER`，只能 `CREATE` / `ALTER`。
+- 过程正文缺少 `TRY/CATCH`、规范返回值、消息前缀或使用显式事务时，MCP 在执行前拒绝。SQL Server 2016 RTM 入口使用 `CREATE` / `ALTER`，不支持 `CREATE OR ALTER`。
 - `catalog` 的 `PLANT` 指向 `library/{plant}/_procedures/`，是功能的过程档案（由 `server/procedure_store.py` 维护），和 `var/procs/` 的读取位置不是一回事。
 - 执行任何 SELECT 前读 `.claude/rules/sql-query-safety.md`；先 `list_tables`/`describe_table` 看规模。
 - 凭据在 `secrets/{source}.env`，不读进对话、不打印、不提交。

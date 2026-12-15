@@ -2,17 +2,101 @@
 
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from db.procedure_rules import check_procedures
 from scripts.sql_put import split_reviewed_batches
 from server import deployment_review as deployment
 
 
 class DeploymentTest(unittest.TestCase):
+    VALID_PROCEDURE = """ALTER PROCEDURE [dbo].[Repair]
+        @I_ReturnMessage nvarchar(100) OUTPUT
+    AS
+    BEGIN
+        BEGIN TRY
+            /* COMMIT /* DROP PROCEDURE dbo.Repair */ still a comment */
+            SELECT 'ROLLBACK' AS [COMMIT];
+            SET @I_ReturnMessage = N'ServerMessage:OK';
+            RETURN 0;
+        END TRY
+        BEGIN CATCH
+            SET @I_ReturnMessage = N'ServerMessage:' + ERROR_MESSAGE();
+            RETURN -1;
+        END CATCH
+    END;"""
+
+    def test_procedure_rule_diagnostics_and_supported_stub(self):
+        stub = ("IF OBJECT_ID(N'dbo.Repair', N'P') IS NULL\n"
+                "    EXEC (N'CREATE PROC dbo.Repair AS BEGIN SET NOCOUNT ON; SELECT N'''' AS value; END');\n"
+                "GO\n")
+        self.assertEqual(check_procedures(stub + self.VALID_PROCEDURE, "deploy.sql")[0].name, "dbo.repair")
+        cases = {
+            "DROP PROC dbo.Repair;\nGO\n": "禁止 DROP",
+            "EXEC(N'CREATE PROC dbo.Other AS SELECT 1');\nGO\n": "条件空壳",
+            stub.replace("dbo.Repair", "dbo.Other"): "同名 ALTER",
+        }
+        for prefix, diagnostic in cases.items():
+            with self.subTest(diagnostic=diagnostic), self.assertRaisesRegex(ValueError, diagnostic):
+                check_procedures(prefix + self.VALID_PROCEDURE, "deploy.sql")
+        for statement in ("BEGIN DISTRIBUTED TRAN;", "COMMIT;", "ROLLBACK;", "SAVE TRAN SavePoint;"):
+            invalid = self.VALID_PROCEDURE.replace("SELECT 'ROLLBACK' AS [COMMIT];", statement)
+            with self.subTest(statement=statement), self.assertRaisesRegex(ValueError, "deploy.sql:7.*显式事务"):
+                check_procedures(invalid, "deploy.sql")
+        invalid = self.VALID_PROCEDURE.replace("RETURN -1;", "RETURN 2;")
+        with self.assertRaisesRegex(ValueError, "RETURN -1"):
+            check_procedures(invalid, "deploy.sql")
+
+    def test_publish_blocks_violations_and_missing_matching_rollback_before_queueing(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            tasks = root / "tasks"
+            tasks.mkdir()
+            catalog = root / "db" / "catalog"
+            catalog.mkdir(parents=True)
+            (catalog / "sample-prod").touch()
+            (tasks / "rollback.sql").write_text("ALTER PROCEDURE dbo.Other AS SELECT 1;", encoding="utf-8")
+            deploy = tasks / "deploy.sql"
+            queue = deployment.DeploymentQueue()
+            self.addCleanup(queue.worker.shutdown)
+            request = deployment.DeployRequest(
+                source="sample-prod", paths=["tasks/deploy.sql"], expected_result="release",
+                procedures=[], evidence=["tasks/rollback.sql"],
+            )
+            with (patch.multiple(deployment, ROOT=root, ARCHIVE=root / "archive"),
+                  patch.object(queue.worker, "submit") as submit):
+                deploy.write_text("ALTER PROCEDURE dbo.Repair AS SELECT 1", encoding="utf-8")
+                with self.assertRaises(deployment.HTTPException) as error:
+                    queue.enqueue(request, "boss")
+                self.assertIn("TRY/CATCH", error.exception.detail)
+                deploy.write_text(self.VALID_PROCEDURE, encoding="utf-8")
+                with self.assertRaises(deployment.HTTPException) as error:
+                    queue.enqueue(request, "boss")
+                self.assertIn("缺少恢复原定义", error.exception.detail)
+                submit.assert_not_called()
+                (tasks / "rollback.sql").write_text("ALTER PROCEDURE dbo.Repair AS SELECT 1;", encoding="utf-8")
+                self.assertEqual(queue.enqueue(request, "boss")["status"], "queued")
+                submit.assert_called_once()
+
+    def test_preexisting_queue_cannot_run_invalid_procedure_snapshot(self):
+        with tempfile.TemporaryDirectory() as work, patch.object(deployment.subprocess, "run") as execute:
+            folder = Path(work)
+            data = b"ALTER PROCEDURE dbo.Repair AS SELECT 1"
+            (folder / "01.sql").write_bytes(data)
+            record = {"source": "sample-prod", "files": [{
+                "path": "tasks/legacy.sql", "snapshot": "01.sql", "role": "sql",
+                "sha256": sha256(data).hexdigest(),
+            }]}
+            deployment.process_submission(folder, record)
+            execute.assert_not_called()
+            self.assertEqual(record["status"], "blocked")
+            self.assertIn("tasks/legacy.sql:1", record["error"])
+
     def test_same_test_sql_is_not_resubmitted_when_result_is_unconfirmed(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)

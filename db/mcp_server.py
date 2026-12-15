@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # 过程快照要写 library/，用 server.procedure_store；它按仓库根找目录。
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from db.procedure_rules import check_procedures
+
 CATALOG = ROOT / "db" / "catalog"
 SECRETS = ROOT / "secrets"
 SOURCE_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -33,7 +36,6 @@ MAX_ROWS = 1000
 MAX_CELL_CHARS = 4000
 MAX_INSERT_ROWS = 200
 MAX_WHERE_COLUMNS = 20
-TRANSACTION_PATTERN = re.compile(r"\b(?:BEGIN|COMMIT|ROLLBACK)\s+(?:TRAN|TRANSACTION)\b", re.I)
 GO_PATTERN = re.compile(r"^\s*GO\s*(--.*)?$", re.I | re.M)
 
 
@@ -527,32 +529,11 @@ class MesDatabase:
             raise ValueError("不读 secrets 目录下的文件")
         return path.read_text(encoding="utf-8")
 
-    @staticmethod
-    def _procedure_name_in_text(text: str) -> str:
-        match = re.search(
-            r"\bPROC(?:EDURE)?\s+(?:\[[^\]]+\]|[\w]+)\s*\.\s*(?:\[[^\]]+\]|[\w]+)",
-            text,
-            re.I,
-        )
-        if not match:
-            return ""
-        return match.group(0).split(".")[-1].strip().strip("[]").strip()
-
-    def _check_procedure_text(self, text: str, procedure_name: str) -> list[str]:
-        bare = procedure_name.split(".")[-1]
-        if TRANSACTION_PATTERN.search(text):
-            raise ValueError("过程里不能有显式事务（BEGIN/COMMIT/ROLLBACK TRANSACTION），按项目规则走 TRY/CATCH")
-        if re.search(r"\bCREATE\s+OR\s+ALTER\b", text, re.I):
+    def _check_procedure_text(self, text: str, procedure_name: str, path: str = "SQL") -> list[str]:
+        procedures = check_procedures(text, path, required_name=procedure_name)
+        if procedures[0].verb == "create or alter":
             raise ValueError("这个库是 SQL Server 2016 RTM，不支持 CREATE OR ALTER，文件里请写 CREATE 或 ALTER PROCEDURE")
-        found = self._procedure_name_in_text(text)
-        if not found:
-            raise ValueError("文件里没找到 CREATE/ALTER PROCEDURE 语句")
-        if found.lower() != bare.lower():
-            raise ValueError(f"文件里定义的是 {found}，和要处理的 {bare} 不是同一个过程")
-        warnings = []
-        if not re.search(r"\bBEGIN\s+TRY\b", text, re.I):
-            warnings.append("过程里没有 TRY/CATCH，异常会直接抛给调用方")
-        return warnings
+        return []
 
     def _swap_keyword(self, batches: list[str], mode: str) -> list[str]:
         keyword = "CREATE" if mode == "create" else "ALTER"
@@ -708,7 +689,7 @@ class MesDatabase:
         procedure_name = validate_procedure(name)
         bare = procedure_name.split(".")[-1]
         text = self._read_sql_file(sql_file)
-        warnings = self._check_procedure_text(text, procedure_name)
+        warnings = self._check_procedure_text(text, procedure_name, sql_file)
         batches = split_batches(text)
         if not batches:
             raise ValueError("文件里没有可执行的语句")
@@ -759,7 +740,7 @@ class MesDatabase:
             raise ValueError(f"本地没有 {bare} 的修改前版本，先用 procedure_pull 拉一份再改")
         target = sql_file.strip() or self.proc_file(bare).relative_to(ROOT).as_posix()
         text = self._read_sql_file(target)
-        warnings = self._check_procedure_text(text, procedure_name)
+        warnings = self._check_procedure_text(text, procedure_name, target)
         batches = split_batches(text)
         if not batches:
             raise ValueError("文件里没有可执行的语句")
@@ -844,7 +825,12 @@ def create_server(database: MesDatabase) -> FastMCP:
     server = FastMCP(database.source, log_level="WARNING")
 
     if database.allows("query"):
-        @server.tool(description=f"在 {database.scope} 执行一条只读 SELECT 查询，支持 CTE；默认最多返回 200 行，单个值超过 4000 字符会截断并标注。", annotations=read_only)
+        @server.tool(description=(
+            f"在 {database.scope} 执行一条只读 SQL Server SELECT，支持 CTE。"
+            "列名未核实时先调用 describe_table。大表先确认索引并加可走索引的过滤条件。"
+            "分页使用 ORDER BY 配合 OFFSET/FETCH，同层不要同时使用 TOP。"
+            "默认最多返回 200 行，单个值超过 4000 字符会截断并标注。"
+        ), annotations=read_only)
         def query(sql: str, limit: int = 200) -> dict:
             return database.query(sql, limit)
 

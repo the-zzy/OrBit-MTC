@@ -31,7 +31,13 @@
       "Bash(bcp:*)",
       "Bash(Invoke-Sqlcmd:*)",
       "Bash(git reset --hard:*)",
-      "Bash(git clean:*)"
+      "Bash(git clean:*)",
+      "PowerShell(sqlcmd:*)",
+      "PowerShell(osql:*)",
+      "PowerShell(bcp:*)",
+      "PowerShell(Invoke-Sqlcmd:*)",
+      "PowerShell(git reset --hard:*)",
+      "PowerShell(git clean:*)"
     ]
   },
   "hooks": {
@@ -59,7 +65,7 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",

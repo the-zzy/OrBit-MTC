@@ -74,10 +74,9 @@ SHELL_PYTHON = ROOT / ".venv/Scripts/python.exe"
 SHELL_SERVER = ROOT / "agent/shell_mcp.py"
 LOCAL_SQL_SERVER = ROOT / "agent/local_sql_mcp.py"
 DB_SERVER = ROOT / "db/mcp_server.py"
-# 只保留一条数据限制：凭据永远不读进对话。
-# 工具不再列白名单，CLI 有什么工具就用什么；Bash/Grep 读凭据由
-# .claude/hooks/guard_secrets.py 在 PreToolUse 拦。
+# 凭据永远不读进对话；Shell/Grep 由 guard_secrets.py 在 PreToolUse 拦。
 DENY_ALWAYS = ["Read(./secrets/**)", "Read(**/secrets/**)"]
+PLAN_DATABASE_TOOLS = ("list_tables", "describe_table", "query")
 # 一轮对话的轮次上限。CLI 撞到上限会直接结束，不给模型收尾的机会，
 # 所以提前到 WRAPUP_TURNS 就往对话里递一句收尾指令：CLI 的输入是 stream-json，
 # 跑着的时候还能再喂消息，模型会当场停下手上的活转去收尾。
@@ -280,6 +279,9 @@ def _build_env(model: str = "") -> dict[str, str]:
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         }
     )
+    if os.name == "nt":
+        # 第三方模型连接也明确启用原生 PowerShell，避免 Windows 命令绕经 Git Bash。
+        env["CLAUDE_CODE_USE_POWERSHELL_TOOL"] = "1"
     return env
 
 
@@ -335,8 +337,19 @@ def _command(mode: str, session_id: str, sources: list[str] | None = None, model
     else:
         config = json.dumps({"mcpServers": scoped}) if scoped else str(_scoped_mcp_config(sources, read_only=mode == "plan"))
         args += ["--mcp-config", config, "--strict-mcp-config"]
-    # 不再列工具白名单：CLI 有什么工具就用什么，档位只决定权限模式和 MCP 范围。
-    # 唯一保留的数据限制是凭据不可读；Bash/Grep 读凭据由 guard_secrets hook 拦。
+    if mode == "plan":
+        # 无头计划回合没有人批准提示，也依赖不了第三方模型会话的 Auto 分类器。
+        # 仅预授权选定库的只读 MCP 工具，项目拒绝规则和 SQL hook 仍然生效。
+        allowed = [
+            f"mcp__{source}__{tool}"
+            for source in _query_mcp_servers(sources)
+            for tool in PLAN_DATABASE_TOOLS
+        ]
+        args += [
+            "--settings", json.dumps({"permissions": {"disableAutoMode": "disable"}}),
+            "--allowedTools", ",".join(allowed),
+        ]
+    # 凭据不可读；Shell/Grep 读凭据由 guard_secrets hook 拦。
     args += ["--disallowedTools", ",".join(DENY_ALWAYS)]
     if session_id:
         args += ["--resume", session_id]

@@ -46,6 +46,17 @@ class LocalSqlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             local.read_procedure("library/jiban/_procedures/MESTxnObjectScriptDoMethod.sql")
 
+    def test_procedure_violations_stop_before_opening_local_database(self):
+        sql = "CREATE PROCEDURE dbo.Example AS SELECT 1"
+        with (patch.object(local, "read_procedure", return_value=("Example", sql, sql.encode())),
+              patch.object(local, "run_sql") as execute,
+              patch.object(local, "database_definition") as read_existing):
+            for operation in (local.create_local_procedure, local.update_local_procedure):
+                with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, "TRY/CATCH"):
+                    operation("test.sql")
+            execute.assert_not_called()
+            read_existing.assert_not_called()
+
     def test_add_and_edit_source_in_place(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(local, "ROOT", Path(folder)):
             path = "library/jiban/_procedures/Example.sql"
