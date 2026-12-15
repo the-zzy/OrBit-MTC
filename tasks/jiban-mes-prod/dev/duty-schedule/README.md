@@ -445,3 +445,39 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/object_script_tool.p
    - 日历/下拉依赖 `UltraWinEditors` 已在引用里；
    - 人员列 v5 里是**普通文本**（ValueList 在客户端加载失败，上一版已弃用），工号/姓名由服务端反查四人。
 4. 没有日志 → 脚本整类没加载起来，只能回到"客户端不取新脚本"这条线（换客户端版本/换机器复现）。
+
+## 十一、2026-12-15 脚本重写（v7，未发布）
+
+`ObjectScript.cs` 重写为 v7（旧版留在 git 历史，v5 保留为 `ObjectScript.v5.cs`），
+`ObjectScript.apply.sql` 已重新生成并本地编译通过；`DutySchedule_page.editmode.sql` 已生成并 parse 通过。
+仍是全反射、源码不出现 Infragistics 类型、无单引号、CRLF。
+
+交互：
+- 打开页面默认**只读**（`AllowUpdate=False / AllowAddNew=No / AllowDelete=False / CellActivation=ActivateOnly`）
+- 点【编辑】（新方法 `EditSchedule`）切到编辑模式：整表可直接改单元格、底部模板行新增、`DeleteScheduleRow` 删当前行（弹确认）
+- 点【保存】服务端返回成功后自动锁回只读
+- 日期列转 DateTime + 日历下拉；工号/姓名列反射建 `Infragistics.Win.ValueList` 四人下拉并两列联动（建失败则退回文本列）
+- 去掉「编辑」列及弹出菜单；新增行只走模板行（`AddScheduleRow` 隐藏）
+
+顺带修掉的 v5 问题：`CreateDelegate` 绑 target 导致事件挂不上、`_hooked` 单 bool 第二网格不挂、删除按 Index 错行、
+当前网格靠猜、保存/推送无条件报成功、缺日期行被静默丢弃、探针日志刷屏。
+
+发布顺序：`DutySchedule_page.editmode.sql` → `ObjectScript.apply.sql` → `DutySchedule_fix_crlf.sql` → 彻底重启客户端。
+
+### 脚本不执行的真正根因（2026-12-15 反编译确认）
+
+`OrBitScript.OrBitAPI.ScriptExecute` 编译脚本后，取脚本类型用的是
+`foreach (Type t in compiledAssembly.GetTypes()) typeName = t.ToString();`
+—— 拿到的是**编译结果里的最后一个类型**，不是按名字找 `OrBitClass`！
+
+v4/v5 里有捕获外部变量的匿名委托（编辑列菜单的 `Click += delegate {...}`），C# 编译器会生成
+`OrBitClass+<>c__DisplayClassN`，它排在 `OrBitClass` 后面 → 客户端实例化成这个闭包类 →
+`InvokeMember("ScriptLoad")` 抛 MissingMethodException 被吞掉 → `ScriptExecute` 仍返回 true →
+**没有日志、没有报错、页面正常打开但脚本什么都没做**。min/probe/step1 没有捕获变量的匿名方法，
+编译结果只有 `OrBitClass` 一个类型，所以能跑。反编译 `ScriptExecute` 的 IL 也证实：编译报错才会
+返回 false 并弹框；`ScriptLoad` 的异常一律吞掉。
+
+v7 规则：**源码里不能有 lambda / 捕获变量的匿名方法 / 嵌套类 / 其它顶层类**，编译结果只能有
+`ScriptProj.OrBitClass` 一个类型。已用真实 `OrBitScript.dll` 调 `ScriptExecute` 验证返回
+`ScriptProj.OrBitClass`，并用真实 Infragistics 16.2 `UltraGrid` 控件跑了功能测试：
+只读开关、日期日历、两网格四人下拉、工号→姓名联动、保存 JSON 与成功后锁回只读均通过。

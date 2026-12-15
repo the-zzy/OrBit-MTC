@@ -19,7 +19,6 @@ UPDATE dbo.MESTxnObject
 SET ObjectScript = N'using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.OleDb;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -71,6 +70,13 @@ namespace ScriptProj
         private Form exportForm = null;
         private CheckedListBox exportList = null;
         private List<int> exportPicked = null;
+
+        /* 读 Excel 进度窗体（弹窗，可取消） */
+        private Form readForm = null;
+        private Label readLabel = null;
+        private ProgressBar readBar = null;
+        private Button readCancelButton = null;
+        private bool _readCancelled = false;
 
         /* SN 列名候选（按需求表头写法兼容） */
         private static readonly string[] SnHeaderCandidates =
@@ -277,8 +283,20 @@ namespace ScriptProj
                 return;
             }
 
-            DataSet ds = ReadExcelData(fileUrl, null);
-            if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count < 1)
+            DataSet ds = null;
+            /* 读 Excel 期间置 running：进度弹窗是 Show 非模态，DoEvents 期间再点按钮不能重入 */
+            _running = true;
+            try
+            {
+                ds = ReadExcelData(fileUrl, null);
+            }
+            finally
+            {
+                _running = false;
+            }
+            if (ds == null)
+                return;   /* 用户在进度弹窗点了取消（已提示） */
+            if (ds.Tables.Count == 0 || ds.Tables[0].Rows.Count < 1)
             {
                 MessageBox.Show("Excel 里没有读到数据！", Scripter.PlugInCommand);
                 return;
@@ -286,30 +304,38 @@ namespace ScriptProj
 
             DataTable dt = ds.Tables[0];
 
-            /* 找 SN 列：表头精确匹配 */
-            int snCol = -1;
-            for (int c = 0; c < dt.Columns.Count && snCol < 0; c++)
+            /* 找 SN 列：表头**不一定在第一行**（2026-12-04 实例：表头在第 5 行）。
+               在前 20 行里找含 SN 关键字的表头行，再在该行里定位列；
+               取值按**列名**（F5…），避免 OleDb 省略空列导致索引错位。 */
+            int headerRow = -1;
+            string snColName = "";
+            int maxRow = dt.Rows.Count < 20 ? dt.Rows.Count : 20;
+            for (int r = 0; r < maxRow && headerRow < 0; r++)
             {
-                string head = Convert.ToString(dt.Columns[c].ColumnName).Trim();
-                for (int k = 0; k < SnHeaderCandidates.Length; k++)
+                for (int c = 0; c < dt.Columns.Count; c++)
                 {
-                    if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                    string head = Convert.ToString(dt.Rows[r][c]).Trim();
+                    if (head == "")
+                        continue;
+                    if (IsSnHeader(head))
                     {
-                        snCol = c;
+                        headerRow = r;
+                        snColName = dt.Columns[c].ColumnName;
                         break;
                     }
                 }
             }
-            if (snCol < 0)
+            if (headerRow < 0)
             {
                 MessageBox.Show("Excel 里没有找到 SN 列（表头可用：SN / 条码 / 序列号）！", Scripter.PlugInCommand);
                 return;
             }
+            int snCol = dt.Columns[snColName].Ordinal;
 
             /* 拼 SN 清单（去重、去空） */
             List<string> snList = new List<string>();
             Dictionary<string, bool> seen = new Dictionary<string, bool>();
-            for (int r = 0; r < dt.Rows.Count; r++)
+            for (int r = headerRow + 1; r < dt.Rows.Count; r++)
             {
                 string sn = Convert.ToString(dt.Rows[r][snCol]).Trim();
                 if (sn == "")
@@ -326,8 +352,10 @@ namespace ScriptProj
                 return;
             }
 
-            /* SN 列号留给导出回填用 */
-            Scripter.SetParameterValue("SnBatchColIndex", snCol.ToString());
+            /* SN 列号留给导出回填用（0 基索引，与导出那段 snColIndex + 1 对齐） */
+            int snExcelCol = 0;
+            int.TryParse(snColName.Substring(1), out snExcelCol);
+            Scripter.SetParameterValue("SnBatchColIndex", Math.Max(snExcelCol - 1, 0).ToString());
 
             /* ============================================================
              * 逐批「暂存 + 查询」，每批返回页面，客户端累积
@@ -355,7 +383,7 @@ namespace ScriptProj
          * ============================================================ */
         private void RunBatches(List<string> snList, int startIndex, DataTable master, string fileUrl)
         {
-            const int chunkSize = 50;          // 客户端传参上限约 200 条，50 条安全
+            const int chunkSize = 100;         // 客户端传参上限约 200 条，100 条安全（2026-12-14 从 50 扩到 100）
             int total = snList.Count;
             int done = startIndex;
             int batchNo = startIndex / chunkSize;
@@ -745,6 +773,11 @@ namespace ScriptProj
             int snColIndex = 0;
             int.TryParse(Scripter.GetParameterValue("SnBatchColIndex"), out snColIndex);
 
+            /* 导出进度弹窗（可取消）：每 200 行一块回填，块间刷新进度/响应取消 */
+            _readCancelled = false;
+            _running = true;
+            ShowProgressForm("正在导出 Excel", "正在打开 Excel…");
+
             Excel.Application excel = null;
             Excel.Workbook book = null;
             Excel.Worksheet sheet = null;
@@ -759,9 +792,12 @@ namespace ScriptProj
                 sheet = book.Worksheets[1] as Excel.Worksheet;
                 if (sheet == null)
                 {
+                    CloseProgressForm();
                     MessageBox.Show("Excel 打不开工作表！", Scripter.PlugInCommand);
                     return;
                 }
+                UpdateProgressForm("正在定位表头…", 0, 1);
+                Application.DoEvents();
 
                 /* 定位 SN 列：从第一行开始找到表头行与列 */
                 int headerRow = 1;
@@ -801,39 +837,108 @@ namespace ScriptProj
                  * 不设文本会被 Excel 当数值，显示成 2.01E+15 */
                 for (int c = 0; c < picked.Count; c++)
                 {
-                    int ci = picked[c];
                     Cell(sheet, headerRow, writeCol + c).EntireColumn.NumberFormat = "@";
-                    Cell(sheet, headerRow + 1, writeCol + c).NumberFormat = "@";
                 }
 
+                /* 表头一行整块写（一次 COM 调用） */
+                object[,] hdrArr = new object[1, picked.Count];
                 for (int c = 0; c < picked.Count; c++)
+                    hdrArr[0, c] = colHeaders[picked[c]];
+                WriteRangeArray(sheet, headerRow, writeCol, 1, picked.Count, hdrArr);
+
+                /* 按 SN 回填：每 200 行一块，SN 列整块读、回填值整块写（数组一次过 COM）。
+                 * 逐格读写每格一次 COM 往返，几千行会慢到分钟级；整块后 COM 调用少 2–3 个数量级。 */
+                int hit = 0;
+                int totalFill = lastRow - headerRow;
+                if (totalFill < 1)
+                    totalFill = 1;
+                const int exChunk = 200;
+                for (int r0 = headerRow + 1; r0 <= lastRow; r0 += exChunk)
                 {
-                    Cell(sheet, headerRow, writeCol + c).Value2 = colHeaders[picked[c]];
+                    if (_readCancelled)
+                        break;
+                    int r1 = r0 + exChunk - 1;
+                    if (r1 > lastRow)
+                        r1 = lastRow;
+                    int rc = r1 - r0 + 1;
+
+                    UpdateProgressForm("正在回填第 " + r1 + " / " + lastRow
+                                     + " 行，已命中 " + hit + " 条…", r1 - headerRow, totalFill);
+                    Application.DoEvents();
+                    if (_readCancelled)
+                        break;
+
+                    /* SN 列本块整块读（Value2 一列即二维数组，单格时是标量） */
+                    object[,] snVals = null;
+                    Excel.Range snRange = null;
+                    Excel.Range sc1 = null;
+                    Excel.Range sc2 = null;
+                    try
+                    {
+                        sc1 = Cell(sheet, r0, snCol);
+                        sc2 = Cell(sheet, r1, snCol);
+                        snRange = sheet.Range[sc1, sc2] as Excel.Range;
+                        if (snRange != null)
+                        {
+                            object rawSn = snRange.Value2;
+                            snVals = rawSn as object[,];
+                            if (snVals == null)
+                            {
+                                snVals = new object[2, 2];
+                                snVals[1, 1] = rawSn;
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        try { if (snRange != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(snRange); } catch { }
+                        try { if (sc1 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(sc1); } catch { }
+                        try { if (sc2 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(sc2); } catch { }
+                    }
+                    if (snVals == null)
+                        continue;
+
+                    object[,] outArr = new object[rc, picked.Count];
+                    bool anyWrite = false;
+                    for (int i = 0; i < rc; i++)
+                    {
+                        string sn = ToCellText(snVals[i + 1, 1]).Trim();
+                        if (sn == "")
+                            continue;
+                        string[] row;
+                        if (map.TryGetValue(sn, out row))
+                        {
+                            for (int c = 0; c < picked.Count; c++)
+                                outArr[i, c] = row[picked[c]];
+                            hit++;
+                            anyWrite = true;
+                        }
+                        else if (statusIdx >= 0)
+                        {
+                            /* 未命中的行：在勾选出来的「状态」列标「未查到」；
+                             * 没勾状态列就不写 */
+                            outArr[i, statusIdx] = "未查到";
+                            anyWrite = true;
+                        }
+                    }
+                    if (anyWrite)
+                        WriteRangeArray(sheet, r0, writeCol, rc, picked.Count, outArr);
                 }
 
-                /* 按 SN 回填 */
-                int hit = 0;
-                for (int r = headerRow + 1; r <= lastRow; r++)
+                if (_readCancelled)
                 {
-                    string sn = Convert.ToString(Cell(sheet, r, snCol).Text).Trim();
-                    if (sn == "")
-                        continue;
-                    string[] row;
-                    if (map.TryGetValue(sn, out row))
-                    {
-                        for (int c = 0; c < picked.Count; c++)
-                        {
-                            Cell(sheet, r, writeCol + c).Value2 = row[picked[c]];
-                        }
-                        hit++;
-                    }
-                    else
-                    {
-                        /* 未命中的行：在勾选出来的「状态」列标「未查到」；
-                         * 没勾状态列就不写 */
-                        if (statusIdx >= 0)
-                            Cell(sheet, r, writeCol + statusIdx).Value2 = "未查到";
-                    }
+                    CloseProgressForm();
+                    MessageBox.Show("已取消导出。", Scripter.PlugInCommand);
+                    return;
+                }
+
+                UpdateProgressForm("正在保存到：" + Path.GetFileName(outPath) + " …", totalFill, totalFill);
+                Application.DoEvents();
+                if (_readCancelled)
+                {
+                    CloseProgressForm();
+                    MessageBox.Show("已取消导出。", Scripter.PlugInCommand);
+                    return;
                 }
 
                 /* 另存到上面选好的路径（默认 xxx_回填.xlsx，不覆盖原文件）
@@ -841,14 +946,18 @@ namespace ScriptProj
                  * 客户端那份 Excel PIA 的 XlFileFormat 没有 xlOpenXMLWorkbook 成员 */
                 book.SaveAs(outPath, 51);
 
+                CloseProgressForm();
                 Scripter.ShowMessage("已导出 " + outPath + "，命中 " + hit + " 条。", false);
             }
             catch (Exception ex)
             {
+                CloseProgressForm();
                 MessageBox.Show(ex.Message, Scripter.PlugInCommand);
             }
             finally
             {
+                CloseProgressForm();
+                _running = false;
                 if (book != null)
                 {
                     book.Close(false);
@@ -1014,6 +1123,34 @@ namespace ScriptProj
             return sheet.Cells[row, col] as Excel.Range;
         }
 
+        /* ---------- 整块写值 ----------
+         * arr 是 rows × cols 的 object[,]（0 基，与 Range.Value2 数组下标 1 基不同，内部已对应）。
+         * 一次 COM 调用写完；单格时要传标量，传二维数组 Excel 会拒。 */
+        private static void WriteRangeArray(Excel.Worksheet sheet, int row0, int col0, int rows, int cols, object[,] arr)
+        {
+            Excel.Range c1 = null;
+            Excel.Range c2 = null;
+            Excel.Range rng = null;
+            try
+            {
+                c1 = Cell(sheet, row0, col0);
+                c2 = Cell(sheet, row0 + rows - 1, col0 + cols - 1);
+                rng = sheet.Range[c1, c2] as Excel.Range;
+                if (rng == null)
+                    return;
+                if (rows == 1 && cols == 1)
+                    rng.Value2 = arr[0, 0];
+                else
+                    rng.Value2 = arr;
+            }
+            finally
+            {
+                try { if (rng != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(rng); } catch { }
+                try { if (c1 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(c1); } catch { }
+                try { if (c2 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(c2); } catch { }
+            }
+        }
+
         /* ---------- 网格取单元格文本 ---------- */
         private string GetCellText(int rowIndex, string columnKey, string columnCaption)
         {
@@ -1039,58 +1176,340 @@ namespace ScriptProj
         }
 
         /* ---------- 读 Excel（首个工作表） ---------- */
+        /* SN 表头判定：精确匹配候选优先，再包含兜底（SN序列号 / 主板SN / 条码…） */
+        private static bool IsSnHeader(string head)
+        {
+            for (int k = 0; k < SnHeaderCandidates.Length; k++)
+            {
+                if (String.Compare(head, SnHeaderCandidates[k], StringComparison.OrdinalIgnoreCase) == 0)
+                    return true;
+            }
+            string h = head.ToUpper();
+            if (h.Contains("SN") || h.Contains("条码") || h.Contains("序列号"))
+                return true;
+            return false;
+        }
+
+        /* ---------- 读 Excel（首个工作表）：走 Excel COM，不依赖 ACE 引擎 ---------- */
+        /* 契约与旧 OleDb 版一致：列名 F{绝对列号}，F1 起，行含表头，值为显示文本。
+         * 这样 SnBatchQueryStart 的 Substring(1) 取列号、SnBatchColIndex 回填都不用改。 */
         private DataSet ReadExcelData(string fileUrl, string sheetName)
         {
             DataSet ds = new DataSet();
+            _readCancelled = false;
+            Excel.Range used = null;
+            Excel.Application excel = null;
+            Excel.Workbook book = null;
+            Excel.Worksheet sheet = null;
 
             try
             {
-                string ext = Path.GetExtension(fileUrl).ToLower();
-                string connStr;
-                if (ext == ".xls")
+                try
                 {
-                    connStr = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source= " + fileUrl
-                              + ";Extended Properties=''Excel 8.0;HDR=YES;IMEX=1''";
+                    excel = new Excel.Application();
+                }
+                catch (Exception ex0)
+                {
+                    MessageBox.Show("本机没有可用的 Microsoft Excel，读不了 Excel 文件。\r\n"
+                                  + "（本功能读写 Excel 都用本机 Excel，不需要装 Access 数据库引擎）\r\n\r\n"
+                                  + ex0.Message, Scripter.PlugInCommand);
+                    return ds;
+                }
+
+                excel.Visible = false;
+                excel.DisplayAlerts = false;
+                excel.ScreenUpdating = false;
+                /* 关掉事件/自动重算，打开大表更快 */
+                try { excel.EnableEvents = false; } catch { }
+                try { excel.Calculation = (Excel.XlCalculation)(-4135); } catch { }
+
+                try
+                {
+                    /* 只读打开（UpdateLinks=0, ReadOnly=true）：不更新外部链接，也不锁原文件 */
+                    book = excel.Workbooks.Open(fileUrl, 0, true);
+                }
+                catch (Exception ex1)
+                {
+                    MessageBox.Show("Excel 打不开这个文件，可能正被 Excel 打开着，关掉后重试：\r\n"
+                                  + fileUrl + "\r\n\r\n" + ex1.Message, Scripter.PlugInCommand);
+                    return ds;
+                }
+
+                if (book == null || book.Worksheets.Count < 1)
+                {
+                    MessageBox.Show("Excel 里没有工作表！", Scripter.PlugInCommand);
+                    return ds;
+                }
+
+                /* 与导出回填一致：固定第一个工作表（sheetName 保留在签名里，暂不使用） */
+                sheet = book.Worksheets[1] as Excel.Worksheet;
+                if (sheet == null)
+                {
+                    MessageBox.Show("Excel 打不开工作表！", Scripter.PlugInCommand);
+                    return ds;
+                }
+
+                used = sheet.UsedRange;
+                int firstCol = used.Column;
+                int colCount = used.Columns.Count;
+                int firstRow = used.Row;
+                int totalRows = used.Rows.Count;
+                int lastCol = firstCol + colCount - 1;
+
+                DataTable dt = new DataTable();
+                for (int c = 0; c < colCount; c++)
+                {
+                    /* 绝对列号：F1 就是 Excel 的 A 列 */
+                    dt.Columns.Add("F" + (firstCol + c), typeof(string));
+                }
+
+                /* 进度弹窗：分块读取，块间 DoEvents 刷新进度并响应「取消」 */
+                bool formOk = ShowProgressForm("正在读取 Excel", "正在打开 Excel…");
+
+                /* 分块读：按总行数自适应分块（约 10 块，每块 500～5000 行），
+                 * 减少 COM 往返又不至于一次卡太久。空行（含 UsedRange 尾部格式残留的空白行）
+                 * 不写进 DataTable，等于只下载有数据的行；列仍按绝对列号 F{列号} 编号，不会错位。 */
+                int chunkSize = 500;
+                if (totalRows > 5000)
+                {
+                    chunkSize = totalRows / 10;
+                    if (chunkSize < 500) chunkSize = 500;
+                    if (chunkSize > 5000) chunkSize = 5000;
+                }
+                int processed = 0;
+                int dataRows = 0;
+                while (processed < totalRows)
+                {
+                    if (_readCancelled)
+                        break;
+
+                    int r0 = firstRow + processed;
+                    int r1 = firstRow + Math.Min(processed + chunkSize, totalRows) - 1;
+
+                    if (formOk)
+                    {
+                        UpdateReadProgress(processed, totalRows, dataRows);
+                        Application.DoEvents();
+                    }
+
+                    Excel.Range c1 = null;
+                    Excel.Range c2 = null;
+                    Excel.Range chunk = null;
+                    try
+                    {
+                        c1 = Cell(sheet, r0, firstCol);
+                        c2 = Cell(sheet, r1, lastCol);
+                        /* 旧 PIA：Range 参数化属性，取到 object 再转 Range */
+                        chunk = sheet.Range[c1, c2] as Excel.Range;
+                        if (chunk == null)
+                            break;
+
+                        object raw = chunk.Value2;
+                        object[,] vals = raw as object[,];
+                        int rc;
+                        int cc;
+                        if (vals == null)
+                        {
+                            /* 只有一格，Value2 不返回二维数组 */
+                            vals = new object[2, 2];
+                            vals[1, 1] = raw;
+                            rc = 1;
+                            cc = 1;
+                        }
+                        else
+                        {
+                            rc = vals.GetLength(0);
+                            cc = vals.GetLength(1);
+                        }
+
+                        for (int r = 0; r < rc; r++)
+                        {
+                            /* 空行跳过：只保留有数据的行 */
+                            if (IsEmptyRow(vals, r + 1, cc))
+                                continue;
+                            DataRow dr = dt.NewRow();
+                            int useCols = cc < colCount ? cc : colCount;
+                            for (int c = 0; c < useCols; c++)
+                            {
+                                /* Value2 返回的数组是 1 基 */
+                                dr[c] = ToCellText(vals[r + 1, c + 1]);
+                            }
+                            dt.Rows.Add(dr);
+                            dataRows++;
+                        }
+                    }
+                    finally
+                    {
+                        try { if (chunk != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(chunk); } catch { }
+                        try { if (c1 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(c1); } catch { }
+                        try { if (c2 != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(c2); } catch { }
+                    }
+
+                    processed += chunkSize;
+                }
+
+                if (formOk)
+                    UpdateReadProgress(totalRows, totalRows, dataRows);
+                Application.DoEvents();
+
+                if (_readCancelled)
+                {
+                    ds.Tables.Clear();   /* 取消：丢弃已读部分，调用方按 null 处理 */
                 }
                 else
                 {
-                    connStr = "Provider=Microsoft.Ace.OLEDB.12.0;Data Source= " + fileUrl
-                              + ";Extended Properties=''Excel 8.0;HDR=YES;IMEX=1''";
-                }
-
-                OleDbConnection connection = new OleDbConnection(connStr);
-                try
-                {
-                    connection.Open();
-
-                    System.Data.DataTable schema = connection.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
-                    string useSheet = sheetName;
-                    if (String.IsNullOrEmpty(useSheet) && schema != null && schema.Rows.Count > 0)
-                    {
-                        useSheet = Convert.ToString(schema.Rows[0][schema.Columns["TABLE_NAME"].Ordinal]);
-                    }
-                    if (!String.IsNullOrEmpty(useSheet))
-                    {
-                        useSheet = useSheet.Replace("''", "''''");
-                    }
-
-                    OleDbDataAdapter adapter = new OleDbDataAdapter("SELECT * FROM [" + useSheet + "]", connection);
-                    adapter.Fill(ds, "DataSet");
-                }
-                finally
-                {
-                    /* 读失败时也要关连接，否则句柄泄漏（2026-12-04） */
-                    try { connection.Close(); }
-                    catch { }
-                    connection.Dispose();
+                    ds.Tables.Add(dt);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, Scripter.PlugInCommand);
+                CloseProgressForm();
+                MessageBox.Show("读 Excel 失败：" + ex.Message, Scripter.PlugInCommand);
+            }
+            finally
+            {
+                CloseProgressForm();
+                /* 一定要关干净，否则客户端进程里会留一个看不见的 EXCEL.EXE */
+                try { if (book != null) book.Close(false); } catch { }
+                try { if (excel != null) excel.Quit(); } catch { }
+                try { if (used != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(used); } catch { }
+                try { if (sheet != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(sheet); } catch { }
+                try { if (book != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(book); } catch { }
+                try { if (excel != null) System.Runtime.InteropServices.Marshal.FinalReleaseComObject(excel); } catch { }
             }
 
+            if (_readCancelled)
+            {
+                MessageBox.Show("已取消读取 Excel。", Scripter.PlugInCommand);
+                return null;
+            }
             return ds;
+        }
+
+        /* ---------- 进度窗体（读 Excel / 导出回填共用） ---------- */
+        private bool ShowProgressForm(string title, string initialText)
+        {
+            try
+            {
+                readForm = new Form();
+                readForm.Text = title;
+                readForm.StartPosition = FormStartPosition.CenterScreen;
+                readForm.ClientSize = new System.Drawing.Size(420, 120);
+                readForm.MinimizeBox = false;
+                readForm.MaximizeBox = false;
+                readForm.ControlBox = false;
+                readForm.TopMost = true;
+                readForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+
+                readLabel = new Label();
+                readLabel.Location = new System.Drawing.Point(15, 15);
+                readLabel.Size = new System.Drawing.Size(390, 40);
+                readLabel.Text = initialText;
+
+                readBar = new ProgressBar();
+                readBar.Location = new System.Drawing.Point(15, 55);
+                readBar.Size = new System.Drawing.Size(300, 22);
+                readBar.Minimum = 0;
+                readBar.Maximum = 1000;
+                readBar.Value = 0;
+
+                readCancelButton = new Button();
+                readCancelButton.Text = "取消";
+                readCancelButton.Location = new System.Drawing.Point(330, 53);
+                readCancelButton.Size = new System.Drawing.Size(75, 26);
+                readCancelButton.Click += new EventHandler(this.OnReadCancel);
+
+                readForm.Controls.Add(readLabel);
+                readForm.Controls.Add(readBar);
+                readForm.Controls.Add(readCancelButton);
+                readForm.Show();
+                Application.DoEvents();
+                return true;
+            }
+            catch
+            {
+                /* 宿主不允许自绘窗体：不影响主流程，只是没有进度和取消 */
+                readForm = null;
+                readLabel = null;
+                readBar = null;
+                readCancelButton = null;
+                return false;
+            }
+        }
+
+        private void UpdateProgressForm(string text, int done, int total)
+        {
+            if (readBar != null)
+            {
+                int pct = total > 0 ? (int)((long)done * 1000L / total) : 1000;
+                if (pct < 0) pct = 0;
+                if (pct > 1000) pct = 1000;
+                readBar.Value = pct;
+            }
+            if (readLabel != null)
+                readLabel.Text = text;
+        }
+
+        private void UpdateReadProgress(int processed, int totalRows, int dataRows)
+        {
+            int shown = processed < totalRows ? processed : totalRows;
+            int pct100 = totalRows > 0 ? (int)((long)shown * 100L / totalRows) : 100;
+            UpdateProgressForm("正在读取 Excel：第 " + shown + " / " + totalRows
+                             + " 行（" + pct100 + "%），已取有数据的 " + dataRows + " 行",
+                             processed, totalRows);
+        }
+
+        private void OnReadCancel(object sender, EventArgs e)
+        {
+            _readCancelled = true;
+            if (readCancelButton != null)
+                readCancelButton.Enabled = false;
+            if (readLabel != null)
+                readLabel.Text = "正在取消…";
+        }
+
+        private void CloseProgressForm()
+        {
+            try
+            {
+                if (readForm != null)
+                    readForm.Close();
+            }
+            catch { }
+            readForm = null;
+            readLabel = null;
+            readBar = null;
+            readCancelButton = null;
+        }
+
+        /* Value2 → 文本：数值型条码不能变成 2.01E+15 */
+        private static string ToCellText(object v)
+        {
+            if (v == null || v is DBNull)
+                return "";
+            if (v is string)
+                return ((string)v).Trim();
+            if (v is double || v is float || v is decimal)
+            {
+                double d = Convert.ToDouble(v);
+                if (Math.Abs(d - Math.Round(d)) < 1e-9 && Math.Abs(d) < 1e15)
+                    return Math.Round(d).ToString("0");
+                return d.ToString("R");
+            }
+            if (v is DateTime)
+                return ((DateTime)v).ToString("yyyy-MM-dd HH:mm:ss");
+            return Convert.ToString(v).Trim();
+        }
+
+        /* 判断 UsedRange 里的某一行是不是全空（rowNo 为 1 基） */
+        private static bool IsEmptyRow(object[,] vals, int rowNo, int colCount)
+        {
+            for (int c = 1; c <= colCount; c++)
+            {
+                if (!String.IsNullOrEmpty(ToCellText(vals[rowNo, c])))
+                    return false;
+            }
+            return true;
         }
     }
 }

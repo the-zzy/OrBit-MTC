@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKD 生产进度驾驶舱</title>
+<script src="echarts-4.9.0.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --bg:#050b18;
+    --panel:rgba(10,23,44,.82);
+    --panel-border:rgba(96,165,250,.22);
+    --cyan:#22d3ee;
+    --sky:#38bdf8;
+    --blue:#3b82f6;
+    --violet:#8b5cf6;
+    --amber:#fbbf24;
+    --red:#fb7185;
+    --green:#34d399;
+    --text:#e6f1ff;
+    --text2:#8fa8c8;
+    --text3:#5b7899;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    height:100vh;
+    min-height:900px;
+    padding:14px 20px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    overflow:hidden;
+    position:relative;
+  }
+  /* 背景网格 + 光晕 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(45,212,191,.10), transparent 60%),
+      radial-gradient(900px 520px at 88% -8%, rgba(129,140,248,.08), transparent 60%),
+      radial-gradient(1000px 620px at 50% 110%, rgba(59,130,246,.08), transparent 65%),
+      linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+    background-size:auto,auto,auto,42px 42px,42px 42px;
+  }
+  /* 扫描线 */
+  body::after{
+    content:"";
+    position:fixed;left:0;right:0;top:-10%;height:120px;pointer-events:none;z-index:1;
+    background:linear-gradient(180deg, transparent, rgba(45,212,191,.035), transparent);
+    animation:scan 9s linear infinite;
+  }
+  @keyframes scan{
+    0%{transform:translateY(-20%)}
+    100%{transform:translateY(1100px)}
+  }
+  header, .kpis, main{position:relative;z-index:2}
+
+  /* 顶部标题 */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:2px 6px 10px;
+    border-bottom:1px solid rgba(56,130,220,.22);
+  }
+  .title-wrap{display:flex;align-items:center;gap:14px}
+  .title-block{display:flex;flex-direction:column;gap:2px}
+  h1{
+    font-size:26px;font-weight:800;letter-spacing:3px;
+    background:linear-gradient(90deg,#eaf4ff 0%,#7dd3fc 45%,#60a5fa 70%,#a5b4fc 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 18px rgba(45,212,191,.16);
+    display:flex;align-items:center;gap:10px;
+  }
+  h1::before{
+    content:"";width:6px;height:24px;border-radius:3px;
+    background:linear-gradient(180deg,#22d3ee,#3b82f6);
+    box-shadow:0 0 14px rgba(34,211,238,.9);
+  }
+  .title-sub{font-size:12px;color:var(--text3);letter-spacing:2px;padding-left:16px}
+  .header-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text2)}
+  .pill{
+    padding:5px 12px;border-radius:20px;
+    border:1px solid rgba(34,211,238,.35);
+    background:rgba(34,211,238,.08);
+    color:#7ce6f7;letter-spacing:.5px;
+    box-shadow:0 0 12px rgba(34,211,238,.12) inset;
+  }
+  #clock{font-family:"Bahnschrift","Consolas",monospace;font-size:13px;color:#b6d4f2;letter-spacing:1px}
+
+  /* KPI 卡 */
+  .kpi{
+    background:linear-gradient(135deg, rgba(12,28,52,.90), rgba(8,17,34,.86));
+  }
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{
+    position:relative;
+    background:linear-gradient(135deg, rgba(13,31,58,.92), rgba(8,18,36,.88));
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    padding:12px 16px 11px;
+    overflow:hidden;
+    box-shadow:0 6px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.38), 0 0 0 1px rgba(34,211,238,.18)}
+  .kpi::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--accent);box-shadow:0 0 12px var(--accent);
+  }
+  .kpi::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle, var(--glow), transparent 70%);
+    pointer-events:none;
+  }
+  .kpi.blue{--accent:#38bdf8;--glow:rgba(56,189,248,.22)}
+  .kpi.cyan{--accent:#22d3ee;--glow:rgba(34,211,238,.22)}
+  .kpi.amber{--accent:#fbbf24;--glow:rgba(251,191,36,.2)}
+  .kpi.violet{--accent:#a78bfa;--glow:rgba(167,139,250,.22)}
+  .kpi-label{font-size:12px;color:var(--text2);letter-spacing:1.5px;display:flex;align-items:center;gap:6px}
+  .kpi-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  .kpi-value{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+  .kpi-value .num{
+    font-family:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+    font-size:32px;font-weight:700;line-height:1;
+    color:#f2fbff;text-shadow:0 0 18px var(--glow);letter-spacing:.5px;
+  }
+  .kpi-value .unit{font-size:12px;color:var(--text3)}
+  .kpi-foot{margin-top:7px;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text3)}
+  .kpi-foot .up{color:var(--green)}
+  .kpi-foot .down{color:var(--red)}
+  .kpi-progress{
+    flex:1;height:5px;border-radius:3px;background:rgba(148,163,184,.16);overflow:hidden;
+  }
+  .kpi-progress i{
+    display:block;height:100%;border-radius:3px;width:0;
+    background:linear-gradient(90deg,#0ea5e9,#22d3ee,#67e8f9);
+    box-shadow:0 0 10px rgba(34,211,238,.7);
+    transition:width 1.4s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* 主区域三列 */
+  main{
+    flex:1;min-height:0;
+    display:grid;grid-template-columns:28% 1fr 28%;gap:12px;
+  }
+  .col{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .panel{
+    position:relative;
+    flex:1;min-height:0;
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    padding:10px 12px 8px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 8px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  /* 四角装饰 */
+  .panel > .corner{position:absolute;width:12px;height:12px;border-color:rgba(45,212,191,.45);pointer-events:none}
+  .panel > .corner.tl{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid;border-top-left-radius:10px}
+  .panel > .corner.tr{right:-1px;top:-1px;border-right:2px solid;border-top:2px solid;border-top-right-radius:10px}
+  .panel > .corner.bl{left:-1px;bottom:-1px;border-left:2px solid;border-bottom:2px solid;border-bottom-left-radius:10px}
+  .panel > .corner.br{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid;border-bottom-right-radius:10px}
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:8px;margin-bottom:4px;
+    border-bottom:1px solid rgba(148,163,184,.1);
+    flex-shrink:0;
+  }
+  .panel-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:700;letter-spacing:1.2px;color:#dbeafe;
+  }
+  .panel-title::before{
+    content:"";width:4px;height:14px;border-radius:2px;
+    background:linear-gradient(180deg,#22d3ee,#3b82f6);
+    box-shadow:0 0 10px rgba(34,211,238,.8);
+  }
+  .panel-tip{font-size:11px;color:var(--text3);letter-spacing:.5px}
+  .chart{flex:1;min-height:0;width:100%}
+
+  /* 时间切换按钮 */
+  .tabs{display:flex;gap:4px;background:rgba(148,163,184,.1);padding:2px;border-radius:6px}
+  .tabs button{
+    font-family:inherit;font-size:11px;color:var(--text2);
+    background:transparent;border:0;border-radius:4px;
+    padding:3px 10px;cursor:pointer;letter-spacing:.5px;
+    transition:all .2s ease;
+  }
+  .tabs button.active{
+    color:#06121f;font-weight:700;
+    background:linear-gradient(90deg,#22d3ee,#38bdf8);
+    box-shadow:0 0 12px rgba(34,211,238,.45);
+  }
+  .tabs button:hover:not(.active){color:#cfe8ff}
+
+  /* 右列：仪表盘 + 数值 */
+  .gauge-wrap{flex:1;min-height:0;display:flex;align-items:center;gap:4px}
+  .gauge-chart{flex:1.05;height:100%;min-height:0}
+  .gauge-side{flex:.95;display:flex;flex-direction:column;gap:9px;padding-right:4px}
+  .side-item{
+    background:rgba(15,32,58,.72);
+    border:1px solid rgba(56,130,220,.18);
+    border-radius:7px;
+    padding:7px 10px;
+  }
+  .side-item .s-label{font-size:11px;color:var(--text3);letter-spacing:.6px}
+  .side-item .s-value{
+    font-family:"Bahnschrift","Segoe UI",sans-serif;
+    font-size:18px;font-weight:700;color:#dff6ff;margin-top:2px;
+  }
+  .side-item .s-value small{font-size:11px;font-weight:400;color:var(--text3);margin-left:3px}
+  .side-item.amber .s-value{color:#fcd34d}
+  .side-item.green .s-value{color:#6ee7b7}
+  .side-item.cyan .s-value{color:#67e8f9}
+
+  /* 预警列表 */
+  .alerts{flex:1.15}
+  #alertList{list-style:none;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding-top:4px}
+  #alertList li{
+    position:relative;
+    padding:6px 8px 8px;
+    border-radius:6px;
+    transition:background .2s ease;
+  }
+  #alertList li:hover{background:rgba(56,189,248,.07)}
+  #alertList li + li{border-top:1px solid rgba(148,163,184,.08)}
+  .alert-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .alert-left{min-width:0}
+  .alert-order{
+    font-family:"Bahnschrift","Consolas",monospace;
+    font-size:12px;color:#cfe9ff;letter-spacing:.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .alert-cust{font-size:11px;color:var(--text3);margin-top:2px;letter-spacing:.4px}
+  .alert-right{text-align:right;flex-shrink:0}
+  .alert-remain{font-size:12px;font-weight:700;color:#fbbf24;font-family:"Bahnschrift",sans-serif}
+  .alert-remain.hot{color:#fb7185}
+  .alert-pct{display:block;font-size:10px;color:var(--text3);margin-top:1px}
+  .mini-bar{margin-top:5px;height:3px;border-radius:2px;background:rgba(148,163,184,.14);overflow:hidden}
+  .mini-bar i{
+    display:block;height:100%;border-radius:2px;
+    background:linear-gradient(90deg,#f97316,#fbbf24);
+  }
+  .mini-bar i.ok{background:linear-gradient(90deg,#0ea5e9,#22d3ee)}
+
+  /* 底部微光条 */
+  .foot-line{
+    position:relative;z-index:2;display:flex;justify-content:space-between;
+    font-size:11px;color:var(--text3);letter-spacing:.8px;padding:0 4px;flex-shrink:0;
+  }
+  .foot-line b{color:#7dd3fc;font-weight:600}
+
+  @media (max-width:1400px){
+    body{height:auto;min-height:100vh;overflow:auto}
+    main{grid-template-columns:1fr}
+    .col{min-height:420px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-wrap">
+    <div class="title-block">
+      <h1>SKD 生产进度驾驶舱</h1>
+      <div class="title-sub">TOTAL ASSEMBLY MES · 客户月度/周度生产进度与剩余量</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="pill" id="pillDate">数据截至 --</span>
+    <span class="pill">实际数据 · 总装正式库</span>
+    <span id="clock">--</span>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi blue">
+    <div class="kpi-label">本月订单量</div>
+    <div class="kpi-value"><span class="num" id="kpiPlanned" data-target="0" data-dec="0">0</span><span class="unit">pcs</span></div>
+    <div class="kpi-foot" id="kpiPlannedFoot">--</div>
+  </div>
+  <div class="kpi cyan">
+    <div class="kpi-label">本月已包装当量</div>
+    <div class="kpi-value"><span class="num" id="kpiPacked" data-target="0" data-dec="0">0</span><span class="unit">pcs</span></div>
+    <div class="kpi-foot">
+      <div class="kpi-progress"><i id="packedBar"></i></div>
+      <span id="packedRate">0%</span>
+    </div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-label">本月剩余量</div>
+    <div class="kpi-value"><span class="num" id="kpiRemain" data-target="0" data-dec="0">0</span><span class="unit">pcs</span></div>
+    <div class="kpi-foot" id="kpiRemainFoot">--</div>
+  </div>
+  <div class="kpi violet">
+    <div class="kpi-label">本月完成率</div>
+    <div class="kpi-value"><span class="num" id="kpiRate" data-target="0" data-dec="1">0</span><span class="unit">%</span></div>
+    <div class="kpi-foot" id="kpiRateDelta">--</div>
+  </div>
+</section>
+
+<main>
+  <!-- 左列 -->
+  <div class="col">
+    <section class="panel" style="flex:1.35">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title">客户剩余量排行</div>
+        <div class="panel-tip">已包装 / 剩余（pcs）</div>
+      </div>
+      <div id="chartRemain" class="chart"></div>
+    </section>
+    <section class="panel">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title" id="pieTitle">组装类型占比</div>
+        <div class="tabs" id="pieTabs">
+          <button class="active" data-mode="type">组装类型</button>
+          <button data-mode="country">国家/地区</button>
+        </div>
+      </div>
+      <div id="chartPie" class="chart"></div>
+    </section>
+  </div>
+
+  <!-- 中列 -->
+  <div class="col">
+    <section class="panel">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title">生产进度趋势</div>
+        <div class="tabs" id="trendTabs">
+          <button class="active" data-mode="month">按月</button>
+          <button data-mode="week">按周</button>
+        </div>
+      </div>
+      <div id="chartTrend" class="chart"></div>
+    </section>
+    <section class="panel">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title">客户 × 周剩余量热力图</div>
+        <div class="panel-tip">颜色越亮剩余越多（按周下单口径）</div>
+      </div>
+      <div id="chartHeat" class="chart"></div>
+    </section>
+  </div>
+
+  <!-- 右列 -->
+  <div class="col">
+    <section class="panel">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title">整体完成率</div>
+        <div class="panel-tip">本月</div>
+      </div>
+      <div class="gauge-wrap">
+        <div id="chartGauge" class="gauge-chart"></div>
+        <div class="gauge-side">
+          <div class="side-item cyan">
+            <div class="s-label">本月未完成订单</div>
+            <div class="s-value">--<small>单</small></div>
+          </div>
+          <div class="side-item amber">
+            <div class="s-label">本月剩余</div>
+            <div class="s-value">--<small>pcs</small></div>
+          </div>
+          <div class="side-item green">
+            <div class="s-label">已装满订单</div>
+            <div class="s-value">--<small>单</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="panel alerts">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel-head">
+        <div class="panel-title">高剩余订单预警</div>
+        <div class="panel-tip">按剩余量</div>
+      </div>
+      <ul id="alertList"></ul>
+    </section>
+  </div>
+</main>
+
+<div class="foot-line">
+  <span>口径：745 成品订单量 = <b>SKDOrderInfo.OrderQty</b>，已包装当量 = 订单量 × 元件已包装率（排除 508 虚拟料），月/周按 CreateTime</span>
+  <span id="footStamp">--</span>
+</div>
+
+<script>
+(function(){
+  /* ============ 主题色 ============ */
+  var C = {
+    cyan:'#22d3ee', sky:'#38bdf8', blue:'#3b82f6', violet:'#8b5cf6',
+    amber:'#fbbf24', red:'#fb7185', green:'#34d399',
+    text:'#e6f1ff', text2:'#8fa8c8', text3:'#5b7999',
+    grid:'rgba(148,163,184,0.09)'
+  };
+
+  /* ============ 实际数据（data.js，由 gen_data.py 从总装正式库生成） ============ */
+  var DATA = window.SKD_DATA;
+  if (!DATA) {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div style="position:fixed;inset:0;z-index:99;background:#050b18;color:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:18px">未找到 data.js：请先运行 _tmp/gen_data.py 生成真实数据</div>');
+    return;
+  }
+  var K = DATA.kpi;
+  document.getElementById('pillDate').textContent = DATA.generatedAt.slice(0, 10) + ' 更新';
+  document.getElementById('footStamp').textContent = '数据生成：' + DATA.generatedAt + ' · 近 ' + DATA.meta.orderCount + ' 单';
+
+  // 客户：计划量 / 已包装 / 剩余 / 完成率
+  var customers = DATA.customers;
+
+  function seriesOf(list){
+    return {
+      labels: list.map(function(x){ return x.label; }),
+      planned: list.map(function(x){ return x.planned; }),
+      packed: list.map(function(x){ return x.packed; }),
+      remain: list.map(function(x){ return x.remain; }),
+      rate: list.map(function(x){ return x.rate; })
+    };
+  }
+  var trendData = { month: seriesOf(DATA.months), week: seriesOf(DATA.weeks) };
+
+  var weeks = DATA.heatWeeks;
+  var heatCustomers = DATA.heatCustomers;
+  var heatMatrix = DATA.heatMatrix;
+
+  var PIE_COLORS = [
+    ['#22d3ee','#0ea5e9'], ['#38bdf8','#3b82f6'], ['#a78bfa','#8b5cf6'],
+    ['#fbbf24','#f59e0b'], ['#34d399','#10b981'], ['#fb7185','#ef4444']
+  ];
+  function makePie(list){
+    return list.map(function(it, i){
+      var pair = PIE_COLORS[i % PIE_COLORS.length];
+      return { value: it.value, name: it.name, itemStyle: { color: gradSolid(pair[0], pair[1]) } };
+    });
+  }
+  var pieData = { type: makePie(DATA.typeDist), country: makePie(DATA.countryDist) };
+
+  var alerts = DATA.alerts;
+
+  /* ============ 工具函数 ============ */
+  function gradSolid(top, bottom){
+    return { type:'linear', x:0, y:0, x2:0, y2:1, colorStops:[
+      { offset:0, color:top }, { offset:1, color:bottom }
+    ]};
+  }
+  function gradH(left, right){
+    return { type:'linear', x:0, y:0, x2:1, y2:0, colorStops:[
+      { offset:0, color:left }, { offset:1, color:right }
+    ]};
+  }
+  function fmt(v){
+    return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtCompact(v){
+    return v >= 10000 ? (v / 10000).toFixed(1) + '万' : fmt(v);
+  }
+  function countUp(el, target, dec, duration){
+    var start = null;
+    var from = 0;
+    duration = duration || 1400;
+    function step(ts){
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = from + (target - from) * eased;
+      el.textContent = dec ? val.toFixed(dec) : fmt(val);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ============ 时钟 ============ */
+  function updateClock(){
+    var d = new Date();
+    function z(n){ return n < 10 ? '0' + n : '' + n; }
+    document.getElementById('clock').textContent =
+      d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()) + ' ' +
+      z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds());
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ============ KPI 动画 ============ */
+  var kpiTargets = {
+    kpiPlanned: K.planned,
+    kpiPacked: K.packed,
+    kpiRemain: K.remain,
+    kpiRate: K.rate
+  };
+  Object.keys(kpiTargets).forEach(function(id){
+    var el = document.getElementById(id);
+    el.dataset.target = kpiTargets[id];
+    countUp(el, parseFloat(el.dataset.target), parseInt(el.dataset.dec, 10) || 0);
+  });
+  document.getElementById('kpiPlannedFoot').textContent =
+    K.customerCount + ' 家客户 · ' + K.orderCount + ' 单 · ' + DATA.dataDate.replace('-', ' 年 ') + ' 月';
+  document.getElementById('kpiRemainFoot').textContent =
+    '剩余最多的客户：' + K.topRemainName + ' ' + fmt(K.topRemainValue) + ' pcs';
+  var delta = (K.rate - K.prevRate).toFixed(1);
+  document.getElementById('kpiRateDelta').innerHTML =
+    '较上月 <span class="' + (delta < 0 ? 'down' : 'up') + '">' + (delta > 0 ? '+' : '') + delta + ' 个百分点</span>';
+  setTimeout(function(){
+    document.getElementById('packedBar').style.width = K.rate + '%';
+    document.getElementById('packedRate').textContent = K.rate + '%';
+  }, 120);
+  document.querySelector('.side-item.cyan .s-value').innerHTML = K.openCount + '<small>单</small>';
+  document.querySelector('.side-item.amber .s-value').innerHTML = fmt(K.remain) + '<small>pcs</small>';
+  document.querySelector('.side-item.green .s-value').innerHTML = K.fullCount + '<small>单</small>';
+
+  /* ============ 预警列表 ============ */
+  var alertList = document.getElementById('alertList');
+  alerts.forEach(function(a){
+    var li = document.createElement('li');
+    var remainCls = a.remain >= 5000 ? 'hot' : '';
+    var barCls = a.rate >= 80 ? 'ok' : '';
+    li.innerHTML =
+      '<div class="alert-row">' +
+        '<div class="alert-left">' +
+          '<div class="alert-order">' + a.order + '</div>' +
+          '<div class="alert-cust">' + a.cust + '</div>' +
+        '</div>' +
+        '<div class="alert-right">' +
+          '<span class="alert-remain ' + remainCls + '">剩余 ' + fmt(a.remain) + '</span>' +
+          '<span class="alert-pct">已包装 ' + a.rate + '%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mini-bar"><i class="' + barCls + '" style="width:' + a.rate + '%"></i></div>';
+    alertList.appendChild(li);
+  });
+
+  /* ============ 图 1：客户剩余量排行 ============ */
+  var chartRemain = echarts.init(document.getElementById('chartRemain'));
+  var remainSorted = customers.slice().sort(function(a,b){ return a.remain - b.remain; });
+  chartRemain.setOption({
+    animationDuration: 1200,
+    tooltip: {
+      trigger:'axis',
+      axisPointer:{ type:'shadow', shadowStyle:{ color:'rgba(56,189,248,0.08)' } },
+      backgroundColor:'rgba(8,20,40,0.94)',
+      borderColor:'rgba(56,130,220,0.45)',
+      borderWidth:1,
+      textStyle:{ color:'#dbeafe', fontSize:12 },
+      formatter: function(params){
+        var name = params[0].name;
+        var c = customers.filter(function(x){ return x.name === name; })[0];
+        return '<div style="font-weight:700;color:#67e8f9;margin-bottom:4px">' + c.name + '</div>' +
+          '订单量：<b>' + fmt(c.planned) + '</b> pcs<br>' +
+          '已包装当量：<b style="color:#22d3ee">' + fmt(c.packed) + '</b> pcs<br>' +
+          '剩余当量：<b style="color:#fbbf24">' + fmt(c.remain) + '</b> pcs<br>' +
+          '完成率：<b>' + c.rate.toFixed(1) + '%</b>';
+      }
+    },
+    grid: { left: 66, right: 62, top: 6, bottom: 6 },
+    xAxis: { type:'value', show:false },
+    yAxis: {
+      type:'category',
+      data: remainSorted.map(function(x){ return x.name; }),
+      axisLine:{ show:false },
+      axisTick:{ show:false },
+      axisLabel:{ color:'#cfe3fa', fontSize:12, margin:10 }
+    },
+    series: [
+      {
+        name:'已包装',
+        type:'bar',
+        stack:'total',
+        barWidth: 11,
+        silent: true,
+        itemStyle: {
+          color: gradH('#0ea5e9','#22d3ee'),
+          barBorderRadius: [7,0,0,7],
+          shadowColor:'rgba(34,211,238,0.45)',
+          shadowBlur: 8
+        },
+        data: remainSorted.map(function(x){ return x.packed; })
+      },
+      {
+        name:'剩余',
+        type:'bar',
+        stack:'total',
+        barWidth: 11,
+        itemStyle: {
+          color: gradH('#fbbf24','#f97316'),
+          barBorderRadius: [0,7,7,0]
+        },
+        label: {
+          show: true,
+          position:'right',
+          distance: 6,
+          color:'#fbbf24',
+          fontSize: 11,
+          fontWeight: 600,
+          formatter: function(p){ return fmt(p.value); }
+        },
+        data: remainSorted.map(function(x){ return x.remain; })
+      }
+    ]
+  });
+
+  /* ============ 图 2：组装类型 / 国家占比 环形图 ============ */
+  var chartPie = echarts.init(document.getElementById('chartPie'));
+  var pieMode = 'type';
+  function renderPie(mode){
+    pieMode = mode;
+    var data = pieData[mode];
+    document.getElementById('pieTitle').textContent = mode === 'type' ? '组装类型占比' : '国家/地区占比';
+    chartPie.setOption({
+      animationDuration: 900,
+      tooltip: {
+        trigger:'item',
+        backgroundColor:'rgba(8,20,40,0.94)',
+        borderColor:'rgba(56,130,220,0.45)',
+        borderWidth:1,
+        textStyle:{ color:'#dbeafe', fontSize:12 },
+        formatter: function(p){
+          return p.marker + p.name + '：<b>' + fmt(p.value) + '</b> pcs（' + p.percent + '%）';
+        }
+      },
+      title: {
+        text: fmt(K.planTotal),
+        subtext: '订单量 pcs',
+        left:'center',
+        top:'35%',
+        textStyle:{ color:'#eaf7ff', fontSize:18, fontWeight:700, fontFamily:'Bahnschrift' },
+        subtextStyle:{ color:'#5b7999', fontSize:10 }
+      },
+      series: [{
+        type:'pie',
+        radius:['50%','72%'],
+        center:['50%','50%'],
+        avoidLabelOverlap: true,
+        itemStyle: {
+          borderColor:'rgba(6,14,30,0.9)',
+          borderWidth: 2
+        },
+        label: {
+          show: true,
+          color:'#b9d4f0',
+          fontSize: 11,
+          formatter: '{b}\n{d}%',
+          lineHeight: 15
+        },
+        labelLine: {
+          length: 8,
+          length2: 8,
+          lineStyle:{ color:'rgba(148,163,184,0.35)' }
+        },
+        data: data
+      }]
+    }, true);
+  }
+  renderPie('type');
+  document.getElementById('pieTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderPie(btn.dataset.mode);
+  });
+
+  /* ============ 图 3：进度趋势 ============ */
+  var chartTrend = echarts.init(document.getElementById('chartTrend'));
+  function renderTrend(mode){
+    var d = trendData[mode];
+    var unit = mode === 'month' ? '月' : '周';
+    chartTrend.setOption({
+      animationDuration: 1000,
+      tooltip: {
+        trigger:'axis',
+        axisPointer:{ type:'shadow', shadowStyle:{ color:'rgba(56,189,248,0.06)' } },
+        backgroundColor:'rgba(8,20,40,0.94)',
+        borderColor:'rgba(56,130,220,0.45)',
+        borderWidth:1,
+        textStyle:{ color:'#dbeafe', fontSize:12 },
+        formatter: function(params){
+          var i = params[0].dataIndex;
+          return '<div style="font-weight:700;color:#67e8f9;margin-bottom:4px">2026 ' + d.labels[i] + '</div>' +
+            '订单量：<b>' + fmt(d.planned[i]) + '</b> pcs<br>' +
+            '已包装当量：<b style="color:#22d3ee">' + fmt(d.packed[i]) + '</b> pcs<br>' +
+            '剩余量：<b style="color:#fbbf24">' + fmt(d.remain[i]) + '</b> pcs';
+        }
+      },
+      legend: {
+        right: 8,
+        top: 0,
+        icon:'roundRect',
+        itemWidth: 10,
+        itemHeight: 10,
+        itemGap: 16,
+        textStyle:{ color:'#9fb8d6', fontSize:11 },
+        data:['订单量','已包装量','剩余量']
+      },
+      grid: { left: 48, right: 46, top: 34, bottom: 24 },
+      xAxis: {
+        type:'category',
+        data: d.labels,
+        axisLine:{ lineStyle:{ color:'rgba(148,163,184,0.22)' } },
+        axisTick:{ show:false },
+        axisLabel:{ color:'#8fa8c8', fontSize:11, margin:10 }
+      },
+      yAxis: [
+        {
+          type:'value',
+          name:'pcs',
+          nameTextStyle:{ color:'#5b7999', fontSize:10, padding:[0,0,0,-28] },
+          axisLine:{ show:false },
+          axisTick:{ show:false },
+          axisLabel:{
+            color:'#5b7999',
+            fontSize:10,
+            formatter: function(v){ return v >= 10000 ? (v/10000).toFixed(0) + '万' : v; }
+          },
+          splitLine:{ lineStyle:{ color: C.grid, type:'dashed' } }
+        },
+        {
+          type:'value',
+          name:'pcs',
+          nameTextStyle:{ color:'#5b7999', fontSize:10, padding:[0,0,0,-20] },
+          axisLine:{ show:false },
+          axisTick:{ show:false },
+          axisLabel:{
+            color:'#5b7999',
+            fontSize:10,
+            formatter: function(v){ return v >= 10000 ? (v/10000).toFixed(0) + '万' : v; }
+          },
+          splitLine:{ show:false }
+        }
+      ],
+      series: [
+        {
+          name:'订单量',
+          type:'bar',
+          barWidth: 18,
+          barGap: '-100%',
+          itemStyle: {
+            color: gradSolid('rgba(59,130,246,0.42)','rgba(59,130,246,0.10)'),
+            barBorderRadius: [4,4,0,0]
+          },
+          data: d.planned
+        },
+        {
+          name:'已包装量',
+          type:'bar',
+          barWidth: 18,
+          barGap: '-100%',
+          itemStyle: {
+            color: gradSolid('#67e8f9','#0284c7'),
+            barBorderRadius: [4,4,0,0],
+            shadowColor:'rgba(34,211,238,0.4)',
+            shadowBlur: 10
+          },
+          data: d.packed
+        },
+        {
+          name:'剩余量',
+          type:'line',
+          yAxisIndex: 1,
+          smooth: true,
+          symbol: 'circle',
+          symbolSize: 6,
+          lineStyle:{ color:'#fb923c', width: 2.2, shadowColor:'rgba(251,146,60,0.45)', shadowBlur: 8 },
+          itemStyle:{ color:'#fdba74', borderColor:'#0b1a30', borderWidth: 2 },
+          areaStyle: {
+            color: { type:'linear', x:0, y:0, x2:0, y2:1, colorStops:[
+              { offset:0, color:'rgba(251,146,60,0.16)' },
+              { offset:1, color:'rgba(251,146,60,0)' }
+            ]}
+          },
+          label:{
+            show: true,
+            position:'top',
+            color:'#fdba74',
+            fontSize: 10,
+            formatter: function(p){ return fmtCompact(p.value); }
+          },
+          data: d.remain
+        }
+      ]
+    }, true);
+  }
+  renderTrend('month');
+  document.getElementById('trendTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderTrend(btn.dataset.mode);
+  });
+
+  /* ============ 图 4：客户 × 周完成率热力图 ============ */
+  var chartHeat = echarts.init(document.getElementById('chartHeat'));
+  var heatData = [];
+  for (var ci = 0; ci < heatCustomers.length; ci++){
+    for (var wi = 0; wi < weeks.length; wi++){
+      var hv = heatMatrix[ci][wi];
+      heatData.push([wi, ci, hv === null || hv === undefined ? '-' : hv]);
+    }
+  }
+  var heatMax = 1;
+  heatMatrix.forEach(function(row){
+    row.forEach(function(v){
+      if (v !== null && v !== undefined && v > heatMax) heatMax = v;
+    });
+  });
+  chartHeat.setOption({
+    animationDuration: 1000,
+    tooltip: {
+      position:'top',
+      backgroundColor:'rgba(8,20,40,0.94)',
+      borderColor:'rgba(56,130,220,0.45)',
+      borderWidth:1,
+      textStyle:{ color:'#dbeafe', fontSize:12 },
+      formatter: function(p){
+        return heatCustomers[p.value[1]] + ' · ' + weeks[p.value[0]] +
+          '<br>剩余当量：<b style="color:#fdba74">' + (p.value[2] === '-' ? '无数据' : fmt(p.value[2]) + ' pcs') + '</b>';
+      }
+    },
+    grid: { left: 62, right: 14, top: 6, bottom: 22 },
+    xAxis: {
+      type:'category',
+      data: weeks,
+      splitArea:{ show:false },
+      axisLine:{ lineStyle:{ color:'rgba(148,163,184,0.18)' } },
+      axisTick:{ show:false },
+      axisLabel:{ color:'#8fa8c8', fontSize:10, margin:8 }
+    },
+    yAxis: {
+      type:'category',
+      data: heatCustomers,
+      inverse: true,
+      axisLine:{ show:false },
+      axisTick:{ show:false },
+      axisLabel:{ color:'#cfe3fa', fontSize:11, margin:10 }
+    },
+    visualMap: {
+      show: false,
+      min: 0,
+      max: heatMax,
+      inRange: {
+        color: ['#102a4a','#155e75','#9a3412','#c2410c']
+      }
+    },
+    series: [{
+      type:'heatmap',
+      data: heatData,
+      itemStyle: {
+        borderColor:'rgba(5,12,26,0.9)',
+        borderWidth: 2,
+        borderRadius: 3
+      },
+      label: {
+        show: true,
+        fontSize: 10,
+        color:'rgba(232,244,255,0.92)',
+        formatter: function(p){ return p.value[2] === '-' ? '-' : fmtCompact(p.value[2]); }
+      },
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 12,
+          shadowColor:'rgba(34,211,238,0.65)'
+        }
+      }
+    }]
+  });
+
+  /* ============ 图 5：整体完成率仪表 ============ */
+  var chartGauge = echarts.init(document.getElementById('chartGauge'));
+  chartGauge.setOption({
+    animationDuration: 1400,
+    series: [{
+      type:'gauge',
+      center:['50%','56%'],
+      radius:'92%',
+      startAngle: 210,
+      endAngle: -30,
+      min: 0,
+      max: 100,
+      splitNumber: 5,
+      axisLine: {
+        lineStyle: {
+          width: 12,
+          color: [
+            [0.719, { type:'linear', x:0, y:0, x2:1, y2:0,
+              colorStops:[
+                { offset:0, color:'#2563eb' },
+                { offset:0.55, color:'#22d3ee' },
+                { offset:1, color:'#67e8f9' }
+              ]
+            }],
+            [1, 'rgba(148,163,184,0.14)']
+          ]
+        }
+      },
+      axisTick:{ show:false },
+      splitLine:{ show:false },
+      axisLabel:{ show:false },
+      pointer:{
+        show: true,
+        length: '55%',
+        width: 3,
+        itemStyle:{ color:'#93c5fd', shadowColor:'rgba(147,197,253,0.8)', shadowBlur: 8 }
+      },
+      anchor:{
+        show: true,
+        showAbove: true,
+        size: 8,
+        itemStyle:{ color:'#e0f2fe', borderColor:'#38bdf8', borderWidth: 2 }
+      },
+      title:{
+        show: true,
+        offsetCenter:[0,'42%'],
+        color:'#5b7999',
+        fontSize: 11
+      },
+      detail: {
+        offsetCenter:[0,'0%'],
+        color:'#f0fbff',
+        fontSize: 30,
+        fontWeight: 700,
+        fontFamily:'Bahnschrift',
+        formatter: function(v){ return v.toFixed(1) + '%'; },
+        textShadowColor:'rgba(34,211,238,0.65)',
+        textShadowBlur: 12
+      },
+      data: [{ value: K.rate, name:'本月完成率' }]
+    }]
+  });
+
+  /* ============ 自适应 ============ */
+  var charts = [chartRemain, chartPie, chartTrend, chartHeat, chartGauge];
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      charts.forEach(function(c){ c.resize(); });
+    }, 120);
+  });
+})();
+</script>
+</body>
+</html>
