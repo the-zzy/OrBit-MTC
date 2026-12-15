@@ -55,3 +55,47 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/proc_sql.ps1 -Env ji
 - `DailyReport_SMT` 按扫描行累加，同一根条码重扫会重复计（改前就如此）；
   本次只乘 5，没有改去重逻辑。若要按条码去重需要单独确认。
 - 三个过程均未加 TRY/CATCH，沿用原过程结构，避免热修时大改。
+
+## 2026-12-15 修复：日报产出按条码去重
+
+### 现象
+
+S24 2026-12-14 白班看板 19:13 显示产出 3633、效率 70.52%，次日日报为产出 8436、效率 160.14%。
+
+### 根因
+
+`DailyReport_SMT` 统计炉后扫描时按 `DCStoveStationScanId` 分组，**每条扫描记录都计一次产出**
+（5JB 每条 ×5）；`Kanban_SMT` 按 `LotId, LotSN, MOId, WorkcenterId, ProductId, Side` 分组去重。
+S24 跑双面 `AB` 板，同一批号多次过炉后扫描，日报把重扫重复累加，且未过滤 `IsClear=1`。
+
+### 核对数据（正式库 S24，2026-12-14 07:30~19:30，`WKC1000001J5`）
+
+| 口径 | 条码/扫描行 | 产出 |
+|---|---:|---:|
+| 原日报（所有扫描行，5JB×5） | 2338 行 | 8438（日报 8436） |
+| 去重后（按 LotSN+Side，IsClear=0） | 1226 组 | 4018 |
+| 看板 19:13 实拍 | — | 3633 |
+
+同一批号被扫 1 次 422 组、2 次 519 组、3 次 262 组、4 次 23 组；`IsClear=1` 行数为 0，`DCBotMinScan` 无记录。
+
+### 改动
+
+- 200 行 `DCStoveStationScan` 取数改为与看板同口径：
+  `WHERE ... AND ISNULL(a.IsClear,0)=0`，
+  `GROUP BY a.LotId, a.LotSN, a.MOId, a.WorkcenterId, t.WorkcenterName, a.ProductId, a.Side`，
+  产出表达式改为 `CASE WHEN a.LotSN LIKE N'5JB%' THEN 5 ELSE 1 END`。
+- 沿用原过程结构，未加 `TRY/CATCH`。
+
+### 部署与回滚
+
+已用 `scripts/proc_sql.ps1 -Action put` 部署，库内 `modify_date = 2026-12-15 18:03:30`。
+
+回滚（恢复到本次修复前、仍带 5JB×5 的版本）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/proc_sql.ps1 -Env jiban-mes-prod -Action put -Name DailyReport_SMT -File tasks/jiban-mes-prod/dev/smt-jaguar-panel-qty/rollback/DailyReport_SMT_before_dedup.sql
+```
+
+### 待确认
+
+- 历史 `DailyReport` / `DailyReportDetail`（S24 11-25~12-14 等）仍为旧口径产出，未回补。
